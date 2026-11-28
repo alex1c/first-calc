@@ -298,6 +298,41 @@ Mobile 174 tests @ pin remain **mobile behavior** references — not automatic p
 
 ---
 
+## Mandatory future tasks (recorded Phase 2B)
+
+Recorded during Phase **2B** delivery; **not implemented in 2B**:
+
+- **Phase 3:** Deep SEO, AEO, and GEO research
+- **Phase 3:** Topical hub and useful search landing pages
+- **Phase 7:** Safe analytics and monetization review
+- **Phase 7/8:** Crawler accessibility and AI Search readiness audit
+
+### Non-blocking UX backlog (post–2B acceptance)
+
+Owner-accepted Phase **2B**; do **not** implement these in Checkpoint #3:
+
+- Further reduce mobile space above the calendar.
+- Remove developer-oriented wording from the custom editor.
+- Improve natural English wording in date details and override actions.
+- Use browser timezone as the initial default for new schedules, with explicit user override and deterministic fallback. Never overwrite an existing schedule timezone automatically.
+- Improve visual differentiation of day, evening and night shifts.
+
+### Phase 3 strategic priorities (research to be owner-provided)
+
+Mandatory strategic focus for Phase **3** planning. Do **not** generate landing pages, translations, or SEO articles until the owner research package is supplied:
+
+- International SEO
+- Search intent and keyword research
+- Competitive intelligence
+- Topical authority
+- AEO/GEO and AI Search visibility
+- Original, reproducible domain-generated content
+- Share-driven organic growth
+- Country-specific localization
+- Safe analytics and monetization review in Phase 7
+
+---
+
 ## 8. Documentation Index
 
 | Doc | Role |

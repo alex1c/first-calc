@@ -1,8 +1,8 @@
 'use client'
 
 /**
- * Phase 2A.1 Shift Work calendar — polished calendar-first UI.
- * All date/cycle/statistics math delegates to lib/shift-work/domain.
+ * Phase 2B Shift Work calendar — 2A.1 blue/green visuals plus custom cycles,
+ * assignment overrides, and domain-backed day lookup.
  */
 
 import { useMemo, useRef, useState } from 'react'
@@ -11,7 +11,13 @@ import {
 	projectMonthCalendar,
 	projectYearCalendar,
 	computeScheduleStatistics,
+	applyValidatedOverride,
+	removeValidatedOverride,
+	cancelAssignmentOverride,
+	replaceAssignmentOverride,
+	emptyOverrideMap,
 	ShiftWorkDomainError,
+	type AssignmentOverrideMap,
 	type CalendarDayProjection,
 	type WorkSchedule,
 } from '@/lib/shift-work/domain'
@@ -23,6 +29,14 @@ import {
 	presetDefaultDurationHours,
 	type ShiftCalendarConfig,
 } from '@/lib/shift-work/ui-schedule-config'
+import {
+	draftFromPreset,
+	buildScheduleFromCustomDraft,
+	type CustomCycleDraft,
+} from '@/lib/shift-work/ui-custom-cycle'
+import { lookupCivilDate } from '@/lib/shift-work/ui-date-lookup'
+import { CustomCycleEditor } from '@/components/shift-work/custom-cycle-editor'
+import { DayDetailPanel } from '@/components/shift-work/day-detail-panel'
 
 const SHIFT_WORK_NS = ['shift-work/ui'] as const
 
@@ -68,6 +82,13 @@ type Translate = (
 	params?: Record<string, string | number>,
 ) => string
 
+function cloneCustomDraft (draft: CustomCycleDraft): CustomCycleDraft {
+	return {
+		...draft,
+		slots: draft.slots.map((slot) => ({ ...slot })),
+	}
+}
+
 function suggestedTimezone (): string {
 	try {
 		return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
@@ -94,6 +115,11 @@ function formatReadableDate (iso: string): string {
 		year: 'numeric',
 		timeZone: 'UTC',
 	})
+}
+
+function domainErrorMessage (err: unknown, t: Translate): string {
+	if (err instanceof ShiftWorkDomainError) return err.message
+	return t('shift-work/ui.calendar.validationError')
 }
 
 function cellStatusLabel (
@@ -128,6 +154,25 @@ function daySurfaceClass (
 		: 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-50'
 }
 
+function ShareIcon () {
+	return (
+		<svg
+			className="h-4 w-4 shrink-0"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden
+		>
+			<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+			<polyline points="16 6 12 2 8 6" />
+			<line x1="12" y1="2" x2="12" y2="15" />
+		</svg>
+	)
+}
+
 export function ShiftCalendarApp () {
 	const t = useClientT('en', SHIFT_WORK_NS)
 	const releasable = useMemo(() => listReleasablePresets(), [])
@@ -148,13 +193,31 @@ export function ShiftCalendarApp () {
 	const [selectedDate, setSelectedDate] = useState<string | null>(null)
 	const [shareStatus, setShareStatus] = useState<string | null>(null)
 	const [advancedOpen, setAdvancedOpen] = useState(false)
+	const [editorOpen, setEditorOpen] = useState(false)
+	const [editorDraft, setEditorDraft] = useState<CustomCycleDraft | null>(
+		null,
+	)
+	const [appliedCustomDraft, setAppliedCustomDraft] =
+		useState<CustomCycleDraft | null>(null)
+	const [overrides, setOverrides] = useState<AssignmentOverrideMap>(() =>
+		emptyOverrideMap(),
+	)
+	const [overrideError, setOverrideError] = useState<string | null>(null)
+	const [editorError, setEditorError] = useState<string | null>(null)
 	const lastValid = useRef<WorkSchedule | null>(null)
 	const today = todayIso()
 
 	// Intentionally omit `t` from deps — useClientT returns a new function each render.
 	const schedule = useMemo(() => {
 		try {
-			const next = buildScheduleFromUiConfig(config)
+			const next = appliedCustomDraft
+				? buildScheduleFromCustomDraft({
+						draft: appliedCustomDraft,
+						anchorDate: config.anchorDate,
+						timezone: config.timezone,
+						cycleOffset: config.cycleOffset,
+					})
+				: buildScheduleFromUiConfig(config)
 			lastValid.current = next
 			return { ok: true as const, value: next }
 		} catch (err) {
@@ -164,7 +227,7 @@ export function ShiftCalendarApp () {
 					: 'INVALID_CONFIGURATION'
 			return { ok: false as const, message, value: lastValid.current }
 		}
-	}, [config])
+	}, [config, appliedCustomDraft])
 
 	const displayError = !schedule.ok
 		? `${
@@ -179,21 +242,26 @@ export function ShiftCalendarApp () {
 	const monthCells = useMemo(() => {
 		if (!active || view !== 'month') return [] as CalendarDayProjection[]
 		try {
-			return projectMonthCalendar(active, cursor.year, cursor.month)
+			return projectMonthCalendar(
+				active,
+				cursor.year,
+				cursor.month,
+				overrides,
+			)
 		} catch {
 			return []
 		}
-	}, [active, cursor.year, cursor.month, view])
+	}, [active, cursor.year, cursor.month, view, overrides])
 
 	// Skip expensive year expansion while the month view is active (~perf).
 	const yearMonths = useMemo(() => {
 		if (!active || view !== 'year') return [] as CalendarDayProjection[][]
 		try {
-			return projectYearCalendar(active, cursor.year)
+			return projectYearCalendar(active, cursor.year, overrides)
 		} catch {
 			return []
 		}
-	}, [active, cursor.year, view])
+	}, [active, cursor.year, view, overrides])
 
 	const reporting = useMemo(() => {
 		if (!active) return null
@@ -206,20 +274,45 @@ export function ShiftCalendarApp () {
 				? monthCells.filter((c) => c.inCurrentMonth).at(-1)?.date || from
 				: `${cursor.year}-12-31`
 		try {
-			return computeScheduleStatistics(active, {
-				from,
-				to,
-				reportingTimezone: active.timezone,
-			})
+			return computeScheduleStatistics(
+				active,
+				{
+					from,
+					to,
+					reportingTimezone: active.timezone,
+				},
+				overrides,
+			)
 		} catch {
 			return null
 		}
-	}, [active, view, cursor.year, cursor.month, monthCells])
+	}, [active, view, cursor.year, cursor.month, monthCells, overrides])
 
-	const selectedCell = monthCells.find((cell) => cell.date === selectedDate)
+	const dayLookup = useMemo(() => {
+		if (!active || !selectedDate) return null
+		try {
+			return lookupCivilDate(active, selectedDate, overrides)
+		} catch {
+			return null
+		}
+	}, [active, selectedDate, overrides])
+
+	const workDefinitions = useMemo(() => {
+		if (!active) return []
+		return active.shiftDefinitions.filter((def) => def.countsAsWork)
+	}, [active])
+
 	const isCustom = isCustomizedPresetConfig(config)
 	const realData = SHIFT_WORK_REAL_DATA_ENABLED
 	const presetLabel = t(`shift-work/ui.presets.${config.presetId}`)
+	const hasCustomPattern = appliedCustomDraft != null
+	const customBadgeLabel = hasCustomPattern
+		? t('shift-work/ui.calendar.customFromPreset', {
+				preset: t(
+					`shift-work/ui.presets.${appliedCustomDraft.basedOnPresetId || config.presetId}`,
+				),
+			})
+		: null
 
 	const weekdays = [
 		t('shift-work/ui.weekdays.mon'),
@@ -242,14 +335,117 @@ export function ShiftCalendarApp () {
 	]
 
 	function updateConfig (patch: Partial<ShiftCalendarConfig>) {
-		setConfig((prev) => {
-			const next = { ...prev, ...patch }
-			if (patch.presetId && patch.presetId !== prev.presetId) {
-				next.durationHours = presetDefaultDurationHours(patch.presetId)
-				next.startTime = '08:00'
-			}
-			return next
-		})
+		setConfig((prev) => ({ ...prev, ...patch }))
+	}
+
+	function handlePresetChange (presetId: string) {
+		if (presetId === config.presetId) return
+		setAppliedCustomDraft(null)
+		setOverrides(emptyOverrideMap())
+		setOverrideError(null)
+		setConfig((prev) => ({
+			...prev,
+			presetId,
+			durationHours: presetDefaultDurationHours(presetId),
+			startTime: '08:00',
+		}))
+	}
+
+	function openCustomizeEditor () {
+		try {
+			setEditorDraft(draftFromPreset(config.presetId))
+			setEditorError(null)
+			setEditorOpen(true)
+		} catch (err) {
+			setEditorError(domainErrorMessage(err, t))
+		}
+	}
+
+	function openEditCustomEditor () {
+		try {
+			const seed = appliedCustomDraft
+				? cloneCustomDraft(appliedCustomDraft)
+				: draftFromPreset(config.presetId)
+			setEditorDraft(seed)
+			setEditorError(null)
+			setEditorOpen(true)
+		} catch (err) {
+			setEditorError(domainErrorMessage(err, t))
+		}
+	}
+
+	function handleApplyEditor () {
+		if (!editorDraft) return
+		try {
+			buildScheduleFromCustomDraft({
+				draft: editorDraft,
+				anchorDate: config.anchorDate,
+				timezone: config.timezone,
+				cycleOffset: config.cycleOffset,
+			})
+			setAppliedCustomDraft(cloneCustomDraft(editorDraft))
+			setOverrides(emptyOverrideMap())
+			setOverrideError(null)
+			setEditorError(null)
+			setEditorOpen(false)
+		} catch (err) {
+			setEditorError(domainErrorMessage(err, t))
+		}
+	}
+
+	function handleCloseEditor () {
+		setEditorOpen(false)
+		setEditorError(null)
+	}
+
+	function handleCancelAssignment () {
+		if (!active || !selectedDate) return
+		const previous = overrides
+		try {
+			const next = applyValidatedOverride(
+				active,
+				overrides,
+				cancelAssignmentOverride(selectedDate),
+			)
+			setOverrides(next)
+			setOverrideError(null)
+		} catch (err) {
+			setOverrides(previous)
+			setOverrideError(domainErrorMessage(err, t))
+		}
+	}
+
+	function handleRestoreCycle () {
+		if (!active || !selectedDate) return
+		const previous = overrides
+		try {
+			const next = removeValidatedOverride(active, overrides, selectedDate)
+			setOverrides(next)
+			setOverrideError(null)
+		} catch (err) {
+			setOverrides(previous)
+			setOverrideError(domainErrorMessage(err, t))
+		}
+	}
+
+	function handleReplaceWith (shiftDefinitionId: string) {
+		if (!active || !selectedDate) return
+		const previous = overrides
+		try {
+			const next = applyValidatedOverride(
+				active,
+				overrides,
+				replaceAssignmentOverride({
+					assignmentDate: selectedDate,
+					shiftDefinitionId,
+				}),
+			)
+			setOverrides(next)
+			setOverrideError(null)
+		} catch (err) {
+			setOverrides(previous)
+			setOverrideError(domainErrorMessage(err, t))
+		}
 	}
 
 	async function handleShare () {
@@ -267,7 +463,6 @@ export function ShiftCalendarApp () {
 			setShareStatus(t('shift-work/ui.calendar.shareCopied'))
 			window.setTimeout(() => setShareStatus(null), 2000)
 		} catch (err) {
-			// User cancellation of native share is not an error state.
 			if (err instanceof DOMException && err.name === 'AbortError') return
 			try {
 				await navigator.clipboard.writeText(url)
@@ -309,7 +504,7 @@ export function ShiftCalendarApp () {
 	}, [cursor.year])
 
 	return (
-		<div className="mx-auto max-w-6xl px-4 py-5 sm:py-6 space-y-4 sm:space-y-5">
+		<div className="mx-auto max-w-6xl px-4 py-4 space-y-4">
 			{!realData && (
 				<div
 					role="status"
@@ -321,13 +516,25 @@ export function ShiftCalendarApp () {
 
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div className="min-w-0 max-w-2xl">
-					<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-						{t('shift-work/ui.calendar.title')}
-					</h1>
+					<div className="flex flex-wrap items-center gap-2">
+						<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+							{t('shift-work/ui.calendar.title')}
+						</h1>
+						{hasCustomPattern && (
+							<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
+								{t('shift-work/ui.calendar.customPatternBadge')}
+							</span>
+						)}
+					</div>
 					<p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
 						{t('shift-work/ui.calendar.intro')}
 					</p>
-					{isCustom && (
+					{hasCustomPattern && customBadgeLabel && (
+						<p className="text-sm text-violet-800 mt-1 dark:text-violet-200">
+							{customBadgeLabel}
+						</p>
+					)}
+					{!hasCustomPattern && isCustom && (
 						<p className="text-sm text-slate-600 mt-1 dark:text-slate-400">
 							{t('shift-work/ui.calendar.customConfig')}
 						</p>
@@ -336,9 +543,10 @@ export function ShiftCalendarApp () {
 				<button
 					type="button"
 					aria-label={t('shift-work/ui.a11y.shareTool')}
-					className="shrink-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+					className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
 					onClick={() => void handleShare()}
 				>
+					<ShareIcon />
 					{shareStatus || t('shift-work/ui.calendar.share')}
 				</button>
 			</div>
@@ -364,7 +572,7 @@ export function ShiftCalendarApp () {
 						<select
 							className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
 							value={config.presetId}
-							onChange={(e) => updateConfig({ presetId: e.target.value })}
+							onChange={(e) => handlePresetChange(e.target.value)}
 						>
 							{releasable.map((preset) => (
 								<option key={preset.id} value={preset.id}>
@@ -396,6 +604,25 @@ export function ShiftCalendarApp () {
 					</label>
 				</div>
 
+				<div className="mt-3 flex flex-wrap gap-2">
+					<button
+						type="button"
+						className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100"
+						onClick={openCustomizeEditor}
+					>
+						{t('shift-work/ui.calendar.customizePreset')}
+					</button>
+					{hasCustomPattern && (
+						<button
+							type="button"
+							className="rounded-md border border-violet-300 bg-violet-50 px-3 py-1.5 text-sm font-medium text-violet-950 hover:bg-violet-100 dark:border-violet-700 dark:bg-violet-950/40 dark:text-violet-100"
+							onClick={openEditCustomEditor}
+						>
+							{t('shift-work/ui.calendar.editPattern')}
+						</button>
+					)}
+				</div>
+
 				<details
 					className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800"
 					open={advancedOpen}
@@ -404,18 +631,21 @@ export function ShiftCalendarApp () {
 					}
 				>
 					<summary className="cursor-pointer list-none text-sm font-medium text-slate-800 dark:text-slate-100 [&::-webkit-details-marker]:hidden">
-						<span className="inline-flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
-							<span>{t('shift-work/ui.calendar.advanced')}</span>
-							{!advancedOpen && (
-								<span className="font-normal text-slate-500 dark:text-slate-400">
-									{t('shift-work/ui.calendar.advancedSummary', {
-										start: config.startTime,
-										hours: config.durationHours,
-										offset: config.cycleOffset,
-										timezone: config.timezone,
-									})}
-								</span>
-							)}
+						<span className="inline-flex items-center gap-1.5">
+							<span aria-hidden>{advancedOpen ? '▼' : '▶'}</span>
+							<span className="inline-flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+								<span>{t('shift-work/ui.calendar.advanced')}</span>
+								{!advancedOpen && (
+									<span className="font-normal text-slate-500 dark:text-slate-400">
+										{t('shift-work/ui.calendar.advancedSummary', {
+											start: config.startTime,
+											hours: config.durationHours,
+											offset: config.cycleOffset,
+											timezone: config.timezone,
+										})}
+									</span>
+								)}
+							</span>
 						</span>
 					</summary>
 					<div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -448,6 +678,7 @@ export function ShiftCalendarApp () {
 								type="time"
 								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
 								value={config.startTime}
+								disabled={hasCustomPattern}
 								onChange={(e) => updateConfig({ startTime: e.target.value })}
 							/>
 						</label>
@@ -462,6 +693,7 @@ export function ShiftCalendarApp () {
 								step={1}
 								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
 								value={config.durationHours}
+								disabled={hasCustomPattern}
 								onChange={(e) =>
 									updateConfig({
 										durationHours: Number(e.target.value) || 1,
@@ -488,6 +720,17 @@ export function ShiftCalendarApp () {
 					</div>
 				</details>
 			</section>
+
+			{editorOpen && editorDraft && (
+				<CustomCycleEditor
+					draft={editorDraft}
+					onChange={setEditorDraft}
+					onClose={handleCloseEditor}
+					onApply={handleApplyEditor}
+					error={editorError}
+					t={t}
+				/>
+			)}
 
 			<div className="flex flex-wrap items-center gap-2">
 				<div
@@ -623,7 +866,10 @@ export function ShiftCalendarApp () {
 												status,
 											})}
 											aria-selected={isSelected}
-											onClick={() => setSelectedDate(cell.date)}
+											onClick={() => {
+												setSelectedDate(cell.date)
+												setOverrideError(null)
+											}}
 											className={[
 												'min-h-[3.5rem] sm:min-h-[3.75rem] border-b border-r border-slate-100 p-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-900 dark:border-slate-800',
 												daySurfaceClass(cell),
@@ -671,36 +917,17 @@ export function ShiftCalendarApp () {
 					</div>
 
 					<aside className="space-y-3 lg:sticky lg:top-4">
-						<section className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-							<h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
-								{t('shift-work/ui.calendar.details')}
-							</h2>
-							{selectedCell ? (
-								<ul className="mt-2 space-y-1 text-sm text-slate-700 dark:text-slate-200">
-									<li>
-										{t('shift-work/ui.calendar.selectedDate')}:{' '}
-										<strong>{formatReadableDate(selectedCell.date)}</strong>
-									</li>
-									<li>{cellStatusLabel(selectedCell, t)}</li>
-									{selectedCell.hasAssignmentStart && (
-										<li>{t('shift-work/ui.calendar.assignmentStart')}</li>
-									)}
-									{selectedCell.hasCarryIn && (
-										<li>{t('shift-work/ui.calendar.carryIn')}</li>
-									)}
-								</ul>
-							) : (
-								<p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-									{t('shift-work/ui.calendar.noSelection')}
-								</p>
-							)}
-						</section>
+						<DayDetailPanel
+							lookup={dayLookup}
+							workDefinitions={workDefinitions}
+							error={overrideError}
+							t={t}
+							onCancelAssignment={handleCancelAssignment}
+							onRestoreCycle={handleRestoreCycle}
+							onReplaceWith={handleReplaceWith}
+						/>
 						{reporting && (
-							<StatsPanel
-								stats={reporting}
-								t={t}
-								patternLabel={presetLabel}
-							/>
+							<StatsPanel stats={reporting} t={t} patternLabel={presetLabel} />
 						)}
 					</aside>
 				</div>
@@ -712,6 +939,7 @@ export function ShiftCalendarApp () {
 							t={t}
 							patternLabel={presetLabel}
 							horizontal
+							defaultAdvancedCollapsed
 						/>
 					)}
 					<div
@@ -818,11 +1046,13 @@ function StatsPanel ({
 	stats,
 	t,
 	horizontal = false,
+	defaultAdvancedCollapsed = false,
 }: {
 	stats: NonNullable<ReturnType<typeof computeScheduleStatistics>>
 	t: Translate
 	patternLabel?: string
 	horizontal?: boolean
+	defaultAdvancedCollapsed?: boolean
 }) {
 	const stretch = stats.longestFullyFreeStretch
 	const longest =
@@ -888,7 +1118,7 @@ function StatsPanel ({
 				{longest}
 			</p>
 
-			<details className="mt-2">
+			<details className="mt-2" open={defaultAdvancedCollapsed ? false : undefined}>
 				<summary className="cursor-pointer text-sm font-medium text-slate-700 dark:text-slate-200">
 					{t('shift-work/ui.stats.advanced')}
 				</summary>

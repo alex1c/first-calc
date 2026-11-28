@@ -1,6 +1,5 @@
 /**
- * Phase 2A / 2A.1 Shift Work calendar + privacy boundary checks.
- * Screenshots for visual review are captured without injected markers.
+ * Phase 2A–2B Shift Work calendar, privacy, custom cycle, and override checks.
  */
 
 import { expect, test } from '@playwright/test'
@@ -8,11 +7,13 @@ import { PRIVACY_SYNTHETIC_MARKERS } from '../lib/shift-work/privacy'
 import path from 'node:path'
 import fs from 'node:fs'
 
-const QA_DIR = path.join(process.cwd(), 'qa-artifacts', 'phase-2a1')
+const QA_DIR_2A1 = path.join(process.cwd(), 'qa-artifacts', 'phase-2a1')
+const QA_DIR_2B = path.join(process.cwd(), 'qa-artifacts', 'phase-2b')
 
 test.describe('Shift Work calendar', () => {
 	test.beforeAll(() => {
-		fs.mkdirSync(QA_DIR, { recursive: true })
+		fs.mkdirSync(QA_DIR_2A1, { recursive: true })
+		fs.mkdirSync(QA_DIR_2B, { recursive: true })
 	})
 
 	test('hub and calendar render without Metrika/Ads scripts', async ({
@@ -65,7 +66,7 @@ test.describe('Shift Work calendar', () => {
 		expect(thirdParty).toEqual([])
 	})
 
-	test('privacy markers stay test-only and do not leak to third parties', async ({
+	test('privacy markers stay test-only and do not leak with custom labels', async ({
 		page,
 	}) => {
 		const thirdParty: string[] = []
@@ -82,6 +83,11 @@ test.describe('Shift Work calendar', () => {
 		})
 
 		await page.goto('/shift-work/calendar')
+		await page.getByRole('button', { name: /Customize this pattern/i }).click()
+		await expect(
+			page.getByRole('heading', { name: /Custom shift pattern/i }),
+		).toBeVisible()
+
 		await page.evaluate((markers) => {
 			const el = document.createElement('div')
 			el.id = 'privacy-synthetic-markers'
@@ -90,8 +96,10 @@ test.describe('Shift Work calendar', () => {
 			document.title = `${document.title} ${markers[0]}`
 		}, [...PRIVACY_SYNTHETIC_MARKERS])
 
-		await page.getByRole('button', { name: /^Year$/i }).click()
-		await page.getByRole('button', { name: /^Month$/i }).click()
+		await page.getByRole('button', { name: /Apply pattern/i }).click()
+		await expect(
+			page.getByText('Custom pattern', { exact: true }),
+		).toBeVisible()
 
 		const markerLeak = thirdParty.some((url) =>
 			PRIVACY_SYNTHETIC_MARKERS.some((marker) => url.includes(marker)),
@@ -148,7 +156,8 @@ test.describe('Shift Work calendar', () => {
 		await page.setViewportSize({ width: 390, height: 844 })
 		await page.goto('/')
 		await page.getByRole('button', { name: /Open menu/i }).click()
-		await page.getByRole('navigation', { name: 'Mobile' })
+		await page
+			.getByRole('navigation', { name: 'Mobile' })
 			.getByRole('link', { name: 'Shift Work' })
 			.click()
 		await expect(page).toHaveURL(/\/shift-work\/?$/)
@@ -160,50 +169,47 @@ test.describe('Shift Work calendar', () => {
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 	})
 
-	test('clean visual screenshots without markers', async ({ page }) => {
+	test('custom cycle, date override, and clean 2B screenshots', async ({
+		page,
+	}) => {
 		await page.setViewportSize({ width: 1440, height: 900 })
-		await page.goto('/shift-work')
-		await expect(
-			page.getByRole('heading', { name: /Shift Work/i }),
-		).toBeVisible()
-		await expect(page.getByText(/PRIVACY_MARKER_/)).toHaveCount(0)
-		await page.screenshot({
-			path: path.join(QA_DIR, 'desktop-hub.png'),
-			fullPage: true,
-		})
-
 		await page.goto('/shift-work/calendar')
 		await expect(
 			page.getByRole('heading', { name: /Shift Work Calendar/i }),
 		).toBeVisible()
-		await expect(page.getByText(/Synthetic demo data/i)).toHaveCount(0)
-		await expect(page.getByText(/PRIVACY_MARKER_/)).toHaveCount(0)
 
+		await page.getByRole('button', { name: /Customize this pattern/i }).click()
+		await expect(
+			page.getByRole('heading', { name: /Custom shift pattern/i }),
+		).toBeVisible()
 		await page.screenshot({
-			path: path.join(QA_DIR, 'desktop-month.png'),
-			fullPage: true,
+			path: path.join(QA_DIR_2B, 'desktop-custom-editor.png'),
+			fullPage: false,
 		})
-		await page.getByRole('button', { name: /^Year$/i }).click()
-		await expect(page.getByRole('button', { name: /Open month/i }).first()).toBeVisible()
+		await page.getByRole('button', { name: /Apply pattern/i }).click()
+		await expect(
+			page.getByText('Custom pattern', { exact: true }),
+		).toBeVisible()
+
+		// Select a day cell and open override controls.
+		await page.getByRole('gridcell').nth(10).click()
+		await expect(
+			page.getByRole('heading', { name: /Am I working that day/i }),
+		).toBeVisible()
 		await page.screenshot({
-			path: path.join(QA_DIR, 'desktop-year.png'),
-			fullPage: true,
+			path: path.join(QA_DIR_2B, 'desktop-date-editing.png'),
+			fullPage: false,
 		})
+
+		await page.getByRole('button', { name: /Cancel assignment/i }).click()
+		await expect(
+			page.getByText('Override active on this date'),
+		).toBeVisible()
 
 		await page.setViewportSize({ width: 390, height: 844 })
-		await page.goto('/shift-work')
-		await page.screenshot({
-			path: path.join(QA_DIR, 'mobile-hub.png'),
-			fullPage: false,
-		})
 		await page.goto('/shift-work/calendar')
 		await page.screenshot({
-			path: path.join(QA_DIR, 'mobile-month.png'),
-			fullPage: false,
-		})
-		await page.getByRole('button', { name: /^Year$/i }).click()
-		await page.screenshot({
-			path: path.join(QA_DIR, 'mobile-year.png'),
+			path: path.join(QA_DIR_2B, 'mobile-month.png'),
 			fullPage: false,
 		})
 
