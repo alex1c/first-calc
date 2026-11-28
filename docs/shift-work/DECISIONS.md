@@ -179,12 +179,33 @@
 
 ---
 
+### D-20261128-17 — Phase 3E.2A priority cluster implemented (review)
+
+- **Status:** **Superseded / completed** by D-20261128-18  
+- **Authority:** Owner brief Phase 3E.2A  
+- **Summary:** Eight EN pages shipped under privacy root with SSR content, shared calendar component, example schedule statistics, noindex, no sitemap membership, no unverified presets.  
+
+### D-20261128-18 — Phase 3E.2A.1 content/UX polish + Checkpoint #6
+
+- **Status:** **Approved / implemented**  
+- **Authority:** Owner brief Phase 3E.2A.1  
+- **Summary:** Visual direction of 3E.2A accepted with targeted corrections: remove public development/SEO jargon; correct multi-day off-position terminology (assignment start ≠ free day); hub product hierarchy; pattern key facts; Calendar 2027 setup guide + shared-example comparison; mobile whitespace polish; viewport screenshots. Domain engine unchanged. Privacy/noindex/sitemap exclusion preserved.  
+
+### D-20261128-19 — Multi-day cycle off-position terminology
+
+- **Status:** **Approved**  
+- **Authority:** Owner brief Phase 3E.2A.1  
+- **Summary:** Public copy must distinguish assignment start, cycle position without a new assignment, calendar date occupied by work, fully free calendar date, and continuous elapsed rest. Do not state that cycle off positions are fully free civil days when long duties can occupy following dates.  
+
+---
+
 ## Open questions (not decisions)
 
 1. Final Panama/Pitman/DuPont/Continental releasability after full preset compare?  
 2. Exact timing of the first indexability flip (which pages in first indexed release)?  
 3. When to apply site-wide GPTBot / Google-Extended opt-out in `robots.txt` / CDN?  
 4. When standalone Am I Working gains enough distinct intent to ship?  
-5. 2028 year page creation timing (after 2027 utility window)?
+5. 2028 year page creation timing (after 2027 utility window)?  
+6. Whether to add FAQPage JSON-LD later for pattern Q&A blocks?
 
 Record answers here when decided.

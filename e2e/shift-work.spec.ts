@@ -34,7 +34,7 @@ test.describe('Shift Work calendar', () => {
 
 		await page.goto('/shift-work')
 		await expect(
-			page.getByRole('heading', { name: /Shift Work/i }),
+			page.getByRole('heading', { level: 1, name: 'Shift Work Tools' }),
 		).toBeVisible()
 		await expect(page.locator('html')).toHaveAttribute(
 			'data-privacy-surface',
@@ -45,7 +45,10 @@ test.describe('Shift Work calendar', () => {
 
 		await page.goto('/shift-work/calendar')
 		await expect(
-			page.getByRole('heading', { name: /Shift Work Calendar/i }),
+			page.getByRole('heading', {
+				level: 1,
+				name: /Shift Work Calendar/i,
+			}),
 		).toBeVisible()
 		await expect(page.locator('html')).toHaveAttribute(
 			'data-privacy-surface',

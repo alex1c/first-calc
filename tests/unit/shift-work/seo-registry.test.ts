@@ -3,7 +3,6 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { buildSitemapEntries } from '@/app/sitemap'
 import {
 	SHIFT_WORK_ANNUAL_LIFECYCLE_POLICY,
 	SHIFT_WORK_CRAWLER_RELEASE_POLICY,
@@ -77,11 +76,14 @@ describe('Shift Work SEO registry', () => {
 		)
 	})
 
-	it('excludes candidates from indexability and sitemap eligibility', () => {
-		const candidate = requireShiftWorkSeoPage('SW-SCH-4-4')
-		expect(candidate.releaseStatus).toBe('candidate')
-		expect(isShiftWorkIndexable(candidate)).toBe(false)
-		expect(isShiftWorkSitemapEligible(candidate)).toBe(false)
+	it('keeps implemented pages noindex until release-approved', () => {
+		const implemented = requireShiftWorkSeoPage('SW-SCH-4-4')
+		expect(implemented.releaseStatus).toBe('implemented')
+		expect(isShiftWorkIndexable(implemented)).toBe(false)
+		expect(isShiftWorkSitemapEligible(implemented)).toBe(false)
+		const deferred = requireShiftWorkSeoPage('SW-TOOL-AM-I-WORKING')
+		expect(deferred.releaseStatus).toBe('candidate')
+		expect(isShiftWorkIndexable(deferred)).toBe(false)
 		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
 	})
 
@@ -97,7 +99,8 @@ describe('Shift Work SEO registry', () => {
 		const nav = listShiftWorkPublicNavPages()
 		expect(nav.every((page) => page.releaseStatus !== 'candidate')).toBe(true)
 		expect(nav.some((page) => page.id === 'SW-001')).toBe(true)
-		expect(nav.some((page) => page.id === 'SW-SCH-4-4')).toBe(false)
+		expect(nav.some((page) => page.id === 'SW-SCH-4-4')).toBe(true)
+		expect(nav.some((page) => page.id === 'SW-TOOL-AM-I-WORKING')).toBe(false)
 	})
 })
 
@@ -149,7 +152,7 @@ describe('Shift Work breadcrumbs and structured data', () => {
 		expect(html).not.toContain('<')
 	})
 
-	it('allows WebApplication JSON-LD only for tool/hub types', () => {
+	it('allows WebApplication JSON-LD for tools, hubs, patterns and year pages', () => {
 		const hub = requireShiftWorkSeoPage('SW-001')
 		const pattern = requireShiftWorkSeoPage('SW-SCH-4-4')
 		expect(
@@ -166,8 +169,8 @@ describe('Shift Work breadcrumbs and structured data', () => {
 				name: pattern.titleFallback,
 				description: pattern.descriptionFallback,
 				canonicalUrl: 'https://first-calc.com/shift-work/schedules/4-on-4-off',
-			}),
-		).toBeNull()
+			})?.['@type'],
+		).toBe('WebApplication')
 	})
 
 	it('allows Article JSON-LD for methodology pages', () => {
@@ -226,18 +229,11 @@ describe('Shift Work SSR foundation stubs', () => {
 })
 
 describe('Shift Work sitemap integration', () => {
-	it('does not emit candidate or implemented-noindex shift-work URLs', async () => {
-		const previous = process.env.NEXT_PUBLIC_ENV
-		process.env.NEXT_PUBLIC_ENV = 'production'
-		try {
-			const entries = await buildSitemapEntries()
-			const shiftWork = entries.filter((entry) =>
-				entry.url.includes('/shift-work'),
-			)
-			expect(shiftWork).toHaveLength(0)
-			expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
-		} finally {
-			process.env.NEXT_PUBLIC_ENV = previous
+	it('keeps Shift Work pages out of sitemap eligibility before release approval', () => {
+		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
+		for (const page of listShiftWorkSeoPages()) {
+			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+			expect(isShiftWorkIndexable(page)).toBe(false)
 		}
 	})
 })

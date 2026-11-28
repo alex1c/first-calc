@@ -173,22 +173,48 @@ function ShareIcon () {
 	)
 }
 
-export function ShiftCalendarApp () {
+export type ShiftCalendarAppProps = {
+	/** Verified preset id used for the initial configuration. */
+	initialPresetId?: string
+	initialAnchorDate?: string
+	initialTimezone?: string
+	initialYear?: number
+	initialMonth?: number
+	initialView?: ViewMode
+	/** Canonical public path shared without personal configuration. */
+	sharePath?: string
+	/** When false, omit the in-app H1 so the SSR page H1 remains unique. */
+	showPageHeader?: boolean
+}
+
+export function ShiftCalendarApp ({
+	initialPresetId = '2-on-2-off',
+	initialAnchorDate = '2026-01-01',
+	initialTimezone,
+	initialYear,
+	initialMonth,
+	initialView = 'month',
+	sharePath = '/shift-work/calendar',
+	showPageHeader = true,
+}: ShiftCalendarAppProps = {}) {
 	const t = useClientT('en', SHIFT_WORK_NS)
 	const releasable = useMemo(() => listReleasablePresets(), [])
 	const [config, setConfig] = useState<ShiftCalendarConfig>(() => ({
-		presetId: '2-on-2-off',
-		anchorDate: '2026-01-01',
+		presetId: initialPresetId,
+		anchorDate: initialAnchorDate,
 		cycleOffset: 0,
 		startTime: '08:00',
-		durationHours: 12,
-		timezone: suggestedTimezone(),
+		durationHours: presetDefaultDurationHours(initialPresetId),
+		timezone: initialTimezone || suggestedTimezone(),
 	}))
-	const [view, setView] = useState<ViewMode>('month')
+	const [view, setView] = useState<ViewMode>(initialView)
 	const [cursor, setCursor] = useState(() => {
 		const iso = todayIso()
 		const [y, m] = iso.split('-').map(Number)
-		return { year: y!, month: m! }
+		return {
+			year: initialYear ?? y!,
+			month: initialMonth ?? m!,
+		}
 	})
 	const [selectedDate, setSelectedDate] = useState<string | null>(null)
 	const [shareStatus, setShareStatus] = useState<string | null>(null)
@@ -449,7 +475,8 @@ export function ShiftCalendarApp () {
 	}
 
 	async function handleShare () {
-		const url = `${window.location.origin}/shift-work/calendar`
+		// Share only the canonical tool URL — never personal schedule configuration.
+		const url = `${window.location.origin}${sharePath}`
 		try {
 			if (typeof navigator.share === 'function') {
 				await navigator.share({
@@ -515,31 +542,41 @@ export function ShiftCalendarApp () {
 			)}
 
 			<div className="flex flex-wrap items-start justify-between gap-3">
-				<div className="min-w-0 max-w-2xl">
-					<div className="flex flex-wrap items-center gap-2">
-						<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-							{t('shift-work/ui.calendar.title')}
-						</h1>
+				{showPageHeader ? (
+					<div className="min-w-0 max-w-2xl">
+						<div className="flex flex-wrap items-center gap-2">
+							<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+								{t('shift-work/ui.calendar.title')}
+							</h1>
+							{hasCustomPattern && (
+								<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
+									{t('shift-work/ui.calendar.customPatternBadge')}
+								</span>
+							)}
+						</div>
+						<p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+							{t('shift-work/ui.calendar.intro')}
+						</p>
+						{hasCustomPattern && customBadgeLabel && (
+							<p className="text-sm text-violet-800 mt-1 dark:text-violet-200">
+								{customBadgeLabel}
+							</p>
+						)}
+						{!hasCustomPattern && isCustom && (
+							<p className="text-sm text-slate-600 mt-1 dark:text-slate-400">
+								{t('shift-work/ui.calendar.customConfig')}
+							</p>
+						)}
+					</div>
+				) : (
+					<div className="min-w-0 max-w-2xl">
 						{hasCustomPattern && (
 							<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
 								{t('shift-work/ui.calendar.customPatternBadge')}
 							</span>
 						)}
 					</div>
-					<p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-						{t('shift-work/ui.calendar.intro')}
-					</p>
-					{hasCustomPattern && customBadgeLabel && (
-						<p className="text-sm text-violet-800 mt-1 dark:text-violet-200">
-							{customBadgeLabel}
-						</p>
-					)}
-					{!hasCustomPattern && isCustom && (
-						<p className="text-sm text-slate-600 mt-1 dark:text-slate-400">
-							{t('shift-work/ui.calendar.customConfig')}
-						</p>
-					)}
-				</div>
+				)}
 				<button
 					type="button"
 					aria-label={t('shift-work/ui.a11y.shareTool')}

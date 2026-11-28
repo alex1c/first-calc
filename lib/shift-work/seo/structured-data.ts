@@ -39,7 +39,12 @@ export function buildWebApplicationJsonLd (input: {
 	description: string
 	canonicalUrl: string
 }): JsonLdRecord | null {
-	if (input.page.pageType !== 'tool' && input.page.pageType !== 'hub') {
+	if (
+		input.page.pageType !== 'tool' &&
+		input.page.pageType !== 'hub' &&
+		input.page.pageType !== 'schedule-pattern' &&
+		input.page.pageType !== 'year-calendar'
+	) {
 		return null
 	}
 
@@ -73,7 +78,8 @@ export function buildArticleJsonLd (input: {
 		input.page.pageType !== 'methodology' &&
 		input.page.pageType !== 'research-hub' &&
 		input.page.pageType !== 'research-study' &&
-		input.page.pageType !== 'guide'
+		input.page.pageType !== 'guide' &&
+		input.page.pageType !== 'schedule-index'
 	) {
 		return null
 	}

@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 3D.2  
+**Status:** Phase 3E.2A.1 / Checkpoint #6  
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -29,17 +29,25 @@
 
 ---
 
+## UX backlog added in 3E.2A.1
+
+1. **Optional compact two-column mobile annual overview** for year calendar cells (readability candidate). Do **not** redesign the year calendar in 3E.2A.1 — record only.  
+2. Further tighten pattern-page intros on very small viewports after viewport screenshot review.
+
+---
+
 ## Approved deferred (roadmap-aligned)
 
 | Item | Target | Notes |
 |---|---|---|
 | SEO Architecture foundation | 3E.1 | **Finalized** — Checkpoint #5 |
-| Priority English cluster (8 pages) | 3E.2A | Hub, calendar, 2027, schedules index, 4-on-4-off, 24-48, 48-96, methodology |
+| Priority English cluster (8 pages) | 3E.2A | **Done** |
+| Content + UX polish | 3E.2A.1 | **Done** — Checkpoint #6 |
 | Remaining first-cluster / 3E.2B candidates | 3E.2B | 2/3/5/7/14/21/28-on-off, 24-72, compare-schedules, etc. |
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate / final SEO acceptance | 3E.3 / 3F | After 3E.2 |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
-| First 18 SEO cluster candidates | Phase 3 | Registered; subset ships in 3E.2A |
+| First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
 | Profession tools + Australia FIFO | Phase 4 | Verified presets |
 | Persistence + JSON backup | Phase 5A | Retention |
@@ -61,7 +69,7 @@
 
 | Item | Condition |
 |---|---|
-| Nested `/schedules/…` + `/tools/…` URL tree | Confirm vs Phase 0C in 3E.1 |
+| Nested `/schedules/…` + `/tools/…` URL tree | **Approved** nested routes (3E.1) |
 | Pitman / Panama / DuPont / Continental landings | Verification gate |
 | Firefighter / nurse / FIFO nested trees from research | Phase 4 + verified presets |
 | IndexNow submissions | Only after approved publish |
@@ -75,6 +83,5 @@
 ## Open decisions (see DECISIONS.md)
 
 - 2027 → 2028 year-page lifecycle  
-- Nested vs flat URL architecture  
-- Which subset of the 18 candidates ships first  
+- Which remaining 3E.2B candidates ship next  
 - Indexability flip timing  

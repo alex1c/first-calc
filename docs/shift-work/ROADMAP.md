@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Phase 3E.1 FINALIZED — Checkpoint #5; Phase 3E.2A next  
+**Status:** Phase 3E.2A + 3E.2A.1 COMPLETE; Checkpoint #6 on `feature/shift-work-tools`  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)
@@ -50,9 +50,10 @@
 | **3D.1** | Strategic governance & project continuity | **COMPLETE** (accepted with 3D.2 completion requirements) |
 | **3D.2** | Research deposit + Git Checkpoint #4 | **COMPLETE** |
 | **3E.1** | SEO Architecture | **FINALIZED** — nested URLs + release-controlled indexing approved; Checkpoint #5 |
-| **3E.2A** | Priority English Content Cluster (8 pages) | **NEXT** |
-| **3E.2B** | Remaining English cluster candidates | **DEFERRED** after 3E.2A |
-| **3E.2** | English Content Cluster (parent) | **IN PROGRESS** via 3E.2A |
+| **3E.2A** | Priority English Content Cluster (8 pages) | **COMPLETE** |
+| **3E.2A.1** | Content + UX polish (jargon, terminology, hub, 2027, key facts) | **COMPLETE** — Checkpoint #6 |
+| **3E.2B** | Remaining English cluster candidates | **NEXT** |
+| **3E.2** | English Content Cluster (parent) | **IN PROGRESS** |
 | **3E.3** | Internal SEO Quality Gate | **PROPOSED** |
 | **3F** | Final SEO acceptance gate | **PROPOSED** |
 

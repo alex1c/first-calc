@@ -39,7 +39,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		breadcrumbLabelFallback: 'Shift Work',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
-		contentRevision: '2026-11-28-hub-privacy',
+		contentRevision: '2026-11-28-3e2a1',
 		notes:
 			'Stays under (privacy) root. Indexability is release-controlled (noindex until gate).',
 	},
@@ -63,7 +63,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		breadcrumbLabelFallback: 'Calendar',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
-		contentRevision: '2026-11-28-calendar-release-controlled',
+		contentRevision: '2026-11-28-3e2a1',
 		notes:
 			'Primary organic landing once release-approved. Never encode personal schedule state in URLs. Integrated Am I Working stays in-tool.',
 	},
@@ -74,20 +74,21 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'year-calendar',
 		primaryIntent: 'Plan shifts for calendar year 2027',
 		availableLocales: EN,
-		releaseStatus: 'candidate',
+		releaseStatus: 'implemented',
 		indexabilityPolicy: 'year-conditional',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.calendar2027.title',
 		descriptionKey: 'shift-work/seo.calendar2027.description',
 		titleFallback: 'Shift Work Calendar 2027 | First Calc',
 		descriptionFallback:
-			'Plan rotating shifts for 2027 with verified patterns and engine-generated year tables.',
-		relatedPageIds: ['SW-001', 'SW-002', 'SW-SCH-INDEX'],
+			'Plan rotating shifts for 2027 with verified patterns, a setup guide, and example year comparison tables.',
+		relatedPageIds: ['SW-001', 'SW-002', 'SW-SCH-INDEX', 'SW-METHODOLOGY'],
 		breadcrumbParentId: 'SW-001',
 		breadcrumbLabelFallback: 'Calendar 2027',
 		year: 2027,
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
+		contentRevision: '2026-11-28-3e2a1',
 		notes: 'Independently useful year page; annual lifecycle policy approved.',
 	},
 	{
@@ -97,24 +98,26 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'schedule-index',
 		primaryIntent: 'Browse verified rotating schedule patterns',
 		availableLocales: EN,
-		releaseStatus: 'candidate',
+		releaseStatus: 'implemented',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.schedulesIndex.title',
 		descriptionKey: 'shift-work/seo.schedulesIndex.description',
 		titleFallback: 'Shift Schedules | First Calc',
 		descriptionFallback:
-			'Verified rotating shift patterns with engine-backed calendars and comparisons.',
+			'Verified rotating shift patterns with interactive calendars and example year statistics.',
 		relatedPageIds: [
 			'SW-001',
 			'SW-SCH-4-4',
 			'SW-SCH-24-48',
 			'SW-SCH-48-96',
+			'SW-METHODOLOGY',
 		],
 		breadcrumbParentId: 'SW-001',
 		breadcrumbLabelFallback: 'Schedules',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
+		contentRevision: '2026-11-28-3e2a1',
 	},
 	patternPage({
 		id: 'SW-SCH-2-2',
@@ -139,6 +142,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '4 on 4 off',
 		phase0cFlatRoute: '/shift-work/4-on-4-off',
 		intent: '4 on 4 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-5-2',
@@ -187,6 +191,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '24/48',
 		phase0cFlatRoute: '/shift-work/24-48',
 		intent: '24/48 firefighter-style shift calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-48-96',
@@ -195,6 +200,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '48/96',
 		phase0cFlatRoute: '/shift-work/48-96',
 		intent: '48/96 firefighter-style shift calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-24-72',
@@ -234,7 +240,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'methodology',
 		primaryIntent: 'Explain cycle arithmetic, assumptions, and limits',
 		availableLocales: EN,
-		releaseStatus: 'candidate',
+		releaseStatus: 'implemented',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.methodology.title',
@@ -247,6 +253,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		breadcrumbLabelFallback: 'Methodology',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
+		contentRevision: '2026-11-28-3e2a1',
 	},
 	{
 		id: 'SW-COMPARE-SCHEDULES',
@@ -301,6 +308,7 @@ function patternPage (input: {
 	label: string
 	phase0cFlatRoute: string
 	intent: string
+	releaseStatus?: ShiftWorkReleaseStatus
 }): ShiftWorkSeoPage {
 	return {
 		id: input.id,
@@ -310,18 +318,20 @@ function patternPage (input: {
 		primaryIntent: input.intent,
 		verifiedPresetId: input.presetId,
 		availableLocales: EN,
-		releaseStatus: 'candidate',
+		releaseStatus: input.releaseStatus ?? 'candidate',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: `shift-work/seo.pattern.${input.slug}.title`,
 		descriptionKey: `shift-work/seo.pattern.${input.slug}.description`,
 		titleFallback: `${input.label} Shift Schedule | First Calc`,
-		descriptionFallback: `${input.label} rotating shift calendar with verified cycle assumptions and engine-generated tables.`,
+		descriptionFallback: `${input.label} rotating shift calendar with verified cycle assumptions and example schedule statistics.`,
 		relatedPageIds: ['SW-SCH-INDEX', 'SW-002', 'SW-METHODOLOGY'],
 		breadcrumbParentId: 'SW-SCH-INDEX',
 		breadcrumbLabelFallback: input.label,
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
+		contentRevision:
+			input.releaseStatus === 'implemented' ? '2026-11-28-3e2a1' : undefined,
 	}
 }
 

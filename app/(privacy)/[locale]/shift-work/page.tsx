@@ -1,46 +1,184 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
-import { createT, loadNamespaces, type Locale } from '@/lib/i18n'
-import { locales } from '@/lib/i18n'
+import {
+	ShiftWorkBreadcrumbs,
+	ShiftWorkJsonLd,
+} from '@/components/shift-work/seo/shift-work-page-chrome'
+import { locales, type Locale } from '@/lib/i18n'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-// Hub stays noindex until registry releaseStatus becomes release-approved.
 export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-001')
 
-export default async function ShiftWorkHubPage ({ params }: PageProps) {
+const POPULAR = [
+	{
+		href: '/shift-work/schedules/4-on-4-off',
+		title: '4 on 4 off',
+		blurb:
+			'Eight-day rotation: four work days, then four days off. Common for planning life around a repeating block.',
+	},
+	{
+		href: '/shift-work/schedules/24-48',
+		title: '24/48',
+		blurb:
+			'Nominal 24-hour duty followed by two cycle positions without a new start — useful for overnight occupancy examples.',
+	},
+	{
+		href: '/shift-work/schedules/48-96',
+		title: '48/96',
+		blurb:
+			'Nominal 48-hour duty followed by about 96 hours off, subject to civil-time and timezone rules.',
+	},
+] as const
+
+export default function ShiftWorkHubPage ({ params }: PageProps) {
 	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
 		notFound()
 	}
-	const dict = await loadNamespaces('en', ['shift-work/ui', 'navigation'])
-	const t = createT(dict)
 
 	return (
-		<div className="mx-auto max-w-3xl px-4 py-10">
-			<p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
-				First Calc
-			</p>
-			<h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-				{t('shift-work/ui.hub.title')}
-			</h1>
-			<p className="mt-3 text-base text-slate-600">
-				{t('shift-work/ui.hub.subtitle')}
-			</p>
-			<p className="mt-4 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">
-				{t('shift-work/ui.hub.privacyNote')}
-			</p>
-			<div className="mt-8">
-				<HardNavLink
-					href="/shift-work/calendar"
-					className="inline-flex rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+		<>
+			<ShiftWorkJsonLd pageId="SW-001" variant="tool" />
+			<ShiftWorkBreadcrumbs pageId="SW-001" />
+			<article className="mx-auto max-w-3xl space-y-6 px-4 py-6">
+				<header className="space-y-2">
+					<p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+						First Calc
+					</p>
+					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+						Shift Work Tools
+					</h1>
+					<p className="text-lg text-slate-700">
+						Plan your life around your shifts — private, browser-first calendars
+						built on verified rotating patterns.
+					</p>
+				</header>
+
+				<section
+					className="rounded-lg border border-slate-200 bg-white p-4"
+					aria-labelledby="hub-primary-cta"
 				>
-					{t('shift-work/ui.hub.openCalendar')}
-				</HardNavLink>
-			</div>
-		</div>
+					<h2 id="hub-primary-cta" className="sr-only">
+						Open the shift calendar
+					</h2>
+					<p className="text-sm text-slate-600">
+						Build a custom cycle, apply overrides, and look up any date.
+					</p>
+					<HardNavLink
+						href="/shift-work/calendar"
+						className="mt-3 inline-flex items-center justify-center rounded-md bg-sky-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-900"
+					>
+						Open shift calendar
+					</HardNavLink>
+				</section>
+
+				<section
+					className="rounded-lg border border-sky-200 bg-sky-50/60 p-4"
+					aria-labelledby="hub-2027"
+				>
+					<h2
+						id="hub-2027"
+						className="text-lg font-semibold text-slate-900"
+					>
+						Shift Work Calendar 2027
+					</h2>
+					<p className="mt-1 text-sm text-slate-700">
+						Year view for 2027 with a practical setup guide and a shared-example
+						comparison of the patterns available today.
+					</p>
+					<HardNavLink
+						href="/shift-work/calendar-2027"
+						className="mt-3 inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+					>
+						Open Calendar 2027
+					</HardNavLink>
+				</section>
+
+				<section className="space-y-3" aria-labelledby="hub-popular">
+					<h2
+						id="hub-popular"
+						className="text-xl font-semibold text-slate-900"
+					>
+						Popular shift schedules
+					</h2>
+					<ul className="space-y-3">
+						{POPULAR.map((item) => (
+							<li
+								key={item.href}
+								className="rounded-lg border border-slate-200 bg-white p-4"
+							>
+								<HardNavLink
+									href={item.href}
+									className="text-base font-semibold text-sky-900 hover:underline"
+								>
+									{item.title}
+								</HardNavLink>
+								<p className="mt-1 text-sm text-slate-600">{item.blurb}</p>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<section className="space-y-2" aria-labelledby="hub-catalog">
+					<h2
+						id="hub-catalog"
+						className="text-xl font-semibold text-slate-900"
+					>
+						Schedule catalog
+					</h2>
+					<p className="text-sm text-slate-700">
+						Browse every verified pattern that currently has a dedicated page.
+					</p>
+					<HardNavLink
+						href="/shift-work/schedules"
+						className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+					>
+						View all schedules
+					</HardNavLink>
+				</section>
+
+				<section className="space-y-2" aria-labelledby="hub-method">
+					<h2
+						id="hub-method"
+						className="text-xl font-semibold text-slate-900"
+					>
+						Methodology and privacy
+					</h2>
+					<p className="text-sm text-slate-700">
+						This section runs without third-party analytics or ads. Personal
+						schedules stay in your browser. Read how cycle arithmetic, hours, and
+						timezones are calculated before comparing year totals.
+					</p>
+					<HardNavLink
+						href="/shift-work/methodology"
+						className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+					>
+						Read methodology
+					</HardNavLink>
+				</section>
+
+				<section className="space-y-2" aria-labelledby="hub-how">
+					<h2 id="hub-how" className="text-lg font-semibold text-slate-900">
+						How to use these tools
+					</h2>
+					<ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
+						<li>Open the main calendar or a pattern page.</li>
+						<li>Set the first day of cycle and timezone.</li>
+						<li>
+							Review days with work and full days off in month or year view; use
+							date lookup to answer “Am I working that day?”
+						</li>
+						<li>
+							Year totals change when the first day of cycle, offset, or timezone
+							changes — see methodology for the definitions.
+						</li>
+					</ol>
+				</section>
+			</article>
+		</>
 	)
 }
