@@ -1,0 +1,35 @@
+---
+description: Mandatory Shift Work strategy continuity — read STATUS/ROADMAP/DECISIONS before implementing; update after.
+alwaysApply: true
+---
+
+# Shift Work strategic governance
+
+This worktree implements **Shift Work Tools** on `feature/shift-work-tools`.
+
+## Canonical docs (read before implementing)
+
+1. `docs/shift-work/STATUS.md` — current phase and expected Git HEAD
+2. `docs/shift-work/ROADMAP.md` — approved Phase 0–9 order and progress
+3. `docs/shift-work/DECISIONS.md` — approved decisions; flag conflicts
+4. `docs/shift-work/STRATEGY.md` and `docs/PROJECT_STRATEGY.md` — principles
+5. `docs/shift-work/RESEARCH.md` — before any SEO/landing/copy work
+6. `SHIFT_WORK_PHASE0C_*.md` — normative product/architecture/SEO/plan contracts
+
+Also follow `AGENTS.md` (includes the same before/after checklist).
+
+## Hard rules
+
+- Prefer deposited research under `docs/shift-work/research/`; do not invent volumes/traffic/backlinks.
+- Distinguish findings vs hypotheses vs proposed opportunities vs approved scope.
+- Do **not** silently reorder Phase 0–9 or weaken privacy/noindex.
+- STATUS/ROADMAP must not silently override Architecture, privacy, calculation, or safety contracts.
+- Do **not** modify `D:\petProject\first-calc` or the mobile pin repository for this program.
+- Do **not** commit, push, merge, or deploy unless the owner explicitly commands it.
+- No early B2B workforce-management expansion.
+- Cursor is the primary implementer; Codex is selective for quality gates / complex issues.
+- Request owner approval before strategic deviations; record them in DECISIONS.md.
+
+## After implementing
+
+Update `STATUS.md`, roadmap progress, `DECISIONS.md` (new approvals), and `BACKLOG.md` (deferred items). Report blockers and deviations.

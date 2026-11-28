@@ -342,3 +342,17 @@ Mandatory strategic focus for Phase **3** planning. Do **not** generate landing 
 | `SHIFT_WORK_PHASE0C_ARCHITECTURE.md` | Contracts, §0 resolution matrix, ADRs |
 | `SHIFT_WORK_PHASE0C_SEO_MAP.md` | Pages / overlap / locale alternates |
 | `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` | This plan |
+
+### Continuity governance (Phase 3D.1 — does not replace this plan)
+
+| Doc | Role |
+|---|---|
+| `docs/PROJECT_STRATEGY.md` | Site-wide strategic principles |
+| `docs/shift-work/STRATEGY.md` | Shift Work strategy |
+| `docs/shift-work/ROADMAP.md` | Progress view over Phase 0–9 (this plan stays normative for contracts) |
+| `docs/shift-work/SEO_AEO_GEO.md` | SEO / AEO / GEO posture |
+| `docs/shift-work/RESEARCH.md` | Research deposit index |
+| `docs/shift-work/DECISIONS.md` | Approved decisions log |
+| `docs/shift-work/STATUS.md` | Live phase / Git state |
+| `docs/shift-work/BACKLOG.md` | Deferred / candidate work |
+| `AGENTS.md` + `.cursor/rules/shift-work-governance.mdc` | Mandatory agent read/update rules |

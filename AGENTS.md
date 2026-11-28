@@ -34,3 +34,36 @@
 - Preserve unrelated working-tree changes. Do not mass-refactor, mass-translate, update major dependencies, delete calculators, push, or deploy without explicit approval.
 - Before handoff, run the checks proportional to the change and report failures separately from environment/network limitations.
 - Treat schema formula strings and HTML content as trusted-only inputs until `eval` and unsanitized HTML paths are replaced or constrained.
+
+## Strategic governance (mandatory for agents)
+
+Canonical continuity docs (do not invent a parallel strategy):
+
+- Site: `docs/PROJECT_STRATEGY.md`
+- Shift Work: `docs/shift-work/{STRATEGY,ROADMAP,SEO_AEO_GEO,RESEARCH,DECISIONS,STATUS,BACKLOG}.md`
+- Normative Shift Work contracts remain `SHIFT_WORK_PHASE0C_*.md` and `SHIFT_WORK_PHASE0A_TECHNICAL_AUDIT.md`
+- Cursor rules: `.cursor/rules/shift-work-governance.mdc`
+
+### Before any Shift Work implementation
+
+1. Read `docs/shift-work/STRATEGY.md`, `ROADMAP.md`, `STATUS.md`, and `DECISIONS.md` (plus `RESEARCH.md` before SEO/landing work).
+2. Verify current phase and expected Git branch/HEAD against `STATUS.md` and the owner brief.
+3. Identify conflicts with approved decisions or with Phase 0C Architecture / privacy / calculation / safety contracts; **request owner approval** before strategic deviations.
+4. Distinguish research findings, hypotheses, proposed opportunities, and approved implementation scope. Do not invent Deep Research contents; use the deposited package under `docs/shift-work/research/` when present.
+5. Preserve privacy isolation / noindex until an approved release/indexing gate.
+6. Work only in the authorized Shift Work worktree/branch; do not modify the original worktree or mobile pin repo.
+7. STATUS/ROADMAP must not silently override normative Architecture or safety contracts.
+
+### After any Shift Work implementation
+
+1. Update `docs/shift-work/STATUS.md`.
+2. Update roadmap progress in `docs/shift-work/ROADMAP.md`.
+3. Record newly approved decisions in `docs/shift-work/DECISIONS.md`.
+4. Preserve deferred tasks in `docs/shift-work/BACKLOG.md`.
+5. Report blockers and deviations in the handoff.
+
+### Agent roles
+
+- **Cursor** is the primary implementation agent.
+- **Codex** is used selectively for independent quality gates and complex technical issues (see Implementation Plan Codex checkpoints).
+- Neither may reorder approved Phase 0–9 silently, commit/push/merge/deploy without owner command, or reopen closed domain contracts without a reproducible defect.
