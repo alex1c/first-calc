@@ -40,7 +40,7 @@ International product/SEO/AEO/GEO study for Shift Work Tools on first-calc.com, 
 
 | Topic | What the package contains |
 |---|---|
-| **44 competitors** | Table of 44 relevant products/sites with type and lessons for first-calc; traffic/backlink profiles omitted where no reliable public source |
+| **44 competitors (narrative)** | Narrative states **44** relevant products/sites; the source DOCX competitor table contains **45** data rows (Flowions…ZoomShift). Conversion preserves the table as-is; do not invent which row to drop. Traffic/backlink profiles omitted where no reliable public source |
 | **24 original research opportunities** | Engine-generatable materials with qualitative demand / backlink / AI-citation assessments |
 | **International market analysis** | US/UK priority EN; Australia/FIFO vertical; Brazil & Germany priority localization candidates; France, Spain, Poland, Italy later wave |
 | **Qualitative keyword research** | Intent clusters with qualitative potential/competition — **no numeric volumes or KD** |
