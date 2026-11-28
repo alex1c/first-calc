@@ -8,11 +8,37 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ShareButtons } from './footer/share-buttons'
+import { HardNavLink } from '@/components/hard-nav-link'
 import { getTelegramContactLink, hasTelegramBot } from '@/lib/contact'
 import type { Locale } from '@/lib/i18n'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
+
+function FooterLink ({
+	href,
+	hard,
+	className,
+	children,
+}: {
+	href: string
+	hard: boolean
+	className?: string
+	children: React.ReactNode
+}) {
+	if (hard) {
+		return (
+			<HardNavLink href={href} className={className}>
+				{children}
+			</HardNavLink>
+		)
+	}
+	return (
+		<Link href={href} className={className}>
+			{children}
+		</Link>
+	)
+}
 
 const calculatorHrefs = [
 	{ key: 'math', href: '/calculators/math' },
@@ -67,9 +93,15 @@ interface FooterProps {
 	initialLocale: Locale
 	/** Server-loaded footer+navigation dict for hydration parity. */
 	initialDict?: Dictionary
+	/** Hard-navigate all footer links (privacy root layout). */
+	hardNavigateExternal?: boolean
 }
 
-export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
+export function Footer({
+	initialLocale,
+	initialDict = {},
+	hardNavigateExternal = false,
+}: FooterProps) {
 	const pathname = usePathname()
 	const locale = resolveUiLocaleFromPathname(pathname) || initialLocale
 	const year = new Date().getFullYear()
@@ -81,6 +113,7 @@ export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
 	)
 	const footerCalcLocale: Locale =
 		locale === 'en' || locale === 'ru' ? locale : 'en'
+	const hard = hardNavigateExternal
 
 	return (
 		<footer className="bg-slate-950 text-slate-100 mt-16">
@@ -104,7 +137,8 @@ export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
 						<ul className="space-y-2 text-sm">
 							{calculatorHrefs.map((link) => (
 								<li key={link.href}>
-									<Link
+									<FooterLink
+										hard={hard}
 										href={localePath(
 											resolveFooterCategoryLocale(locale, link.key),
 											link.href,
@@ -112,7 +146,7 @@ export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
 										className="text-slate-300 hover:text-white transition-colors"
 									>
 										{t(`navigation.categories.${link.key}`)}
-									</Link>
+									</FooterLink>
 								</li>
 							))}
 						</ul>
@@ -124,12 +158,13 @@ export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
 						<ul className="space-y-2 text-sm mb-6">
 							{knowledgeHrefs.map((link) => (
 								<li key={link.href}>
-									<Link
+									<FooterLink
+										hard={hard}
 										href={localePath(locale, link.href)}
 										className="text-slate-300 hover:text-white transition-colors"
 									>
 										{t(`navigation.menu.${link.key}`)}
-									</Link>
+									</FooterLink>
 								</li>
 							))}
 						</ul>
@@ -138,20 +173,31 @@ export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
 						</p>
 						<ul className="space-y-2 text-sm">
 							<li>
-								<Link
+								<FooterLink
+									hard={hard}
 									href={localePath(footerCalcLocale, '/calculators')}
 									className="text-slate-300 hover:text-white transition-colors"
 								>
 									{t('navigation.menu.calculators')}
-								</Link>
+								</FooterLink>
 							</li>
 							<li>
-								<Link
+								<FooterLink
+									hard={hard}
 									href={localePath(locale, '/tools')}
 									className="text-slate-300 hover:text-white transition-colors"
 								>
 									{t('navigation.menu.tools')}
-								</Link>
+								</FooterLink>
+							</li>
+							<li>
+								<FooterLink
+									hard
+									href="/shift-work"
+									className="text-slate-300 hover:text-white transition-colors"
+								>
+									{t('navigation.menu.shiftWork')}
+								</FooterLink>
 							</li>
 						</ul>
 					</div>
@@ -185,13 +231,14 @@ export function Footer({ initialLocale, initialDict = {} }: FooterProps) {
 					<p>© {year} First Calc</p>
 					<div className="flex flex-wrap gap-4">
 						{legalHrefs.map((link) => (
-							<Link
+							<FooterLink
 								key={link.href}
+								hard={hard}
 								href={localePath(locale, link.href)}
 								className="hover:text-white transition-colors"
 							>
 								{t(`footer.${link.key}`)}
-							</Link>
+							</FooterLink>
 						))}
 					</div>
 				</div>

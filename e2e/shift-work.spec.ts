@@ -1,0 +1,218 @@
+/**
+ * Phase 2A / 2A.1 Shift Work calendar + privacy boundary checks.
+ * Screenshots for visual review are captured without injected markers.
+ */
+
+import { expect, test } from '@playwright/test'
+import { PRIVACY_SYNTHETIC_MARKERS } from '../lib/shift-work/privacy'
+import path from 'node:path'
+import fs from 'node:fs'
+
+const QA_DIR = path.join(process.cwd(), 'qa-artifacts', 'phase-2a1')
+
+test.describe('Shift Work calendar', () => {
+	test.beforeAll(() => {
+		fs.mkdirSync(QA_DIR, { recursive: true })
+	})
+
+	test('hub and calendar render without Metrika/Ads scripts', async ({
+		page,
+	}) => {
+		const thirdParty: string[] = []
+		page.on('request', (req) => {
+			const url = req.url()
+			if (
+				url.includes('mc.yandex.ru') ||
+				url.includes('yandex.ru/ads') ||
+				url.includes('yandex.ru/metrika') ||
+				url.includes('webvisor')
+			) {
+				thirdParty.push(url)
+			}
+		})
+
+		await page.goto('/shift-work')
+		await expect(
+			page.getByRole('heading', { name: /Shift Work/i }),
+		).toBeVisible()
+		await expect(page.locator('html')).toHaveAttribute(
+			'data-privacy-surface',
+			'shift-work',
+		)
+		await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+
+		await page.goto('/shift-work/calendar')
+		await expect(
+			page.getByRole('heading', { name: /Shift Work Calendar/i }),
+		).toBeVisible()
+		await expect(page.locator('html')).toHaveAttribute(
+			'data-privacy-surface',
+			'shift-work',
+		)
+		await expect(page.getByText(/Synthetic demo data/i)).toHaveCount(0)
+		await expect(page.getByText(/PRIVACY_MARKER_/)).toHaveCount(0)
+
+		await page
+			.locator('label')
+			.filter({ hasText: 'Shift pattern' })
+			.locator('select')
+			.selectOption('3-on-3-off')
+		await page.getByRole('button', { name: /^Year$/i }).click()
+		await page.getByRole('button', { name: /^Month$/i }).click()
+		await page.getByRole('button', { name: /Today/i }).click()
+
+		expect(thirdParty).toEqual([])
+	})
+
+	test('privacy markers stay test-only and do not leak to third parties', async ({
+		page,
+	}) => {
+		const thirdParty: string[] = []
+		page.on('request', (req) => {
+			const url = req.url()
+			if (
+				url.includes('mc.yandex.ru') ||
+				url.includes('yandex.ru/ads') ||
+				url.includes('yandex.ru/metrika') ||
+				url.includes('webvisor')
+			) {
+				thirdParty.push(url)
+			}
+		})
+
+		await page.goto('/shift-work/calendar')
+		await page.evaluate((markers) => {
+			const el = document.createElement('div')
+			el.id = 'privacy-synthetic-markers'
+			el.textContent = markers.join(' ')
+			document.body.appendChild(el)
+			document.title = `${document.title} ${markers[0]}`
+		}, [...PRIVACY_SYNTHETIC_MARKERS])
+
+		await page.getByRole('button', { name: /^Year$/i }).click()
+		await page.getByRole('button', { name: /^Month$/i }).click()
+
+		const markerLeak = thirdParty.some((url) =>
+			PRIVACY_SYNTHETIC_MARKERS.some((marker) => url.includes(marker)),
+		)
+		expect(markerLeak).toBe(false)
+		expect(thirdParty).toEqual([])
+	})
+
+	test('hard navigation from tracked page drops Metrika before calendar', async ({
+		page,
+	}) => {
+		const calendarThirdParty: string[] = []
+
+		await page.goto('/')
+		await expect(
+			page
+				.locator('script[src*="yandex.ru/ads"], script[src*="mc.yandex"]')
+				.first(),
+		)
+			.toBeAttached({ timeout: 10000 })
+			.catch(() => undefined)
+
+		page.on('request', (req) => {
+			if (!page.url().includes('/shift-work')) return
+			const url = req.url()
+			if (
+				url.includes('mc.yandex.ru') ||
+				url.includes('yandex.ru/ads') ||
+				url.includes('webvisor')
+			) {
+				calendarThirdParty.push(url)
+			}
+		})
+
+		await page.goto('/shift-work/calendar')
+		await expect(page.locator('html')).toHaveAttribute(
+			'data-privacy-surface',
+			'shift-work',
+		)
+		await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		expect(calendarThirdParty).toEqual([])
+
+		await page.goto('/calculators')
+		await expect(page.locator('html')).not.toHaveAttribute(
+			'data-privacy-surface',
+			'shift-work',
+		)
+	})
+
+	test('mobile menu hard-navigates into Shift Work without Metrika', async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 })
+		await page.goto('/')
+		await page.getByRole('button', { name: /Open menu/i }).click()
+		await page.getByRole('navigation', { name: 'Mobile' })
+			.getByRole('link', { name: 'Shift Work' })
+			.click()
+		await expect(page).toHaveURL(/\/shift-work\/?$/)
+		await expect(page.locator('html')).toHaveAttribute(
+			'data-privacy-surface',
+			'shift-work',
+		)
+		await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+	})
+
+	test('clean visual screenshots without markers', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 })
+		await page.goto('/shift-work')
+		await expect(
+			page.getByRole('heading', { name: /Shift Work/i }),
+		).toBeVisible()
+		await expect(page.getByText(/PRIVACY_MARKER_/)).toHaveCount(0)
+		await page.screenshot({
+			path: path.join(QA_DIR, 'desktop-hub.png'),
+			fullPage: true,
+		})
+
+		await page.goto('/shift-work/calendar')
+		await expect(
+			page.getByRole('heading', { name: /Shift Work Calendar/i }),
+		).toBeVisible()
+		await expect(page.getByText(/Synthetic demo data/i)).toHaveCount(0)
+		await expect(page.getByText(/PRIVACY_MARKER_/)).toHaveCount(0)
+
+		await page.screenshot({
+			path: path.join(QA_DIR, 'desktop-month.png'),
+			fullPage: true,
+		})
+		await page.getByRole('button', { name: /^Year$/i }).click()
+		await expect(page.getByRole('button', { name: /Open month/i }).first()).toBeVisible()
+		await page.screenshot({
+			path: path.join(QA_DIR, 'desktop-year.png'),
+			fullPage: true,
+		})
+
+		await page.setViewportSize({ width: 390, height: 844 })
+		await page.goto('/shift-work')
+		await page.screenshot({
+			path: path.join(QA_DIR, 'mobile-hub.png'),
+			fullPage: false,
+		})
+		await page.goto('/shift-work/calendar')
+		await page.screenshot({
+			path: path.join(QA_DIR, 'mobile-month.png'),
+			fullPage: false,
+		})
+		await page.getByRole('button', { name: /^Year$/i }).click()
+		await page.screenshot({
+			path: path.join(QA_DIR, 'mobile-year.png'),
+			fullPage: false,
+		})
+
+		for (const width of [320, 360, 430, 768, 1024, 1440]) {
+			await page.setViewportSize({ width, height: 900 })
+			const overflow = await page.evaluate(() => {
+				return document.documentElement.scrollWidth > window.innerWidth + 1
+			})
+			expect(overflow, `no horizontal overflow at ${width}px`).toBe(false)
+		}
+	})
+})

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import './globals.css'
+import '../globals.css'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { HtmlLangSync } from '@/components/html-lang-sync'

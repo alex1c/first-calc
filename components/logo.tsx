@@ -1,24 +1,27 @@
 import Link from 'next/link'
 import type { Locale } from '@/lib/i18n'
+import { HardNavLink } from '@/components/hard-nav-link'
 
 interface LogoProps {
 	locale: Locale
 	className?: string
+	/** Use full document navigation (privacy boundary crossings). */
+	hardNavigate?: boolean
 }
 
 /**
  * Logo component with calculator icon
  * Links to home page with proper locale
  */
-export function Logo({ locale, className = '' }: LogoProps) {
+export function Logo({ locale, className = '', hardNavigate = false }: LogoProps) {
 	const homePath = locale === 'en' ? '/' : `/${locale}`
+	const shared = {
+		className: `flex items-center gap-3 ${className}`,
+		'aria-label': 'First Calc - Home',
+	}
 
-	return (
-		<Link
-			href={homePath}
-			className={`flex items-center gap-3 ${className}`}
-			aria-label="First Calc - Home"
-		>
+	const content = (
+		<>
 			<svg
 				viewBox="0 0 120 120"
 				xmlns="http://www.w3.org/2000/svg"
@@ -334,6 +337,20 @@ export function Logo({ locale, className = '' }: LogoProps) {
 			<span className="text-xl md:text-2xl font-bold text-gray-900 hidden sm:inline">
 				First Calc
 			</span>
+		</>
+	)
+
+	if (hardNavigate) {
+		return (
+			<HardNavLink href={homePath} {...shared}>
+				{content}
+			</HardNavLink>
+		)
+	}
+
+	return (
+		<Link href={homePath} {...shared}>
+			{content}
 		</Link>
 	)
 }

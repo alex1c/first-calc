@@ -1,0 +1,39 @@
+/**
+ * Phase 2A privacy surface static checks.
+ */
+
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+	SHIFT_WORK_PRIVACY_SURFACE,
+	SHIFT_WORK_REAL_DATA_ENABLED,
+} from '@/lib/shift-work/privacy'
+
+describe('Shift Work privacy surface', () => {
+	it('enables real-data mode only with privacy surface constants present', () => {
+		// Flipped true after recorded runtime privacy evidence (Phase 2A).
+		expect(SHIFT_WORK_REAL_DATA_ENABLED).toBe(true)
+		expect(SHIFT_WORK_PRIVACY_SURFACE).toBe('shift-work')
+	})
+
+	it('privacy root layout omits Metrika and Ads script URLs', () => {
+		const layout = readFileSync(
+			join(process.cwd(), 'app/(privacy)/layout.tsx'),
+			'utf8',
+		)
+		expect(layout).not.toContain('mc.yandex.ru')
+		expect(layout).not.toContain('yandex.ru/ads')
+		expect(layout).not.toContain('YandexMetrika')
+		expect(layout).toContain('data-privacy-surface="shift-work"')
+	})
+
+	it('tracked root layout still loads Metrika and Ads', () => {
+		const layout = readFileSync(
+			join(process.cwd(), 'app/(tracked)/layout.tsx'),
+			'utf8',
+		)
+		expect(layout).toContain('YandexMetrika')
+		expect(layout).toContain('yandex.ru/ads')
+	})
+})

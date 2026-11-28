@@ -19,6 +19,7 @@ export type Namespace =
 	| 'results'
 	| 'calculators/ui'
 	| 'tools/ui'
+	| 'shift-work/ui'
 	| 'seo/templates'
 	| `calculators/items/${string}`
 	| `standards/items/${string}`

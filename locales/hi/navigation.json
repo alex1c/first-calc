@@ -3,6 +3,7 @@
 		"calculators": "कैलकुलेटर",
 		"standards": "मानक",
 		"tools": "उपकरण",
+		"shiftWork": "Shift Work",
 		"learn": "सीखें",
 		"api": "API",
 		"about": "के बारे में",
@@ -40,6 +41,9 @@
 		"business": "लाभ, ROI और व्यावसायिक मेट्रिक्स के लिए व्यावसायिक कैलकुलेटर"
 	},
 	"previous": "पिछला",
-	"next": "अगला"
+	"next": "अगला",
+	"menuToggle": "मेनू",
+	"menuOpen": "मेनू खोलें",
+	"menuClose": "मेनू बंद करें"
 }
 
