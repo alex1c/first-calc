@@ -137,21 +137,54 @@
 
 ### D-20261128-10 — Phase 3E/3F proposed subphases
 
-- **Status:** Approved as **proposed plan** (implementation not started)  
-- **Authority:** Owner (Phase 3D.2)  
-- **Summary:** Proposed next: **3E.1** SEO Architecture; **3E.2** English Content Cluster; **3E.3** Internal SEO Quality Gate; **3F** Final SEO acceptance gate. Privacy isolation and noindex preserved until approved release gate. No routes/landings/IndexNow/i18n/app changes in 3D.2.  
+- **Status:** Approved as plan; **3E.1 implemented for review**  
+- **Authority:** Owner (Phase 3D.2) / eng (3E.1 foundation)  
+- **Summary:** **3E.1** SEO Architecture foundation delivered uncommitted for review. **3E.2–3F** remain next. Privacy isolation and noindex preserved until approved release gate.  
+
+### D-20261128-11 — Nested URL architecture approved
+
+- **Status:** **Approved** (supersedes flat Phase 0C URL preference for new pages)  
+- **Authority:** Owner (3E.1 finalization)  
+- **Summary:** Canonical nested topical URLs: `/shift-work`, `/shift-work/calendar`, `/shift-work/schedules/[pattern]`, `/shift-work/tools/…`, methodology, etc. Preserve live hub and calendar. English unprefixed. Phase 0C flat paths retained on `phase0cFlatRoute` for history/redirects only.  
+
+### D-20261128-12 — Annual lifecycle approved
+
+- **Status:** **Approved**  
+- **Authority:** Owner (3E.1 finalization)  
+- **Summary:** Evergreen `/calendar` permanent; independently useful year URLs allowed; keep historical years while useful; new years need explicit approval; no mass year URL explosion; no artificial lastmod; no year-only canonical collapse.  
+
+### D-20261128-13 — Privacy root for all Shift Work routes until Phase 7
+
+- **Status:** **Approved**  
+- **Authority:** Owner (3E.1 finalization)  
+- **Summary:** Keep all Shift Work routes under the privacy-isolated root. Do not move SEO landings into `(tracked)`. Privacy isolation and search indexability are independent concerns.  
+
+### D-20261128-14 — Calendar release-controlled indexability
+
+- **Status:** **Approved**  
+- **Authority:** Owner (3E.1 finalization)  
+- **Summary:** `/shift-work/calendar` is a primary organic-search landing candidate. Remove permanent `never` indexability. Hub and calendar both use release-controlled indexability. Layout no longer permanently forces noindex. All pages stay noindex + sitemap-excluded until the approved release gate.  
+
+### D-20261128-15 — Am I Working standalone deferred
+
+- **Status:** **Approved**  
+- **Authority:** Owner (3E.1 finalization)  
+- **Summary:** Keep integrated date lookup in the calendar. Defer standalone `/tools/am-i-working` until distinct value/intent are established. Preserve candidate in BACKLOG.  
+
+### D-20261128-16 — Post-release crawler posture
+
+- **Status:** **Approved intent**; production robots **unchanged**  
+- **Authority:** Owner (3E.1 finalization)  
+- **Summary:** After release gate, allow legitimate search crawlers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot). **Proposed** opt-out from GPTBot and Google-Extended (training). Site-wide robots implications require a separate explicit apply step. No IndexNow / no production robots edits in 3E.1.  
 
 ---
 
 ## Open questions (not decisions)
 
-From Product Spec / prior phases / 3D.2 — still need owner answers when relevant:
-
-1. Year page lifecycle policy for 2027 → 2028?  
-2. Final Panama/Pitman/DuPont/Continental releasability after full preset compare?  
-3. Indexability flip timing for hub vs calendar tool (and which surfaces stay noindex)?  
-4. Whether Am I Working is `/tools/am-i-working`, in-tool only, or both?  
-5. **Nested URL confirmation:** adopt research `/schedules/…` + `/tools/…` tree vs Phase 0C flatter `/shift-work/{pattern}` paths (or redirects)? — **must resolve in 3E.1**  
-6. Publication order / which subset of the 18 candidates ship in the first indexed release?
+1. Final Panama/Pitman/DuPont/Continental releasability after full preset compare?  
+2. Exact timing of the first indexability flip (which pages in first indexed release)?  
+3. When to apply site-wide GPTBot / Google-Extended opt-out in `robots.txt` / CDN?  
+4. When standalone Am I Working gains enough distinct intent to ship?  
+5. 2028 year page creation timing (after 2027 utility window)?
 
 Record answers here when decided.

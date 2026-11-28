@@ -1,0 +1,243 @@
+/**
+ * Phase 3E.1 — Shift Work SEO registry, metadata, sitemap, and JSON-LD tests.
+ */
+
+import { describe, expect, it } from 'vitest'
+import { buildSitemapEntries } from '@/app/sitemap'
+import {
+	SHIFT_WORK_ANNUAL_LIFECYCLE_POLICY,
+	SHIFT_WORK_CRAWLER_RELEASE_POLICY,
+	SHIFT_WORK_INDEXNOW_REQUIREMENTS,
+	SHIFT_WORK_POST_RELEASE_SEARCH_CRAWLERS,
+	SHIFT_WORK_PROPOSED_TRAINING_OPTOUTS,
+	buildArticleJsonLd,
+	buildBreadcrumbListJsonLd,
+	buildShiftWorkMetadataById,
+	buildShiftWorkPageMetadata,
+	buildShiftWorkSsrContentStub,
+	buildWebApplicationJsonLd,
+	getShiftWorkBreadcrumbs,
+	isShiftWorkIndexable,
+	isShiftWorkSitemapEligible,
+	isYearPageLifecycleEligible,
+	listFirstClusterCandidates,
+	listSitemapEligibleShiftWorkPages,
+	listShiftWorkPublicNavPages,
+	listShiftWorkSeoPages,
+	requireShiftWorkSeoPage,
+	serializeShiftWorkJsonLd,
+	validateShiftWorkSeoRegistry,
+} from '@/lib/shift-work/seo'
+
+describe('Shift Work SEO registry', () => {
+	it('passes structural validation', () => {
+		expect(validateShiftWorkSeoRegistry()).toEqual([])
+	})
+
+	it('has unique ids and routes', () => {
+		const pages = listShiftWorkSeoPages()
+		const ids = pages.map((page) => page.id)
+		const routes = pages.map((page) => page.route)
+		expect(new Set(ids).size).toBe(ids.length)
+		expect(new Set(routes).size).toBe(routes.length)
+	})
+
+	it('registers exactly 18 first-cluster candidates', () => {
+		const cluster = listFirstClusterCandidates()
+		expect(cluster).toHaveLength(18)
+		expect(cluster.every((page) => page.route.startsWith('/shift-work'))).toBe(
+			true,
+		)
+	})
+
+	it('keeps existing hub and calendar routes', () => {
+		expect(requireShiftWorkSeoPage('SW-001').route).toBe('/shift-work')
+		expect(requireShiftWorkSeoPage('SW-002').route).toBe(
+			'/shift-work/calendar',
+		)
+		expect(requireShiftWorkSeoPage('SW-001').releaseStatus).toBe('implemented')
+		expect(requireShiftWorkSeoPage('SW-002').releaseStatus).toBe('implemented')
+	})
+
+	it('does not introduce /en prefixes', () => {
+		for (const page of listShiftWorkSeoPages()) {
+			expect(page.route.includes('/en')).toBe(false)
+		}
+	})
+
+	it('maps schedule pattern pages to verified presets', () => {
+		expect(requireShiftWorkSeoPage('SW-SCH-4-4').verifiedPresetId).toBe(
+			'4-on-4-off',
+		)
+		expect(requireShiftWorkSeoPage('SW-SCH-24-48').verifiedPresetId).toBe(
+			'24-on-48-off',
+		)
+		expect(requireShiftWorkSeoPage('SW-SCH-48-96').verifiedPresetId).toBe(
+			'48-on-96-off',
+		)
+	})
+
+	it('excludes candidates from indexability and sitemap eligibility', () => {
+		const candidate = requireShiftWorkSeoPage('SW-SCH-4-4')
+		expect(candidate.releaseStatus).toBe('candidate')
+		expect(isShiftWorkIndexable(candidate)).toBe(false)
+		expect(isShiftWorkSitemapEligible(candidate)).toBe(false)
+		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
+	})
+
+	it('keeps calendar release-controlled (not permanently never)', () => {
+		const calendar = requireShiftWorkSeoPage('SW-002')
+		expect(calendar.indexabilityPolicy).toBe('after-release-gate')
+		expect(calendar.releaseStatus).toBe('implemented')
+		expect(isShiftWorkIndexable(calendar)).toBe(false)
+		expect(calendar.privacySurface).toBe('privacy')
+	})
+
+	it('limits public nav to implemented or release-approved pages', () => {
+		const nav = listShiftWorkPublicNavPages()
+		expect(nav.every((page) => page.releaseStatus !== 'candidate')).toBe(true)
+		expect(nav.some((page) => page.id === 'SW-001')).toBe(true)
+		expect(nav.some((page) => page.id === 'SW-SCH-4-4')).toBe(false)
+	})
+})
+
+describe('Shift Work SEO metadata', () => {
+	it('emits canonical and noindex for implemented hub', () => {
+		const metadata = buildShiftWorkMetadataById('en', 'SW-001')
+		expect(metadata.robots).toEqual({ index: false, follow: false })
+		expect(metadata.alternates?.canonical).toContain('/shift-work')
+		expect(metadata.openGraph?.url).toContain('/shift-work')
+	})
+
+	it('emits noindex for candidate pattern pages', () => {
+		const page = requireShiftWorkSeoPage('SW-SCH-2-2')
+		const metadata = buildShiftWorkPageMetadata({ locale: 'en', page })
+		expect(metadata.robots).toEqual({ index: false, follow: false })
+		expect(String(metadata.alternates?.canonical)).toContain(
+			'/shift-work/schedules/2-on-2-off',
+		)
+	})
+
+	it('uses en-only language alternates without inventing locales', () => {
+		const metadata = buildShiftWorkMetadataById('en', 'SW-001')
+		const languages = metadata.alternates?.languages as
+			| Record<string, string>
+			| undefined
+		expect(languages).toBeTruthy()
+		expect(Object.keys(languages || {}).sort()).toEqual(['en', 'x-default'])
+	})
+})
+
+describe('Shift Work breadcrumbs and structured data', () => {
+	it('builds breadcrumb hierarchy for nested schedule candidates', () => {
+		const crumbs = getShiftWorkBreadcrumbs('en', 'SW-SCH-4-4')
+		expect(crumbs.map((item) => item.href)).toEqual([
+			'/',
+			'/shift-work',
+			'/shift-work/schedules',
+			'/shift-work/schedules/4-on-4-off',
+		])
+	})
+
+	it('serializes BreadcrumbList JSON-LD matching crumb labels', () => {
+		const crumbs = getShiftWorkBreadcrumbs('en', 'SW-METHODOLOGY')
+		const jsonLd = buildBreadcrumbListJsonLd(crumbs)
+		expect(jsonLd?.['@type']).toBe('BreadcrumbList')
+		const html = serializeShiftWorkJsonLd(jsonLd!)
+		expect(html).toContain('BreadcrumbList')
+		expect(html).toContain('Methodology')
+		expect(html).not.toContain('<')
+	})
+
+	it('allows WebApplication JSON-LD only for tool/hub types', () => {
+		const hub = requireShiftWorkSeoPage('SW-001')
+		const pattern = requireShiftWorkSeoPage('SW-SCH-4-4')
+		expect(
+			buildWebApplicationJsonLd({
+				page: hub,
+				name: hub.titleFallback,
+				description: hub.descriptionFallback,
+				canonicalUrl: 'https://first-calc.com/shift-work',
+			})?.['@type'],
+		).toBe('WebApplication')
+		expect(
+			buildWebApplicationJsonLd({
+				page: pattern,
+				name: pattern.titleFallback,
+				description: pattern.descriptionFallback,
+				canonicalUrl: 'https://first-calc.com/shift-work/schedules/4-on-4-off',
+			}),
+		).toBeNull()
+	})
+
+	it('allows Article JSON-LD for methodology pages', () => {
+		const page = requireShiftWorkSeoPage('SW-METHODOLOGY')
+		expect(
+			buildArticleJsonLd({
+				page,
+				headline: 'Methodology',
+				description: page.descriptionFallback,
+				canonicalUrl: 'https://first-calc.com/shift-work/methodology',
+			})?.['@type'],
+		).toBe('Article')
+	})
+})
+
+describe('Shift Work annual lifecycle and crawler policy', () => {
+	it('documents year page policy and 2027 candidate eligibility shape', () => {
+		expect(SHIFT_WORK_ANNUAL_LIFECYCLE_POLICY.forbidMassYearPageGeneration).toBe(
+			true,
+		)
+		expect(
+			SHIFT_WORK_ANNUAL_LIFECYCLE_POLICY.forbidYearOnlyCanonicalConsolidation,
+		).toBe(true)
+		const yearPage = requireShiftWorkSeoPage('SW-003')
+		expect(isYearPageLifecycleEligible(yearPage)).toBe(true)
+		expect(isShiftWorkIndexable(yearPage)).toBe(false)
+	})
+
+	it('keeps IndexNow disabled and records search allow + training opt-out proposal', () => {
+		expect(SHIFT_WORK_INDEXNOW_REQUIREMENTS.enabledInPhase3E1).toBe(false)
+		expect([...SHIFT_WORK_POST_RELEASE_SEARCH_CRAWLERS]).toEqual([
+			'Googlebot',
+			'Bingbot',
+			'OAI-SearchBot',
+			'PerplexityBot',
+		])
+		expect([...SHIFT_WORK_PROPOSED_TRAINING_OPTOUTS]).toEqual([
+			'GPTBot',
+			'Google-Extended',
+		])
+		expect(
+			SHIFT_WORK_CRAWLER_RELEASE_POLICY.find((entry) => entry.name === 'GPTBot')
+				?.notes,
+		).toMatch(/opt-out/i)
+	})
+})
+
+describe('Shift Work SSR foundation stubs', () => {
+	it('builds server content stubs with related internal links', () => {
+		const page = requireShiftWorkSeoPage('SW-COMPARE-SCHEDULES')
+		const stub = buildShiftWorkSsrContentStub(page)
+		expect(stub.h1.length).toBeGreaterThan(0)
+		expect(stub.internalLinks.length).toBeGreaterThan(0)
+		expect(stub.assumptions.join(' ')).toMatch(/domain engine/i)
+	})
+})
+
+describe('Shift Work sitemap integration', () => {
+	it('does not emit candidate or implemented-noindex shift-work URLs', async () => {
+		const previous = process.env.NEXT_PUBLIC_ENV
+		process.env.NEXT_PUBLIC_ENV = 'production'
+		try {
+			const entries = await buildSitemapEntries()
+			const shiftWork = entries.filter((entry) =>
+				entry.url.includes('/shift-work'),
+			)
+			expect(shiftWork).toHaveLength(0)
+			expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
+		} finally {
+			process.env.NEXT_PUBLIC_ENV = previous
+		}
+	})
+})

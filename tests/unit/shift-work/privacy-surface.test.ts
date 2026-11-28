@@ -26,6 +26,8 @@ describe('Shift Work privacy surface', () => {
 		expect(layout).not.toContain('yandex.ru/ads')
 		expect(layout).not.toContain('YandexMetrika')
 		expect(layout).toContain('data-privacy-surface="shift-work"')
+		// Layout must not permanently force noindex — pages own release-controlled robots.
+		expect(layout).toContain('Indexability is owned by per-page registry metadata')
 	})
 
 	it('tracked root layout still loads Metrika and Ads', () => {

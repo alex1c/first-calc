@@ -22,6 +22,7 @@ Canonical continuity (Phase 3D.1+). Normative contracts remain the root `SHIFT_W
 | `docs/shift-work/SEO_AEO_GEO.md` | SEO / AEO / GEO posture |
 | `docs/shift-work/RESEARCH.md` | Research package index (Deep Research deposited 2026-11-28) |
 | `docs/shift-work/research/` | Original DOCX + full Markdown research |
+| `docs/shift-work/PHASE_3E1_SEO_ARCHITECTURE.md` | Phase 3E.1 SEO/AEO/GEO architecture report |
 | `docs/shift-work/DECISIONS.md` | Approved decisions log |
 | `docs/shift-work/STATUS.md` | Live phase / Git state |
 | `docs/shift-work/BACKLOG.md` | Deferred and candidate work |

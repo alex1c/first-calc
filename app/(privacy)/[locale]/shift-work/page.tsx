@@ -3,17 +3,14 @@ import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { createT, loadNamespaces, type Locale } from '@/lib/i18n'
 import { locales } from '@/lib/i18n'
+import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = {
-	title: 'Shift Work Tools | First Calc',
-	description:
-		'Plan rotating shift patterns and calendars. Privacy-isolated — no third-party analytics on this page.',
-	robots: { index: false, follow: false },
-}
+// Hub stays noindex until registry releaseStatus becomes release-approved.
+export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-001')
 
 export default async function ShiftWorkHubPage ({ params }: PageProps) {
 	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {

@@ -1,7 +1,9 @@
 # Shift Work Tools — SEO, AEO & GEO Posture
 
-**Status:** Phase 3D.2 — research deposited  
+**Status:** Phase 3E.1 — architecture foundation (review)  
 **Normative route catalog (Phase 0C):** `SHIFT_WORK_PHASE0C_SEO_MAP.md`  
+**Architecture report:** [`PHASE_3E1_SEO_ARCHITECTURE.md`](./PHASE_3E1_SEO_ARCHITECTURE.md)  
+**Code registry:** `lib/shift-work/seo/`  
 **Research package:** [`RESEARCH.md`](./RESEARCH.md) + full MD under `research/`  
 **Site SEO patterns:** `docs/SEO.md`
 
@@ -35,11 +37,13 @@
 
 | Surface | Indexing posture | Rationale |
 |---|---|---|
-| `/shift-work` (EN) | **noindex** | Privacy program until release gate |
-| `/shift-work/calendar` | **noindex** | Personal schedule tool |
-| Pattern / profession landings | **Not implemented** | Phase 3E+ after architecture confirmation |
+| `/shift-work` (EN) | **noindex** (release-controlled) | Until release gate |
+| `/shift-work/calendar` | **noindex** (release-controlled; primary organic candidate) | Not permanently `never` |
+| Nested schedules / methodology / 2027 | **noindex** until implemented + release-approved | Privacy root; independent of indexing |
+| Standalone Am I Working | **Deferred** | Integrated lookup remains in calendar |
 
-Do not flip to `index,follow` without owner approval and quality gates (3E.3 / 3F).
+Do not flip to `index,follow` without owner approval and quality gates (3E.3 / 3F).  
+**URL architecture:** nested topical (approved). **Privacy root:** all Shift Work routes until Phase 7.
 
 ---
 

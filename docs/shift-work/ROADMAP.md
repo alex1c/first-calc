@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Phase 3D.2 COMPLETE — Checkpoint #4 `ab9642d25d0fb40226c4c5d146015a2d438475f1`  
+**Status:** Phase 3E.1 FINALIZED — Checkpoint #5; Phase 3E.2A next  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)
@@ -29,7 +29,7 @@
 | **1B** | Interval engine, stats, overrides, presets | **COMPLETE** | |
 | **2A** | Core calendar UI | **COMPLETE** | |
 | **2B** | Advanced calendar UI | **COMPLETE** | Checkpoint #3 `4af072da…` |
-| **3** | English hub & pattern pages | **IN PROGRESS** | Research/governance complete through 3D.2; implementation starts in 3E after approval |
+| **3** | English hub & pattern pages | **IN PROGRESS** | 3E.1 architecture foundation done; content in 3E.2 after owner GO |
 | **4** | Profession tools | **NOT STARTED** | Firefighter, Nurse, FIFO when presets verified |
 | **5A** | Persistence + JSON backup/restore | **NOT STARTED** | Retention feature |
 | **5B** | PDF spike + print + ICS + CSV + share text | **NOT STARTED** | Retention / share |
@@ -49,13 +49,15 @@
 | **3A–3D** | Qualitative research (SEO, AEO/GEO, competitive, topical) | **COMPLETE** — package deposited 2026-11-28 |
 | **3D.1** | Strategic governance & project continuity | **COMPLETE** (accepted with 3D.2 completion requirements) |
 | **3D.2** | Research deposit + Git Checkpoint #4 | **COMPLETE** |
-| **3E.1** | SEO Architecture | **PROPOSED NEXT** — docs/plan only until owner GO |
-| **3E.2** | English Content Cluster | **PROPOSED** |
+| **3E.1** | SEO Architecture | **FINALIZED** — nested URLs + release-controlled indexing approved; Checkpoint #5 |
+| **3E.2A** | Priority English Content Cluster (8 pages) | **NEXT** |
+| **3E.2B** | Remaining English cluster candidates | **DEFERRED** after 3E.2A |
+| **3E.2** | English Content Cluster (parent) | **IN PROGRESS** via 3E.2A |
 | **3E.3** | Internal SEO Quality Gate | **PROPOSED** |
 | **3F** | Final SEO acceptance gate | **PROPOSED** |
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
-**STOP for this phase (3D.2):** no routes, landing pages, IndexNow, translations, or application changes.
+**STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.
 
 Any acceleration or reordering of Phase 0–9 requires explicit owner approval + DECISIONS entry.
 

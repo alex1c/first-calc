@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-11-28 (Phase 3D.2 / Checkpoint #4)  
+**Last updated:** 2026-11-28 (Phase 3E.1 finalization / Checkpoint #5)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,15 +9,15 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **3D.2 COMPLETE** — Research deposited; Git Checkpoint #4 |
-| **Next** | **3E.1** SEO Architecture (owner GO required) |
+| **Phase** | **3E.1 FINALIZED** — Checkpoint #5 (then 3E.2A in progress uncommitted) |
+| **Next** | **3E.2A** Priority English Content Cluster (uncommitted review) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Parent HEAD (Checkpoint #3)** | `4af072da2c8e3cee292305559235b6ccb05cf50e` |
-| **Checkpoint #4 HEAD** | `ab9642d25d0fb40226c4c5d146015a2d438475f1` |
-| **Privacy / noindex** | Preserved until approved release/indexing gate |
-| **Deep Research package** | **DEPOSITED** — see [`RESEARCH.md`](./RESEARCH.md) |
-| **Application changes this phase** | **None** (documentation only) |
+| **Expected HEAD before Checkpoint #5** | `467099b79bdf8602053c88073e88bf800a224838` |
+| **Checkpoint #5 HEAD** | Set after push |
+| **Privacy root** | All Shift Work routes under `(privacy)` until Phase 7 |
+| **Indexability** | Release-controlled; all pages noindex until release gate |
+| **URL architecture** | Nested topical (approved) |
 
 ---
 
@@ -25,37 +25,22 @@
 
 | Milestone | Evidence |
 |---|---|
-| Phase 0A–0C / G0 | Specs + Implementation Plan approval record |
-| Phase 1A–1B domain | Domain engine commits |
-| G-privacy | `PRIVACY_RUNTIME_EVIDENCE.md` |
-| Phase 2A–2B calendar UI | Checkpoint #3 `4af072da…` |
-| Phase 3A–3D qualitative research | Complete; package dated 2026-11-28 |
-| Phase 3D.1 governance | Accepted with 3D.2 completion requirements |
-| Phase 3D.2 research deposit | `docs/shift-work/research/*.{docx,md}` + governance updates |
+| Phase 0–2B | Domain + calendar + privacy |
+| Phase 3A–3D.2 | Research + governance Checkpoint #4 |
+| Phase 3E.1 | SEO registry/architecture + owner finalization |
 
 ---
 
 ## In progress / blocked
 
-| Item | State | Blocker |
-|---|---|---|
-| Git Checkpoint #4 | Commit/push of governance + research | This phase |
-| Phase 3E.1 SEO Architecture | Not started | Checkpoint #4 + owner GO |
-| Nested URL vs Phase 0C confirmation | Open | Owner decision in 3E.1 |
-| Phase 3 landings / IndexNow / i18n | Blocked | 3E–3F gates; privacy/noindex |
+| Item | State |
+|---|---|
+| Phase 3E.2A content cluster | After Checkpoint #5 |
+| Production indexing / IndexNow | Blocked until release gate |
+| GPTBot / Google-Extended opt-out apply | Proposed; not applied |
 
 ---
 
 ## Agent operating reminder
 
-**Before implementation:** read STRATEGY, ROADMAP, STATUS, DECISIONS; verify phase + Git HEAD; flag conflicts with Architecture/privacy/calculation contracts.  
-**After implementation:** update STATUS, ROADMAP, DECISIONS, BACKLOG; report blockers.
-
-STATUS/ROADMAP cannot silently override normative contracts (D-20261128-09).
-
----
-
-## Commit scope note (Checkpoint #4)
-
-Include: `docs/**` governance + research, `AGENTS.md`, `.cursor/rules/**`, Implementation Plan continuity pointer.  
-Exclude: `qa-artifacts/`, `playwright-report/`, `test-results/`, application code, dependency changes.
+Read STRATEGY, ROADMAP, STATUS, DECISIONS, SEO_AEO_GEO, RESEARCH, Phase 0C contracts. STATUS/ROADMAP cannot override Architecture/privacy/calculation/safety contracts.

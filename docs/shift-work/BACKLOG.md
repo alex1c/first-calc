@@ -33,8 +33,13 @@
 
 | Item | Target | Notes |
 |---|---|---|
-| SEO Architecture / EN cluster / SEO gates | 3E.1–3F | After Checkpoint #4 |
-| First 18 SEO cluster candidates | Phase 3 | Candidates ≠ quota; see SEO_AEO_GEO.md |
+| SEO Architecture foundation | 3E.1 | **Finalized** — Checkpoint #5 |
+| Priority English cluster (8 pages) | 3E.2A | Hub, calendar, 2027, schedules index, 4-on-4-off, 24-48, 48-96, methodology |
+| Remaining first-cluster / 3E.2B candidates | 3E.2B | 2/3/5/7/14/21/28-on-off, 24-72, compare-schedules, etc. |
+| Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
+| Internal SEO quality gate / final SEO acceptance | 3E.3 / 3F | After 3E.2 |
+| Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
+| First 18 SEO cluster candidates | Phase 3 | Registered; subset ships in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
 | Profession tools + Australia FIFO | Phase 4 | Verified presets |
 | Persistence + JSON backup | Phase 5A | Retention |

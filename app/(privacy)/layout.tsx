@@ -41,18 +41,21 @@ export const metadata: Metadata = {
 			'yandex-verification': YANDEX_WEBMASTER_VERIFICATION,
 		},
 	},
-	// Keep incomplete Shift Work surfaces out of production indexing until
-	// the release gate (Phase 0C plan).
-	robots: {
-		index: false,
-		follow: false,
-	},
-	...(indexingDisabled && {
-		robots: {
-			index: false,
-			follow: false,
-		},
-	}),
+	/*
+	 * Indexability is owned by per-page registry metadata
+	 * (`buildShiftWorkPageMetadata`), not by a permanent layout noindex.
+	 * Privacy isolation (no Metrika/Ads) is independent of search indexing.
+	 * Staging/test still force noindex via the environment kill-switch.
+	 * Until pages are release-approved they emit noindex themselves.
+	 */
+	...(indexingDisabled
+		? {
+				robots: {
+					index: false,
+					follow: false,
+				},
+			}
+		: {}),
 }
 
 export default async function ShiftWorkPrivacyLayout ({

@@ -7,6 +7,7 @@ import { locales, type Locale } from '@/lib/i18n'
 import { isIndexingDisabled, localeUrl } from '@/lib/site-url'
 import { hasLocalizedCalculatorContent } from '@/lib/i18n/content-availability'
 import { DECADE_HUBS } from '@/lib/propisyu/decades'
+import { listSitemapEligibleShiftWorkPages } from '@/lib/shift-work/seo'
 
 export type SitemapGroup =
 	| 'pages'
@@ -16,6 +17,7 @@ export type SitemapGroup =
 	| 'standards'
 	| 'other'
 	| 'propisyu-decades'
+	| 'shift-work'
 
 export interface ClassifiedSitemapEntry {
 	url: string
@@ -145,6 +147,14 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 	// Money allowlist pages stay out of the sitemap (controlled robots only).
 	for (const hub of DECADE_HUBS) {
 		addEntry(entries, seen, 'en', hub.pathname, 'propisyu-decades')
+	}
+
+	// Shift Work: only release-approved + sitemap-eligible pages.
+	// Candidates and privacy calendar tools are excluded by registry helpers.
+	for (const page of listSitemapEligibleShiftWorkPages()) {
+		for (const locale of page.availableLocales) {
+			addEntry(entries, seen, locale, page.route, 'shift-work')
+		}
 	}
 
 	return entries
