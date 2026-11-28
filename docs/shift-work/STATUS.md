@@ -14,7 +14,7 @@
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
 | **Parent HEAD (Checkpoint #3)** | `4af072da2c8e3cee292305559235b6ccb05cf50e` |
-| **Checkpoint #4 HEAD** | Set after commit (see git log / this table update post-push) |
+| **Checkpoint #4 HEAD** | `ab9642d25d0fb40226c4c5d146015a2d438475f1` |
 | **Privacy / noindex** | Preserved until approved release/indexing gate |
 | **Deep Research package** | **DEPOSITED** — see [`RESEARCH.md`](./RESEARCH.md) |
 | **Application changes this phase** | **None** (documentation only) |

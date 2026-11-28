@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Phase 3D.2 — research deposited; Checkpoint #4 pending  
+**Status:** Phase 3D.2 COMPLETE — Checkpoint #4 `ab9642d25d0fb40226c4c5d146015a2d438475f1`  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)
@@ -48,7 +48,7 @@
 |---|---|---|
 | **3A–3D** | Qualitative research (SEO, AEO/GEO, competitive, topical) | **COMPLETE** — package deposited 2026-11-28 |
 | **3D.1** | Strategic governance & project continuity | **COMPLETE** (accepted with 3D.2 completion requirements) |
-| **3D.2** | Research deposit + Git Checkpoint #4 | **IN PROGRESS** |
+| **3D.2** | Research deposit + Git Checkpoint #4 | **COMPLETE** |
 | **3E.1** | SEO Architecture | **PROPOSED NEXT** — docs/plan only until owner GO |
 | **3E.2** | English Content Cluster | **PROPOSED** |
 | **3E.3** | Internal SEO Quality Gate | **PROPOSED** |
