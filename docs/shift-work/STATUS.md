@@ -13,7 +13,7 @@
 | **Next** | Phase **3E.2B** (remaining English cluster candidates) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Git Checkpoint #6** | Pending commit SHA (recorded immediately after Checkpoint #6) |
+| **Git Checkpoint #6** | `86e88336adc30488d0488e80f107681a309054bb` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -47,7 +47,7 @@
 |---|---|
 | Checkpoint #5 / 3E.1 | `935edd89f36bde2c43a7ffae6927deedddbc51cf` |
 | 3E.2A content cluster | Eight EN pages + SSR + example stats |
-| 3E.2A.1 polish + Checkpoint #6 | Content/UX corrections + commit/push |
+| 3E.2A.1 polish + Checkpoint #6 | `86e88336adc30488d0488e80f107681a309054bb` |
 
 ---
 

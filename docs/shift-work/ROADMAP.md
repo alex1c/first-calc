@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Phase 3E.2A + 3E.2A.1 COMPLETE; Checkpoint #6 on `feature/shift-work-tools`  
+**Status:** Phase 3E.2A + 3E.2A.1 COMPLETE; Checkpoint #6 `86e88336…`  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)
