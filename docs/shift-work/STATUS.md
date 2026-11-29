@@ -13,7 +13,7 @@
 | **Next** | Owner review; then **3E.3** / **3F** SEO gates (proposed) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Git tip** | Pending post-commit SHA |
+| **Git tip** | `9cf42940472cfcee91e6610b48dcfaf526daf3f4` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -54,7 +54,7 @@ Screenshots: `qa-artifacts/phase-3e2b/`.
 |---|---|
 | Checkpoint #5 / 3E.1 | `935edd89f36bde2c43a7ffae6927deedddbc51cf` |
 | Checkpoint #6 / 3E.2A.1 | `86e88336adc30488d0488e80f107681a309054bb` |
-| 3E.2B pattern cluster + compare | Pending commit SHA |
+| 3E.2B pattern cluster + compare | `9cf42940472cfcee91e6610b48dcfaf526daf3f4` |
 
 ---
 
