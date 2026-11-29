@@ -199,6 +199,14 @@
 
 ---
 
+### D-20261129-01 — Phase 3E.2B verified pattern cluster + compare
+
+- **Status:** **Implemented for owner review**  
+- **Authority:** Owner brief Phase 3E.2B  
+- **Summary:** Promote remaining first-cluster verified pattern candidates to `implemented` (not release-approved): 2/3/5/7/14/21/28-on-off and 24-72 under nested `/shift-work/schedules/…`, plus `/shift-work/compare-schedules` as a static shared-example comparison of verified patterns. Compare remains distinct from personal Days Off Together (Phase 5C). Privacy root, noindex, sitemap exclusion preserved.  
+
+---
+
 ## Open questions (not decisions)
 
 1. Final Panama/Pitman/DuPont/Continental releasability after full preset compare?  

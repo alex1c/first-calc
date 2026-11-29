@@ -13,21 +13,12 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
+import {
+	type PatternLandingCopy,
+} from '@/lib/shift-work/seo/pattern-page-copy'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
-import type { ShiftWorkPageId } from '@/lib/shift-work/seo'
 
-export type PatternLandingCopy = {
-	pageId: ShiftWorkPageId
-	presetId: string
-	slugPath: string
-	h1: string
-	definition: string
-	useCases: readonly string[]
-	limitations: readonly string[]
-	faqs: readonly { question: string; answer: string }[]
-	relatedIds: readonly ShiftWorkPageId[]
-	dutyNotes?: readonly string[]
-}
+export type { PatternLandingCopy }
 
 export function PatternLanding ({ copy }: { copy: PatternLandingCopy }) {
 	return (

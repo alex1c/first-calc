@@ -35,11 +35,17 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		titleFallback: 'Shift Work Tools | First Calc',
 		descriptionFallback:
 			'Plan your life around your shifts with private, browser-first shift calendars and verified rotating patterns.',
-		relatedPageIds: ['SW-002', 'SW-SCH-INDEX', 'SW-003', 'SW-METHODOLOGY'],
+		relatedPageIds: [
+			'SW-002',
+			'SW-SCH-INDEX',
+			'SW-003',
+			'SW-COMPARE-SCHEDULES',
+			'SW-METHODOLOGY',
+		],
 		breadcrumbLabelFallback: 'Shift Work',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
-		contentRevision: '2026-11-28-3e2a1',
+		contentRevision: '2026-11-29-3e2b',
 		notes:
 			'Stays under (privacy) root. Indexability is release-controlled (noindex until gate).',
 	},
@@ -111,13 +117,14 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 			'SW-SCH-4-4',
 			'SW-SCH-24-48',
 			'SW-SCH-48-96',
+			'SW-COMPARE-SCHEDULES',
 			'SW-METHODOLOGY',
 		],
 		breadcrumbParentId: 'SW-001',
 		breadcrumbLabelFallback: 'Schedules',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
-		contentRevision: '2026-11-28-3e2a1',
+		contentRevision: '2026-11-29-3e2b',
 	},
 	patternPage({
 		id: 'SW-SCH-2-2',
@@ -126,6 +133,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '2 on 2 off',
 		phase0cFlatRoute: '/shift-work/2-on-2-off',
 		intent: '2 on 2 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-3-3',
@@ -134,6 +142,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '3 on 3 off',
 		phase0cFlatRoute: '/shift-work/3-on-3-off',
 		intent: '3 on 3 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-4-4',
@@ -151,6 +160,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '5 on 2 off',
 		phase0cFlatRoute: '/shift-work/5-on-2-off',
 		intent: '5 on 2 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-7-7',
@@ -159,6 +169,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '7 on 7 off',
 		phase0cFlatRoute: '/shift-work/7-on-7-off',
 		intent: '7 on 7 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-14-14',
@@ -167,6 +178,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '14 on 14 off',
 		phase0cFlatRoute: '/shift-work/14-on-14-off',
 		intent: '14 on 14 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-21-21',
@@ -175,6 +187,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '21 on 21 off',
 		phase0cFlatRoute: '/shift-work/21-on-21-off',
 		intent: '21 on 21 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-28-28',
@@ -183,6 +196,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '28 on 28 off',
 		phase0cFlatRoute: '/shift-work/28-on-28-off',
 		intent: '28 on 28 off rotating schedule calendar',
+		releaseStatus: 'implemented',
 	}),
 	patternPage({
 		id: 'SW-SCH-24-48',
@@ -209,6 +223,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '24/72',
 		phase0cFlatRoute: '/shift-work/24-72',
 		intent: '24/72 firefighter-style shift calendar',
+		releaseStatus: 'implemented',
 	}),
 	{
 		id: 'SW-TOOL-AM-I-WORKING',
@@ -262,21 +277,22 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'compare-patterns',
 		primaryIntent: 'Compare standard verified patterns (not personal schedules)',
 		availableLocales: EN,
-		releaseStatus: 'candidate',
+		releaseStatus: 'implemented',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.compareSchedules.title',
 		descriptionKey: 'shift-work/seo.compareSchedules.description',
 		titleFallback: 'Compare Shift Schedules | First Calc',
 		descriptionFallback:
-			'Compare verified standard shift patterns using the same calculation engine — not personal two-schedule overlay.',
-		relatedPageIds: ['SW-SCH-INDEX', 'SW-METHODOLOGY', 'SW-001'],
+			'Compare verified standard shift patterns with shared 2027 example statistics — not a personal two-schedule overlay.',
+		relatedPageIds: ['SW-SCH-INDEX', 'SW-METHODOLOGY', 'SW-001', 'SW-002'],
 		breadcrumbParentId: 'SW-001',
 		breadcrumbLabelFallback: 'Compare Schedules',
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
+		contentRevision: '2026-11-29-3e2b',
 		notes:
-			'Phase 3E.2B+ candidate. Distinct from Days Off Together (personal comparison, Phase 5C).',
+			'Phase 3E.2B. Distinct from Days Off Together (personal comparison, Phase 5C).',
 	},
 	{
 		id: 'SW-RESEARCH-HUB',
@@ -331,7 +347,7 @@ function patternPage (input: {
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
 		contentRevision:
-			input.releaseStatus === 'implemented' ? '2026-11-28-3e2a1' : undefined,
+			input.releaseStatus === 'implemented' ? '2026-11-29-3e2b' : undefined,
 	}
 }
 

@@ -1,5 +1,5 @@
 /**
- * Public example schedules for SSR SEO content (Phase 3E.2A / 3E.2A.1).
+ * Public example schedules for SSR SEO content (Phase 3E.2A / 3E.2B).
  *
  * Anchor-dependent annual figures must never be presented as universal
  * constants — callers must surface assumptions beside every table.
@@ -24,12 +24,86 @@ export const PUBLIC_EXAMPLE = {
 	reportingTo: '2027-12-31',
 } as const
 
-/** Implemented pattern pages included in the 2027 comparison table. */
+/**
+ * All verified patterns with implemented public pages (Phase 3E.2B).
+ * Used by compare-schedules and Calendar 2027 shared-example tables.
+ */
 export const COMPARISON_PRESET_IDS = [
+	'2-on-2-off',
+	'3-on-3-off',
 	'4-on-4-off',
+	'5-on-2-off',
+	'7-on-7-off',
+	'14-on-14-off',
+	'21-on-21-off',
+	'28-on-28-off',
 	'24-on-48-off',
 	'48-on-96-off',
+	'24-on-72-off',
 ] as const
+
+export type ComparisonPresetId = (typeof COMPARISON_PRESET_IDS)[number]
+
+const PRESET_PUBLIC_META: Record<
+	ComparisonPresetId,
+	{ label: string; href: string; group: 'on-off-12h' | 'multi-day-duty' }
+> = {
+	'2-on-2-off': {
+		label: '2 on 2 off',
+		href: '/shift-work/schedules/2-on-2-off',
+		group: 'on-off-12h',
+	},
+	'3-on-3-off': {
+		label: '3 on 3 off',
+		href: '/shift-work/schedules/3-on-3-off',
+		group: 'on-off-12h',
+	},
+	'4-on-4-off': {
+		label: '4 on 4 off',
+		href: '/shift-work/schedules/4-on-4-off',
+		group: 'on-off-12h',
+	},
+	'5-on-2-off': {
+		label: '5 on 2 off',
+		href: '/shift-work/schedules/5-on-2-off',
+		group: 'on-off-12h',
+	},
+	'7-on-7-off': {
+		label: '7 on 7 off',
+		href: '/shift-work/schedules/7-on-7-off',
+		group: 'on-off-12h',
+	},
+	'14-on-14-off': {
+		label: '14 on 14 off',
+		href: '/shift-work/schedules/14-on-14-off',
+		group: 'on-off-12h',
+	},
+	'21-on-21-off': {
+		label: '21 on 21 off',
+		href: '/shift-work/schedules/21-on-21-off',
+		group: 'on-off-12h',
+	},
+	'28-on-28-off': {
+		label: '28 on 28 off',
+		href: '/shift-work/schedules/28-on-28-off',
+		group: 'on-off-12h',
+	},
+	'24-on-48-off': {
+		label: '24/48',
+		href: '/shift-work/schedules/24-48',
+		group: 'multi-day-duty',
+	},
+	'48-on-96-off': {
+		label: '48/96',
+		href: '/shift-work/schedules/48-96',
+		group: 'multi-day-duty',
+	},
+	'24-on-72-off': {
+		label: '24/72',
+		href: '/shift-work/schedules/24-72',
+		group: 'multi-day-duty',
+	},
+}
 
 export type PublicExampleStats = {
 	presetId: string
@@ -44,6 +118,14 @@ export type PublicExampleStats = {
 	averageNominalWeeklyHours: number | null
 	workRestLabel: string
 	breakMinutes: number
+}
+
+export type ComparisonRow = {
+	presetId: ComparisonPresetId
+	label: string
+	href: string
+	group: 'on-off-12h' | 'multi-day-duty'
+	example: PublicExampleStats
 }
 
 function fixedFactories () {
@@ -76,6 +158,23 @@ export function buildPublicExampleSchedule (presetId: string): WorkSchedule {
 	})
 }
 
+function workRestLabelForPreset (
+	presetId: string,
+	workPositions: number,
+	offPositions: number,
+): string {
+	if (presetId === '24-on-48-off') {
+		return '24-hour duty, then 2 cycle off positions'
+	}
+	if (presetId === '48-on-96-off') {
+		return '48-hour duty, then 5 cycle off positions (nominal 96 hours off)'
+	}
+	if (presetId === '24-on-72-off') {
+		return '24-hour duty, then 3 cycle off positions (nominal 72 hours off)'
+	}
+	return `${workPositions} on / ${offPositions} off`
+}
+
 export function buildPublicExampleStats (presetId: string): PublicExampleStats {
 	const preset = getShiftPreset(presetId)
 	if (!preset) {
@@ -101,12 +200,6 @@ export function buildPublicExampleStats (presetId: string): PublicExampleStats {
 		nominalHoursPerWorkDay != null && preset.cycleLength > 0
 			? (workPositions * nominalHoursPerWorkDay * 7) / preset.cycleLength
 			: null
-	const workRestLabel =
-		presetId === '24-on-48-off'
-			? '24-hour duty, then 2 cycle off positions'
-			: presetId === '48-on-96-off'
-				? '48-hour duty, then 5 cycle off positions (nominal 96 hours off)'
-				: `${workPositions} on / ${offPositions} off`
 
 	return {
 		presetId,
@@ -125,29 +218,26 @@ export function buildPublicExampleStats (presetId: string): PublicExampleStats {
 		],
 		nominalHoursPerWorkDay,
 		averageNominalWeeklyHours,
-		workRestLabel,
+		workRestLabel: workRestLabelForPreset(
+			presetId,
+			workPositions,
+			offPositions,
+		),
 		breakMinutes: workDef?.breakMinutes ?? 0,
 	}
 }
 
-export function buildComparisonRows () {
-	return COMPARISON_PRESET_IDS.map((presetId) => {
-		const example = buildPublicExampleStats(presetId)
+export function buildComparisonRows (
+	presetIds: readonly ComparisonPresetId[] = COMPARISON_PRESET_IDS,
+): ComparisonRow[] {
+	return presetIds.map((presetId) => {
+		const meta = PRESET_PUBLIC_META[presetId]
 		return {
 			presetId,
-			label:
-				presetId === '4-on-4-off'
-					? '4 on 4 off'
-					: presetId === '24-on-48-off'
-						? '24/48'
-						: '48/96',
-			href:
-				presetId === '4-on-4-off'
-					? '/shift-work/schedules/4-on-4-off'
-					: presetId === '24-on-48-off'
-						? '/shift-work/schedules/24-48'
-						: '/shift-work/schedules/48-96',
-			example,
+			label: meta.label,
+			href: meta.href,
+			group: meta.group,
+			example: buildPublicExampleStats(presetId),
 		}
 	})
 }

@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 3E.2A.1 / Checkpoint #6  
+**Status:** Phase 3E.2B (review)  
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -43,7 +43,7 @@
 | SEO Architecture foundation | 3E.1 | **Finalized** — Checkpoint #5 |
 | Priority English cluster (8 pages) | 3E.2A | **Done** |
 | Content + UX polish | 3E.2A.1 | **Done** — Checkpoint #6 |
-| Remaining first-cluster / 3E.2B candidates | 3E.2B | 2/3/5/7/14/21/28-on-off, 24-72, compare-schedules, etc. |
+| Remaining first-cluster / 3E.2B candidates | 3E.2B | **Done (review)** — patterns + compare-schedules |
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate / final SEO acceptance | 3E.3 / 3F | After 3E.2 |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
@@ -83,5 +83,5 @@
 ## Open decisions (see DECISIONS.md)
 
 - 2027 → 2028 year-page lifecycle  
-- Which remaining 3E.2B candidates ship next  
-- Indexability flip timing  
+- Indexability flip timing / first indexed subset  
+- FAQPage JSON-LD for pattern Q&A  

@@ -1,0 +1,118 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { HardNavLink } from '@/components/hard-nav-link'
+import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
+import {
+	ShiftWorkBreadcrumbs,
+	ShiftWorkJsonLd,
+} from '@/components/shift-work/seo/shift-work-page-chrome'
+import { CompareSchedulesTables } from '@/components/shift-work/seo/year-comparison-table'
+import { locales, type Locale } from '@/lib/i18n'
+import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
+import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
+
+type PageProps = {
+	params: { locale: string }
+}
+
+export const metadata: Metadata = buildShiftWorkMetadataById(
+	'en',
+	'SW-COMPARE-SCHEDULES',
+)
+
+export default function CompareSchedulesPage ({ params }: PageProps) {
+	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
+		notFound()
+	}
+
+	return (
+		<>
+			<ShiftWorkJsonLd pageId="SW-COMPARE-SCHEDULES" variant="article" />
+			<ShiftWorkBreadcrumbs pageId="SW-COMPARE-SCHEDULES" />
+			<article className="mx-auto max-w-6xl space-y-6 px-4 py-6">
+				<header className="max-w-3xl space-y-2">
+					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+						Compare shift schedules
+					</h1>
+					<p className="text-base text-slate-700">
+						Side-by-side figures for verified First Calc patterns using one shared
+						public example. This page compares standard patterns — not two personal
+						calendars. For personal “days off together” planning, that capability is
+						planned later and is not available here.
+					</p>
+				</header>
+
+				<section className="space-y-2" aria-labelledby="compare-assumptions">
+					<h2
+						id="compare-assumptions"
+						className="text-xl font-semibold text-slate-900"
+					>
+						Shared example assumptions
+					</h2>
+					<ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+						<li>First day of cycle: {PUBLIC_EXAMPLE.anchorDate}</li>
+						<li>Timezone: {PUBLIC_EXAMPLE.timezone}</li>
+						<li>Cycle offset: {PUBLIC_EXAMPLE.cycleOffset}</li>
+						<li>
+							Reporting window: {PUBLIC_EXAMPLE.reportingFrom} →{' '}
+							{PUBLIC_EXAMPLE.reportingTo}
+						</li>
+						<li>
+							Figures come from the verified domain engine. Changing the first day
+							of cycle, offset, or timezone changes annual results.
+						</li>
+						<li>
+							Different duty lengths are not ranked as equivalent. Average weekly
+							hours use cycle arithmetic, not payroll rules.
+						</li>
+					</ul>
+				</section>
+
+				<CompareSchedulesTables />
+
+				<section className="space-y-2" aria-labelledby="compare-howto">
+					<h2
+						id="compare-howto"
+						className="text-xl font-semibold text-slate-900"
+					>
+						How to read this comparison
+					</h2>
+					<ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+						<li>
+							<strong>Starts in 2027</strong> counts assignment starts inside the
+							year window.
+						</li>
+						<li>
+							<strong>Days with work</strong> counts civil dates overlapped by any
+							work interval (can exceed starts for overnight or multi-day duties).
+						</li>
+						<li>
+							<strong>Full days off</strong> counts civil dates with no work
+							overlap.
+						</li>
+						<li>
+							Open a pattern page for the interactive calendar, or the{' '}
+							<HardNavLink
+								href="/shift-work/calendar"
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								main calendar
+							</HardNavLink>{' '}
+							to try your own first day of cycle.
+						</li>
+					</ul>
+				</section>
+
+				<ImplementedShiftWorkLinks
+					ids={[
+						'SW-001',
+						'SW-SCH-INDEX',
+						'SW-002',
+						'SW-003',
+						'SW-METHODOLOGY',
+					]}
+				/>
+			</article>
+		</>
+	)
+}

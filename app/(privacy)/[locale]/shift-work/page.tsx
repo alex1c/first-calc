@@ -131,14 +131,23 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						Schedule catalog
 					</h2>
 					<p className="text-sm text-slate-700">
-						Browse every verified pattern that currently has a dedicated page.
+						Browse every verified pattern that currently has a dedicated page, or
+						compare shared 2027 example figures across patterns.
 					</p>
-					<HardNavLink
-						href="/shift-work/schedules"
-						className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
-					>
-						View all schedules
-					</HardNavLink>
+					<div className="flex flex-wrap gap-x-4 gap-y-2">
+						<HardNavLink
+							href="/shift-work/schedules"
+							className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+						>
+							View all schedules
+						</HardNavLink>
+						<HardNavLink
+							href="/shift-work/compare-schedules"
+							className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+						>
+							Compare schedules
+						</HardNavLink>
+					</div>
 				</section>
 
 				<section className="space-y-2" aria-labelledby="hub-method">

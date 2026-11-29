@@ -69,6 +69,13 @@ export default function ShiftWorkSchedulesIndexPage ({ params }: PageProps) {
 					>
 						main calendar
 					</HardNavLink>
+					. Compare shared 2027 example figures on{' '}
+					<HardNavLink
+						href="/shift-work/compare-schedules"
+						className="font-medium text-sky-800 underline-offset-2 hover:underline"
+					>
+						compare schedules
+					</HardNavLink>
 					. Read the{' '}
 					<HardNavLink
 						href="/shift-work/methodology"
@@ -76,7 +83,7 @@ export default function ShiftWorkSchedulesIndexPage ({ params }: PageProps) {
 					>
 						methodology
 					</HardNavLink>{' '}
-					before comparing year totals across patterns.
+					before treating year totals as universal.
 				</p>
 			</article>
 		</>

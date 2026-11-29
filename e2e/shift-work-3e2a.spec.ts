@@ -52,7 +52,9 @@ test.describe('Shift Work 3E.2A cluster', () => {
 			page.getByRole('link', { name: 'Open Calendar 2027' }),
 		).toBeVisible()
 		await expect(page.locator('a[href*="am-i-working"]')).toHaveCount(0)
-		await expect(page.locator('a[href*="compare-schedules"]')).toHaveCount(0)
+		await expect(
+			page.getByRole('link', { name: 'Compare schedules' }),
+		).toBeVisible()
 		await expect(page.getByText(/noindex/i)).toHaveCount(0)
 		await expect(page.getByText(/release gate/i)).toHaveCount(0)
 	})
@@ -72,7 +74,6 @@ test.describe('Shift Work 3E.2A cluster', () => {
 		).toBeVisible()
 		await expect(page.locator('table').first()).toBeVisible()
 		await expect(page.locator('a[href*="am-i-working"]')).toHaveCount(0)
-		await expect(page.locator('a[href*="compare-schedules"]')).toHaveCount(0)
 		await expect(page.locator('a[href*="panama"]')).toHaveCount(0)
 	})
 

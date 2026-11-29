@@ -79,7 +79,8 @@ export function buildArticleJsonLd (input: {
 		input.page.pageType !== 'research-hub' &&
 		input.page.pageType !== 'research-study' &&
 		input.page.pageType !== 'guide' &&
-		input.page.pageType !== 'schedule-index'
+		input.page.pageType !== 'schedule-index' &&
+		input.page.pageType !== 'compare-patterns'
 	) {
 		return null
 	}

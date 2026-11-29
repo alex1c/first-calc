@@ -54,15 +54,37 @@ describe('Shift Work public examples', () => {
 		expect(example.stats.fullyFreeCivilDates).not.toBe(example.offPositions)
 	})
 
-	it('builds comparison rows for implemented patterns only', () => {
+	it('builds comparison rows for the full verified pattern cluster', () => {
 		const rows = buildComparisonRows()
+		expect(rows).toHaveLength(11)
 		expect(rows.map((row) => row.presetId)).toEqual([
+			'2-on-2-off',
+			'3-on-3-off',
 			'4-on-4-off',
+			'5-on-2-off',
+			'7-on-7-off',
+			'14-on-14-off',
+			'21-on-21-off',
+			'28-on-28-off',
 			'24-on-48-off',
 			'48-on-96-off',
+			'24-on-72-off',
 		])
 		for (const row of rows) {
 			expect(row.example.stats.assignmentsStartingInRange).toBeGreaterThan(0)
+			expect(
+				row.example.stats.occupiedCivilDates +
+					row.example.stats.fullyFreeCivilDates,
+			).toBe(365)
 		}
+		expect(rows.filter((row) => row.group === 'on-off-12h')).toHaveLength(8)
+		expect(rows.filter((row) => row.group === 'multi-day-duty')).toHaveLength(3)
+	})
+
+	it('models 24/72 weekly hours from the verified cycle', () => {
+		const example = buildPublicExampleStats('24-on-72-off')
+		expect(example.cycleLength).toBe(4)
+		expect(example.nominalHoursPerWorkDay).toBe(24)
+		expect(example.averageNominalWeeklyHours).toBe(42)
 	})
 })

@@ -112,13 +112,35 @@ describe('Shift Work SEO metadata', () => {
 		expect(metadata.openGraph?.url).toContain('/shift-work')
 	})
 
-	it('emits noindex for candidate pattern pages', () => {
+	it('emits noindex for implemented 3E.2B pattern pages', () => {
 		const page = requireShiftWorkSeoPage('SW-SCH-2-2')
+		expect(page.releaseStatus).toBe('implemented')
 		const metadata = buildShiftWorkPageMetadata({ locale: 'en', page })
 		expect(metadata.robots).toEqual({ index: false, follow: false })
 		expect(String(metadata.alternates?.canonical)).toContain(
 			'/shift-work/schedules/2-on-2-off',
 		)
+		expect(isShiftWorkSitemapEligible(page)).toBe(false)
+	})
+
+	it('marks 3E.2B cluster pages implemented but not release-approved', () => {
+		const ids = [
+			'SW-SCH-2-2',
+			'SW-SCH-3-3',
+			'SW-SCH-5-2',
+			'SW-SCH-7-7',
+			'SW-SCH-14-14',
+			'SW-SCH-21-21',
+			'SW-SCH-28-28',
+			'SW-SCH-24-72',
+			'SW-COMPARE-SCHEDULES',
+		] as const
+		for (const id of ids) {
+			const page = requireShiftWorkSeoPage(id)
+			expect(page.releaseStatus).toBe('implemented')
+			expect(isShiftWorkIndexable(page)).toBe(false)
+			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+		}
 	})
 
 	it('uses en-only language alternates without inventing locales', () => {

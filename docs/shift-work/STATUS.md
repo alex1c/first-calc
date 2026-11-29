@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-11-28 (Phase 3E.2A.1 — Git Checkpoint #6)  
+**Last updated:** 2026-11-29 (Phase 3E.2B — verified pattern cluster + compare)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,17 +9,19 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **3E.2A + 3E.2A.1 COMPLETE** — Priority English content cluster polished |
-| **Next** | Phase **3E.2B** (remaining English cluster candidates) |
+| **Phase** | **3E.2B COMPLETE** — remaining verified pattern pages + compare-schedules (review) |
+| **Next** | Owner review; then **3E.3** / **3F** SEO gates (proposed) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Git Checkpoint #6** | `86e88336adc30488d0488e80f107681a309054bb` |
+| **Git tip** | Pending post-commit SHA |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All pages noindex; sitemap excludes Shift Work until release-approved |
 
 ---
 
-## 3E.2A / 3E.2A.1 implemented pages
+## Implemented Shift Work pages (EN)
+
+### Core (3E.2A)
 
 - `/shift-work`
 - `/shift-work/calendar`
@@ -30,14 +32,19 @@
 - `/shift-work/schedules/48-96`
 - `/shift-work/methodology`
 
-### 3E.2A.1 polish summary
+### Added in 3E.2B
 
-- Removed public-facing development / SEO-management jargon.
-- Corrected multi-day off-position terminology (especially 48/96).
-- Hub hierarchy: primary calendar CTA, 2027 entry, popular schedules, catalog, methodology/privacy.
-- Pattern key facts (cycle, work/rest, nominal duration, average weekly hours).
-- Calendar 2027: setup guide + shared-example comparison table for implemented patterns.
-- Screenshots under `qa-artifacts/phase-3e2a1/` (full-page + viewport).
+- `/shift-work/schedules/2-on-2-off`
+- `/shift-work/schedules/3-on-3-off`
+- `/shift-work/schedules/5-on-2-off`
+- `/shift-work/schedules/7-on-7-off`
+- `/shift-work/schedules/14-on-14-off`
+- `/shift-work/schedules/21-on-21-off`
+- `/shift-work/schedules/28-on-28-off`
+- `/shift-work/schedules/24-72`
+- `/shift-work/compare-schedules` (static public-example comparison ≠ Days Off Together)
+
+Screenshots: `qa-artifacts/phase-3e2b/`.
 
 ---
 
@@ -46,8 +53,8 @@
 | Milestone | Evidence |
 |---|---|
 | Checkpoint #5 / 3E.1 | `935edd89f36bde2c43a7ffae6927deedddbc51cf` |
-| 3E.2A content cluster | Eight EN pages + SSR + example stats |
-| 3E.2A.1 polish + Checkpoint #6 | `86e88336adc30488d0488e80f107681a309054bb` |
+| Checkpoint #6 / 3E.2A.1 | `86e88336adc30488d0488e80f107681a309054bb` |
+| 3E.2B pattern cluster + compare | Pending commit SHA |
 
 ---
 
