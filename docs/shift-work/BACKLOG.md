@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 3E.2B (review)  
+**Status:** Phase 3E.3 accepted / Checkpoint #7; Phase 3F next  
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -36,6 +36,14 @@
 
 ---
 
+## P3 items preserved from Phase 3E.3
+
+1. Deeper full keyboard audit of the interactive calendar editor (beyond hub focus-cue check).  
+2. Year-calendar compact mobile overview (same theme as 3E.2A.1 item 1).  
+3. Stronger than-heuristic “color is not the only work/off indicator” accessibility verification (formal WCAG-oriented pass).
+
+---
+
 ## Approved deferred (roadmap-aligned)
 
 | Item | Target | Notes |
@@ -45,7 +53,8 @@
 | Content + UX polish | 3E.2A.1 | **Done** — Checkpoint #6 |
 | Remaining first-cluster / 3E.2B candidates | 3E.2B | **Done (review)** — patterns + compare-schedules |
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
-| Internal SEO quality gate / final SEO acceptance | 3E.3 / 3F | After 3E.2 |
+| Internal SEO quality gate | 3E.3 | **Accepted** — Checkpoint #7 |
+| Final SEO acceptance | 3F | **Next** independent audit; still no indexing flip without approval |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |

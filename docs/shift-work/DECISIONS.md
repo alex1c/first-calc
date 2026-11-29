@@ -201,9 +201,15 @@
 
 ### D-20261129-01 — Phase 3E.2B verified pattern cluster + compare
 
-- **Status:** **Implemented for owner review**  
+- **Status:** **Accepted / implemented**  
 - **Authority:** Owner brief Phase 3E.2B  
 - **Summary:** Promote remaining first-cluster verified pattern candidates to `implemented` (not release-approved): 2/3/5/7/14/21/28-on-off and 24-72 under nested `/shift-work/schedules/…`, plus `/shift-work/compare-schedules` as a static shared-example comparison of verified patterns. Compare remains distinct from personal Days Off Together (Phase 5C). Privacy root, noindex, sitemap exclusion preserved.  
+
+### D-20261129-02 — Phase 3E.3 Internal SEO Quality Gate accepted
+
+- **Status:** **Accepted**  
+- **Authority:** Owner acceptance of Phase 3E.3 internal quality gate report  
+- **Summary:** Internal SEO quality gate for the 17 implemented Shift Work routes is accepted. Indexability, robots, sitemap, IndexNow, and deploy posture remain unchanged (all noindex / sitemap-excluded). Next phase is **3F** Final SEO acceptance as an independent audit. P3 residual UX/a11y items remain in BACKLOG.  
 
 ---
 

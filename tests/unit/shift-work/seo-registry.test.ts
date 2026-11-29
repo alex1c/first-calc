@@ -259,3 +259,69 @@ describe('Shift Work sitemap integration', () => {
 		}
 	})
 })
+
+describe('Phase 3E.3 SEO registry extensions', () => {
+	it('implements the full verified pattern + compare cluster without release-approved', () => {
+		const requiredImplemented = [
+			'SW-001',
+			'SW-002',
+			'SW-003',
+			'SW-SCH-INDEX',
+			'SW-SCH-2-2',
+			'SW-SCH-3-3',
+			'SW-SCH-4-4',
+			'SW-SCH-5-2',
+			'SW-SCH-7-7',
+			'SW-SCH-14-14',
+			'SW-SCH-21-21',
+			'SW-SCH-28-28',
+			'SW-SCH-24-48',
+			'SW-SCH-48-96',
+			'SW-SCH-24-72',
+			'SW-METHODOLOGY',
+			'SW-COMPARE-SCHEDULES',
+		] as const
+
+		for (const id of requiredImplemented) {
+			const page = requireShiftWorkSeoPage(id)
+			expect(page.releaseStatus).toBe('implemented')
+			expect(page.releaseStatus).not.toBe('release-approved')
+			expect(isShiftWorkIndexable(page)).toBe(false)
+			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+			expect(page.hreflangPolicy).toBe('en-only')
+			expect(page.privacySurface).toBe('privacy')
+		}
+
+		expect(requireShiftWorkSeoPage('SW-TOOL-AM-I-WORKING').releaseStatus).toBe(
+			'candidate',
+		)
+		expect(requireShiftWorkSeoPage('SW-RESEARCH-HUB').releaseStatus).toBe(
+			'candidate',
+		)
+		expect(listShiftWorkPublicNavPages().some((p) => p.id === 'SW-TOOL-AM-I-WORKING')).toBe(
+			false,
+		)
+	})
+
+	it('emits absolute canonical URLs and EN-only alternates for every implemented page', () => {
+		const implemented = listShiftWorkSeoPages().filter(
+			(page) => page.releaseStatus === 'implemented',
+		)
+		const titles = new Set<string>()
+		const descriptions = new Set<string>()
+		for (const page of implemented) {
+			const metadata = buildShiftWorkMetadataById('en', page.id)
+			const canonical = String(metadata.alternates?.canonical || '')
+			expect(canonical.startsWith('https://')).toBe(true)
+			expect(canonical).toContain(page.route)
+			const languages = metadata.alternates?.languages as
+				| Record<string, string>
+				| undefined
+			expect(Object.keys(languages || {}).sort()).toEqual(['en', 'x-default'])
+			titles.add(page.titleFallback)
+			descriptions.add(page.descriptionFallback)
+		}
+		expect(titles.size).toBe(implemented.length)
+		expect(descriptions.size).toBe(implemented.length)
+	})
+})

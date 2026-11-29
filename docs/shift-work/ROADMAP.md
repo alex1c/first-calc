@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Phase 3E.2B COMPLETE (review); Checkpoint #6 `86e88336…`  
+**Status:** Phase 3E.3 ACCEPTED (Checkpoint #7); next Phase 3F; base was `4ee6e15…`  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)
@@ -29,7 +29,7 @@
 | **1B** | Interval engine, stats, overrides, presets | **COMPLETE** | |
 | **2A** | Core calendar UI | **COMPLETE** | |
 | **2B** | Advanced calendar UI | **COMPLETE** | Checkpoint #3 `4af072da…` |
-| **3** | English hub & pattern pages | **IN PROGRESS** | 3E.1 architecture foundation done; content in 3E.2 after owner GO |
+| **3** | English hub & pattern pages | **IN PROGRESS** | 3E.3 accepted; 3F final SEO acceptance next |
 | **4** | Profession tools | **NOT STARTED** | Firefighter, Nurse, FIFO when presets verified |
 | **5A** | Persistence + JSON backup/restore | **NOT STARTED** | Retention feature |
 | **5B** | PDF spike + print + ICS + CSV + share text | **NOT STARTED** | Retention / share |
@@ -52,10 +52,10 @@
 | **3E.1** | SEO Architecture | **FINALIZED** — nested URLs + release-controlled indexing approved; Checkpoint #5 |
 | **3E.2A** | Priority English Content Cluster (8 pages) | **COMPLETE** |
 | **3E.2A.1** | Content + UX polish (jargon, terminology, hub, 2027, key facts) | **COMPLETE** — Checkpoint #6 |
-| **3E.2B** | Remaining verified patterns + compare-schedules | **COMPLETE (review)** |
-| **3E.2** | English Content Cluster (parent) | **COMPLETE (review)** — 3E.3/3F still proposed |
-| **3E.3** | Internal SEO Quality Gate | **PROPOSED** |
-| **3F** | Final SEO acceptance gate | **PROPOSED** |
+| **3E.2B** | Remaining verified patterns + compare-schedules | **COMPLETE** |
+| **3E.2** | English Content Cluster (parent) | **COMPLETE** |
+| **3E.3** | Internal SEO Quality Gate | **ACCEPTED** — Checkpoint #7; see `PHASE_3E3_INTERNAL_SEO_QUALITY_GATE.md` |
+| **3F** | Final SEO acceptance gate | **NEXT** — independent audit; no indexing flip without owner approval |
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
 **STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.
