@@ -13,7 +13,7 @@
 | **Next** | Phase **3F** Final SEO acceptance gate (independent audit) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Git Checkpoint #7 (3E.3)** | Pending commit SHA (recorded after push) |
+| **Git Checkpoint #7 (3E.3)** | `730250e8b178068fc9c0bf34eb5cc90259bcebaf` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All 17 pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -50,7 +50,7 @@ Gate report: `docs/shift-work/PHASE_3E3_INTERNAL_SEO_QUALITY_GATE.md`
 | Checkpoint #5 / 3E.1 | `935edd89f36bde2c43a7ffae6927deedddbc51cf` |
 | Checkpoint #6 / 3E.2A.1 | `86e88336adc30488d0488e80f107681a309054bb` |
 | 3E.2B pattern cluster + compare | `9cf42940472cfcee91e6610b48dcfaf526daf3f4` |
-| Checkpoint #7 / 3E.3 accepted | Pending commit SHA |
+| Checkpoint #7 / 3E.3 accepted | `730250e8b178068fc9c0bf34eb5cc90259bcebaf` |
 
 ---
 
