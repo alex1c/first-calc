@@ -11,6 +11,7 @@ import {
 import { YearComparisonTable } from '@/components/shift-work/seo/year-comparison-table'
 import { locales, type Locale } from '@/lib/i18n'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
+import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 
 type PageProps = {
@@ -19,10 +20,12 @@ type PageProps = {
 
 export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-003')
 
-export default function ShiftWorkCalendar2027Page ({ params }: PageProps) {
+export default async function ShiftWorkCalendar2027Page ({ params }: PageProps) {
 	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
 		notFound()
 	}
+
+	const initialDict = await loadShiftWorkUiDictionary('en')
 
 	return (
 		<>
@@ -87,6 +90,7 @@ export default function ShiftWorkCalendar2027Page ({ params }: PageProps) {
 						initialView="year"
 						sharePath="/shift-work/calendar-2027"
 						showPageHeader={false}
+						initialDict={initialDict}
 					/>
 				</section>
 

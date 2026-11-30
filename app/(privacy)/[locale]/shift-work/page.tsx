@@ -31,7 +31,7 @@ const POPULAR = [
 		href: '/shift-work/schedules/48-96',
 		title: '48/96',
 		blurb:
-			'Nominal 48-hour duty followed by about 96 hours off, subject to civil-time and timezone rules.',
+			'Nominal 48-hour duty with about 96 hours of nominal civil rest spacing; continuous elapsed rest can differ across DST.',
 	},
 ] as const
 

@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-11-29 (Phase 3E.3 Git Checkpoint — accepted)  
+**Last updated:** 2026-11-30 (Git Checkpoint #8 — Phase 3 complete)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,11 +9,11 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **3E.3 ACCEPTED** — Internal SEO Quality Gate complete |
-| **Next** | Phase **3F** Final SEO acceptance gate (independent audit) |
+| **Phase** | **Phase 3 COMPLETE** — English hub / pattern SEO cluster through 3F.2 GO |
+| **Next** | **Phase 4 ready for implementation** (profession tools when owner starts; not started) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Git Checkpoint #7 (3E.3)** | `730250e8b178068fc9c0bf34eb5cc90259bcebaf` |
+| **Checkpoint #8** | Recorded after push (see Completed milestones) |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All 17 pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -39,7 +39,9 @@
 - `/shift-work/methodology`
 - `/shift-work/compare-schedules`
 
-Gate report: `docs/shift-work/PHASE_3E3_INTERNAL_SEO_QUALITY_GATE.md`
+Audit: `PHASE_3F_INDEPENDENT_AUDIT.md`  
+Remediation: `PHASE_3F1_AUDIT_REMEDIATION.md`  
+Recheck: `PHASE_3F2_INDEPENDENT_RECHECK.md`
 
 ---
 
@@ -51,6 +53,10 @@ Gate report: `docs/shift-work/PHASE_3E3_INTERNAL_SEO_QUALITY_GATE.md`
 | Checkpoint #6 / 3E.2A.1 | `86e88336adc30488d0488e80f107681a309054bb` |
 | 3E.2B pattern cluster + compare | `9cf42940472cfcee91e6610b48dcfaf526daf3f4` |
 | Checkpoint #7 / 3E.3 accepted | `730250e8b178068fc9c0bf34eb5cc90259bcebaf` |
+| 3F independent audit (NO-GO) | `PHASE_3F_INDEPENDENT_AUDIT.md` at parent `6f076c8…` |
+| 3F.1 remediation accepted | `PHASE_3F1_AUDIT_REMEDIATION.md` |
+| 3F.2 independent recheck **GO** | `PHASE_3F2_INDEPENDENT_RECHECK.md` — P1 closed |
+| Checkpoint #8 / Phase 3 complete | This commit on `feature/shift-work-tools` |
 
 ---
 
@@ -65,3 +71,5 @@ Gate report: `docs/shift-work/PHASE_3E3_INTERNAL_SEO_QUALITY_GATE.md`
 ## Agent operating reminder
 
 Read STRATEGY, ROADMAP, STATUS, DECISIONS, SEO_AEO_GEO, RESEARCH, Phase 0C contracts before implementation.
+
+**Phase 4 is ready** but must not start without an explicit owner Phase 4 brief. Indexing remains unchanged.

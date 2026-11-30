@@ -180,13 +180,14 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		slugPath: '/shift-work/schedules/24-48',
 		h1: '24/48 shift schedule calendar',
 		definition:
-			'A 24/48-style rotation is often described as a 24-hour duty followed by about 48 hours off. First Calc’s verified example uses a three-day cycle: one 24-hour duty start, then two cycle positions without a new start. Overnight carry and timezone rules decide which calendar dates contain work. Treat this as a generic verified example — not an official department roster.',
+			'A 24/48-style rotation is often described as a 24-hour duty followed by about 48 hours of nominal civil rest spacing. First Calc’s verified example uses a three-day cycle: one 24-hour duty start, then two cycle positions without a new start. Overnight carry and timezone rules decide which calendar dates contain work. Continuous elapsed rest (actual time between resolved duty end and next start) can differ from that nominal spacing across DST transitions. Treat this as a generic verified example — not an official department roster.',
 		dutyNotes: [
 			'Assignment start: the civil date when the 24-hour duty begins.',
 			'Cycle position without a new assignment: no new duty starts on that cycle slot. It is not automatically a full day off if an overnight duty from the previous day is still running.',
 			'Calendar date occupied by work (day with work): every civil date the duty interval overlaps, including carry past midnight.',
 			'Fully free calendar date (full day off): a civil date with no work overlap.',
-			'Continuous elapsed rest: wall-clock time from duty end to the next duty start in the schedule timezone.',
+			'Nominal civil spacing: the scheduled wall-clock / civil-time separation named by “24/48” (about 48 hours off after a 24-hour duty).',
+			'Continuous elapsed rest: actual time between resolved work-interval instants (duty end → next duty start). It is not guaranteed to equal nominal civil spacing when DST applies.',
 			'Nominal hours: 24 hours for the duty position. Elapsed hours follow timezone resolution and can change with DST.',
 		],
 		useCases: [
@@ -225,13 +226,14 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		slugPath: '/shift-work/schedules/48-96',
 		h1: '48/96 shift schedule calendar',
 		definition:
-			'In everyday language, a 48/96 schedule is a nominal 48-hour duty followed by about 96 hours off. First Calc’s verified example uses a six-day repeating cycle: one 48-hour duty start, then five cycle positions without a new start. Civil-time math, overnight carry, and daylight-saving rules decide which calendar dates actually contain work and how long the continuous rest interval is. This is a generic planning example — not a certified platoon calendar for any agency.',
+			'In everyday language, a 48/96 schedule is a nominal 48-hour duty followed by about 96 hours of nominal civil rest spacing. First Calc’s verified example uses a six-day repeating cycle: one 48-hour duty start, then five cycle positions without a new start. Civil-time math, overnight carry, and daylight-saving rules decide which calendar dates actually contain work and how continuous elapsed rest compares to that nominal spacing. This is a generic planning example — not a certified platoon calendar for any agency.',
 		dutyNotes: [
 			'Assignment start: the civil date when the 48-hour duty begins.',
 			'Cycle position without a new assignment: a slot in the repeating pattern where no new duty starts. That does not automatically mean the calendar date is a full day off — a long duty that started earlier can still occupy that date.',
 			'Calendar date occupied by work (day with work): any civil date overlapped by a resolved work interval, including carry from a multi-day duty.',
 			'Fully free calendar date (full day off): a civil date with no work interval overlap at all.',
-			'Continuous elapsed rest interval: wall-clock time from duty end to the next duty start in the schedule timezone (about 96 hours in the UTC public example with this preset). Start-to-start spacing is longer because it includes the duty itself.',
+			'Nominal civil spacing: the scheduled wall-clock / civil-time separation named by “48/96” (about 96 hours off after a 48-hour duty).',
+			'Continuous elapsed rest: actual time between resolved work-interval instants (duty end → next duty start). In the UTC public example with this preset it is about 96 hours; across DST it may differ from nominal civil spacing. Start-to-start spacing is longer because it includes the duty itself.',
 			'Nominal hours: 48 hours for the duty position in the verified preset. Elapsed hours follow timezone resolution and can differ across DST transitions.',
 		],
 		useCases: [
@@ -271,13 +273,14 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		slugPath: '/shift-work/schedules/24-72',
 		h1: '24/72 shift schedule calendar',
 		definition:
-			'A 24/72-style rotation is often described as a 24-hour duty followed by about 72 hours off. First Calc’s verified example uses a four-day cycle: one 24-hour duty start, then three cycle positions without a new start. Overnight carry and timezone rules decide which calendar dates contain work. This is a generic verified example — not an official department roster.',
+			'A 24/72-style rotation is often described as a 24-hour duty followed by about 72 hours of nominal civil rest spacing. First Calc’s verified example uses a four-day cycle: one 24-hour duty start, then three cycle positions without a new start. Overnight carry and timezone rules decide which calendar dates contain work. Continuous elapsed rest can differ from that nominal spacing across DST transitions. This is a generic verified example — not an official department roster.',
 		dutyNotes: [
 			'Assignment start: the civil date when the 24-hour duty begins.',
 			'Cycle position without a new assignment: no new duty starts on that cycle slot. It is not automatically a full day off if an overnight duty is still running.',
 			'Days with work: every civil date overlapped by the duty interval, including carry past midnight.',
 			'Full days off: civil dates with no work overlap.',
-			'Continuous elapsed rest: wall-clock time from duty end to the next duty start (about 72 hours in the UTC public example).',
+			'Nominal civil spacing: the scheduled wall-clock / civil-time separation named by “24/72” (about 72 hours off after a 24-hour duty).',
+			'Continuous elapsed rest: actual time between resolved work-interval instants (duty end → next duty start). About 72 hours in the UTC public example; not guaranteed identical to nominal civil spacing when DST applies.',
 			'Nominal hours: 24 hours for the duty position. Elapsed hours follow timezone resolution and can change with DST.',
 		],
 		useCases: [

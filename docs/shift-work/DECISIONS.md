@@ -211,6 +211,36 @@
 - **Authority:** Owner acceptance of Phase 3E.3 internal quality gate report  
 - **Summary:** Internal SEO quality gate for the 17 implemented Shift Work routes is accepted. Indexability, robots, sitemap, IndexNow, and deploy posture remain unchanged (all noindex / sitemap-excluded). Next phase is **3F** Final SEO acceptance as an independent audit. P3 residual UX/a11y items remain in BACKLOG.  
 
+### D-20261130-01 — Failed calculations must not silently degrade
+
+- **Status:** **Approved**  
+- **Authority:** Owner Phase 3F.1 brief  
+- **Summary:** General product quality principle: a failed calculation must never silently produce a plausible but incorrect result, substitute an unintended reporting range, or present stale results as current. Applies to Shift Work projections, reporting statistics, and date lookup (and future calculators by extension).  
+
+### D-20261130-02 — Phase 3F NO-GO; 3F.1 remediation; Phase 4 blocked
+
+- **Status:** **Superseded** by D-20261130-05  
+- **Authority:** Owner Phase 3F / 3F.1 briefs  
+- **Summary:** Independent Codex audit at HEAD `6f076c8…` is recorded as NO-GO. Phase 3F.1 remediates P1 projection/reporting errors, SSR translation keys, invalid Article dateModified from contentRevision, rest terminology, and a11y assertion quality. Phase 4 remained blocked until targeted independent recheck and owner acceptance. No indexing flip.  
+
+### D-20261130-03 — contentRevision ≠ schema.org dateModified
+
+- **Status:** **Approved**  
+- **Authority:** Eng (scoped) under 3F.1  
+- **Summary:** `contentRevision` remains an internal governance marker and must never be emitted as Article `dateModified`. Optional `contentModifiedAt` may supply a trustworthy ISO 8601 date; otherwise omit `dateModified`. Do not invent build-time freshness.  
+
+### D-20261130-04 — Continuous elapsed rest vs nominal civil spacing
+
+- **Status:** **Approved**  
+- **Authority:** Eng (scoped) under 3F.1; aligns with D-20261128-19  
+- **Summary:** Public copy must distinguish continuous elapsed rest (resolved interval instants) from nominal civil spacing (scheduled wall-clock / civil-time separation named by patterns such as 24/48, 48/96, 24/72). Do not claim these are always identical across DST.  
+
+### D-20261130-05 — Phase 3F.2 GO; Phase 3 complete; Phase 4 ready
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Checkpoint #8)  
+- **Summary:** Phase 3F.1 remediation is accepted. Phase 3F.2 independent Codex recheck returned **GO**; blocking P1 is closed. Phase 3 (English hub & pattern SEO through 3F) is **complete**. Phase 4 is **ready for implementation** but must not start without a separate owner brief. Indexing, merge, and deploy remain unchanged. Mandatory pre-release ARIA grid / arrow-key work and the ISO datetime validation defect remain open quality debt (BACKLOG).  
+
 ---
 
 ## Open questions (not decisions)

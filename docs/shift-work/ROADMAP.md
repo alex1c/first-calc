@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Phase 3E.3 ACCEPTED (Checkpoint #7); next Phase 3F; base was `4ee6e15…`  
+**Status:** Phase 3 COMPLETE (Checkpoint #8); Phase 4 ready for implementation; 3F.2 recheck GO  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)
@@ -29,8 +29,8 @@
 | **1B** | Interval engine, stats, overrides, presets | **COMPLETE** | |
 | **2A** | Core calendar UI | **COMPLETE** | |
 | **2B** | Advanced calendar UI | **COMPLETE** | Checkpoint #3 `4af072da…` |
-| **3** | English hub & pattern pages | **IN PROGRESS** | 3E.3 accepted; 3F final SEO acceptance next |
-| **4** | Profession tools | **NOT STARTED** | Firefighter, Nurse, FIFO when presets verified |
+| **3** | English hub & pattern pages | **COMPLETE** | Through 3F.2 GO; Checkpoint #8 |
+| **4** | Profession tools | **READY** | Ready for implementation when owner starts; not started |
 | **5A** | Persistence + JSON backup/restore | **NOT STARTED** | Retention feature |
 | **5B** | PDF spike + print + ICS + CSV + share text | **NOT STARTED** | Retention / share |
 | **5C** | Days Off Together | **NOT STARTED** | Strategic differentiator (personal comparison) |
@@ -55,7 +55,10 @@
 | **3E.2B** | Remaining verified patterns + compare-schedules | **COMPLETE** |
 | **3E.2** | English Content Cluster (parent) | **COMPLETE** |
 | **3E.3** | Internal SEO Quality Gate | **ACCEPTED** — Checkpoint #7; see `PHASE_3E3_INTERNAL_SEO_QUALITY_GATE.md` |
-| **3F** | Final SEO acceptance gate | **NEXT** — independent audit; no indexing flip without owner approval |
+| **3F** | Final SEO acceptance gate | **NO-GO** then remediated — see `PHASE_3F_INDEPENDENT_AUDIT.md` |
+| **3F.1** | Independent audit remediation | **ACCEPTED** — see `PHASE_3F1_AUDIT_REMEDIATION.md` |
+| **3F.2** | Targeted independent recheck | **GO** — P1 closed; see `PHASE_3F2_INDEPENDENT_RECHECK.md` |
+| **Checkpoint #8** | Phase 3 close | **COMPLETE** — Phase 4 ready (not started) |
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
 **STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.

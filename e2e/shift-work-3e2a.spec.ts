@@ -90,7 +90,9 @@ test.describe('Shift Work 3E.2A cluster', () => {
 			page.getByText(/not automatically a full day off/i).first(),
 		).toBeVisible()
 		await expect(
-			page.getByText(/nominal 48-hour duty followed by about 96 hours off/i),
+			page.getByText(
+				/nominal 48-hour duty followed by about 96 hours of nominal civil rest spacing/i,
+			),
 		).toBeVisible()
 	})
 

@@ -8,9 +8,6 @@
 import { useMemo, useRef, useState } from 'react'
 import {
 	listReleasablePresets,
-	projectMonthCalendar,
-	projectYearCalendar,
-	computeScheduleStatistics,
 	applyValidatedOverride,
 	removeValidatedOverride,
 	cancelAssignmentOverride,
@@ -21,7 +18,7 @@ import {
 	type CalendarDayProjection,
 	type WorkSchedule,
 } from '@/lib/shift-work/domain'
-import { useClientT } from '@/lib/i18n/useClientT'
+import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
 import { SHIFT_WORK_REAL_DATA_ENABLED } from '@/lib/shift-work/privacy'
 import {
 	buildScheduleFromUiConfig,
@@ -34,7 +31,14 @@ import {
 	buildScheduleFromCustomDraft,
 	type CustomCycleDraft,
 } from '@/lib/shift-work/ui-custom-cycle'
-import { lookupCivilDate } from '@/lib/shift-work/ui-date-lookup'
+import {
+	computeReportingSafe,
+	lookupDateSafe,
+	projectMonthSafe,
+	projectYearSafe,
+	reportingBoundsForView,
+	type CalcResult,
+} from '@/lib/shift-work/ui-projection-state'
 import { CustomCycleEditor } from '@/components/shift-work/custom-cycle-editor'
 import { DayDetailPanel } from '@/components/shift-work/day-detail-panel'
 
@@ -185,6 +189,11 @@ export type ShiftCalendarAppProps = {
 	sharePath?: string
 	/** When false, omit the in-app H1 so the SSR page H1 remains unique. */
 	showPageHeader?: boolean
+	/**
+	 * Server-loaded `shift-work/ui` dictionary from loadNamespaces.
+	 * Prevents raw translation keys in SSR HTML and hydration flash.
+	 */
+	initialDict?: Dictionary
 }
 
 export function ShiftCalendarApp ({
@@ -196,8 +205,9 @@ export function ShiftCalendarApp ({
 	initialView = 'month',
 	sharePath = '/shift-work/calendar',
 	showPageHeader = true,
+	initialDict = {},
 }: ShiftCalendarAppProps = {}) {
-	const t = useClientT('en', SHIFT_WORK_NS)
+	const t = useClientT('en', SHIFT_WORK_NS, initialDict)
 	const releasable = useMemo(() => listReleasablePresets(), [])
 	const [config, setConfig] = useState<ShiftCalendarConfig>(() => ({
 		presetId: initialPresetId,
@@ -255,7 +265,7 @@ export function ShiftCalendarApp ({
 		}
 	}, [config, appliedCustomDraft])
 
-	const displayError = !schedule.ok
+	const scheduleError = !schedule.ok
 		? `${
 			schedule.message === 'INVALID_CONFIGURATION'
 				? t('shift-work/ui.calendar.validationError')
@@ -265,63 +275,74 @@ export function ShiftCalendarApp ({
 
 	const active = schedule.value
 
-	const monthCells = useMemo(() => {
-		if (!active || view !== 'month') return [] as CalendarDayProjection[]
-		try {
-			return projectMonthCalendar(
-				active,
-				cursor.year,
-				cursor.month,
-				overrides,
-			)
-		} catch {
-			return []
+	// Explicit Result — never treat a thrown INVALID_INTERVAL as an empty month.
+	const monthProjection = useMemo((): CalcResult<CalendarDayProjection[]> => {
+		if (!active || view !== 'month') {
+			return { status: 'ok', value: [] }
 		}
+		return projectMonthSafe(active, cursor.year, cursor.month, overrides)
 	}, [active, cursor.year, cursor.month, view, overrides])
 
 	// Skip expensive year expansion while the month view is active (~perf).
-	const yearMonths = useMemo(() => {
-		if (!active || view !== 'year') return [] as CalendarDayProjection[][]
-		try {
-			return projectYearCalendar(active, cursor.year, overrides)
-		} catch {
-			return []
+	const yearProjection = useMemo((): CalcResult<CalendarDayProjection[][]> => {
+		if (!active || view !== 'year') {
+			return { status: 'ok', value: [] }
 		}
+		return projectYearSafe(active, cursor.year, overrides)
 	}, [active, cursor.year, view, overrides])
 
+	const monthCells =
+		monthProjection.status === 'ok' ? monthProjection.value : []
+	const yearMonths =
+		yearProjection.status === 'ok' ? yearProjection.value : []
+
+	const viewProjectionError =
+		view === 'month' && monthProjection.status === 'error'
+			? monthProjection.message
+			: view === 'year' && yearProjection.status === 'error'
+				? yearProjection.message
+				: null
+
+	/**
+	 * Reporting bounds come from civil month/year math only — never from cells.
+	 * When the active view projection failed, withhold statistics entirely so
+	 * empty/stale/zero values are not shown as valid results.
+	 */
 	const reporting = useMemo(() => {
 		if (!active) return null
-		const from =
-			view === 'month'
-				? `${cursor.year}-${String(cursor.month).padStart(2, '0')}-01`
-				: `${cursor.year}-01-01`
-		const to =
-			view === 'month'
-				? monthCells.filter((c) => c.inCurrentMonth).at(-1)?.date || from
-				: `${cursor.year}-12-31`
-		try {
-			return computeScheduleStatistics(
-				active,
-				{
-					from,
-					to,
-					reportingTimezone: active.timezone,
-				},
-				overrides,
-			)
-		} catch {
-			return null
+		if (viewProjectionError) {
+			return {
+				status: 'error' as const,
+				message: viewProjectionError,
+			}
 		}
-	}, [active, view, cursor.year, cursor.month, monthCells, overrides])
+		const bounds = reportingBoundsForView(view, cursor.year, cursor.month)
+		return computeReportingSafe(active, bounds, overrides)
+	}, [active, view, cursor.year, cursor.month, overrides, viewProjectionError])
 
-	const dayLookup = useMemo(() => {
+	const reportingBounds = reportingBoundsForView(
+		view,
+		cursor.year,
+		cursor.month,
+	)
+
+	const dayLookupResult = useMemo(() => {
 		if (!active || !selectedDate) return null
-		try {
-			return lookupCivilDate(active, selectedDate, overrides)
-		} catch {
-			return null
-		}
+		return lookupDateSafe(active, selectedDate, overrides)
 	}, [active, selectedDate, overrides])
+
+	const dayLookup =
+		dayLookupResult?.status === 'ok' ? dayLookupResult.value : null
+	const lookupError =
+		dayLookupResult?.status === 'error' ? dayLookupResult.message : null
+
+	const projectionErrorBanner = viewProjectionError
+		? `${t('shift-work/ui.calendar.projectionError')}: ${viewProjectionError}. ${t('shift-work/ui.calendar.projectionErrorHint')}`
+		: reporting?.status === 'error' && !viewProjectionError
+			? `${t('shift-work/ui.calendar.reportingError')}: ${reporting.message}`
+			: null
+
+	const displayError = scheduleError || projectionErrorBanner
 
 	const workDefinitions = useMemo(() => {
 		if (!active) return []
@@ -591,7 +612,8 @@ export function ShiftCalendarApp ({
 			{displayError && (
 				<div
 					role="alert"
-					className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900"
+					data-testid="shift-work-projection-error"
+					className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100"
 				>
 					{displayError}
 				</div>
@@ -875,6 +897,14 @@ export function ShiftCalendarApp ({
 			{view === 'month' ? (
 				<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start">
 					<div className="space-y-2 min-w-0">
+						{viewProjectionError ? (
+							<p
+								className="rounded-md border border-dashed border-red-300 bg-red-50 px-3 py-8 text-center text-sm text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-100"
+								data-testid="shift-work-month-projection-empty"
+							>
+								{t('shift-work/ui.calendar.projectionUnavailable')}
+							</p>
+						) : (
 						<div
 							role="grid"
 							aria-label={t('shift-work/ui.a11y.calendarGrid')}
@@ -893,11 +923,22 @@ export function ShiftCalendarApp ({
 									const isSelected = cell.date === selectedDate
 									const work = cell.isOccupied
 									const status = cellStatusLabel(cell, t)
+									const occupancy =
+										!cell.inCurrentMonth
+											? 'adjacent'
+											: work
+												? cell.hasCarryIn && !cell.hasAssignmentStart
+													? 'carry-in'
+													: 'work'
+												: 'fully-free'
 									return (
 										<button
 											key={cell.date}
 											type="button"
 											role="gridcell"
+											data-testid="shift-work-day-cell"
+											data-date={cell.date}
+											data-occupancy={occupancy}
 											aria-label={t('shift-work/ui.a11y.dayCell', {
 												date: cell.date,
 												status,
@@ -950,12 +991,14 @@ export function ShiftCalendarApp ({
 								})}
 							</div>
 						</div>
+						)}
 						<Legend t={t} compact />
 					</div>
 
 					<aside className="space-y-3 lg:sticky lg:top-4">
 						<DayDetailPanel
 							lookup={dayLookup}
+							lookupError={lookupError}
 							workDefinitions={workDefinitions}
 							error={overrideError}
 							t={t}
@@ -963,22 +1006,36 @@ export function ShiftCalendarApp ({
 							onRestoreCycle={handleRestoreCycle}
 							onReplaceWith={handleReplaceWith}
 						/>
-						{reporting && (
-							<StatsPanel stats={reporting} t={t} patternLabel={presetLabel} />
+						{reporting?.status === 'ok' && (
+							<StatsPanel
+								stats={reporting.value}
+								bounds={reportingBounds}
+								t={t}
+								patternLabel={presetLabel}
+							/>
 						)}
 					</aside>
 				</div>
 			) : (
 				<div className="space-y-4">
-					{reporting && (
+					{reporting?.status === 'ok' && (
 						<StatsPanel
-							stats={reporting}
+							stats={reporting.value}
+							bounds={reportingBounds}
 							t={t}
 							patternLabel={presetLabel}
 							horizontal
 							defaultAdvancedCollapsed
 						/>
 					)}
+					{viewProjectionError ? (
+						<p
+							className="rounded-md border border-dashed border-red-300 bg-red-50 px-3 py-6 text-center text-sm text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-100"
+							data-testid="shift-work-year-projection-empty"
+						>
+							{t('shift-work/ui.calendar.projectionUnavailable')}
+						</p>
+					) : null}
 					<div
 						aria-label={t('shift-work/ui.a11y.yearOverview')}
 						className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
@@ -1081,11 +1138,25 @@ function Legend ({
 
 function StatsPanel ({
 	stats,
+	bounds,
 	t,
 	horizontal = false,
 	defaultAdvancedCollapsed = false,
 }: {
-	stats: NonNullable<ReturnType<typeof computeScheduleStatistics>>
+	stats: {
+		occupiedCivilDates: number
+		fullyFreeCivilDates: number
+		nominalWorkMinutes: number
+		elapsedWorkMinutes: number
+		clippedElapsedWorkMinutes: number
+		assignmentsStartingInRange: number
+		longestFullyFreeStretch: {
+			from: string
+			to: string
+			lengthDays: number
+		} | null
+	}
+	bounds: { from: string; to: string }
 	t: Translate
 	patternLabel?: string
 	horizontal?: boolean
@@ -1101,10 +1172,18 @@ function StatsPanel ({
 				)})`
 
 	return (
-		<section className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+		<section
+			className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
+			data-testid="shift-work-stats"
+			data-reporting-from={bounds.from}
+			data-reporting-to={bounds.to}
+		>
 			<h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
 				{t('shift-work/ui.stats.title')}
 			</h2>
+			<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+				{bounds.from} → {bounds.to}
+			</p>
 			<dl
 				className={[
 					'mt-2 gap-3',

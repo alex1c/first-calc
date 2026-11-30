@@ -12,6 +12,7 @@ import {
 	serializeShiftWorkJsonLd,
 	type ShiftWorkPageId,
 } from '@/lib/shift-work/seo'
+import { resolveArticleDateModified } from '@/lib/shift-work/seo/iso-date'
 import { localeUrl } from '@/lib/site-url'
 
 export function ShiftWorkBreadcrumbs ({ pageId }: { pageId: ShiftWorkPageId }) {
@@ -47,7 +48,8 @@ export function ShiftWorkJsonLd ({
 					headline: page.breadcrumbLabelFallback,
 					description: page.descriptionFallback,
 					canonicalUrl: canonical,
-					dateModified: page.contentRevision,
+					// contentRevision is governance-only — never emit as dateModified.
+					dateModified: resolveArticleDateModified(page.contentModifiedAt),
 				})
 
 	return (

@@ -13,6 +13,7 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
+import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import {
 	type PatternLandingCopy,
 } from '@/lib/shift-work/seo/pattern-page-copy'
@@ -20,7 +21,9 @@ import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 
 export type { PatternLandingCopy }
 
-export function PatternLanding ({ copy }: { copy: PatternLandingCopy }) {
+export async function PatternLanding ({ copy }: { copy: PatternLandingCopy }) {
+	const initialDict = await loadShiftWorkUiDictionary('en')
+
 	return (
 		<>
 			<ShiftWorkJsonLd pageId={copy.pageId} variant="tool" />
@@ -52,6 +55,7 @@ export function PatternLanding ({ copy }: { copy: PatternLandingCopy }) {
 						initialView="year"
 						sharePath={copy.slugPath}
 						showPageHeader={false}
+						initialDict={initialDict}
 					/>
 				</section>
 

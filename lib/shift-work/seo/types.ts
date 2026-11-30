@@ -99,8 +99,17 @@ export interface ShiftWorkSeoPage {
 	breadcrumbLabelFallback: string
 	/** Calendar year for year-specific pages (e.g. 2027). */
 	year?: number
-	/** Content revision marker for meaningful updates only (no fake lastmod). */
+	/**
+	 * Internal content revision marker for governance (may include suffixes).
+	 * Never pass this value to schema.org dateModified — it is not an ISO date.
+	 */
 	contentRevision?: string
+	/**
+	 * Optional genuine editorial modification instant as ISO 8601 date or
+	 * date-time. Omit when no trustworthy modification date is available.
+	 * Do not invent build-time or revision-token substitutes.
+	 */
+	contentModifiedAt?: string
 	/**
 	 * Which document root should host the route once published.
 	 * Interactive personal schedules stay on the privacy surface.

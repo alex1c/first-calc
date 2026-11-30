@@ -14,6 +14,8 @@ type Translate = (
 
 type DayDetailPanelProps = {
 	lookup: DayLookupResult | null
+	/** Distinct from “no selection” — calculation failure for the selected date. */
+	lookupError?: string | null
 	workDefinitions: ShiftDefinition[]
 	error: string | null
 	t: Translate
@@ -36,6 +38,7 @@ function formatReadableDate (iso: string): string {
 
 export function DayDetailPanel ({
 	lookup,
+	lookupError = null,
 	workDefinitions,
 	error,
 	t,
@@ -49,7 +52,15 @@ export function DayDetailPanel ({
 				{t('shift-work/ui.lookup.title')}
 			</h2>
 
-			{!lookup ? (
+			{lookupError ? (
+				<p
+					role="alert"
+					data-testid="shift-work-lookup-error"
+					className="mt-2 text-sm text-red-800 dark:text-red-200"
+				>
+					{t('shift-work/ui.lookup.failed')}: {lookupError}
+				</p>
+			) : !lookup ? (
 				<p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
 					{t('shift-work/ui.calendar.noSelection')}
 				</p>

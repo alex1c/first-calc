@@ -440,14 +440,38 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 		expect(hasFocusCue).toBe(true)
 	})
 
-	test('work/off calendar cells are not color-only (text or aria present)', async ({
+	test('work/off/carry-in cells expose accessible names beyond color', async ({
 		page,
 	}) => {
-		await page.goto('/shift-work/schedules/4-on-4-off')
-		// Year/month cells should expose readable status beyond fill color.
-		const sample = page.locator('[data-day], button[aria-label], td, [role="gridcell"]').first()
-		await expect(page.locator('body')).toContainText(/work|off|free|shift/i)
-		expect(await sample.count()).toBeGreaterThanOrEqual(0)
+		// Month view surfaces aria-labels and data-occupancy for work / free / carry-in.
+		await page.goto('/shift-work/calendar')
+		await page.locator('label', { hasText: 'Shift pattern' }).locator('select').selectOption('4-on-4-off')
+		await page.locator('input[type="date"]').first().fill('2027-01-01')
+		await page.getByRole('button', { name: 'Month', exact: true }).click()
+
+		const workCell = page.locator('[data-testid="shift-work-day-cell"][data-occupancy="work"]').first()
+		const freeCell = page.locator('[data-testid="shift-work-day-cell"][data-occupancy="fully-free"]').first()
+		await expect(workCell).toBeVisible({ timeout: 15000 })
+		await expect(freeCell).toBeVisible()
+
+		const workName = await workCell.getAttribute('aria-label')
+		const freeName = await freeCell.getAttribute('aria-label')
+		expect(workName).toBeTruthy()
+		expect(freeName).toBeTruthy()
+		expect(workName!).toMatch(/work|occupied/i)
+		expect(freeName!).toMatch(/free/i)
+		expect(workName).not.toEqual(freeName)
+
+		// Legend provides non-color status wording on the same surface.
+		await expect(page.getByText('Fully free').first()).toBeVisible()
+		await expect(page.getByText('Work day').first()).toBeVisible()
+
+		// Carry-in is pattern-dependent; when present it must have a distinct name.
+		const carry = page.locator('[data-testid="shift-work-day-cell"][data-occupancy="carry-in"]')
+		if ((await carry.count()) > 0) {
+			const carryName = await carry.first().getAttribute('aria-label')
+			expect(carryName).toMatch(/carry|overnight|occupied/i)
+		}
 	})
 
 	test('capture Phase 3E.3 review screenshots', async ({ page }, testInfo) => {

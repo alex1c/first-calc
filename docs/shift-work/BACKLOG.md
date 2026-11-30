@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 3E.3 accepted / Checkpoint #7; Phase 3F next  
+**Status:** Phase 3 complete (Checkpoint #8); Phase 4 ready (not started)  
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -44,6 +44,24 @@
 
 ---
 
+## Mandatory pre-release accessibility (quality gate)
+
+Recorded from Phase 3F independent audit / 3F.1 remediation / 3F.2 recheck. **Not claimed complete.**
+
+1. **ARIA grid structure** for the interactive month calendar (roles, ownership, accessible matrix semantics beyond isolated `gridcell` buttons).  
+2. **Arrow-key navigation** within the calendar grid (mandatory pre-release).  
+3. Formal WCAG-oriented pass remains deferred; cell aria-label / legend assertions improved in 3F.1 do **not** constitute full WCAG compliance.
+
+These items gate release quality and must appear in the release quality checklist before Phase 8B.
+
+---
+
+## Open structured-data quality debt (3F.2)
+
+1. **ISO datetime validation defect** — remaining defect in ISO 8601 date-time validation used for optional Article `dateModified` / `contentModifiedAt` (`lib/shift-work/seo/iso-date.ts` and callers). Date-only paths and omission of untrustworthy revision tokens remain; extend/fix datetime validation before relying on date-time freshness fields. Do not invent build-time dates.
+
+---
+
 ## Approved deferred (roadmap-aligned)
 
 | Item | Target | Notes |
@@ -54,7 +72,8 @@
 | Remaining first-cluster / 3E.2B candidates | 3E.2B | **Done (review)** — patterns + compare-schedules |
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate | 3E.3 | **Accepted** — Checkpoint #7 |
-| Final SEO acceptance | 3F | **Next** independent audit; still no indexing flip without approval |
+| Final SEO acceptance | 3F / 3F.2 | **GO** after remediation recheck — still no indexing flip without approval |
+| Profession tools / FIFO | 4 | **Ready** — start only with explicit owner Phase 4 brief |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |

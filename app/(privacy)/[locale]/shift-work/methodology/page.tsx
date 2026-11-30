@@ -74,11 +74,25 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 						still running. <strong>Days with work</strong> (occupied civil dates)
 						are every civil day overlapped by the resolved work interval, including
 						overnight carry-in. <strong>Full days off</strong> (fully free civil
-						dates) have no work overlap. A{' '}
-						<strong>continuous elapsed rest interval</strong> is wall-clock time
-						from one duty end to the next duty start in the schedule timezone.
-						Statistics report assignment starts, days with work, and full days off
-						separately.
+						dates) have no work overlap. Statistics report assignment starts, days
+						with work, and full days off separately.
+					</p>
+				</section>
+
+				<section className="space-y-2">
+					<h2 className="text-xl font-semibold text-slate-900">
+						Continuous elapsed rest versus nominal civil spacing
+					</h2>
+					<p className="text-sm text-slate-700">
+						<strong>Continuous elapsed rest</strong> is the actual time between
+						resolved work-interval instants: from one duty end to the next duty
+						start after timezone resolution. <strong>Nominal civil spacing</strong>{' '}
+						describes the scheduled wall-clock or civil-time separation people
+						usually name in everyday language (for example “about 96 hours off” in
+						a 48/96 label). These quantities may differ across daylight-saving
+						transitions. Pattern names such as 24/48, 48/96, and 24/72 refer to
+						nominal civil spacing; they do not guarantee that continuous elapsed
+						rest is always identical to that label in every timezone.
 					</p>
 				</section>
 
@@ -103,8 +117,9 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 						Duties longer than the remaining portion of a civil day continue into
 						following civil dates. Calendar cells can show assignment starts,
 						carry-in occupancy, or fully free days. For 48/96-style examples, a
-						nominal 48-hour duty followed by about 96 hours off still depends on
-						civil-time and DST semantics for the exact calendar footprint.
+						nominal 48-hour duty with about 96 hours of nominal civil rest spacing
+						still depends on civil-time and DST semantics for the exact calendar
+						footprint and continuous elapsed rest.
 					</p>
 				</section>
 

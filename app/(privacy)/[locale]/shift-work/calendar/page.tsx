@@ -9,6 +9,7 @@ import {
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { locales, type Locale } from '@/lib/i18n'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
+import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 
 type PageProps = {
 	params: { locale: string }
@@ -16,10 +17,12 @@ type PageProps = {
 
 export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-002')
 
-export default function ShiftWorkCalendarPage ({ params }: PageProps) {
+export default async function ShiftWorkCalendarPage ({ params }: PageProps) {
 	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
 		notFound()
 	}
+
+	const initialDict = await loadShiftWorkUiDictionary('en')
 
 	return (
 		<>
@@ -58,7 +61,10 @@ export default function ShiftWorkCalendarPage ({ params }: PageProps) {
 					</ul>
 				</section>
 
-				<ShiftCalendarApp sharePath="/shift-work/calendar" />
+				<ShiftCalendarApp
+					sharePath="/shift-work/calendar"
+					initialDict={initialDict}
+				/>
 
 				<section className="mx-auto max-w-6xl space-y-4 px-4">
 					<ImplementedShiftWorkLinks

@@ -47,7 +47,11 @@
 		"shareCopied": "Link copied",
 		"shareFailed": "Could not share link",
 		"validationError": "Could not apply that change",
-		"keptPrevious": "Previous valid schedule kept."
+		"keptPrevious": "Previous valid schedule kept.",
+		"projectionError": "Could not build the calendar for this period",
+		"projectionErrorHint": "Your settings are kept. Adjust the start time, duration, timezone, or first day of cycle so no duty falls in a daylight-saving gap, then try again.",
+		"projectionUnavailable": "Calendar cells are hidden until the schedule projects successfully for this period.",
+		"reportingError": "Could not compute statistics for this period"
 	},
 	"customEditor": {
 		"title": "Custom shift pattern",
@@ -83,7 +87,8 @@
 		"startsThisDay": "Assignment starting",
 		"carryInNote": "Carry-in: a shift that started on a previous date still occupies this day. Cancelling this date does not remove that earlier start.",
 		"intervalStart": "Starts {time}",
-		"intervalCarry": "Carry-in from {from} ({time})"
+		"intervalCarry": "Carry-in from {from} ({time})",
+		"failed": "Could not look up this date"
 	},
 	"override": {
 		"title": "Change this assignment date",
