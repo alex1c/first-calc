@@ -35,6 +35,13 @@
 - Before handoff, run the checks proportional to the change and report failures separately from environment/network limitations.
 - Treat schema formula strings and HTML content as trusted-only inputs until `eval` and unsanitized HTML paths are replaced or constrained.
 
+## Workspace hygiene
+
+- Prefer this registered worktree and `D:\petProject\first-calc`; create additional worktrees only when justified.
+- Use system TEMP for disposable independent audits; do not leave persistent orphan `first-calc-*` audit trees under `D:\petProject`.
+- Archive unique audit evidence before cleanup; remove temporary audit workspaces after acceptance; note cleanup in audit completion reports.
+- Never create persistent clones without justification (`_first-calc-ops` is the documented ops exception).
+
 ## Strategic governance (mandatory for agents)
 
 Canonical continuity docs (do not invent a parallel strategy):

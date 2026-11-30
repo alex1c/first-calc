@@ -30,6 +30,13 @@ Also follow `AGENTS.md` (includes the same before/after checklist).
 - Cursor is the primary implementer; Codex is selective for quality gates / complex issues.
 - Request owner approval before strategic deviations; record them in DECISIONS.md.
 
+## Workspace hygiene
+
+- Prefer the existing project workspace and registered worktrees; create extra worktrees only when justified.
+- Use system TEMP for disposable independent audits; archive unique evidence before deleting temp trees.
+- Remove temporary audit workspaces after acceptance; include cleanup notes in audit completion reports.
+- Never create persistent clones without justification.
+
 ## After implementing
 
 Update `STATUS.md`, roadmap progress, `DECISIONS.md` (new approvals), and `BACKLOG.md` (deferred items). Report blockers and deviations.
