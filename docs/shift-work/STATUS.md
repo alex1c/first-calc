@@ -13,7 +13,7 @@
 | **Next** | **Phase 4 ready for implementation** (profession tools when owner starts; not started) |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #8** | Recorded after push (see Completed milestones) |
+| **Checkpoint #8** | `a1f7c2a` (see Completed milestones) |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All 17 pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -56,7 +56,7 @@ Recheck: `PHASE_3F2_INDEPENDENT_RECHECK.md`
 | 3F independent audit (NO-GO) | `PHASE_3F_INDEPENDENT_AUDIT.md` at parent `6f076c8…` |
 | 3F.1 remediation accepted | `PHASE_3F1_AUDIT_REMEDIATION.md` |
 | 3F.2 independent recheck **GO** | `PHASE_3F2_INDEPENDENT_RECHECK.md` — P1 closed |
-| Checkpoint #8 / Phase 3 complete | This commit on `feature/shift-work-tools` |
+| Checkpoint #8 / Phase 3 complete | `a1f7c2ac…` on `feature/shift-work-tools` |
 
 ---
 
