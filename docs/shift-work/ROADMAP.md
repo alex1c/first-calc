@@ -87,7 +87,7 @@
 | **4E.4** | Independent targeted recheck | **COMPLETE** — F1/F3/F4/F5 fixed; F2 residual; no P0/P1 (`PHASE_4E4_INDEPENDENT_RECHECK.md`) |
 | **4E.5** | Final F2 keyboard boundary fix (Cursor-verified) | **COMPLETE** |
 | **4E** | Profession quality audit parent | **COMPLETE** |
-| **Checkpoint #12** | Phase 4 completion commit/push | **COMPLETE** when local HEAD = remote HEAD |
+| **Checkpoint #12** | Phase 4 completion commit/push | **COMPLETE** — `aa132aa8a3942131e91f65e88a8b6f45b1c6afae` |
 
 **Phase 4E.1 closed remediations:** Advanced draft-backed start/duration; FIFO Home overnight carry-in test; ISO datetime clock validation; ARIA grid + arrow-key navigation (scoped).
 

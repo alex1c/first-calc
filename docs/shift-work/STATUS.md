@@ -13,7 +13,7 @@
 | **Next** | Phase **5A READY, NOT STARTED** (separate owner brief). No Phase 5 implementation without owner command. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #12** | Recorded after this commit; local HEAD must equal `origin/feature/shift-work-tools` |
+| **Checkpoint #12** | `aa132aa8a3942131e91f65e88a8b6f45b1c6afae` |
 | **Prior baseline** | `e1f0ab2cb2e3925f476b412b1c507000fbdad38d` (pre–4E.1–4E.5) |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All **23** pages noindex; sitemap excludes Shift Work until release-approved |
