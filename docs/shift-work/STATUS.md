@@ -13,7 +13,7 @@
 | **Next** | **Phase 4C** (Nurse tools) — **not started**; requires owner brief |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #9** | See Completed milestones (SHA recorded after push) |
+| **Checkpoint #9** | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All 19 pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -64,7 +64,7 @@ Nurse / FIFO profession routes — **not implemented**.
 | Phase 4A requirements | `PHASE_4A_PROFESSIONAL_REQUIREMENTS.md` — **owner accepted** |
 | Phase 4B firefighter tools | `PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md` — **owner accepted** |
 | Phase 4B.1 rotation + UX | `PHASE_4B1_ROTATION_UX.md` — **owner accepted** |
-| Checkpoint #9 | Commit SHA after push — Firefighter professional tools |
+| Checkpoint #9 | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` — Firefighter professional tools |
 
 ---
 
