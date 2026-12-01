@@ -2185,13 +2185,17 @@ export function ShiftCalendarApp ({
 				/>
 			</div>
 
-			{/* Print-only summary surface (visible via @media print). */}
+			{/* Print-only summary surface (visible via @media print).
+			    Use a paragraph title — not a second document H1 — so interactive
+			    pages keep a single H1 for SEO/a11y (Phase 6B regression). */}
 			<section
 				data-shift-work-print-root
 				className="fixed left-[-9999px] top-0 w-full bg-white text-black"
 				aria-hidden="true"
 			>
-				<h1>First Calc — Shift Work Calendar</h1>
+				<p className="text-lg font-semibold">
+					First Calc — Shift Work Calendar
+				</p>
 				<p>
 					{resolveExportPatternLabel()} · {config.timezone} ·{' '}
 					{exportPeriodKind === 'year'

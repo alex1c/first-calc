@@ -16,7 +16,7 @@
 
 ## Localization and URLs
 
-- Supported locales are exactly `en`, `ru`, `es`, `tr`, `hi`; English is the default.
+- Supported site chrome locales are exactly `en`, `ru`, `es`, `tr`, `hi`; English is the default. Shift Work also routes market locales `pt-BR` and `de` via `routingLocales` (Phase 6B) without auto-publishing incomplete site calculators; Shift Work pages stay registry-gated and noindex until release.
 - Namespace JSON is in `locales/<locale>/`; calculator copy is in `locales/<locale>/calculators/items/<slug>.json`. English fallback is intentional but should be visible and must not masquerade as translated content.
 - New or changed user-facing text must use the existing namespace/item system. Validate key parity with `npm run i18n:validate` and check long translations on mobile.
 - Production origin is `https://first-calc.com`. Never use `test.first-calc.com`, localhost, or placeholder domains in production metadata, canonical, hreflang, sitemap, robots, or deployment environment.

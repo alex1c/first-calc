@@ -3,7 +3,14 @@
  * Loads and merges multiple namespace dictionaries
  */
 
-import type { Locale, Namespace, MergedDictionary, LoadNamespacesOptions, Dictionary } from './types'
+import type {
+	Locale,
+	RoutingLocale,
+	Namespace,
+	MergedDictionary,
+	LoadNamespacesOptions,
+	Dictionary,
+} from './types'
 import { defaultLocale } from '../i18n'
 
 /**
@@ -37,7 +44,10 @@ const cache = new Map<string, MergedDictionary>()
 /**
  * Generate cache key
  */
-function getCacheKey(locale: Locale, namespaces: readonly Namespace[]): string {
+function getCacheKey(
+	locale: RoutingLocale,
+	namespaces: readonly Namespace[],
+): string {
 	return `${locale}:${[...namespaces].sort().join(',')}`
 }
 
@@ -45,7 +55,7 @@ function getCacheKey(locale: Locale, namespaces: readonly Namespace[]): string {
  * Load a single namespace dictionary
  */
 async function loadNamespace(
-	locale: Locale,
+	locale: RoutingLocale,
 	namespace: Namespace,
 	fallbackLocale: Locale = 'en',
 ): Promise<Dictionary> {
@@ -83,7 +93,7 @@ async function loadNamespace(
  * production; development skips cache to reflect translation edits immediately.
  */
 export async function loadNamespaces(
-        locale: Locale,
+        locale: RoutingLocale,
         namespaces: readonly Namespace[],
         options: LoadNamespacesOptions = {},
 ): Promise<MergedDictionary> {

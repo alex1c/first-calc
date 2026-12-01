@@ -291,6 +291,26 @@ function validatePreferences (
 			errors.push('preferences.month must be 1…12')
 		}
 	}
+	// Week-start preference is optional and locale-independent (Phase 6B).
+	if (raw.weekStart !== undefined) {
+		if (raw.weekStart !== 0 && raw.weekStart !== 1) {
+			errors.push('preferences.weekStart must be 0 or 1')
+		} else {
+			prefs.weekStart = raw.weekStart
+		}
+	}
+	if (raw.weekStartSource !== undefined) {
+		if (
+			raw.weekStartSource !== 'explicit' &&
+			raw.weekStartSource !== 'locale-default'
+		) {
+			errors.push(
+				'preferences.weekStartSource must be explicit or locale-default',
+			)
+		} else {
+			prefs.weekStartSource = raw.weekStartSource
+		}
+	}
 	return prefs
 }
 

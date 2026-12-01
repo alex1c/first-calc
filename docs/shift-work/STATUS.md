@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-01 (GIT CHECKPOINT #16 COMPLETE — PHASE 5 COMPLETE — READY FOR PHASE 6)  
+**Last updated:** 2026-12-01 (GIT CHECKPOINT #17 — Phase 6A/6B architecture committed)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,57 +9,50 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 5 COMPLETE — GIT CHECKPOINT #16 COMPLETE — READY FOR PHASE 6** |
-| **Next** | Phase **6 READY, NOT STARTED**. No Phase 6 implementation, Codex, merge, deploy, or indexing without owner command. |
+| **Phase** | **GIT CHECKPOINT #17 COMPLETE** — Phase 6B accepted; Phase **6C** next (EN completeness + AU FIFO) |
+| **Next** | Phase 6C English completeness + Australian FIFO adaptation. No pt-BR/de mass translation, merge, deploy, or indexing without owner command. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Phase 5E baseline** | `814980ff540a61b236a3ee57bfbcce17e3ffadd6` |
-| **Checkpoint #15** | feat `7341df2d8ba1ead49d42e9d97993a59112e9e83c` |
-| **Checkpoint #16** | fix `6c977083d644c03e3d27d3120650e72bb8ed7b13` |
+| **Baseline (pre-#17)** | `744f7ce44fdf71cec5e91ac501ae4ee0b5a31453` |
+| **Checkpoint #17** | *(recorded after push — feat SHA below)* |
+| **Owner decision** | Option B — pt-BR + de in Phase 6 (D-20261201-26); supersedes D-20261127-03 timing only |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
-| **Indexability** | All **24** pages noindex; sitemap excludes Shift Work until release-approved |
+| **Indexability** | All **24** EN pages noindex; sitemap excludes Shift Work; pt-BR/de pages **not published** (404 via registry gates) |
 
 **Reports:**  
-[`PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`](./PHASE_5A_PERSISTENCE_IMPLEMENTATION.md)  
-[`PHASE_5B_EXPORT_IMPLEMENTATION.md`](./PHASE_5B_EXPORT_IMPLEMENTATION.md)  
-[`PHASE_5C_COMPARISON_IMPLEMENTATION.md`](./PHASE_5C_COMPARISON_IMPLEMENTATION.md)  
-[`PHASE_5D_INDEPENDENT_AUDIT.md`](./PHASE_5D_INDEPENDENT_AUDIT.md) (historical **NO-GO** preserved)  
+[`PHASE_6A_LOCALIZATION_PLAN.md`](./PHASE_6A_LOCALIZATION_PLAN.md)  
+[`PHASE_6B_LOCALIZATION_ARCHITECTURE.md`](./PHASE_6B_LOCALIZATION_ARCHITECTURE.md)  
 [`PHASE_5E_AUDIT_REMEDIATION.md`](./PHASE_5E_AUDIT_REMEDIATION.md)
 
-All four Phase 5D findings resolved in 5E. Independent comparison schedule and override editing completed (session-only). Final remediation verification by Cursor + owner acceptance at Checkpoint #16 — **no new independent Codex GO claimed**.
+### Verification (Phase 6B — accepted)
 
-Gates retained from 5E handoff evidence: unit **411**, tsc/lint/i18n/build pass, Playwright 5A/5B/5C/5E **21** passed.
+| Check | Result |
+|---|---|
+| Unit | **431** passed |
+| Playwright 5A–5E | **21** passed |
+| Playwright 3E.2A SEO surfaces | **8** passed |
+| tsc / lint / i18n:validate / build | pass |
+
+---
+
+## Phase 6B delivered (architecture only)
+
+- Locale split: `siteLocales` / `Locale` vs `routingLocales` + `shiftWorkMarketLocales` (`pt-BR`, `de`)  
+- Registry partial coverage + page gates; EN URLs preserved  
+- Hreflang / x-default national-only helpers; locale-aware breadcrumbs/canonical builders  
+- Intl formatting + week-start preference persistence fields  
+- Dictionary contracts + completeness helpers; EN `shift-work/seo` stub  
+- Export copy interface + locale-aware source URLs  
+- Fixtures/tests for pt-BR/de without exposing public pages  
 
 ---
 
 ## Implemented Shift Work pages (EN) — 24
 
-Profession tools + calendars remain privacy-isolated, noindex, sitemap-excluded. Persistence (5A), export/share (5B), Days Off Together comparison (5C), audit remediation (5E).
-
----
-
-## Completed milestones
-
-| Milestone | Evidence |
-|---|---|
-| Checkpoint #15 | Phase 5C comparison |
-| Phase 5D independent audit | **NO-GO** (historical) |
-| Phase 5E remediation | Four findings fixed |
-| **Checkpoint #16** | **Phase 5 COMPLETE** |
-
----
-
-## Deferred release requirements (preserved)
-
-- Dense 320px two-column year calendar  
-- Formal WCAG-oriented accessibility assessment  
-- Indexing / IndexNow / crawler-policy flips  
-- Durable comparison persistence (owner storage decision required)  
-- Site-wide GPTBot / Google-Extended opt-out (needs explicit apply)  
-- Pre-5E ICS UID migration (won’t migrate; compatibility documented)
+All remain privacy-isolated, noindex, sitemap-excluded. Market locales routable but **unavailable** until 6D/6E expand `availableLocales`.
 
 ---
 
 ## Agent operating reminder
 
-**GIT CHECKPOINT #16 COMPLETE — PHASE 5 COMPLETE — READY FOR PHASE 6.** Do not start Phase 6 implementation, Codex audit, merge, deploy, or activate indexing without an explicit owner brief. Preserve privacy isolation and noindex on all 24 Shift Work pages.
+**Checkpoint #17** records accepted Phase 6A/6B architecture. Proceed to Phase **6C** per owner brief. Preserve privacy isolation and noindex on all 24 Shift Work pages.

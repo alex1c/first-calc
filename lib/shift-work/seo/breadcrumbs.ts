@@ -1,22 +1,30 @@
 /**
- * Shift Work breadcrumb builders from the SEO registry (Phase 3E.1).
+ * Shift Work breadcrumb builders from the SEO registry (Phase 3E.1 + 6B).
  */
 
-import type { Locale } from '@/lib/i18n'
-import { localePath } from '@/lib/site-url'
+import type { RoutingLocale } from '@/lib/i18n'
 import type { BreadcrumbItem } from '@/lib/navigation/breadcrumbs'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { localePath } from '@/lib/site-url'
 import {
 	getShiftWorkSeoPage,
 	requireShiftWorkSeoPage,
 } from './registry'
 import type { ShiftWorkPageId } from './types'
 
+function breadcrumbLabel (
+	page: ReturnType<typeof requireShiftWorkSeoPage>,
+	locale: RoutingLocale,
+): string {
+	return page.localizedBreadcrumbLabel?.[locale] || page.breadcrumbLabelFallback
+}
+
 /**
  * Build breadcrumb trail Home → … → page using registry parent links.
- * Labels use fallbacks until SEO i18n namespaces ship in 3E.2.
+ * Hrefs are locale-aware; labels use localized fallbacks when present.
  */
 export function getShiftWorkBreadcrumbs (
-	locale: Locale,
+	locale: RoutingLocale,
 	pageId: ShiftWorkPageId,
 ): BreadcrumbItem[] {
 	const page = requireShiftWorkSeoPage(pageId)
@@ -41,8 +49,8 @@ export function getShiftWorkBreadcrumbs (
 	const items = chain.map((id) => {
 		const node = requireShiftWorkSeoPage(id)
 		return {
-			label: node.breadcrumbLabelFallback,
-			href: localePath(locale, node.route),
+			label: breadcrumbLabel(node, locale),
+			href: resolveShiftWorkLocalePath(node, locale),
 		}
 	})
 

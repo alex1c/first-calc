@@ -34,9 +34,10 @@
 
 ### D-20261127-03 — English-first; BR/DE later
 
-- **Status:** Approved  
+- **Status:** Approved (historical) — **timing of pt-BR/de superseded by D-20261201-26**  
 - **Authority:** Owner / Product Spec  
-- **Summary:** English-first public release. Brazilian Portuguese and German are post-English expansions (Phase 9 unless owner expands).  
+- **Summary:** English-first public release. Brazilian Portuguese and German were originally post-English expansions (Phase 9 unless owner expands).  
+- **Supersession:** Owner Option B (D-20261201-26) moves **pt-BR and de only** into Phase 6 before first release. English-first and other markets’ deferral remain.  
 - **Source:** `SHIFT_WORK_PHASE0C_PRODUCT_SPEC.md`  
 
 ### D-20261127-04 — Privacy First isolation
@@ -412,9 +413,31 @@
 
 ### D-20261201-25 — Checkpoint #16: Phase 5 COMPLETE; Phase 6 ready not started
 
-- **Status:** **Approved**  
+- **Status:** **Approved** (program status superseded by Phase 6 progress; checkpoint evidence retained)  
 - **Authority:** Owner (Phase 5E acceptance + Git Checkpoint #16)  
 - **Summary:** Owner accepted Phase 5E based on consolidated status and existing verification (unit 411; Playwright 5A–5E 21; tsc/lint/i18n/build). All four Phase 5D findings resolved; independent comparison schedule and override editing completed (session-only). Historical 5D **NO-GO** verdict preserved. Final remediation verification by Cursor + owner acceptance — **does not claim a new independent Codex GO**. Phase **5 COMPLETE** at Checkpoint #16. Phase **6 READY, NOT STARTED**. Accepted limitations preserved (durable comparison storage open; no comparison PDF/ICS/CSV; pre-5E ICS UIDs not migrated; privacy/noindex on all 24 pages until release gate). No Phase 6 implementation, merge, deploy, or indexing in this checkpoint.
+
+### D-20261201-26 — Option B: pt-BR and de in Phase 6 before first release
+
+- **Status:** **Approved**  
+- **Authority:** Owner Phase 6B brief (Option B)  
+- **Summary:** Expand Phase 6 to include Brazilian Portuguese and German localization **before** the first production release. Approved sequence: 6A (complete) → 6B architecture → 6C EN/AU → 6D pt-BR → 6E de → 6F quality gate → Phase 7 → Phase 8 → Phase 9. First-release targets: preserve all 24 EN pages; approximately 15–20 genuinely localized pages each for pt-BR and de (estimates, not quotas). French, Spanish (Shift Work), Polish, Italian and other Shift Work locales remain deferred. Australian adaptation remains within English unless a future evidence-based decision justifies a separate locale.  
+- **Supersedes:** D-20261127-03 **only** for the timing of pt-BR/de (no longer deferred to Phase 9). English-first launch and the remainder of D-20261127-03 remain in force. Historical D-20261127-03 text is preserved.  
+- **Source:** Owner Phase 6B brief; Phase 6A plan owner review  
+
+### D-20261201-27 — Phase 6B localization architecture complete
+
+- **Status:** **Approved** (owner acceptance granted before Checkpoint #17)  
+- **Authority:** Owner Phase 6B brief  
+- **Summary:** Phase 6B delivers reusable routing/locale split (`siteLocales` vs `shiftWorkMarketLocales`), registry partial coverage gates, national-only hreflang/x-default helpers, Intl formatting, week-start preference fields, export copy interfaces, dictionary completeness contracts, and tests with pt-BR/de fixtures. No mass translation; market pages remain unavailable until 6D/6E; privacy/noindex preserved on all 24 EN pages.  
+- **Source:** `PHASE_6B_LOCALIZATION_ARCHITECTURE.md`
+
+### D-20261201-28 — Checkpoint #17: Phase 6A/6B architecture committed
+
+- **Status:** **Approved**  
+- **Authority:** Owner Checkpoint #17 brief  
+- **Summary:** Commit and push accepted Phase 6A planning + Phase 6B international localization architecture on `feature/shift-work-tools`. Preserves D-20261201-26 Option B. Excludes generated QA artifacts. Phase **6C** (EN completeness + AU FIFO) follows without merging, deploying, or indexing.  
+- **Source:** Owner Checkpoint #17 + Phase 6C brief
 
 ---
 

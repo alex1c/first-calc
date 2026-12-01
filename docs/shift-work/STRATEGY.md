@@ -29,7 +29,7 @@ Build a privacy-first, verified, shareable shift-work calendar and related tools
 | **Product First** | Calendar + domain engine before indexable pattern landings. Tool above the fold on every tool route. |
 | **SEO First** | Ship only pages with distinct intent, verified presets, and unique copy. No thin Panama/Pitman clones. |
 | **AEO / GEO** | Answer-shaped pages: clear H1, reproducible engine-backed claims, crawlable HTML, stable URLs — from the beginning of public content work. |
-| **International First** | English-first launch; architecture ready for national-only pages (pt-BR, de) without fake EN URLs. |
+| **International First** | English-first launch; national markets **pt-BR** and **de** ship in Phase 6 (Option B / D-20261201-26) without fake EN URLs; other Shift Work locales deferred. |
 | **Privacy First** | Dual-document isolation for personal schedules; noindex on schedule UI until an approved release/indexing gate. |
 | **Share First** | Share tool URL / approved summaries; never encode personal schedules in URLs; preview before personal share. |
 | **Original Data** | Prefer engine-generated calendars and stats over scraped competitor content. |
@@ -56,7 +56,7 @@ Preserve (do not silently drop or reorder against Phase 0–9):
 | Days Off Together as strategic differentiator | **Approved** (Phase 5C; personal two-schedule comparison) |
 | Professional calendars | **Approved** (Phase 4 when verified) |
 | Australia FIFO vertical | **Approved** (Phase 4 / EN vertical) |
-| Brazil and Germany as priority localization candidates | **Approved deferred** (Phase 9 unless expanded) |
+| Brazil and Germany as priority localization markets | **Approved in Phase 6** (Option B / D-20261201-26; was Phase 9 under D-20261127-03) |
 | Vacation optimization | **Approved deferred** (Post-MVP / Phase 9) |
 | Android/web ecosystem | **Approved deferred** |
 | Safe analytics and monetization in Phase 7 | **Approved mandatory** |

@@ -1,0 +1,13 @@
+{
+	"hub": {
+		"title": "Shift Work Tools | First Calc",
+		"description": "Plan your life around your shifts with private, browser-first shift calendars and verified rotating patterns.",
+		"breadcrumb": "Shift Work"
+	},
+	"calendar": {
+		"title": "Shift Schedule Calendar | First Calc",
+		"description": "Private browser-first shift schedule calendar with custom patterns, overrides, and date lookup.",
+		"breadcrumb": "Calendar"
+	},
+	"homeLabel": "Home"
+}

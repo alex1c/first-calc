@@ -746,6 +746,27 @@ export function validateShiftWorkSeoRegistry (): string[] {
 			issues.push(`${page.id} must not introduce /en prefixes`)
 		}
 
+		// Locale path overrides must stay under /shift-work and never invent /en.
+		if (page.localeRoutes) {
+			for (const [locale, override] of Object.entries(page.localeRoutes)) {
+				if (typeof override !== 'string' || !override.startsWith('/shift-work')) {
+					issues.push(
+						`${page.id} localeRoutes.${locale} must stay under /shift-work`,
+					)
+				}
+				if (override.includes('/en/') || override.startsWith('/en')) {
+					issues.push(
+						`${page.id} localeRoutes.${locale} must not introduce /en prefixes`,
+					)
+				}
+				if (!page.availableLocales.includes(locale as (typeof page.availableLocales)[number])) {
+					issues.push(
+						`${page.id} localeRoutes.${locale} is not in availableLocales`,
+					)
+				}
+			}
+		}
+
 		if (page.verifiedPresetId) {
 			const preset = getShiftPreset(page.verifiedPresetId)
 			if (!preset) {

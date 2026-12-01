@@ -4,15 +4,17 @@
  * Handles locale-based routing with special rules for English (default locale):
  * - English URLs work without /en prefix (e.g., /calculators instead of /en/calculators)
  * - URLs with /en prefix redirect to path without /en (301 redirect)
- * - Other locales (ru, es, tr, hi) require prefix (e.g., /ru/calculators)
+ * - Other locales (ru, es, tr, hi, pt-BR, de) require prefix (e.g., /ru/calculators)
  * - Paths without locale prefix are internally rewritten to /en
+ * - Shift Work market locales (pt-BR, de) are routable but must not auto-publish
+ *   incomplete calculators or Shift Work pages (registry / content gates).
  * 
  * This ensures clean URLs for English while maintaining locale support for other languages.
  */
 
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { locales, defaultLocale } from './lib/i18n'
+import { routingLocales, defaultLocale } from './lib/i18n'
 import { shouldForceHtmlLangRuForUnprefixedPropisyu } from './lib/propisyu/seo-policy'
 import {
 	HEADER_HTML_LANG,
@@ -55,7 +57,9 @@ function getLocale(pathname: string): string | null {
 	const segments = pathname.split('/').filter(Boolean)
 	if (segments.length === 0) return null
 	const firstSegment = segments[0]
-	return locales.includes(firstSegment as any) ? firstSegment : null
+	return (routingLocales as readonly string[]).includes(firstSegment)
+		? firstSegment
+		: null
 }
 
 /**

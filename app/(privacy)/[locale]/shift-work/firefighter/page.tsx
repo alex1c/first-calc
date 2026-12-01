@@ -13,7 +13,7 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
-import { locales, type Locale } from '@/lib/i18n'
+import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { FIREFIGHTER_PRESET_IDS } from '@/lib/shift-work/firefighter/crew'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 
@@ -45,7 +45,8 @@ const PATTERN_LINKS = [
 ] as const
 
 export default function FirefighterHubPage ({ params }: PageProps) {
-	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
+	const locale = requireImplementedShiftWorkLocale('SW-FF-HUB', params.locale)
+	if (!locale) {
 		notFound()
 	}
 

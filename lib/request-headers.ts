@@ -3,8 +3,8 @@
  * Client-supplied values for these names must never be honored.
  */
 
-import type { Locale } from '@/lib/i18n'
-import { locales } from '@/lib/i18n'
+import type { Locale, RoutingLocale } from '@/lib/i18n'
+import { isRoutingLocale, isSiteLocale } from '@/lib/i18n'
 
 /** Routing shell locale (may be `en` for unprefixed URLs). */
 export const HEADER_ROUTING_LOCALE = 'x-first-calc-locale'
@@ -32,12 +32,24 @@ export function stripUntrustedInternalHeaders(headers: Headers): void {
 	}
 }
 
+/** Parse UI chrome locale (site locales only). */
 export function parseLocaleHeader(
 	value: string | null | undefined,
 	fallback: Locale = 'en',
 ): Locale {
-	if (value && locales.includes(value as Locale)) {
-		return value as Locale
+	if (value && isSiteLocale(value)) {
+		return value
+	}
+	return fallback
+}
+
+/** Parse routing shell locale (includes Shift Work market locales). */
+export function parseRoutingLocaleHeader(
+	value: string | null | undefined,
+	fallback: RoutingLocale = 'en',
+): RoutingLocale {
+	if (value && isRoutingLocale(value)) {
+		return value
 	}
 	return fallback
 }

@@ -15,7 +15,7 @@ import { Footer } from '@/components/footer'
 import { HtmlLangSync } from '@/components/html-lang-sync'
 import { SearchProvider } from '@/components/search/search-provider'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
-import type { Locale } from '@/lib/i18n'
+import { isSiteLocale, type Locale } from '@/lib/i18n'
 import { loadNamespaces } from '@/lib/i18n'
 import {
 	GOOGLE_SITE_VERIFICATION,
@@ -26,6 +26,7 @@ import {
 	HEADER_ROUTING_LOCALE,
 	HEADER_UI_LOCALE,
 	parseLocaleHeader,
+	parseRoutingLocaleHeader,
 } from '@/lib/request-headers'
 
 const indexingDisabled = isIndexingDisabled()
@@ -64,16 +65,20 @@ export default async function ShiftWorkPrivacyLayout ({
 	children: React.ReactNode
 }) {
 	const headerList = headers()
-	const routingLocale = parseLocaleHeader(
+	const routingLocale = parseRoutingLocaleHeader(
 		headerList.get(HEADER_ROUTING_LOCALE),
 		'en',
 	)
-	const uiLocale = parseLocaleHeader(
-		headerList.get(HEADER_UI_LOCALE),
-		routingLocale,
-	)
+	// Chrome dictionaries exist only for site locales; market locales fall back
+	// to English chrome until 6D/6E ship navigation/footer translations.
+	const uiLocaleHeader = parseLocaleHeader(headerList.get(HEADER_UI_LOCALE), 'en')
+	const uiLocale: Locale = isSiteLocale(routingLocale)
+		? parseLocaleHeader(headerList.get(HEADER_UI_LOCALE), routingLocale)
+		: uiLocaleHeader
 	const htmlLangOverride = headerList.get(HEADER_HTML_LANG)
-	const htmlLang: Locale =
+	// Prefer routing locale for html lang (includes pt-BR/de). Propisyu override
+	// still forces ru/en when middleware sets HEADER_HTML_LANG.
+	const htmlLang =
 		htmlLangOverride === 'ru' || htmlLangOverride === 'en'
 			? htmlLangOverride
 			: routingLocale

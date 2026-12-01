@@ -15,7 +15,7 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
-import { locales, type Locale } from '@/lib/i18n'
+import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import {
 	buildFifoTemplateDraft,
 	FIFO_CATALOG_PRESET_IDS,
@@ -32,11 +32,12 @@ type PageProps = {
 export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-FIFO-TOOL')
 
 export default async function FifoCalendarPage ({ params }: PageProps) {
-	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
+	const locale = requireImplementedShiftWorkLocale('SW-FIFO-TOOL', params.locale)
+	if (!locale) {
 		notFound()
 	}
 
-	const initialDict = await loadShiftWorkUiDictionary('en')
+	const initialDict = await loadShiftWorkUiDictionary(locale)
 	const initialCustomDraft = buildFifoTemplateDraft(FIFO_DEFAULT_TEMPLATE_ID)
 
 	return (

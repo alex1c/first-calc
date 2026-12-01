@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation'
 import { ShareButtons } from './footer/share-buttons'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { getTelegramContactLink, hasTelegramBot } from '@/lib/contact'
-import type { Locale } from '@/lib/i18n'
+import { isSiteLocale, type Locale } from '@/lib/i18n'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -103,7 +103,8 @@ export function Footer({
 	hardNavigateExternal = false,
 }: FooterProps) {
 	const pathname = usePathname()
-	const locale = resolveUiLocaleFromPathname(pathname) || initialLocale
+	const routingLocale = resolveUiLocaleFromPathname(pathname) || initialLocale
+	const locale: Locale = isSiteLocale(routingLocale) ? routingLocale : 'en'
 	const year = new Date().getFullYear()
 	const telegramLink = getTelegramContactLink()
 	const t = useClientT(

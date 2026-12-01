@@ -3,10 +3,11 @@ import { articles } from '@/data/articles'
 import { standards } from '@/data/standards'
 import { calculatorRegistry } from '@/lib/registry/loader'
 import { legacyTools } from '@/lib/tools/registry'
-import { locales, type Locale } from '@/lib/i18n'
+import { siteLocales, type Locale, type RoutingLocale } from '@/lib/i18n'
 import { isIndexingDisabled, localeUrl } from '@/lib/site-url'
 import { hasLocalizedCalculatorContent } from '@/lib/i18n/content-availability'
 import { DECADE_HUBS } from '@/lib/propisyu/decades'
+import { resolveShiftWorkPathname } from '@/lib/shift-work/i18n/routes'
 import { listSitemapEligibleShiftWorkPages } from '@/lib/shift-work/seo'
 
 export type SitemapGroup =
@@ -22,7 +23,7 @@ export type SitemapGroup =
 export interface ClassifiedSitemapEntry {
 	url: string
 	group: SitemapGroup
-	locale: Locale
+	locale: RoutingLocale
 }
 
 const publicPages = [
@@ -64,7 +65,7 @@ const englishNationalStandardPages = [
 function addEntry(
 	entries: ClassifiedSitemapEntry[],
 	seen: Set<string>,
-	locale: Locale,
+	locale: RoutingLocale,
 	pathname: string,
 	group: SitemapGroup,
 ) {
@@ -81,7 +82,9 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 	const entries: ClassifiedSitemapEntry[] = []
 	const seen = new Set<string>()
 
-	for (const locale of locales) {
+	// Site chrome locales only — Shift Work market locales (pt-BR, de) must
+	// not auto-enter the general sitemap for `/`, `/calculators`, `/tools`.
+	for (const locale of siteLocales) {
 		for (const pathname of publicPages) {
 			addEntry(entries, seen, locale, pathname, 'pages')
 		}
@@ -151,9 +154,16 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 
 	// Shift Work: only release-approved + sitemap-eligible pages.
 	// Candidates and privacy calendar tools are excluded by registry helpers.
+	// Pathnames honor optional localeRoutes overrides (Phase 6B).
 	for (const page of listSitemapEligibleShiftWorkPages()) {
 		for (const locale of page.availableLocales) {
-			addEntry(entries, seen, locale, page.route, 'shift-work')
+			addEntry(
+				entries,
+				seen,
+				locale,
+				resolveShiftWorkPathname(page, locale),
+				'shift-work',
+			)
 		}
 	}
 

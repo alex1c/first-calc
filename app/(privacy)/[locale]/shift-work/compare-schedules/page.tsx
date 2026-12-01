@@ -7,7 +7,7 @@ import {
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { CompareSchedulesTables } from '@/components/shift-work/seo/year-comparison-table'
-import { locales, type Locale } from '@/lib/i18n'
+import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 
@@ -21,7 +21,8 @@ export const metadata: Metadata = buildShiftWorkMetadataById(
 )
 
 export default function CompareSchedulesPage ({ params }: PageProps) {
-	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
+	const locale = requireImplementedShiftWorkLocale('SW-COMPARE-SCHEDULES', params.locale)
+	if (!locale) {
 		notFound()
 	}
 

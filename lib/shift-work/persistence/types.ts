@@ -14,6 +14,14 @@ export type PersistedPreferences = {
 	view?: 'month' | 'year'
 	year?: number
 	month?: number
+	/**
+	 * Calendar week-start preference (0 = Sunday, 1 = Monday).
+	 * Locale-independent storage — language switches must not clobber an
+	 * explicit user choice (see weekStartSource).
+	 */
+	weekStart?: 0 | 1
+	/** Whether weekStart was chosen explicitly or seeded from locale default. */
+	weekStartSource?: 'explicit' | 'locale-default'
 }
 
 /**

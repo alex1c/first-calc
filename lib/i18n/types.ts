@@ -3,9 +3,14 @@
  * Types for modular i18n system with namespaces
  */
 
-import { locales, type Locale as BaseLocale } from '../i18n'
+import {
+	type Locale as BaseLocale,
+	type RoutingLocale as BaseRoutingLocale,
+} from '../i18n'
 
 export type Locale = BaseLocale
+export type RoutingLocale = BaseRoutingLocale
+
 
 /**
  * Supported namespaces
@@ -20,6 +25,7 @@ export type Namespace =
 	| 'calculators/ui'
 	| 'tools/ui'
 	| 'shift-work/ui'
+	| 'shift-work/seo'
 	| 'seo/templates'
 	| `calculators/items/${string}`
 	| `standards/items/${string}`

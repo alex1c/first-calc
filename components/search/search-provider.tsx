@@ -9,7 +9,7 @@ import {
 	useCallback,
 } from 'react'
 import { usePathname } from 'next/navigation'
-import type { Locale } from '@/lib/i18n'
+import { isSiteLocale, type Locale } from '@/lib/i18n'
 import { SearchModal } from './search-modal'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 
@@ -23,11 +23,12 @@ const SearchContext = createContext<SearchContextValue | undefined>(undefined)
 export function SearchProvider({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname()
 	const [isOpen, setIsOpen] = useState(false)
-	// Same pathname→locale rules as Header/Footer/html lang (incl. historical RU).
-	const locale = useMemo(
-		() => resolveUiLocaleFromPathname(pathname),
-		[pathname],
-	)
+	// Pathname may include Shift Work market locales; search chrome stays on
+	// site locales until market chrome dictionaries exist.
+	const locale = useMemo((): Locale => {
+		const routing = resolveUiLocaleFromPathname(pathname)
+		return isSiteLocale(routing) ? routing : 'en'
+	}, [pathname])
 
 	const openSearch = useCallback(() => setIsOpen(true), [])
 	const closeSearch = useCallback(() => setIsOpen(false), [])

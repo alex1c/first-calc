@@ -15,7 +15,11 @@ import {
 	type WorkSchedule,
 } from '@/lib/shift-work/domain'
 import { PRODUCTION_ORIGIN, localeUrl } from '@/lib/site-url'
-import type { Locale } from '@/lib/i18n'
+import type { Dictionary, RoutingLocale } from '@/lib/i18n'
+import {
+	resolveShiftWorkExportCopy,
+	type ShiftWorkExportLegendCopy,
+} from '@/lib/shift-work/i18n/export-copy'
 import {
 	resolveExportBounds,
 	type ExportBounds,
@@ -41,13 +45,7 @@ export type ShiftWorkExportModel = {
 	sourceUrl: string
 	generatedAt: string
 	paperSize: PaperSize
-	legend: {
-		occupied: string
-		free: string
-		carryIn: string
-		nominalNote: string
-		elapsedNote: string
-	}
+	legend: ShiftWorkExportLegendCopy
 }
 
 export type BuildExportModelInput = {
@@ -56,7 +54,9 @@ export type BuildExportModelInput = {
 	period: ExportPeriod
 	/** Public tool path e.g. /shift-work/calendar — never personal params. */
 	sharePath: string
-	locale?: Locale
+	locale?: RoutingLocale
+	/** Optional Shift Work UI dictionary for localized legend / labels. */
+	uiDictionary?: Dictionary
 	paperSize?: PaperSize
 	patternLabel?: string
 	clock?: () => Date
@@ -131,6 +131,10 @@ export function buildExportModel (
 		input.persistedScheduleId.length > 0
 			? input.persistedScheduleId
 			: input.schedule.id
+	const exportCopy = resolveShiftWorkExportCopy(
+		locale,
+		input.uiDictionary || {},
+	)
 	return {
 		scheduleId: stableScheduleId,
 		scheduleName: input.patternLabel || input.schedule.name,
@@ -147,14 +151,6 @@ export function buildExportModel (
 		sourceUrl: publicSourceUrl,
 		generatedAt: clock().toISOString(),
 		paperSize: input.paperSize || 'a4',
-		legend: {
-			occupied: 'Occupied work day',
-			free: 'Fully free day',
-			carryIn: 'Overnight carry-in',
-			nominalNote:
-				'Nominal hours are scheduled length before daylight-saving effects.',
-			elapsedNote:
-				'Elapsed hours are the actual duration between start and end instants, accounting for DST — not wall-clock duration.',
-		},
+		legend: exportCopy.legend,
 	}
 }

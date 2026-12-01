@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 5 COMPLETE — GIT CHECKPOINT #16 COMPLETE — READY FOR PHASE 6  
+**Status:** GIT CHECKPOINT #17 — Phase 6B accepted; Phase 6C next  
 
 
 
@@ -51,11 +51,11 @@
 | **5D** | Independent Phase 5 audit | **COMPLETE — NO-GO** (historical) | See `PHASE_5D_INDEPENDENT_AUDIT.md` |
 | **5E** | Audit remediation | **COMPLETE** | Checkpoint #16; see `PHASE_5E_AUDIT_REMEDIATION.md` |
 | **5** | Persistence + export + comparison (parent) | **COMPLETE** | Checkpoints #13–#16; 5D NO-GO → 5E fix |
-| **6** | Localization completeness & intl architecture | **READY, NOT STARTED** | |
+| **6** | Localization (parent; Option B) | **IN PROGRESS** | 6A–6B at Checkpoint #17; **6C next** |
 | **7** | SEO, analytics, monetization | **NOT STARTED** | **Mandatory** safe analytics/monetization review |
 | **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4 |
 | **8B** | Release | **NOT STARTED** | G5 owner command only |
-| **9** | Post-launch expansion | **NOT STARTED** | BR/DE, vacation, pay, auth/sync later; **no early B2B** |
+| **9** | Post-launch expansion | **NOT STARTED** | Additional markets, vacation, pay, auth/sync; **no early B2B** (pt-BR/de moved into Phase 6 per D-20261201-26) |
 
 ---
 
@@ -108,7 +108,21 @@
 
 **Phase 4E.2 NO-GO findings (historical verdict preserved):** closed in 4E.3; 4E.4 confirmed F1/F3/F4/F5; 4E.5 closed residual F2 month-start arrow navigation (Cursor verification per D-20261201-14). Accepted audit closure: independent NO-GO → remediation → targeted recheck → Cursor residual F2 → Checkpoint #12.
 
-**Phase 5 COMPLETE — GIT CHECKPOINT #16 COMPLETE — READY FOR PHASE 6.** Phase 5D historical NO-GO preserved; all four findings resolved in 5E (Cursor verification + owner acceptance; no new independent Codex GO). Phase 6 is **READY, NOT STARTED**. No Phase 6 implementation, merge, deploy, or indexing without owner command.
+**Phase 5 COMPLETE — GIT CHECKPOINT #16 COMPLETE.** Phase 5D historical NO-GO preserved; all four findings resolved in 5E.
+
+### Phase 6 subdivision (owner Option B — D-20261201-26)
+
+| Subphase | Intent | Status |
+|---|---|---|
+| **6A** | International localization planning | **COMPLETE** — `PHASE_6A_LOCALIZATION_PLAN.md` |
+| **6B** | International localization architecture | **COMPLETE** (owner accepted) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
+| **Checkpoint #17** | Commit/push Phase 6A/6B architecture | **COMPLETE** when local HEAD = remote HEAD |
+| **6C** | English completeness + Australian FIFO adaptation | **NOT STARTED** (starts after #17) |
+| **6D** | Brazilian Portuguese localization (~15–20 pages) | **NOT STARTED** |
+| **6E** | German localization (~15–20 pages) | **NOT STARTED** |
+| **6F** | Consolidated localization quality gate | **NOT STARTED** |
+
+No mass translation of pt-BR/de, merge, deploy, or indexing without owner command.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 

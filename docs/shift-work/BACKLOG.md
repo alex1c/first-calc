@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 5 COMPLETE (Checkpoint #16); Phase 6 READY, NOT STARTED; Phase 5D historical NO-GO preserved; durable comparison storage decision still open   
+**Status:** Phase 6B COMPLETE — READY FOR OWNER ACCEPTANCE; Option B (pt-BR/de in Phase 6); Phase 5D historical NO-GO preserved; durable comparison storage decision still open   
 
 
 
@@ -136,11 +136,17 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Phase 5 parent (5A–5E) | 5 | **COMPLETE** (Checkpoint #16) |
 | Durable comparison persistence | Post-5C decision | **Open** — session-only today; needs owner schema decision before any second workspace key |
 | Pre-5E ICS UID migration | — | **Won’t migrate** — document compatibility only (D-20261201-24) |
-| EN completeness + national-only hreflang | Phase 6 | |
+| Localization architecture (routing, hreflang, Intl, contracts) | Phase 6B | **COMPLETE** (acceptance) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
+| EN completeness + Australian FIFO adaptation | Phase 6C | Next after 6B acceptance |
+| Brazil (pt-BR) genuine localization (~15–20 pages) | Phase 6D | Option B / D-20261201-26; no unverified 12x36 presets |
+| Germany (de) genuine localization (~15–20 pages) | Phase 6E | Option B; no unverified Kontischicht presets |
+| Consolidated localization quality gate | Phase 6F | |
+| Week-start UI control wiring | 6C+ | Preference fields exist; productize control when approved |
+| Market locales in global language switcher | 6D/6E+ | After chrome dictionaries exist |
 | Safe analytics + monetization review | Phase 7 | **Mandatory** |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
 | Final QA + release | Phase 8A/8B | |
-| Brazil (pt-BR) and Germany (de) | Phase 9 | Priority localization candidates |
+| Additional Shift Work locales (fr/es/pl/it/…) | Phase 9 | After pt-BR/de |
 | Vacation optimization | Phase 9 / Post-MVP | |
 | Country-specific pay calculators | Phase 9 / Post-MVP | |
 | Optional sitewide auth + Android sync | Later | |

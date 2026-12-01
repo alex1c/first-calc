@@ -7,7 +7,7 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
-import { locales, type Locale } from '@/lib/i18n'
+import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import {
 	buildDotDemoJanuaryComparison,
 	DOT_DEMO,
@@ -30,11 +30,12 @@ export const metadata: Metadata = buildShiftWorkMetadataById(
  * SSR example statistics are derived from the same comparison engine as the UI.
  */
 export default async function DaysOffTogetherPage ({ params }: PageProps) {
-	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
+	const locale = requireImplementedShiftWorkLocale('SW-DAYS-OFF-TOGETHER', params.locale)
+	if (!locale) {
 		notFound()
 	}
 
-	const initialDict = await loadShiftWorkUiDictionary('en')
+	const initialDict = await loadShiftWorkUiDictionary(locale)
 	const demo = buildDotDemoJanuaryComparison()
 	const stretch = demo.longestCommonFreeStretch
 	const stretchLabel = stretch

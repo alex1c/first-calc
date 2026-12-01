@@ -14,7 +14,7 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
-import { locales, type Locale } from '@/lib/i18n'
+import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { NURSE_TEMPLATES } from '@/lib/shift-work/nurse'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 
@@ -46,7 +46,8 @@ const PATTERN_LINKS = [
 ] as const
 
 export default function NurseHubPage ({ params }: PageProps) {
-	if (params.locale !== 'en' || !locales.includes(params.locale as Locale)) {
+	const locale = requireImplementedShiftWorkLocale('SW-NU-HUB', params.locale)
+	if (!locale) {
 		notFound()
 	}
 

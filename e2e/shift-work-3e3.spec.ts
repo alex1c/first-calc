@@ -250,7 +250,9 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 		const body = await page.locator('body').innerText()
 		expect(body).toMatch(/not two personal calendars/i)
 		expect(body).toMatch(/days off together/i)
-		expect(body).toMatch(/not available here/i)
+		// Phase 5C shipped Days Off Together — copy points users there instead of
+		// the older “not available here” deferral wording.
+		expect(body).toMatch(/personal planning/i)
 		expect(body).not.toMatch(/official (fire|department|agency) roster/i)
 		await expect(page.locator('table')).toHaveCount(2)
 	})

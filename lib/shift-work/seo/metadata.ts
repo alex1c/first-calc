@@ -1,16 +1,18 @@
 /**
- * Shift Work metadata builders (Phase 3E.1).
+ * Shift Work metadata builders (Phase 3E.1 + Phase 6B localization).
  *
  * Reuses site-wide localeUrl / languageAlternates. Does not invent /en routes.
- * Unreleased pages always emit noindex.
+ * Unreleased pages always emit noindex. Hreflang only lists real equivalents.
  */
 
 import type { Metadata } from 'next'
-import type { Locale } from '@/lib/i18n'
+import type { RoutingLocale } from '@/lib/i18n'
+import { toOpenGraphLocale } from '@/lib/i18n'
+import { languageAlternates } from '@/lib/site-url'
 import {
-	languageAlternates,
-	localeUrl,
-} from '@/lib/site-url'
+	resolveShiftWorkLocaleUrl,
+	resolveShiftWorkPathname,
+} from '@/lib/shift-work/i18n/routes'
 import {
 	isShiftWorkIndexable,
 	requireShiftWorkSeoPage,
@@ -21,42 +23,89 @@ import type {
 	ShiftWorkSeoPage,
 } from './types'
 
-function resolveTitle (page: ShiftWorkSeoPage, title?: string): string {
-	return title?.trim() || page.titleFallback
+function resolveTitle (
+	page: ShiftWorkSeoPage,
+	locale: RoutingLocale,
+	title?: string,
+): string {
+	if (title?.trim()) return title.trim()
+	const localized = page.localizedTitleFallback?.[locale]
+	if (localized?.trim()) return localized.trim()
+	return page.titleFallback
 }
 
 function resolveDescription (
 	page: ShiftWorkSeoPage,
+	locale: RoutingLocale,
 	description?: string,
 ): string {
-	return description?.trim() || page.descriptionFallback
+	if (description?.trim()) return description.trim()
+	const localized = page.localizedDescriptionFallback?.[locale]
+	if (localized?.trim()) return localized.trim()
+	return page.descriptionFallback
 }
 
-function languagesForPage (
+/**
+ * Reciprocal hreflang map for registry pages.
+ * - en-only / reciprocal with EN: x-default → English equivalent
+ * - national-only without EN: no fake EN URL; x-default omitted unless a
+ *   designated national locale is the only cluster (caller policy)
+ */
+export function buildShiftWorkLanguageAlternates (
 	page: ShiftWorkSeoPage,
 ): Record<string, string> | undefined {
-	if (page.hreflangPolicy === 'national-only') {
-		// National-only pages must not invent English x-default targets when
-		// no EN equivalent exists. Until such pages exist, return undefined.
+	if (page.availableLocales.length === 0) {
 		return undefined
 	}
 
-	return languageAlternates(page.route, page.availableLocales)
+	if (page.hreflangPolicy === 'national-only') {
+		const hasEnglish = page.availableLocales.includes('en')
+		if (!hasEnglish) {
+			// National-only cluster with no EN equivalent — list real locales
+			// only and omit x-default so we never advertise a fake EN URL.
+			const pathByLocale: Partial<Record<RoutingLocale, string>> = {}
+			for (const locale of page.availableLocales) {
+				pathByLocale[locale] = resolveShiftWorkPathname(page, locale)
+			}
+			const languages = languageAlternates(
+				page.route,
+				page.availableLocales,
+				{
+					pathByLocale,
+					xDefaultLocale: null,
+					useBcp47Keys: true,
+				},
+			)
+			return Object.keys(languages).length > 0 ? languages : undefined
+		}
+	}
+
+	const pathByLocale: Partial<Record<RoutingLocale, string>> = {}
+	for (const locale of page.availableLocales) {
+		pathByLocale[locale] = resolveShiftWorkPathname(page, locale)
+	}
+
+	return languageAlternates(page.route, page.availableLocales, {
+		pathByLocale,
+		xDefaultLocale: page.availableLocales.includes('en') ? 'en' : null,
+		useBcp47Keys: true,
+	})
 }
 
 /**
  * Build Next.js Metadata for a registry page.
  * Candidates and non-release-approved pages stay noindex/nofollow.
+ * Canonical is always self-referencing for the requested locale path.
  */
 export function buildShiftWorkPageMetadata (
 	input: ShiftWorkCanonicalMetadataInput,
 ): Metadata {
 	const { locale, page } = input
-	const title = resolveTitle(page, input.title)
-	const description = resolveDescription(page, input.description)
-	const canonical = localeUrl(locale, page.route)
+	const title = resolveTitle(page, locale, input.title)
+	const description = resolveDescription(page, locale, input.description)
+	const canonical = resolveShiftWorkLocaleUrl(page, locale)
 	const indexable = isShiftWorkIndexable(page)
-	const languages = languagesForPage(page)
+	const languages = buildShiftWorkLanguageAlternates(page)
 
 	return {
 		title,
@@ -74,7 +123,7 @@ export function buildShiftWorkPageMetadata (
 			url: canonical,
 			type: 'website',
 			siteName: 'First Calc',
-			locale: locale === 'en' ? 'en_US' : locale,
+			locale: toOpenGraphLocale(locale),
 		},
 		twitter: {
 			card: 'summary',
@@ -85,7 +134,7 @@ export function buildShiftWorkPageMetadata (
 }
 
 export function buildShiftWorkMetadataById (
-	locale: Locale,
+	locale: RoutingLocale,
 	id: ShiftWorkPageId,
 	overrides?: { title?: string; description?: string },
 ): Metadata {

@@ -5,7 +5,7 @@
  * pages so unfinished URLs never enter navigation, sitemap, or indexables.
  */
 
-import type { Locale } from '@/lib/i18n'
+import type { RoutingLocale } from '@/lib/i18n'
 
 /** Stable page identifiers (Phase 0C SW-* lineage + 3D.2 cluster). */
 export type ShiftWorkPageId =
@@ -86,7 +86,12 @@ export interface ShiftWorkSeoPage {
 	primaryIntent: string
 	/** Domain preset id when the page is pattern-backed. */
 	verifiedPresetId?: string
-	availableLocales: readonly Locale[]
+	/**
+	 * Locales with a real, complete implementation of this page.
+	 * Partial coverage is intentional — omit locales until dictionaries and
+	 * editorial content pass completeness gates (Phase 6D/6E/6F).
+	 */
+	availableLocales: readonly RoutingLocale[]
 	releaseStatus: ShiftWorkReleaseStatus
 	/**
 	 * Whether this page may ever be indexable after release approval.
@@ -94,16 +99,31 @@ export interface ShiftWorkSeoPage {
 	 */
 	indexabilityPolicy: 'never' | 'after-release-gate' | 'year-conditional'
 	hreflangPolicy: ShiftWorkHreflangPolicy
-	/** Metadata copy keys (namespaces registered later in 3E.2). */
+	/**
+	 * Optional per-locale pathname overrides (no locale prefix).
+	 * Stable `id` remains the equivalence key for hreflang. Overrides must
+	 * stay under `/shift-work` and must not invent `/en` prefixes.
+	 */
+	localeRoutes?: Partial<Record<RoutingLocale, string>>
+	/** Metadata copy keys (namespaces registered later in 3E.2 / 6B+). */
 	titleKey: string
 	descriptionKey: string
 	/** Interim English fallbacks until localized SEO namespaces ship. */
 	titleFallback: string
 	descriptionFallback: string
+	/**
+	 * Optional per-locale title/description fallbacks when SEO dictionaries
+	 * are not yet loaded. Prefer dictionary keys for shipped locales.
+	 */
+	localizedTitleFallback?: Partial<Record<RoutingLocale, string>>
+	localizedDescriptionFallback?: Partial<Record<RoutingLocale, string>>
 	relatedPageIds: readonly ShiftWorkPageId[]
 	/** Parent page id for breadcrumb hierarchy (omit for hub). */
 	breadcrumbParentId?: ShiftWorkPageId
 	breadcrumbLabelFallback: string
+	/** Optional localized breadcrumb labels keyed by locale. */
+	localizedBreadcrumbLabel?: Partial<Record<RoutingLocale, string>>
+
 	/** Calendar year for year-specific pages (e.g. 2027). */
 	year?: number
 	/**
@@ -128,7 +148,7 @@ export interface ShiftWorkSeoPage {
 }
 
 export interface ShiftWorkCanonicalMetadataInput {
-	locale: Locale
+	locale: RoutingLocale
 	page: ShiftWorkSeoPage
 	/**
 	 * Absolute override for title/description when callers already resolved

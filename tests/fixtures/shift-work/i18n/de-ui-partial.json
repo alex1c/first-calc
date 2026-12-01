@@ -1,0 +1,17 @@
+{
+	"hub": {
+		"title": "[fixture] Schichtkalender",
+		"subtitle": "[fixture] Schichten planen.",
+		"openCalendar": "[fixture] Kalender öffnen",
+		"privacyNote": "[fixture] Datenschutz."
+	},
+	"a11y": {
+		"calendarGrid": "[fixture] Schichtkalender",
+		"yearOverview": "[fixture] Jahresübersicht",
+		"openMonth": "[fixture] Monat öffnen",
+		"dayCell": "[fixture] {date}, {status}",
+		"shareTool": "[fixture] Teilen",
+		"menuOpen": "[fixture] Menü öffnen",
+		"menuClose": "[fixture] Menü schließen"
+	}
+}

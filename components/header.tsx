@@ -8,7 +8,7 @@
 import { useEffect, useId, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { locales, type Locale } from '@/lib/i18n'
+import { isSiteLocale, siteLocales, type Locale } from '@/lib/i18n'
 import { SearchButton } from '@/components/search/search-button'
 import { Logo } from '@/components/logo'
 import { HardNavLink, isShiftWorkPrivacyPath } from '@/components/hard-nav-link'
@@ -42,7 +42,12 @@ export function Header ({
 	hardNavigateExternal = false,
 }: HeaderProps) {
 	const pathname = usePathname()
-	const currentLocale = resolveUiLocaleFromPathname(pathname) || initialLocale
+	// Market locales (pt-BR/de) may appear in the path; chrome stays on site
+	// locales until dedicated chrome dictionaries ship (Phase 6D/6E+).
+	const routingLocale = resolveUiLocaleFromPathname(pathname) || initialLocale
+	const currentLocale: Locale = isSiteLocale(routingLocale)
+		? routingLocale
+		: 'en'
 	const initialDict: Dictionary =
 		currentLocale === initialLocale
 			? { navigation: initialNav as Dictionary }
@@ -124,7 +129,7 @@ export function Header ({
 								)
 							}}
 						>
-							{locales.map((loc) => (
+							{siteLocales.map((loc) => (
 								<option key={loc} value={loc}>
 									{loc.toUpperCase()}
 								</option>

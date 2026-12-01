@@ -25,7 +25,7 @@
 2. **No thin pages** — distinct intent + unique copy + verified presets (or hub/methodology utility).  
 3. **No invented metrics** — keyword volumes/KD/traffic only if deposited research cites a reliable source (current package: qualitative only).  
 4. **English canonical URLs omit `/en`**; other locales use `/<locale>`.  
-5. **Hreflang only for real equivalents**; national-only pages must not invent fake EN URLs.  
+5. **Hreflang only for real equivalents**; national-only pages must not invent fake EN URLs; **x-default omitted** when no EN equivalent exists (`buildShiftWorkLanguageAlternates`, Phase 6B).  
 6. **Privacy / noindex** on personal schedule UI until an explicit approved release/indexing gate.  
 7. **Original engine-backed claims** preferred over scraped competitor copy.  
 8. **Share the tool**, not personal schedule URLs.  
@@ -43,7 +43,8 @@
 | Standalone Am I Working | **Deferred** | Integrated lookup remains in calendar |
 
 Do not flip to `index,follow` without owner approval and quality gates (3E.3 / 3F).  
-**URL architecture:** nested topical (approved). **Privacy root:** all Shift Work routes until Phase 7.
+**URL architecture:** nested topical (approved). **Privacy root:** all Shift Work routes until Phase 7.  
+**Locales (Phase 6B / Option B):** EN paths preserved; future pt-BR/de under `/pt-BR/shift-work/…` and `/de/shift-work/…` with registry partial coverage. Site sitemap catalogs stay on `siteLocales` only — market locales do not auto-publish unrelated calculators.
 
 ---
 
