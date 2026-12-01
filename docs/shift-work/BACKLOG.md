@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #12 — Phase 4 COMPLETE; Phase 5A READY, NOT STARTED   
+**Status:** Checkpoint #13 — Phase 5A COMPLETE; Phase 5B READY, NOT STARTED   
 
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
@@ -78,13 +78,27 @@ Remaining a11y items gate final release quality (Phase 8B checklist).
 
 ## Phase 5 foreshadow — data-loss prevention contract
 
-Recorded from Phase 4E.3 (do not implement Phase 5 here):
+Recorded from Phase 4E.3; **Phase 5A implemented** the persistence/restore confirm path (see `PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`). Retain as ongoing contract:
 
 1. Semantic schedule equality for no-op Apply / replace decisions.  
 2. Explicit confirmation before discarding overrides or customized schedules.  
 3. Cancellation preserves complete active schedule, overrides, and results.  
 4. Validate candidates before destructive state mutation.  
-5. Persistence/restore paths must reuse the same confirm semantics.
+5. Persistence/restore paths must reuse the same confirm semantics.  
+
+### Phase 5A follow-ups (non-blocking)
+
+1. Optional split of UI preferences into reserved `first-calc.shift-work.v1.prefs` key (preferences currently embedded in workspace).  
+2. Stronger multi-tab merge UX beyond fail-closed banner (still no CAS claims).  
+3. Persist selected-date / editor-open chrome only if product asks (currently schedule + view prefs).
+
+### Phase 5B UX requirements (Checkpoint #13 — do not implement here)
+
+1. Keep mobile calendar controls compact.  
+2. Consider a collapsible saved-schedule management panel.  
+3. Organize export and Share actions without excessive vertical space.  
+4. Preserve clear save, conflict, and error status visibility.  
+5. Preserve Phase 5A persistence, privacy, and data-loss prevention contracts.
 
 ---
 
@@ -103,14 +117,14 @@ Recorded from Phase 4E.3 (do not implement Phase 5 here):
 | Compact mobile annual calendar | 4E / UX | Dense 320px two-column year **deferred** in 4E.1 (readability/touch); existing responsive year layout retained |
 | Reduce redundant warnings | 4E / UX | Partial copy cleanup in 4E.1; further disclaimer consolidation deferred |
 | Formal WCAG-oriented calendar pass | Pre-release | 4E.1 ARIA grid/arrows + 4E.3 modal/Page keys (scoped); full WCAG claim still deferred |
-| Editor Apply / replacement data-loss contract | 5A | Preserve 4E.3 semantic no-op + confirm-before-discard semantics in persistence |
+| Editor Apply / replacement data-loss contract | 5A | **Preserved** in Phase 5A (Apply regressions green) |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
 | Profession tools + Australia FIFO | Phase 4 | Verified presets |
-| Persistence + JSON backup | Phase 5A | **READY, NOT STARTED** — Retention; must preserve 4C.1/4E.3 discard-confirm + semantic Apply no-op contracts |
+| Persistence + JSON backup | Phase 5A | **COMPLETE** (Checkpoint #13) |
 | Session discard confirmation for schedule replace | 4C.1 / 5A | Shared data-loss prevention — confirm when overrides or customized drafts would be lost |
-| PDF, print, ICS, CSV, share text | Phase 5B | Retention / share |
+| PDF, print, ICS, CSV, share text | Phase 5B | **READY, NOT STARTED** — see Phase 5B UX requirements above |
 | Days Off Together (personal) | Phase 5C | Differentiator; ≠ compare-schedules |
 | EN completeness + national-only hreflang | Phase 6 | |
 | Safe analytics + monetization review | Phase 7 | **Mandatory** |

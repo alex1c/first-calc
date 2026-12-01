@@ -1,8 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #12 COMPLETE — PHASE 4 COMPLETE — READY FOR PHASE 5A   
-
-
+**Status:** GIT CHECKPOINT #13 COMPLETE — READY FOR PHASE 5B  
 
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
@@ -11,7 +9,8 @@
 **Phase 4B report:** [`PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md`](./PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md)  
 **Phase 4B.1 report:** [`PHASE_4B1_ROTATION_UX.md`](./PHASE_4B1_ROTATION_UX.md)  
 **Phase 4C report:** [`PHASE_4C_NURSE_IMPLEMENTATION.md`](./PHASE_4C_NURSE_IMPLEMENTATION.md)  
-**Phase 4C.1 report:** [`PHASE_4C1_NURSE_UX.md`](./PHASE_4C1_NURSE_UX.md)
+**Phase 4C.1 report:** [`PHASE_4C1_NURSE_UX.md`](./PHASE_4C1_NURSE_UX.md)  
+**Phase 5A report:** [`PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`](./PHASE_5A_PERSISTENCE_IMPLEMENTATION.md)
 
 ---
 
@@ -39,8 +38,8 @@
 | **2B** | Advanced calendar UI | **COMPLETE** | Checkpoint #3 `4af072da…` |
 | **3** | English hub & pattern pages | **COMPLETE** | Through 3F.2 GO; Checkpoint #8 |
 | **4** | Profession tools | **COMPLETE** | Checkpoints #9–#12; 4E audit findings F1–F5 closed |
-| **5A** | Persistence + JSON backup/restore | **READY, NOT STARTED** | Retention feature — requires separate owner brief |
-| **5B** | PDF spike + print + ICS + CSV + share text | **NOT STARTED** | Retention / share |
+| **5A** | Persistence + JSON backup/restore | **COMPLETE** | Checkpoint #13; see `PHASE_5A_PERSISTENCE_IMPLEMENTATION.md` |
+| **5B** | PDF spike + print + ICS + CSV + share text | **READY, NOT STARTED** | Retention / share — owner brief required; UX constraints below |
 | **5C** | Days Off Together | **NOT STARTED** | Strategic differentiator (personal comparison) |
 | **6** | Localization completeness & intl architecture | **NOT STARTED** | |
 | **7** | SEO, analytics, monetization | **NOT STARTED** | **Mandatory** safe analytics/monetization review |
@@ -93,7 +92,16 @@
 
 **Phase 4E.2 NO-GO findings (historical verdict preserved):** closed in 4E.3; 4E.4 confirmed F1/F3/F4/F5; 4E.5 closed residual F2 month-start arrow navigation (Cursor verification per D-20261201-14). Accepted audit closure: independent NO-GO → remediation → targeted recheck → Cursor residual F2 → Checkpoint #12.
 
-**Phase 5A READY, NOT STARTED.** No Phase 5 implementation, merge, deploy, or indexing without owner command.
+**Phase 5A COMPLETE (Checkpoint #13).** Phase **5B READY, NOT STARTED.** No Phase 5B/5C implementation, merge, deploy, or indexing without owner command.
+
+### Phase 5B UX requirements (recorded at Checkpoint #13)
+
+Preserve Phase 5A persistence / privacy / data-loss contracts while adding exports:
+
+1. Keep mobile calendar controls compact.  
+2. Consider a collapsible saved-schedule management panel.  
+3. Organize export and Share actions without excessive vertical space.  
+4. Preserve clear save, conflict, and error status visibility.
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
 **STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.

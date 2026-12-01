@@ -72,6 +72,26 @@ import {
 	type NurseTemplateId,
 } from '@/lib/shift-work/nurse'
 import {
+	createBackupDocument,
+	createLocalStorageAdapter,
+	createScheduleId,
+	downloadBackupJson,
+	parseBackupDocument,
+	workspaceFromUiState,
+	WORKSPACE_STORAGE_KEY,
+	type BackupDocument,
+	type BackupPreview,
+	type PersistedWorkspace,
+	type ShiftWorkStorage,
+} from '@/lib/shift-work/persistence'
+import {
+	fingerprintWorkspace,
+	shouldApplyLoadResult,
+	statusFromLoadResult,
+	type PersistenceUiStatus,
+} from '@/lib/shift-work/persistence/session'
+import { PersistenceControls } from '@/components/shift-work/persistence-controls'
+import {
 	areCycleDraftsEquivalent,
 	isPristineFifoTemplateDraft,
 	isPristineNurseTemplateDraft,
@@ -407,6 +427,11 @@ export type ShiftCalendarAppProps = {
 	 * Prevents raw translation keys in SSR HTML and hydration flash.
 	 */
 	initialDict?: Dictionary
+	/**
+	 * Optional storage repository override (unit / browser tests).
+	 * Production uses the localStorage adapter created on the client.
+	 */
+	storage?: ShiftWorkStorage
 }
 
 export function ShiftCalendarApp ({
@@ -429,6 +454,7 @@ export function ShiftCalendarApp ({
 	initialNurseTemplateId,
 	initialFifoTemplateId,
 	initialDict = {},
+	storage: storageProp,
 }: ShiftCalendarAppProps = {}) {
 	const t = useClientT('en', SHIFT_WORK_NS, initialDict)
 	const releasable = useMemo(() => {
@@ -491,12 +517,96 @@ export function ShiftCalendarApp ({
 	)
 	const [overrideError, setOverrideError] = useState<string | null>(null)
 	const [editorError, setEditorError] = useState<string | null>(null)
+	const [scheduleId, setScheduleId] = useState(() => createScheduleId())
+	const [persistenceStatus, setPersistenceStatus] =
+		useState<PersistenceUiStatus>('loading')
+	const [hydrationComplete, setHydrationComplete] = useState(false)
+	const [storageRevision, setStorageRevision] = useState<number | null>(null)
+	const [persistenceConflict, setPersistenceConflict] = useState(false)
+	const [restorePreview, setRestorePreview] = useState<BackupPreview | null>(
+		null,
+	)
+	const [pendingRestoreDocument, setPendingRestoreDocument] =
+		useState<BackupDocument | null>(null)
+	const [resetConfirmOpen, setResetConfirmOpen] = useState(false)
+	const [restoreMessage, setRestoreMessage] = useState<string | null>(null)
 	const lastValid = useRef<WorkSchedule | null>(null)
 	const monthGridRef = useRef<HTMLDivElement | null>(null)
 	const discardDialogRef = useRef<HTMLDivElement | null>(null)
 	const discardCancelRef = useRef<HTMLButtonElement | null>(null)
 	const replaceFocusRestoreRef = useRef<HTMLElement | null>(null)
+	const storageRef = useRef<ShiftWorkStorage | null>(storageProp ?? null)
+	const loadGenerationRef = useRef(0)
+	const sessionDirtyRef = useRef(false)
+	const hydrationCompleteRef = useRef(false)
+	const storageRevisionRef = useRef<number | null>(null)
+	const seedFingerprintRef = useRef<string | null>(null)
+	const lastSavedFingerprintRef = useRef<string | null>(null)
+	const saveTimerRef = useRef<number | null>(null)
+	const skipNextSaveRef = useRef(false)
+	const blockedPersistenceRef = useRef(false)
 	const today = todayIso()
+
+	function buildCurrentWorkspace (): PersistedWorkspace {
+		return workspaceFromUiState({
+			scheduleId,
+			config,
+			customDraft: appliedCustomDraft,
+			nurseTemplateId: activeNurseTemplateId,
+			fifoTemplateId: activeFifoTemplateId,
+			overrides,
+			preferences: {
+				view,
+				year: cursor.year,
+				month: cursor.month,
+			},
+		})
+	}
+
+	function applyWorkspaceToState (workspace: PersistedWorkspace) {
+		// Applying a restored workspace must not immediately re-save itself.
+		skipNextSaveRef.current = true
+		sessionDirtyRef.current = false
+		setScheduleId(workspace.scheduleId)
+		setConfig({ ...workspace.config })
+		setAppliedCustomDraft(
+			workspace.customDraft
+				? cloneCustomDraft(workspace.customDraft)
+				: null,
+		)
+		setActiveNurseTemplateId(
+			workspace.nurseTemplateId &&
+				isNurseTemplateId(workspace.nurseTemplateId)
+				? workspace.nurseTemplateId
+				: null,
+		)
+		setActiveFifoTemplateId(
+			workspace.fifoTemplateId && isFifoTemplateId(workspace.fifoTemplateId)
+				? workspace.fifoTemplateId
+				: null,
+		)
+		setOverrides({ ...workspace.overrides })
+		if (workspace.preferences.view) {
+			setView(workspace.preferences.view)
+		}
+		if (
+			typeof workspace.preferences.year === 'number' &&
+			typeof workspace.preferences.month === 'number'
+		) {
+			setCursor({
+				year: workspace.preferences.year,
+				month: workspace.preferences.month,
+			})
+		}
+		seedFingerprintRef.current = fingerprintWorkspace(workspace)
+	}
+
+	function getStorage (): ShiftWorkStorage {
+		if (storageRef.current) return storageRef.current
+		const adapter = createLocalStorageAdapter()
+		storageRef.current = adapter
+		return adapter
+	}
 
 	// Intentionally omit `t` from deps — useClientT returns a new function each render.
 	const schedule = useMemo(() => {
@@ -529,6 +639,200 @@ export function ShiftCalendarApp ({
 		: null
 
 	const active = schedule.value
+
+	// Keep revision ref aligned for async save / conflict handlers.
+	useEffect(() => {
+		storageRevisionRef.current = storageRevision
+	}, [storageRevision])
+
+	/**
+	 * Initial restore — client only. Landing defaults apply only when storage
+	 * is missing; never overwrite corrupt / unsupported raw payloads.
+	 */
+	useEffect(() => {
+		if (storageProp) {
+			storageRef.current = storageProp
+		}
+		const generation = loadGenerationRef.current + 1
+		loadGenerationRef.current = generation
+		let cancelled = false
+
+		async function hydrate () {
+			const storage = getStorage()
+			const result = await storage.loadWorkspace()
+			if (cancelled) return
+			if (
+				!shouldApplyLoadResult({
+					loadGeneration: generation,
+					currentGeneration: loadGenerationRef.current,
+					sessionDirty: sessionDirtyRef.current,
+					result,
+				})
+			) {
+				return
+			}
+
+			if (result.status === 'valid') {
+				applyWorkspaceToState(result.workspace)
+				setStorageRevision(result.revision)
+				storageRevisionRef.current = result.revision
+				lastSavedFingerprintRef.current = fingerprintWorkspace(
+					result.workspace,
+				)
+				blockedPersistenceRef.current = false
+				setPersistenceStatus(statusFromLoadResult(result))
+			} else {
+				const seed = buildCurrentWorkspace()
+				seedFingerprintRef.current = fingerprintWorkspace(seed)
+				lastSavedFingerprintRef.current = null
+				blockedPersistenceRef.current =
+					result.status === 'corrupt' ||
+					result.status === 'unsupported_version'
+				setPersistenceStatus(statusFromLoadResult(result))
+				setStorageRevision(null)
+				storageRevisionRef.current = null
+			}
+
+			hydrationCompleteRef.current = true
+			setHydrationComplete(true)
+		}
+
+		void hydrate()
+		return () => {
+			cancelled = true
+		}
+		// Mount-only hydrate; intentional empty deps aside from injected storage.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [storageProp])
+
+	/**
+	 * Auto-save after hydration. Skips untouched landing defaults, invalid
+	 * schedules, and corrupt/unsupported storage that must stay preserved.
+	 */
+	useEffect(() => {
+		if (!hydrationComplete) return
+		if (skipNextSaveRef.current) {
+			skipNextSaveRef.current = false
+			return
+		}
+		if (!schedule.ok || !active) return
+		if (blockedPersistenceRef.current) return
+
+		const workspace = buildCurrentWorkspace()
+		const fingerprint = fingerprintWorkspace(workspace)
+		if (
+			seedFingerprintRef.current &&
+			fingerprint === seedFingerprintRef.current &&
+			storageRevisionRef.current === null
+		) {
+			// Untouched landing defaults — do not invent a saved workspace yet.
+			return
+		}
+		if (fingerprint === lastSavedFingerprintRef.current) {
+			return
+		}
+
+		sessionDirtyRef.current = true
+		if (saveTimerRef.current != null) {
+			window.clearTimeout(saveTimerRef.current)
+		}
+		saveTimerRef.current = window.setTimeout(() => {
+			void (async () => {
+				setPersistenceStatus('saving')
+				const storage = getStorage()
+				const result = await storage.saveWorkspace(
+					workspace,
+					storageRevisionRef.current,
+				)
+				if (result.status === 'success') {
+					sessionDirtyRef.current = false
+					seedFingerprintRef.current = fingerprint
+					lastSavedFingerprintRef.current = fingerprint
+					setStorageRevision(result.revision)
+					storageRevisionRef.current = result.revision
+					setPersistenceConflict(false)
+					setPersistenceStatus('saved')
+					return
+				}
+				if (result.status === 'revision_conflict') {
+					setPersistenceConflict(true)
+					setPersistenceStatus('conflict')
+					return
+				}
+				if (result.status === 'quota_failure') {
+					setPersistenceStatus('quota')
+					return
+				}
+				if (result.status === 'validation_failure') {
+					setPersistenceStatus('validation')
+					return
+				}
+				if (result.status === 'storage_unavailable') {
+					setPersistenceStatus('unavailable')
+					return
+				}
+				setPersistenceStatus('write_error')
+			})()
+		}, 280)
+
+		return () => {
+			if (saveTimerRef.current != null) {
+				window.clearTimeout(saveTimerRef.current)
+				saveTimerRef.current = null
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [
+		hydrationComplete,
+		schedule.ok,
+		active,
+		scheduleId,
+		config,
+		appliedCustomDraft,
+		activeNurseTemplateId,
+		activeFifoTemplateId,
+		overrides,
+		view,
+		cursor.year,
+		cursor.month,
+	])
+
+	/**
+	 * Cross-tab awareness via the storage event. Fail-closed: dirty sessions
+	 * get a conflict banner instead of silent clobber (Architecture §9.3.1).
+	 */
+	useEffect(() => {
+		if (typeof window === 'undefined') return
+
+		async function handleStorage (event: StorageEvent) {
+			if (event.key !== WORKSPACE_STORAGE_KEY) return
+			if (!hydrationCompleteRef.current) return
+
+			if (sessionDirtyRef.current) {
+				setPersistenceConflict(true)
+				setPersistenceStatus('conflict')
+				return
+			}
+
+			const storage = getStorage()
+			const result = await storage.loadWorkspace()
+			if (result.status === 'valid') {
+				applyWorkspaceToState(result.workspace)
+				setStorageRevision(result.revision)
+				storageRevisionRef.current = result.revision
+				setPersistenceStatus('saved')
+				setPersistenceConflict(false)
+			} else if (result.status === 'missing') {
+				setStorageRevision(null)
+				storageRevisionRef.current = null
+				setPersistenceStatus('missing')
+			}
+		}
+
+		window.addEventListener('storage', handleStorage)
+		return () => window.removeEventListener('storage', handleStorage)
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [])
 
 	// Explicit Result — never treat a thrown INVALID_INTERVAL as an empty month.
 	const monthProjection = useMemo((): CalcResult<CalendarDayProjection[]> => {
@@ -1292,6 +1596,222 @@ export function ShiftCalendarApp ({
 		setView('month')
 	}
 
+	function handleDownloadBackup () {
+		const document = createBackupDocument(buildCurrentWorkspace())
+		downloadBackupJson(document)
+	}
+
+	function handlePickRestoreFile (text: string) {
+		const parsed = parseBackupDocument(text)
+		if (parsed.status === 'too_large') {
+			setRestoreMessage(t('shift-work/ui.persistence.restoreTooLarge'))
+			setRestorePreview(null)
+			setPendingRestoreDocument(null)
+			return
+		}
+		if (parsed.status === 'unsupported_version') {
+			setRestoreMessage(t('shift-work/ui.persistence.restoreUnsupported'))
+			setRestorePreview(null)
+			setPendingRestoreDocument(null)
+			return
+		}
+		if (parsed.status === 'invalid') {
+			setRestoreMessage(t('shift-work/ui.persistence.restoreInvalid'))
+			setRestorePreview(null)
+			setPendingRestoreDocument(null)
+			return
+		}
+		setRestoreMessage(null)
+		setPendingRestoreDocument(parsed.document)
+		setRestorePreview(parsed.preview)
+	}
+
+	async function handleConfirmRestore () {
+		if (!pendingRestoreDocument) return
+		if (blockedPersistenceRef.current) {
+			setRestoreMessage(t('shift-work/ui.persistence.statusCorrupt'))
+			return
+		}
+		const workspace = pendingRestoreDocument.schedule
+		const storage = getStorage()
+		const result = await storage.saveWorkspace(
+			workspace,
+			storageRevisionRef.current,
+		)
+		if (result.status !== 'success') {
+			if (result.status === 'revision_conflict') {
+				setPersistenceConflict(true)
+				setPersistenceStatus('conflict')
+			} else if (result.status === 'quota_failure') {
+				setPersistenceStatus('quota')
+			} else if (result.status === 'validation_failure') {
+				setPersistenceStatus('validation')
+			} else if (result.status === 'storage_unavailable') {
+				setPersistenceStatus('unavailable')
+			} else {
+				setPersistenceStatus('write_error')
+			}
+			// Cancel/failure preserves current React state and prior saved bytes.
+			setPendingRestoreDocument(null)
+			setRestorePreview(null)
+			return
+		}
+		applyWorkspaceToState(workspace)
+		setStorageRevision(result.revision)
+		storageRevisionRef.current = result.revision
+		lastSavedFingerprintRef.current = fingerprintWorkspace(workspace)
+		blockedPersistenceRef.current = false
+		setPersistenceStatus('saved')
+		setPersistenceConflict(false)
+		setPendingRestoreDocument(null)
+		setRestorePreview(null)
+		setRestoreMessage(null)
+	}
+
+	function handleCancelRestore () {
+		setPendingRestoreDocument(null)
+		setRestorePreview(null)
+		setRestoreMessage(null)
+	}
+
+	function handleRequestReset () {
+		setResetConfirmOpen(true)
+	}
+
+	function handleCancelReset () {
+		setResetConfirmOpen(false)
+	}
+
+	async function handleConfirmReset () {
+		const storage = getStorage()
+		const clearResult = await storage.clearWorkspace()
+		if (
+			clearResult.status !== 'success' &&
+			clearResult.status !== 'storage_unavailable'
+		) {
+			setPersistenceStatus('write_error')
+			setResetConfirmOpen(false)
+			return
+		}
+		blockedPersistenceRef.current = false
+		skipNextSaveRef.current = true
+		sessionDirtyRef.current = false
+		const nextId = createScheduleId()
+		setScheduleId(nextId)
+		setConfig({
+			presetId: initialPresetId,
+			anchorDate: initialAnchorDate,
+			cycleOffset: initialCycleOffset,
+			startTime: initialStartTime,
+			durationHours: presetDefaultDurationHours(initialPresetId),
+			timezone: initialTimezone || suggestedTimezone(),
+		})
+		setAppliedCustomDraft(
+			initialCustomDraft ? cloneCustomDraft(initialCustomDraft) : null,
+		)
+		setActiveNurseTemplateId(
+			initialNurseTemplateId && isNurseTemplateId(initialNurseTemplateId)
+				? initialNurseTemplateId
+				: null,
+		)
+		setActiveFifoTemplateId(
+			initialFifoTemplateId && isFifoTemplateId(initialFifoTemplateId)
+				? initialFifoTemplateId
+				: null,
+		)
+		setOverrides(emptyOverrideMap())
+		setView(initialView)
+		setStorageRevision(null)
+		storageRevisionRef.current = null
+		lastSavedFingerprintRef.current = null
+		const seed = workspaceFromUiState({
+			scheduleId: nextId,
+			config: {
+				presetId: initialPresetId,
+				anchorDate: initialAnchorDate,
+				cycleOffset: initialCycleOffset,
+				startTime: initialStartTime,
+				durationHours: presetDefaultDurationHours(initialPresetId),
+				timezone: initialTimezone || suggestedTimezone(),
+			},
+			customDraft: initialCustomDraft
+				? cloneCustomDraft(initialCustomDraft)
+				: null,
+			nurseTemplateId:
+				initialNurseTemplateId && isNurseTemplateId(initialNurseTemplateId)
+					? initialNurseTemplateId
+					: null,
+			fifoTemplateId:
+				initialFifoTemplateId && isFifoTemplateId(initialFifoTemplateId)
+					? initialFifoTemplateId
+					: null,
+			overrides: emptyOverrideMap(),
+			preferences: { view: initialView },
+		})
+		seedFingerprintRef.current = fingerprintWorkspace(seed)
+		setPersistenceStatus('missing')
+		setPersistenceConflict(false)
+		setResetConfirmOpen(false)
+		setRestorePreview(null)
+		setPendingRestoreDocument(null)
+	}
+
+	async function handleLoadConflictSaved () {
+		const storage = getStorage()
+		const result = await storage.loadWorkspace()
+		if (result.status === 'valid') {
+			applyWorkspaceToState(result.workspace)
+			setStorageRevision(result.revision)
+			storageRevisionRef.current = result.revision
+			lastSavedFingerprintRef.current = fingerprintWorkspace(
+				result.workspace,
+			)
+			setPersistenceStatus('saved')
+			setPersistenceConflict(false)
+			sessionDirtyRef.current = false
+			return
+		}
+		setPersistenceStatus(statusFromLoadResult(result))
+		setPersistenceConflict(false)
+	}
+
+	function handleKeepEditingConflict () {
+		// Fail-closed acknowledge: adopt the remote revision as expected, then
+		// deliberately overwrite with this tab's workspace (user confirmed).
+		setPersistenceConflict(false)
+		void (async () => {
+			const storage = getStorage()
+			const remote = await storage.loadWorkspace()
+			const expected =
+				remote.status === 'valid' ? remote.revision : storageRevisionRef.current
+			if (remote.status === 'valid') {
+				setStorageRevision(remote.revision)
+				storageRevisionRef.current = remote.revision
+			}
+			const workspace = buildCurrentWorkspace()
+			setPersistenceStatus('saving')
+			const result = await storage.saveWorkspace(workspace, expected)
+			if (result.status === 'success') {
+				sessionDirtyRef.current = false
+				lastSavedFingerprintRef.current = fingerprintWorkspace(workspace)
+				setStorageRevision(result.revision)
+				storageRevisionRef.current = result.revision
+				setPersistenceStatus('saved')
+				return
+			}
+			if (result.status === 'revision_conflict') {
+				setPersistenceConflict(true)
+				setPersistenceStatus('conflict')
+				return
+			}
+			if (result.status === 'quota_failure') {
+				setPersistenceStatus('quota')
+				return
+			}
+			setPersistenceStatus('write_error')
+		})()
+	}
+
 	function shiftCursor (delta: number) {
 		if (view === 'year') {
 			setCursor((c) => ({ ...c, year: c.year + delta }))
@@ -1404,6 +1924,34 @@ export function ShiftCalendarApp ({
 					{displayError}
 				</div>
 			)}
+
+			{restoreMessage && (
+				<div
+					role="alert"
+					data-testid="shift-work-restore-message"
+					className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
+				>
+					{restoreMessage}
+				</div>
+			)}
+
+			<PersistenceControls
+				t={t}
+				status={persistenceStatus}
+				hydrationComplete={hydrationComplete}
+				conflict={persistenceConflict}
+				restorePreview={restorePreview}
+				resetConfirmOpen={resetConfirmOpen}
+				onDownloadBackup={handleDownloadBackup}
+				onPickRestoreFile={handlePickRestoreFile}
+				onConfirmRestore={() => void handleConfirmRestore()}
+				onCancelRestore={handleCancelRestore}
+				onRequestReset={handleRequestReset}
+				onConfirmReset={() => void handleConfirmReset()}
+				onCancelReset={handleCancelReset}
+				onLoadConflictSaved={() => void handleLoadConflictSaved()}
+				onKeepEditingConflict={handleKeepEditingConflict}
+			/>
 
 			<section
 				aria-label={t('shift-work/ui.calendar.controls')}

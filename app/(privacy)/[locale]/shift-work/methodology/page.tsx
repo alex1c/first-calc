@@ -172,8 +172,9 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 							timezone — they must not be quoted as universal constants.
 						</li>
 						<li>
-							Saving and export formats are planned for later phases and are not
-							available yet.
+							Schedules can be saved in the browser and restored from a JSON
+							backup. PDF, calendar export (ICS), and CSV remain planned for a
+							later phase and are not available yet.
 						</li>
 					</ul>
 				</section>

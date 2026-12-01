@@ -38,4 +38,30 @@ describe('Shift Work privacy surface', () => {
 		expect(layout).toContain('YandexMetrika')
 		expect(layout).toContain('yandex.ru/ads')
 	})
+
+	it('public Shift Work copy no longer claims schedule saving is unavailable', () => {
+		const files = [
+			'app/(privacy)/[locale]/shift-work/calendar/page.tsx',
+			'app/(privacy)/[locale]/shift-work/methodology/page.tsx',
+			'components/shift-work/seo/pattern-landing.tsx',
+			'locales/en/shift-work/ui.json',
+		]
+		for (const relative of files) {
+			const text = readFileSync(join(process.cwd(), relative), 'utf8')
+			expect(text).not.toMatch(/Saving, PDF, calendar export/)
+			expect(text).not.toMatch(
+				/Saving and export formats are planned for later phases/,
+			)
+			expect(text).not.toMatch(/Schedules stay in your browser session/)
+		}
+		const calendar = readFileSync(
+			join(
+				process.cwd(),
+				'app/(privacy)/[locale]/shift-work/calendar/page.tsx',
+			),
+			'utf8',
+		)
+		expect(calendar).toMatch(/PDF, calendar export \(ICS\), and CSV/)
+		expect(calendar).toMatch(/not available/)
+	})
 })

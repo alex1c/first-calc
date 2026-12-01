@@ -362,6 +362,18 @@
 - **Authority:** Owner (Checkpoint #12)  
 - **Summary:** Owner accepted Phase 4 professional tools quality gate and audit remediation (4E.1–4E.5). All five independent-audit findings resolved. Historical NO-GO verdicts remain on record. Final F2 residual was Cursor-verified under D-20261201-14 (no extra Codex audit). Phase 4 is **COMPLETE** at `aa132aa8a3942131e91f65e88a8b6f45b1c6afae`. Phase **5A is READY, NOT STARTED**. Indexing, merge, and deploy remain unchanged; all 23 Shift Work pages stay privacy-isolated, noindex, and sitemap-excluded until a release gate.
 
+### D-20261201-17 — Phase 5A persistence conflict strategy and local-first retention
+
+- **Status:** **Approved** (eng implementation under owner Phase 5A brief)  
+- **Authority:** Owner Phase 5A brief; Architecture §9 / §9.3.1; Product Spec FR-PERSIST  
+- **Summary:** Phase 5A ships an async `ShiftWorkStorage` repository with a localStorage adapter, versioned envelope `first-calc.shift-work.v1.workspace`, and a distinct public backup format (`formatId: first-calc.shift-work.backup`). Cross-tab concurrent writes use **fail-closed revision conflict + user-visible banner** (`CONFLICT_STRATEGY = fail_closed_banner`). localStorage does **not** provide atomic CAS — no such guarantee is claimed. Shared workspace across Generic/Firefighter/Nurse/FIFO; landing defaults seed only when storage is missing. Corrupt/unsupported raw payloads are preserved. Backup restore is validate → preview → confirm replace (no merge). Personal data stays browser-local (no cookies/backend/auth/cloud). Evidence: `PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`.
+
+### D-20261201-18 — Checkpoint #13: Phase 5A accepted; Phase 5B UX constraints recorded
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Checkpoint #13 / Phase 5A acceptance)  
+- **Summary:** Owner accepted Phase 5A technical and visual delivery. Public copy no longer claims schedule saving is unavailable; PDF / ICS / CSV remain marked unavailable until Phase 5B. Restore previews use human-readable pattern labels. Phase **5A COMPLETE**; Phase **5B READY, NOT STARTED**. Phase 5B must keep mobile controls compact, consider a collapsible saved-schedule panel, organize export/Share without excessive vertical space, and preserve clear save/conflict/error status. Persistence, privacy isolation, noindex/sitemap exclusion, and data-loss prevention contracts remain mandatory. No merge, deploy, or indexing in this checkpoint.
+
 ---
 
 ## Open questions (not decisions)

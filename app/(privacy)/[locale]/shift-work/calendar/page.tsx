@@ -49,7 +49,9 @@ export default async function ShiftWorkCalendarPage ({ params }: PageProps) {
 							assignment start date.
 						</li>
 						<li>
-							Saving, PDF, calendar export, and CSV are not available yet. See{' '}
+							Schedules save in this browser, and you can download or restore a
+							JSON backup. PDF, calendar export (ICS), and CSV are not available
+							yet. See{' '}
 							<HardNavLink
 								href="/shift-work/methodology"
 								className="font-medium text-sky-800 underline-offset-2 hover:underline"
