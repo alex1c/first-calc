@@ -10,6 +10,7 @@ import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import {
 	listShiftWorkPagesByReleaseStatus,
 	requireShiftWorkSeoPage,
+	resolveShiftWorkBreadcrumbLabel,
 	type ShiftWorkPageId,
 } from '@/lib/shift-work/seo'
 
@@ -47,8 +48,7 @@ export function ImplementedShiftWorkLinks ({
 							href={resolveShiftWorkLocalePath(page, locale)}
 							className="font-medium text-sky-800 underline-offset-2 hover:underline"
 						>
-							{page.localizedBreadcrumbLabel?.[locale] ||
-								page.breadcrumbLabelFallback}
+							{resolveShiftWorkBreadcrumbLabel(page, locale)}
 						</HardNavLink>
 					</li>
 				))}

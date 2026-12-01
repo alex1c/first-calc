@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #20 COMPLETE — Phase 6E accepted; Phase 6F in progress  
+**Status:** GIT CHECKPOINT #21 COMPLETE — Phase 6 COMPLETE; Phase 7A next  
 
 
 
@@ -51,8 +51,8 @@
 | **5D** | Independent Phase 5 audit | **COMPLETE — NO-GO** (historical) | See `PHASE_5D_INDEPENDENT_AUDIT.md` |
 | **5E** | Audit remediation | **COMPLETE** | Checkpoint #16; see `PHASE_5E_AUDIT_REMEDIATION.md` |
 | **5** | Persistence + export + comparison (parent) | **COMPLETE** | Checkpoints #13–#16; 5D NO-GO → 5E fix |
-| **6** | Localization (parent; Option B) | **IN PROGRESS** | 6A–6E done (6E awaiting acceptance); **6F next** |
-| **7** | SEO, analytics, monetization | **NOT STARTED** | **Mandatory** safe analytics/monetization review |
+| **6** | Localization (parent; Option B) | **COMPLETE** | Checkpoint #21; EN 24 + pt-BR 17 + de 18 = 59 combinations |
+| **7** | SEO, analytics, monetization | **NOT STARTED** (7A next) | **Mandatory** safe analytics/monetization review; architecture first |
 | **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4 |
 | **8B** | Release | **NOT STARTED** | G5 owner command only |
 | **9** | Post-launch expansion | **NOT STARTED** | Additional markets, vacation, pay, auth/sync; **no early B2B** (pt-BR/de moved into Phase 6 per D-20261201-26) |
@@ -122,10 +122,24 @@
 | **6D** | Brazilian Portuguese localization (~15–20 pages) | **COMPLETE** (owner accepted) — `PHASE_6D_PT_BR_LOCALIZATION.md` (17 pages) |
 | **Checkpoint #19** | Commit/push Phase 6D | **COMPLETE** — `a23e7e4e39cb51aee9351312a1feb3c65f6a672f` (local = remote) |
 | **6E** | German localization (~15–20 pages) | **COMPLETE** (owner accepted) — `PHASE_6E_DE_LOCALIZATION.md` (18 pages) |
-| **Checkpoint #20** | Commit/push Phase 6E | **COMPLETE** — feat SHA recorded in STATUS |
-| **6F** | Consolidated localization quality gate | **IN PROGRESS** |
+| **Checkpoint #20** | Commit/push Phase 6E | **COMPLETE** — `6a4523014f912dd4fb8ef790da624c519e0bfba7` (local = remote) |
+| **6F** | Consolidated localization quality gate | **COMPLETE** — `PHASE_6F_LOCALIZATION_QUALITY_GATE.md` |
+| **6F.1** | Final localization closure | **COMPLETE** |
+| **Checkpoint #21** | Commit/push Phase 6F/6F.1; close Phase 6 | **COMPLETE** (SHA recorded in STATUS after push) |
 
-No Phase 6F commit, merge, deploy, or indexing without owner command.
+**Phase 6 national outcomes (preserved for Phase 9):** BR 12×36 **DEFER**; BR 6×1 **DEFER**; BR 5×2 national pack **REJECT**; DE Kontischicht **DEFER**. Full-suite perf smoke load-sensitivity documented — not claimed entirely green.
+
+### Phase 7 subdivision (planning)
+
+| Subphase | Intent | Status |
+|---|---|---|
+| **7A** | Analytics / monetization / app ecosystem architecture | **NEXT** |
+| **7B** | Privacy-safe analytics | NOT STARTED |
+| **7C** | Advertising and consent | NOT STARTED |
+| **7D** | App ecosystem integration | NOT STARTED |
+| **7E** | Consolidated privacy/security quality gate | NOT STARTED |
+
+No merge, deploy, indexing, or analytics/ads activation without owner command.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 

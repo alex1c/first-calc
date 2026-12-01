@@ -14,7 +14,12 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
-import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
+import {
+	isShiftWorkPageAvailableInLocale,
+	requireImplementedShiftWorkLocale,
+} from '@/lib/shift-work/i18n/access'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 import { FIREFIGHTER_PRESET_IDS } from '@/lib/shift-work/firefighter/crew'
 
 type PageProps = {
@@ -30,22 +35,40 @@ export async function generateMetadata ({
 
 const PATTERN_LINKS = [
 	{
-		href: '/shift-work/schedules/24-48',
-		title: '24/48 pattern page',
-		blurb:
+		pageId: 'SW-SCH-24-48' as const,
+		titleEn: '24/48 pattern page',
+		titlePt: 'Página da escala 24x48',
+		titleDe: 'Schichtplan-Seite 24/48',
+		blurbEn:
 			'Generic verified 24-hour duty example with overnight occupancy notes.',
+		blurbPt:
+			'Exemplo genérico verificado de plantão de 24 horas com notas de ocupação overnight.',
+		blurbDe:
+			'Generisches geprüftes 24-Stunden-Schichtbeispiel mit Nachtbelegungshinweisen.',
 	},
 	{
-		href: '/shift-work/schedules/48-96',
-		title: '48/96 pattern page',
-		blurb:
+		pageId: 'SW-SCH-48-96' as const,
+		titleEn: '48/96 pattern page',
+		titlePt: 'Página da escala 48x96',
+		titleDe: 'Schichtplan-Seite 48/96',
+		blurbEn:
 			'Generic verified 48-hour duty example with nominal versus elapsed rest language.',
+		blurbPt:
+			'Exemplo genérico verificado de plantão de 48 horas com descanso nominal versus decorrido.',
+		blurbDe:
+			'Generisches geprüftes 48-Stunden-Schichtbeispiel mit nominaler versus verstrichener Ruhezeit.',
 	},
 	{
-		href: '/shift-work/schedules/24-72',
-		title: '24/72 pattern page',
-		blurb:
+		pageId: 'SW-SCH-24-72' as const,
+		titleEn: '24/72 pattern page',
+		titlePt: 'Página da escala 24x72',
+		titleDe: 'Schichtplan-Seite 24/72',
+		blurbEn:
 			'Generic verified 24-hour duty with longer nominal civil rest spacing.',
+		blurbPt:
+			'Exemplo genérico verificado de plantão de 24 horas com maior espaçamento civil de descanso.',
+		blurbDe:
+			'Generisches geprüftes 24-Stunden-Beispiel mit längerem nominalem Ruheabstand.',
 	},
 ] as const
 
@@ -54,6 +77,52 @@ export default function FirefighterHubPage ({ params }: PageProps) {
 	if (!locale) {
 		notFound()
 	}
+
+	const toolHref = resolveShiftWorkLocalePath(
+		requireShiftWorkSeoPage('SW-FF-TOOL'),
+		locale,
+	)
+	const cta =
+		locale === 'pt-BR'
+			? {
+					title: 'Abrir o calendário de plantão para bombeiros',
+					body:
+						'Escolha a equipe A, B ou C, defina o primeiro dia do ciclo e o horário de início, depois inspecione a ocupação de plantões de vários dias na visão mensal ou anual.',
+					button: 'Abrir calendário de bombeiros',
+				}
+			: locale === 'de'
+				? {
+						title: 'Feuerwehr-Zugkalender öffnen',
+						body:
+							'Wählen Sie Zug A, B oder C, legen Sie den ersten Zyklustag und den Schichtbeginn fest und prüfen Sie dann Mehrtages-Belegung in Monats- oder Jahresansicht.',
+						button: 'Feuerwehr-Kalender öffnen',
+					}
+				: {
+						title: 'Open the firefighter platoon calendar',
+						body:
+							'Select crew A, B, or C, set the first day of cycle and shift start time, then inspect multi-day duty occupancy in month or year view.',
+						button: 'Open firefighter calendar',
+					}
+	const patternLinks = PATTERN_LINKS.filter((item) =>
+		isShiftWorkPageAvailableInLocale(item.pageId, locale),
+	).map((item) => ({
+		href: resolveShiftWorkLocalePath(
+			requireShiftWorkSeoPage(item.pageId),
+			locale,
+		),
+		title:
+			locale === 'pt-BR'
+				? item.titlePt
+				: locale === 'de'
+					? item.titleDe
+					: item.titleEn,
+		blurb:
+			locale === 'pt-BR'
+				? item.blurbPt
+				: locale === 'de'
+					? item.blurbDe
+					: item.blurbEn,
+	}))
 
 	return (
 		<>
@@ -88,17 +157,14 @@ export default function FirefighterHubPage ({ params }: PageProps) {
 						id="ff-hub-cta"
 						className="text-lg font-semibold text-slate-900"
 					>
-						Open the firefighter platoon calendar
+						{cta.title}
 					</h2>
-					<p className="mt-1 text-sm text-slate-700">
-						Select crew A, B, or C, set the first day of cycle and shift start
-						time, then inspect multi-day duty occupancy in month or year view.
-					</p>
+					<p className="mt-1 text-sm text-slate-700">{cta.body}</p>
 					<HardNavLink
-						href="/shift-work/firefighter/calendar"
+						href={toolHref}
 						className="mt-3 inline-flex items-center justify-center rounded-md bg-sky-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-900"
 					>
-						Open firefighter calendar
+						{cta.button}
 					</HardNavLink>
 				</section>
 
@@ -220,7 +286,7 @@ export default function FirefighterHubPage ({ params }: PageProps) {
 						This hub owns platoon selection and profession caveats.
 					</p>
 					<ul className="space-y-3">
-						{PATTERN_LINKS.map((item) => (
+						{patternLinks.map((item) => (
 							<li
 								key={item.href}
 								className="rounded-lg border border-slate-200 bg-white p-4"
@@ -238,6 +304,7 @@ export default function FirefighterHubPage ({ params }: PageProps) {
 				</section>
 
 				<ImplementedShiftWorkLinks
+					locale={locale}
 					ids={[
 						'SW-FF-TOOL',
 						'SW-SCH-24-48',

@@ -464,7 +464,30 @@
 - **Summary:** Publishes **18** genuinely localized German Shift Work pages under `/de/` with justified slugs (Schichtkalender, Schichtpläne, Pflege, Feuerwehr, Gemeinsame freie Tage), complete UI/SEO/chrome dictionaries, reciprocal EN↔pt-BR↔de hreflang where equivalents exist, `Europe/Berlin` public examples, Monday week-start default for new prefs, privacy/noindex preserved. Includes 48/96; excludes FIFO/long-swing/24-72. Does **not** publish Kontischicht or claim ArbZG/Tarifvertrag compliance. BR national presets remain blocked for Phase 6F.  
 - **Source:** `PHASE_6E_DE_LOCALIZATION.md`  
 - **Open owner gate:** Phase 6F review of Kontischicht / BR 12×36 / 6×1 / BR 5×2 pack before any national preset pages.  
-- **Recorded SHA:** *(Checkpoint #20; recorded after push)*
+- **Recorded SHA:** `6a4523014f912dd4fb8ef790da624c519e0bfba7` (Checkpoint #20; local = remote)
+
+### D-20261201-32 — Phase 6F international localization quality gate (pending acceptance)
+
+- **Status:** **Conditionally accepted** — closed by Phase 6F.1 for final Phase 6 acceptance  
+- **Authority:** Owner Checkpoint #20 + Phase 6F brief; D-20261201-26 Option B  
+- **Summary:** Consolidated gate across **59** page×locale combinations (EN 24 + pt-BR 17 + de 18). Material fixes: locale-aware Firefighter/Nurse hub CTAs; localized Home breadcrumb (Início/Start). Re-verified SEO/hreflang/404/calculator isolation, cross-language week-start, localized PDF URLs, privacy probes, mobile overflow. National recommendations recorded without unblocking: BR 12×36 **DEFER**, BR 6×1 **DEFER**, BR 5×2 national pack **REJECT**, Kontischicht **DEFER**. Privacy/noindex preserved.  
+- **Source:** `PHASE_6F_LOCALIZATION_QUALITY_GATE.md`; `PHASE_6F_NATIONAL_PATTERN_PROPOSALS.md`  
+- **Open owner gates:** superseded in detail by D-20261201-33 for final acceptance.  
+
+### D-20261201-33 — Phase 6F.1 final localization closure
+
+- **Status:** **Accepted** (Checkpoint #21)  
+- **Authority:** Owner Phase 6F.1 brief; conditional acceptance of Phase 6F  
+- **Summary:** Completes intermediate pt-BR/de breadcrumb localization via SEO dictionary resolver shared by visible crumbs and BreadcrumbList JSON-LD; preserves URLs/registry ids. Documents full-suite NY year performance smoke failure (~2816 ms) vs isolated pass (~780 ms) as **machine-load sensitivity** — threshold **not** weakened. Clarifies national DEFER blockers for BR 12×36 / 6×1 (missing frozen contracts; engine likely config-only after semantics); confirms international `5-on-2-off` + pt-BR “escala 5x2” adequate without duplicate national pack; preserves Kontischicht **DEFER**. No presets unblocked.  
+- **Source:** `PHASE_6F_LOCALIZATION_QUALITY_GATE.md` §11.1; `PHASE_6F_NATIONAL_PATTERN_PROPOSALS.md`  
+
+### D-20261201-34 — Checkpoint #21: Phase 6 COMPLETE
+
+- **Status:** **Accepted**  
+- **Authority:** Owner Checkpoint #21 + Phase 7A brief  
+- **Summary:** Closes Phase 6 localization (Option B) at **59** page×locale combinations (EN 24 + pt-BR 17 + de 18). Preserves national recommendations: BR 12×36 **DEFER** (Phase 9 candidate), BR 6×1 **DEFER** (Phase 9 candidate), BR 5×2 national pack **REJECT**, DE Kontischicht **DEFER**. Preserves historical validation requirements and the documented full-suite performance smoke limitation (not claimed entirely green). Phase **7A** architecture/planning follows; no analytics/ads activation, merge, deploy, or indexing in this checkpoint.  
+- **Source:** Checkpoint #21 commit `feat(shift-work): complete international localization quality gate`  
+- **Recorded SHA:** filled in STATUS after push (local = remote)  
 
 ---
 

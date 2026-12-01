@@ -10,6 +10,7 @@ import {
 	buildWebApplicationJsonLd,
 	getShiftWorkBreadcrumbs,
 	requireShiftWorkSeoPage,
+	resolveShiftWorkBreadcrumbLabel,
 	serializeShiftWorkJsonLd,
 	type ShiftWorkPageId,
 } from '@/lib/shift-work/seo'
@@ -58,9 +59,7 @@ export function ShiftWorkJsonLd ({
 				})
 			: buildArticleJsonLd({
 					page,
-					headline:
-						page.localizedBreadcrumbLabel?.[locale] ||
-						page.breadcrumbLabelFallback,
+					headline: resolveShiftWorkBreadcrumbLabel(page, locale),
 					description,
 					canonicalUrl: canonical,
 					// contentRevision is governance-only — never emit as dateModified.

@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #19 (Phase 6D accepted); Phase 6E German localization complete — ready for owner acceptance; Option B (pt-BR/de in Phase 6); Phase 5D historical NO-GO preserved; durable comparison storage decision still open; BR national presets + DE Kontischicht remain blocked for 6F review   
+**Status:** Checkpoint #21 — Phase 6 COMPLETE (59 combinations); Phase 7A next; national patterns DEFER/REJECT preserved for Phase 9; durable comparison storage decision still open; Phase 5D historical NO-GO preserved  
 
 
 
@@ -139,13 +139,21 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Localization architecture (routing, hreflang, Intl, contracts) | Phase 6B | **COMPLETE** (acceptance) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
 | EN completeness + Australian FIFO adaptation | Phase 6C | **COMPLETE** (Checkpoint #18) |
 | Brazil (pt-BR) genuine localization (~15–20 pages) | Phase 6D | **COMPLETE** (Checkpoint #19; 17 pages) |
-| Germany (de) genuine localization (~15–20 pages) | Phase 6E | **COMPLETE** (18 pages; awaiting owner acceptance / commit) |
-| Consolidated localization quality gate | Phase 6F | Next after 6E acceptance |
+| Germany (de) genuine localization (~15–20 pages) | Phase 6E | **COMPLETE** (Checkpoint #20; 18 pages) |
+| Consolidated localization quality gate | Phase 6F | **COMPLETE** (Checkpoint #21) |
+| Intermediate breadcrumb localization + JSON-LD parity | Phase 6F.1 | **COMPLETE** (Checkpoint #21) |
+| Phase 6 parent (Option B localization) | 6 | **COMPLETE** — EN 24 + pt-BR 17 + de 18 = 59 |
 | Week-start UI control wiring | 6C/6D/6E | **Done** (locale defaults; explicit prefs preserved) |
 | Market locales in privacy Shift Work switcher | 6D/6E | **Done** — EN ↔ pt-BR ↔ de |
-| BR national presets 12×36 / 6×1 / BR 5×2 pack | Phase 6F owner review | **Blocked** — preserve for 6F; validation proposal in Phase 6D report |
-| DE Kontischicht / complex continuous patterns | Phase 6F owner review | **Blocked** — documented in Phase 6E report; no automatic preset approval |
-| Safe analytics + monetization review | Phase 7 | **Mandatory** |
+| BR national presets 12×36 / 6×1 | Phase 9 candidate | **DEFER** — validation requirements preserved; still blocked |
+| BR 5×2 national pack (separate from international) | — | **REJECT** — keep localized international `5-on-2-off` |
+| DE Kontischicht / complex continuous patterns | Phase 9 candidate | **DEFER** — blocked; no automatic preset approval |
+| Safe analytics + monetization architecture | Phase 7A | **Next** (planning only) |
+| Privacy-safe analytics implementation | Phase 7B | After 7A acceptance |
+| Advertising + consent | Phase 7C | After 7A/7B gates |
+| App ecosystem integration | Phase 7D | After architecture |
+| Privacy/security quality gate | Phase 7E | End of Phase 7 |
+| Safe analytics + monetization review (parent) | Phase 7 | **Mandatory** |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
 | Final QA + release | Phase 8A/8B | |
 | Additional Shift Work locales (fr/es/pl/it/…) | Phase 9 | After pt-BR/de |

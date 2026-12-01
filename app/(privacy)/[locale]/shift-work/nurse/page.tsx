@@ -16,6 +16,8 @@ import {
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 import { NURSE_TEMPLATES } from '@/lib/shift-work/nurse'
 
 type PageProps = {
@@ -31,22 +33,40 @@ export async function generateMetadata ({
 
 const PATTERN_LINKS = [
 	{
-		href: '/shift-work/schedules/2-on-2-off',
-		title: '2 on / 2 off pattern page',
-		blurb:
+		pageId: 'SW-SCH-2-2' as const,
+		titleEn: '2 on / 2 off pattern page',
+		titlePt: 'Página da escala 2x2',
+		titleDe: 'Schichtplan-Seite 2 an / 2 frei',
+		blurbEn:
 			'Short civil on/off spacing example. Generic catalog duties are daytime 12-hour slots.',
+		blurbPt:
+			'Exemplo curto de espaçamento civil trabalho/folga. Plantões genéricos do catálogo são slots diurnos de 12 horas.',
+		blurbDe:
+			'Kurzes bürgerliches Arbeits-/Freizeitbeispiel. Katalogschichten sind 12-Stunden-Tagschichten.',
 	},
 	{
-		href: '/shift-work/schedules/3-on-3-off',
-		title: '3 on / 3 off pattern page',
-		blurb:
+		pageId: 'SW-SCH-3-3' as const,
+		titleEn: '3 on / 3 off pattern page',
+		titlePt: 'Página da escala 3x3',
+		titleDe: 'Schichtplan-Seite 3 an / 3 frei',
+		blurbEn:
 			'Six-day on/off spacing often used beside 3×12 planning conversations.',
+		blurbPt:
+			'Espaçamento de seis dias frequentemente citado junto a planejamento 3×12.',
+		blurbDe:
+			'Sechs-Tage-Abstand, oft neben 3×12-Planungsgesprächen genannt.',
 	},
 	{
-		href: '/shift-work/schedules/5-on-2-off',
-		title: '5 on / 2 off pattern page',
-		blurb:
+		pageId: 'SW-SCH-5-2' as const,
+		titleEn: '5 on / 2 off pattern page',
+		titlePt: 'Página da escala 5x2',
+		titleDe: 'Schichtplan-Seite 5 an / 2 frei',
+		blurbEn:
 			'Seven-day spacing example. Not automatically a Monday–Friday week.',
+		blurbPt:
+			'Exemplo de espaçamento de sete dias. Não é automaticamente uma semana de segunda a sexta.',
+		blurbDe:
+			'Sieben-Tage-Beispiel. Nicht automatisch eine Montag-bis-Freitag-Woche.',
 	},
 ] as const
 
@@ -55,6 +75,50 @@ export default function NurseHubPage ({ params }: PageProps) {
 	if (!locale) {
 		notFound()
 	}
+
+	const toolHref = resolveShiftWorkLocalePath(
+		requireShiftWorkSeoPage('SW-NU-TOOL'),
+		locale,
+	)
+	const patternLinks = PATTERN_LINKS.map((item) => ({
+		href: resolveShiftWorkLocalePath(
+			requireShiftWorkSeoPage(item.pageId),
+			locale,
+		),
+		title:
+			locale === 'pt-BR'
+				? item.titlePt
+				: locale === 'de'
+					? item.titleDe
+					: item.titleEn,
+		blurb:
+			locale === 'pt-BR'
+				? item.blurbPt
+				: locale === 'de'
+					? item.blurbDe
+					: item.blurbEn,
+	}))
+	const cta =
+		locale === 'pt-BR'
+			? {
+					title: 'Abrir o calendário de escala para enfermagem',
+					body:
+						'Escolha um modelo de planejamento, defina o primeiro dia do ciclo e o fuso, depois revise ocupação overnight, dias de folga e resumos de horas na visão mensal ou anual.',
+					button: 'Abrir calendário de enfermagem',
+				}
+			: locale === 'de'
+				? {
+						title: 'Pflege-Schichtkalender öffnen',
+						body:
+							'Wählen Sie eine Planungsvorlage, legen Sie den ersten Zyklustag und die Zeitzone fest und prüfen Sie dann nächtliche Belegung, freie Tage und Stundenübersichten in Monats- oder Jahresansicht.',
+						button: 'Pflege-Kalender öffnen',
+					}
+				: {
+						title: 'Open the nurse shift calendar',
+						body:
+							'Pick a planning template, set the first day of cycle and timezone, then review overnight occupancy, free days, and working-hours summaries in month or year view.',
+						button: 'Open nurse calendar',
+					}
 
 	return (
 		<>
@@ -89,18 +153,14 @@ export default function NurseHubPage ({ params }: PageProps) {
 						id="nu-hub-cta"
 						className="text-lg font-semibold text-slate-900"
 					>
-						Open the nurse shift calendar
+						{cta.title}
 					</h2>
-					<p className="mt-1 text-sm text-slate-700">
-						Pick a planning template, set the first day of cycle and timezone,
-						then review overnight occupancy, free days, and working-hours
-						summaries in month or year view.
-					</p>
+					<p className="mt-1 text-sm text-slate-700">{cta.body}</p>
 					<HardNavLink
-						href="/shift-work/nurse/calendar"
+						href={toolHref}
 						className="mt-3 inline-flex items-center justify-center rounded-md bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900"
 					>
-						Open nurse calendar
+						{cta.button}
 					</HardNavLink>
 				</section>
 
@@ -220,7 +280,7 @@ export default function NurseHubPage ({ params }: PageProps) {
 						hub owns nurse-kind templates and profession caveats.
 					</p>
 					<ul className="space-y-3">
-						{PATTERN_LINKS.map((item) => (
+						{patternLinks.map((item) => (
 							<li
 								key={item.href}
 								className="rounded-lg border border-slate-200 bg-white p-4"
@@ -238,6 +298,7 @@ export default function NurseHubPage ({ params }: PageProps) {
 				</section>
 
 				<ImplementedShiftWorkLinks
+					locale={locale}
 					ids={[
 						'SW-NU-TOOL',
 						'SW-SCH-2-2',
