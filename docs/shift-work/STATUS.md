@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-01 (Git Checkpoint #14 — Phase 5B complete; Phase 5C ready, not started)  
+**Last updated:** 2026-12-01 (GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,28 +9,30 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 5B COMPLETE** · **PHASE 5C READY, NOT STARTED** |
-| **Next** | Owner may authorize Phase 5C. No Phase 5C implementation, merge, deploy, or indexing without owner command. |
+| **Phase** | **PHASE 5C COMPLETE — GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT** |
+| **Next** | Planned Phase 5 independent audit. No Phase 6, merge, deploy, or indexing without owner command. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #14** | feat `8d473582cbb519480c1c3e6312c79fce9f87e0c1` |
-| **Checkpoint #13** | feat `a8a599087bd7efc0bbfb6b75b7ab806b1d8648e0` |
-| **Phase 5B baseline** | `32c2b9fae35047e212fb1c29576baed2b6d422fe` |
+| **Phase 5C baseline** | `1b655998760534fda24dcc768dbd570f571c8f19` |
+| **Checkpoint #14** | feat `8d473582cbb519480c1c3e6312c79fce9f87e0c1` (docs HEAD was `1b65599…`) |
+| **Checkpoint #15** | See git log after push (feat two-schedule comparison) |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
-| **Indexability** | All **23** pages noindex; sitemap excludes Shift Work until release-approved |
+| **Indexability** | All **24** pages noindex; sitemap excludes Shift Work until release-approved |
 
 **Reports:**  
 [`PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`](./PHASE_5A_PERSISTENCE_IMPLEMENTATION.md)  
-[`PHASE_5B_PDF_SPIKE.md`](./PHASE_5B_PDF_SPIKE.md)  
-[`PHASE_5B_EXPORT_IMPLEMENTATION.md`](./PHASE_5B_EXPORT_IMPLEMENTATION.md)
+[`PHASE_5B_EXPORT_IMPLEMENTATION.md`](./PHASE_5B_EXPORT_IMPLEMENTATION.md)  
+[`PHASE_5C_COMPARISON_IMPLEMENTATION.md`](./PHASE_5C_COMPARISON_IMPLEMENTATION.md)
 
-Persistence, privacy, and data-loss prevention contracts from Phase 5A remain in force. Exports remain browser-local.
+Gates at Checkpoint #15: unit **403**, tsc/build pass, Playwright 5C targeted green.
+
+Comparison slots are session-only; calendar workspace persistence contracts from Phase 5A remain in force.
 
 ---
 
-## Implemented Shift Work pages (EN) — 23
+## Implemented Shift Work pages (EN) — 24
 
-Profession tools + calendars remain privacy-isolated, noindex, sitemap-excluded. Local persistence (5A) and local PDF/ICS/CSV/print/result-share (5B) across Generic / Firefighter / Nurse / FIFO.
+Profession tools + calendars remain privacy-isolated, noindex, sitemap-excluded. Local persistence (5A), export/share (5B), and Days Off Together personal comparison (5C).
 
 ---
 
@@ -40,7 +42,8 @@ Profession tools + calendars remain privacy-isolated, noindex, sitemap-excluded.
 |---|---|
 | Checkpoint #12 | Phase 4 COMPLETE |
 | Phase 5A + Checkpoint #13 | Persistence + JSON backup/restore |
-| **Phase 5B + Checkpoint #14** | Export polish + local PDF/ICS/CSV/print/result-share committed |
+| Phase 5B + Checkpoint #14 | Export, print, result sharing |
+| **Phase 5C + Checkpoint #15** | Days Off Together — ready for Phase 5 independent audit |
 
 ---
 
@@ -49,11 +52,11 @@ Profession tools + calendars remain privacy-isolated, noindex, sitemap-excluded.
 - Dense 320px two-column year calendar  
 - Formal WCAG-oriented accessibility assessment  
 - Indexing / IndexNow / crawler-policy flips  
-- Phase **5C** Days Off Together (ready, not started)  
+- Durable comparison persistence (owner storage decision required)  
 - Site-wide GPTBot / Google-Extended opt-out (needs explicit apply)
 
 ---
 
 ## Agent operating reminder
 
-**Phase 5B is complete. Phase 5C is ready, not started.** Do not start Phase 5C, merge, deploy, or activate indexing without an explicit owner brief. Preserve privacy isolation and noindex on all 23 Shift Work pages. Personal schedules and exports stay browser-local.
+**GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT.** Do not start Phase 6, merge, deploy, or activate indexing without an explicit owner brief. Preserve privacy isolation and noindex on all 24 Shift Work pages. Personal schedules and comparison edits stay browser-local.

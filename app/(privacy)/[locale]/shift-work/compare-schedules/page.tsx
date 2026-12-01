@@ -37,8 +37,14 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 					<p className="text-base text-slate-700">
 						Side-by-side figures for verified First Calc patterns using one shared
 						public example. This page compares standard patterns — not two personal
-						calendars. For personal “days off together” planning, that capability is
-						planned later and is not available here.
+						calendars. For personal planning, use{' '}
+						<HardNavLink
+							href="/shift-work/tools/days-off-together"
+							className="font-medium text-sky-800 underline-offset-2 hover:underline"
+						>
+							Days Off Together
+						</HardNavLink>
+						.
 					</p>
 				</header>
 

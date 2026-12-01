@@ -27,6 +27,7 @@ export type ShiftWorkPageId =
 	| 'SW-TOOL-AM-I-WORKING'
 	| 'SW-METHODOLOGY'
 	| 'SW-COMPARE-SCHEDULES'
+	| 'SW-DAYS-OFF-TOGETHER'
 	| 'SW-RESEARCH-HUB'
 	| 'SW-FF-HUB'
 	| 'SW-FF-TOOL'

@@ -386,6 +386,18 @@
 - **Authority:** Owner (Phase 5B export polish + Git Checkpoint #14)  
 - **Summary:** Owner accepted Phase 5B export functionality after reviewing PDF/ICS/CSV/screenshots. Polish before commit: remove production Unicode probe text; clarify elapsed hours as actual instant duration with DST (not wall-clock); improve monthly PDF layout/hierarchy with website-aligned W/F/C colors; prefer one-page (max two) annual overview with human-readable month names; add public canonical `URL` on ICS events; consolidate downloads into an expandable Export panel while keeping public-link Share vs personal result-share distinct and save status visible. Phase **5B COMPLETE**; Phase **5C READY, NOT STARTED**. No merge, deploy, indexing, or Phase 5C implementation in this checkpoint.
 
+### D-20261201-21 — Phase 5C Days Off Together; session-only comparison storage
+
+- **Status:** **Approved** (eng implementation under owner Phase 5C brief)  
+- **Authority:** Owner Phase 5C brief; Architecture §11; Product Spec FR-CMP; Phase 3E.1 nested `/shift-work/tools/…`  
+- **Summary:** Phase 5C ships personal two-schedule comparison at `/shift-work/tools/days-off-together` using the shared interval engine, explicit reporting TZ, common free / weekends / longest stretch (earliest tie-break), four calendar states, saved-schedule copy import without mutating the Phase 5A workspace, and comparison result sharing with preview. Static `compare-schedules` remains distinct. **Storage:** Phase 5A does not define comparison persistence — comparison slots are session-only; durable comparison storage requires a future owner decision (do not invent a second incompatible schema). All 24 implemented pages stay privacy/noindex/sitemap-excluded. Evidence: `PHASE_5C_COMPARISON_IMPLEMENTATION.md`.
+
+### D-20261201-22 — Checkpoint #15: Phase 5C polish accepted; Phase 5 ready for independent audit
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Phase 5C Final Polish + Git Checkpoint #15)  
+- **Summary:** Owner visual review completed. Polish before commit: illustrative default 2/2 vs 3/3 anchored 2027-01-01 (offset 0, 08:00, 12h, UTC) with engine-derived SSR example stats; collapse advanced schedule settings while keeping pattern and first cycle date accessible; clearer labels (Common free days, Both working, Full weekends together, Longest shared break); accessible common-free date list; simplified user-facing wording without changing calculation semantics. Phase **5C COMPLETE**; Phase **5 ready for its planned independent audit**. No Codex audit in this checkpoint. No Phase 6, merge, deploy, or indexing.
+
 ---
 
 ## Open questions (not decisions)

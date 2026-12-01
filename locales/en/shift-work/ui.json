@@ -229,6 +229,10 @@
 		"rosterStatsValues": "{site} site / {home} home",
 		"rosterStatsHint": "Roster positions are not the same as days with work intervals or fully free civil dates."
 	},
+	"daysOffTogether": {
+		"title": "Days Off Together",
+		"intro": "Compare two personal schedules to find common fully free days. Edits stay in this session and never overwrite your saved calendar schedule."
+	},
 	"export": {
 		"sectionLabel": "Export and share results",
 		"panelTitle": "Export and print",

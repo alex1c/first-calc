@@ -133,9 +133,9 @@ describe('Shift Work SEO registry', () => {
 		expect(tool.privacySurface).toBe('privacy')
 	})
 
-	it('keeps all 23 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
+	it('keeps all 24 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
 		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
-		expect(implemented).toHaveLength(23)
+		expect(implemented).toHaveLength(24)
 		expect(implemented.every((page) => page.privacySurface === 'privacy')).toBe(
 			true,
 		)
@@ -168,6 +168,7 @@ describe('Shift Work SEO registry', () => {
 			'/shift-work/schedules/48-96',
 			'/shift-work/schedules/5-on-2-off',
 			'/shift-work/schedules/7-on-7-off',
+			'/shift-work/tools/days-off-together',
 		])
 	})
 

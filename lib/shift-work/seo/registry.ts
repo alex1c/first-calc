@@ -43,6 +43,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 			'SW-NU-HUB',
 			'SW-FIFO-HUB',
 			'SW-COMPARE-SCHEDULES',
+			'SW-DAYS-OFF-TOGETHER',
 			'SW-METHODOLOGY',
 		],
 		breadcrumbLabelFallback: 'Shift Work',
@@ -531,7 +532,13 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		titleFallback: 'Compare Shift Schedules | First Calc',
 		descriptionFallback:
 			'Compare verified standard shift patterns with shared 2027 example statistics — not a personal two-schedule overlay.',
-		relatedPageIds: ['SW-SCH-INDEX', 'SW-METHODOLOGY', 'SW-001', 'SW-002'],
+		relatedPageIds: [
+			'SW-SCH-INDEX',
+			'SW-METHODOLOGY',
+			'SW-001',
+			'SW-002',
+			'SW-DAYS-OFF-TOGETHER',
+		],
 		breadcrumbParentId: 'SW-001',
 		breadcrumbLabelFallback: 'Compare Schedules',
 		privacySurface: 'privacy',
@@ -539,6 +546,36 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		contentRevision: '2026-11-29-3e2b',
 		notes:
 			'Phase 3E.2B. Distinct from Days Off Together (personal comparison, Phase 5C).',
+	},
+	{
+		id: 'SW-DAYS-OFF-TOGETHER',
+		route: '/shift-work/tools/days-off-together',
+		phase0cFlatRoute: '/shift-work/days-off-together',
+		pageType: 'tool',
+		primaryIntent:
+			'Find common fully free days between two personal shift schedules',
+		availableLocales: EN,
+		releaseStatus: 'implemented',
+		indexabilityPolicy: 'after-release-gate',
+		hreflangPolicy: 'en-only',
+		titleKey: 'shift-work/seo.daysOffTogether.title',
+		descriptionKey: 'shift-work/seo.daysOffTogether.description',
+		titleFallback: 'Days Off Together | First Calc',
+		descriptionFallback:
+			'Compare two personal shift schedules to find common fully free days, weekends, and the longest shared stretch — privately in your browser.',
+		relatedPageIds: [
+			'SW-002',
+			'SW-COMPARE-SCHEDULES',
+			'SW-METHODOLOGY',
+			'SW-001',
+		],
+		breadcrumbParentId: 'SW-001',
+		breadcrumbLabelFallback: 'Days Off Together',
+		privacySurface: 'privacy',
+		firstClusterCandidate: false,
+		contentRevision: '2026-12-01-5c',
+		notes:
+			'Phase 5C personal two-schedule comparison. Nested tools route per 3E.1; distinct from static compare-schedules.',
 	},
 	{
 		id: 'SW-RESEARCH-HUB',

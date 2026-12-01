@@ -1,6 +1,7 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 5B COMPLETE · PHASE 5C READY, NOT STARTED · Checkpoint #14  
+**Status:** PHASE 5C COMPLETE — GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT  
+
 
 
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
@@ -13,7 +14,8 @@
 **Phase 4C.1 report:** [`PHASE_4C1_NURSE_UX.md`](./PHASE_4C1_NURSE_UX.md)  
 **Phase 5A report:** [`PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`](./PHASE_5A_PERSISTENCE_IMPLEMENTATION.md)  
 **Phase 5B spike:** [`PHASE_5B_PDF_SPIKE.md`](./PHASE_5B_PDF_SPIKE.md)  
-**Phase 5B report:** [`PHASE_5B_EXPORT_IMPLEMENTATION.md`](./PHASE_5B_EXPORT_IMPLEMENTATION.md)
+**Phase 5B report:** [`PHASE_5B_EXPORT_IMPLEMENTATION.md`](./PHASE_5B_EXPORT_IMPLEMENTATION.md)  
+**Phase 5C report:** [`PHASE_5C_COMPARISON_IMPLEMENTATION.md`](./PHASE_5C_COMPARISON_IMPLEMENTATION.md)
 
 ---
 
@@ -43,7 +45,7 @@
 | **4** | Profession tools | **COMPLETE** | Checkpoints #9–#12; 4E audit findings F1–F5 closed |
 | **5A** | Persistence + JSON backup/restore | **COMPLETE** | Checkpoint #13; see `PHASE_5A_PERSISTENCE_IMPLEMENTATION.md` |
 | **5B** | PDF spike + print + ICS + CSV + share text | **COMPLETE** | Checkpoint #14; see `PHASE_5B_EXPORT_IMPLEMENTATION.md` |
-| **5C** | Days Off Together | **READY, NOT STARTED** | Strategic differentiator (personal comparison) |
+| **5C** | Days Off Together | **COMPLETE** | Checkpoint #15; see `PHASE_5C_COMPARISON_IMPLEMENTATION.md` |
 | **6** | Localization completeness & intl architecture | **NOT STARTED** | |
 | **7** | SEO, analytics, monetization | **NOT STARTED** | **Mandatory** safe analytics/monetization review |
 | **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4 |
@@ -92,12 +94,13 @@
 | **Checkpoint #12** | Phase 4 completion commit/push | **COMPLETE** — `aa132aa8a3942131e91f65e88a8b6f45b1c6afae` |
 | **Checkpoint #13** | Phase 5A acceptance commit/push | **COMPLETE** — feat `a8a599087bd7efc0bbfb6b75b7ab806b1d8648e0`; docs SHA `7314ce42214abeee009e7fdc2ac4d0e354d477c7` |
 | **Checkpoint #14** | Phase 5B export polish commit/push | **COMPLETE** — feat `8d473582cbb519480c1c3e6312c79fce9f87e0c1`; docs SHA `05797dc…` |
+| **Checkpoint #15** | Phase 5C comparison polish commit/push | **COMPLETE** — see STATUS / git log |
 
 **Phase 4E.1 closed remediations:** Advanced draft-backed start/duration; FIFO Home overnight carry-in test; ISO datetime clock validation; ARIA grid + arrow-key navigation (scoped).
 
 **Phase 4E.2 NO-GO findings (historical verdict preserved):** closed in 4E.3; 4E.4 confirmed F1/F3/F4/F5; 4E.5 closed residual F2 month-start arrow navigation (Cursor verification per D-20261201-14). Accepted audit closure: independent NO-GO → remediation → targeted recheck → Cursor residual F2 → Checkpoint #12.
 
-**Phase 5B COMPLETE. Phase 5C READY, NOT STARTED.** No Phase 5C implementation, merge, deploy, or indexing without owner command.
+**Phase 5C COMPLETE — GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT.** No Phase 6, merge, deploy, or indexing without owner command.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 

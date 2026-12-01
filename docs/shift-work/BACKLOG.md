@@ -1,6 +1,7 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 5B COMPLETE (Checkpoint #14); Phase 5C READY, NOT STARTED   
+**Status:** Phase 5C COMPLETE — Checkpoint #15; READY FOR PHASE 5 INDEPENDENT AUDIT; durable comparison storage decision still open   
+
 
 
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
@@ -129,7 +130,8 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Persistence + JSON backup | Phase 5A | **COMPLETE** (Checkpoint #13) |
 | Session discard confirmation for schedule replace | 4C.1 / 5A | Shared data-loss prevention — confirm when overrides or customized drafts would be lost |
 | PDF, print, ICS, CSV, share text | Phase 5B | **COMPLETE** (Checkpoint #14) |
-| Days Off Together (personal) | Phase 5C | **READY, NOT STARTED** — differentiator; ≠ compare-schedules |
+| Days Off Together (personal) | Phase 5C | **COMPLETE** (Checkpoint #15); ≠ compare-schedules |
+| Durable comparison persistence | Post-5C decision | **Open** — session-only today; needs owner schema decision before any second workspace key |
 | EN completeness + national-only hreflang | Phase 6 | |
 | Safe analytics + monetization review | Phase 7 | **Mandatory** |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
