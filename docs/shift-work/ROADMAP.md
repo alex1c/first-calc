@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 5C COMPLETE — GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT  
+**Status:** PHASE 5 COMPLETE — GIT CHECKPOINT #16 COMPLETE — READY FOR PHASE 6  
 
 
 
@@ -15,7 +15,9 @@
 **Phase 5A report:** [`PHASE_5A_PERSISTENCE_IMPLEMENTATION.md`](./PHASE_5A_PERSISTENCE_IMPLEMENTATION.md)  
 **Phase 5B spike:** [`PHASE_5B_PDF_SPIKE.md`](./PHASE_5B_PDF_SPIKE.md)  
 **Phase 5B report:** [`PHASE_5B_EXPORT_IMPLEMENTATION.md`](./PHASE_5B_EXPORT_IMPLEMENTATION.md)  
-**Phase 5C report:** [`PHASE_5C_COMPARISON_IMPLEMENTATION.md`](./PHASE_5C_COMPARISON_IMPLEMENTATION.md)
+**Phase 5C report:** [`PHASE_5C_COMPARISON_IMPLEMENTATION.md`](./PHASE_5C_COMPARISON_IMPLEMENTATION.md)  
+**Phase 5D audit:** [`PHASE_5D_INDEPENDENT_AUDIT.md`](./PHASE_5D_INDEPENDENT_AUDIT.md)  
+**Phase 5E remediation:** [`PHASE_5E_AUDIT_REMEDIATION.md`](./PHASE_5E_AUDIT_REMEDIATION.md)
 
 ---
 
@@ -46,7 +48,10 @@
 | **5A** | Persistence + JSON backup/restore | **COMPLETE** | Checkpoint #13; see `PHASE_5A_PERSISTENCE_IMPLEMENTATION.md` |
 | **5B** | PDF spike + print + ICS + CSV + share text | **COMPLETE** | Checkpoint #14; see `PHASE_5B_EXPORT_IMPLEMENTATION.md` |
 | **5C** | Days Off Together | **COMPLETE** | Checkpoint #15; see `PHASE_5C_COMPARISON_IMPLEMENTATION.md` |
-| **6** | Localization completeness & intl architecture | **NOT STARTED** | |
+| **5D** | Independent Phase 5 audit | **COMPLETE — NO-GO** (historical) | See `PHASE_5D_INDEPENDENT_AUDIT.md` |
+| **5E** | Audit remediation | **COMPLETE** | Checkpoint #16; see `PHASE_5E_AUDIT_REMEDIATION.md` |
+| **5** | Persistence + export + comparison (parent) | **COMPLETE** | Checkpoints #13–#16; 5D NO-GO → 5E fix |
+| **6** | Localization completeness & intl architecture | **READY, NOT STARTED** | |
 | **7** | SEO, analytics, monetization | **NOT STARTED** | **Mandatory** safe analytics/monetization review |
 | **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4 |
 | **8B** | Release | **NOT STARTED** | G5 owner command only |
@@ -95,12 +100,15 @@
 | **Checkpoint #13** | Phase 5A acceptance commit/push | **COMPLETE** — feat `a8a599087bd7efc0bbfb6b75b7ab806b1d8648e0`; docs SHA `7314ce42214abeee009e7fdc2ac4d0e354d477c7` |
 | **Checkpoint #14** | Phase 5B export polish commit/push | **COMPLETE** — feat `8d473582cbb519480c1c3e6312c79fce9f87e0c1`; docs SHA `05797dc…` |
 | **Checkpoint #15** | Phase 5C comparison polish commit/push | **COMPLETE** — feat `7341df2d8ba1ead49d42e9d97993a59112e9e83c` |
+| **5D audit** | Independent Phase 5 quality audit | **COMPLETE — NO-GO** — fingerprint `d526922f…` @ `814980ff…` |
+| **5E remediation** | Fix F1–F4 + FR-CMP-01 comparison editing | **COMPLETE** |
+| **Checkpoint #16** | Phase 5 completion commit/push | **COMPLETE** — see STATUS / git log |
 
 **Phase 4E.1 closed remediations:** Advanced draft-backed start/duration; FIFO Home overnight carry-in test; ISO datetime clock validation; ARIA grid + arrow-key navigation (scoped).
 
 **Phase 4E.2 NO-GO findings (historical verdict preserved):** closed in 4E.3; 4E.4 confirmed F1/F3/F4/F5; 4E.5 closed residual F2 month-start arrow navigation (Cursor verification per D-20261201-14). Accepted audit closure: independent NO-GO → remediation → targeted recheck → Cursor residual F2 → Checkpoint #12.
 
-**Phase 5C COMPLETE — GIT CHECKPOINT #15 COMPLETE — READY FOR PHASE 5 INDEPENDENT AUDIT.** No Phase 6, merge, deploy, or indexing without owner command.
+**Phase 5 COMPLETE — GIT CHECKPOINT #16 COMPLETE — READY FOR PHASE 6.** Phase 5D historical NO-GO preserved; all four findings resolved in 5E (Cursor verification + owner acceptance; no new independent Codex GO). Phase 6 is **READY, NOT STARTED**. No Phase 6 implementation, merge, deploy, or indexing without owner command.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 

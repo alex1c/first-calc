@@ -20,7 +20,6 @@ import {
 	listReleasablePresets,
 	mondayFirstWeekday,
 	ShiftWorkDomainError,
-	type AssignmentOverrideMap,
 	type WorkSchedule,
 } from '@/lib/shift-work/domain'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -28,10 +27,7 @@ import {
 	buildScheduleFromUiConfig,
 	type ShiftCalendarConfig,
 } from '@/lib/shift-work/ui-schedule-config'
-import {
-	buildScheduleFromCustomDraft,
-	type CustomCycleDraft,
-} from '@/lib/shift-work/ui-custom-cycle'
+import { buildScheduleFromCustomDraft } from '@/lib/shift-work/ui-custom-cycle'
 import {
 	monthCivilReportingBounds,
 	yearCivilReportingBounds,
@@ -53,6 +49,11 @@ import {
 	copyTextToClipboard,
 	shareViaWebShare,
 } from '@/lib/share'
+import {
+	DaysOffTogetherSlotEditor,
+	type DotScheduleSlot,
+	type DotSlotId,
+} from '@/components/shift-work/days-off-together-slot-editor'
 
 const SHARE_PATH = '/shift-work/tools/days-off-together'
 
@@ -94,14 +95,8 @@ const MONTH_NAMES = [
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const
 
-type SlotId = 'a' | 'b'
-
-type ScheduleSlot = {
-	config: ShiftCalendarConfig
-	customDraft: CustomCycleDraft | null
-	overrides: AssignmentOverrideMap
-	label: string
-}
+type SlotId = DotSlotId
+type ScheduleSlot = DotScheduleSlot
 
 function defaultConfig (presetId: string, offset = 0): ShiftCalendarConfig {
 	return {
@@ -116,10 +111,6 @@ function defaultConfig (presetId: string, offset = 0): ShiftCalendarConfig {
 				: DOT_DEMO.durationHours,
 		timezone: DOT_DEMO.timezone,
 	}
-}
-
-function presetDisplayLabel (presetId: string): string {
-	return presetId.replace(/-/g, ' ')
 }
 
 function buildSlotSchedule (slot: ScheduleSlot): WorkSchedule {
@@ -138,11 +129,9 @@ function workspaceToSlot (workspace: PersistedWorkspace, label: string): Schedul
 	return {
 		config: { ...workspace.config },
 		customDraft: workspace.customDraft
-			? (JSON.parse(JSON.stringify(workspace.customDraft)) as CustomCycleDraft)
+			? JSON.parse(JSON.stringify(workspace.customDraft))
 			: null,
-		overrides: JSON.parse(
-			JSON.stringify(workspace.overrides),
-		) as AssignmentOverrideMap,
+		overrides: JSON.parse(JSON.stringify(workspace.overrides)),
 		label,
 	}
 }
@@ -189,194 +178,6 @@ function monthGridDates (year: number, month: number): string[] {
 		dates.push(addCalendarDays(gridStart, i))
 	}
 	return dates
-}
-
-function ScheduleSlotEditor ({
-	slotId,
-	slot,
-	presets,
-	onChange,
-	onImportSaved,
-	importBusy,
-}: {
-	slotId: SlotId
-	slot: ScheduleSlot
-	presets: ReturnType<typeof listReleasablePresets>
-	onChange: (next: ScheduleSlot) => void
-	onImportSaved: () => void
-	importBusy: boolean
-}) {
-	const title = slotId === 'a' ? 'Schedule A' : 'Schedule B'
-	const advancedSummary = `${slot.config.startTime} · ${slot.config.durationHours}h · offset ${slot.config.cycleOffset} · ${slot.config.timezone}`
-	return (
-		<section
-			className="rounded-md border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
-			data-testid={`dot-slot-${slotId}`}
-			aria-label={title}
-		>
-			<div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-				<h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-					{title}
-				</h2>
-				<button
-					type="button"
-					className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
-					data-testid={`dot-import-${slotId}`}
-					onClick={onImportSaved}
-					disabled={importBusy}
-				>
-					Use saved schedule copy
-				</button>
-			</div>
-			{/* Pattern + first cycle day stay immediately accessible on mobile. */}
-			<div className="grid gap-2 sm:grid-cols-2">
-				<label className="text-xs text-slate-600 dark:text-slate-300">
-					<span className="mb-0.5 block font-medium">Pattern</span>
-					<select
-						className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-						data-testid={`dot-preset-${slotId}`}
-						value={slot.config.presetId}
-						onChange={(event) =>
-							onChange({
-								...slot,
-								customDraft: null,
-								label: presetDisplayLabel(event.target.value),
-								config: {
-									...slot.config,
-									presetId: event.target.value,
-									durationHours: event.target.value.startsWith('24-')
-										? 24
-										: event.target.value.startsWith('48-')
-											? 48
-											: 12,
-								},
-							})
-						}
-					>
-						{presets.map((preset) => (
-							<option key={preset.id} value={preset.id}>
-								{presetDisplayLabel(preset.id)}
-							</option>
-						))}
-					</select>
-				</label>
-				<label className="text-xs text-slate-600 dark:text-slate-300">
-					<span className="mb-0.5 block font-medium">First day of cycle</span>
-					<input
-						type="date"
-						className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-						data-testid={`dot-anchor-${slotId}`}
-						value={slot.config.anchorDate}
-						onChange={(event) =>
-							onChange({
-								...slot,
-								config: { ...slot.config, anchorDate: event.target.value },
-							})
-						}
-					/>
-				</label>
-			</div>
-			<details className="mt-2 rounded-md border border-slate-200 dark:border-slate-700">
-				<summary
-					className="cursor-pointer list-none px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200"
-					data-testid={`dot-advanced-${slotId}`}
-				>
-					<span className="inline-flex flex-wrap items-baseline gap-x-2">
-						<span>More settings</span>
-						<span className="font-normal text-slate-500">{advancedSummary}</span>
-					</span>
-				</summary>
-				<div className="grid gap-2 border-t border-slate-200 p-2 sm:grid-cols-2 dark:border-slate-700">
-					<label className="text-xs text-slate-600 dark:text-slate-300">
-						<span className="mb-0.5 block font-medium">Cycle offset</span>
-						<input
-							type="number"
-							min={0}
-							className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-							data-testid={`dot-offset-${slotId}`}
-							value={slot.config.cycleOffset}
-							onChange={(event) =>
-								onChange({
-									...slot,
-									config: {
-										...slot.config,
-										cycleOffset: Number(event.target.value) || 0,
-									},
-								})
-							}
-						/>
-					</label>
-					<label className="text-xs text-slate-600 dark:text-slate-300">
-						<span className="mb-0.5 block font-medium">Schedule timezone</span>
-						<select
-							className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-							data-testid={`dot-tz-${slotId}`}
-							value={slot.config.timezone}
-							onChange={(event) =>
-								onChange({
-									...slot,
-									config: { ...slot.config, timezone: event.target.value },
-								})
-							}
-						>
-							{COMMON_TIMEZONES.map((tz) => (
-								<option key={tz} value={tz}>
-									{tz}
-								</option>
-							))}
-						</select>
-					</label>
-					<label className="text-xs text-slate-600 dark:text-slate-300">
-						<span className="mb-0.5 block font-medium">Start time</span>
-						<input
-							type="time"
-							className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-							data-testid={`dot-start-${slotId}`}
-							value={slot.config.startTime}
-							onChange={(event) =>
-								onChange({
-									...slot,
-									config: { ...slot.config, startTime: event.target.value },
-								})
-							}
-						/>
-					</label>
-					<label className="text-xs text-slate-600 dark:text-slate-300">
-						<span className="mb-0.5 block font-medium">Duration (hours)</span>
-						<input
-							type="number"
-							min={1}
-							step={1}
-							className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-							data-testid={`dot-duration-${slotId}`}
-							value={slot.config.durationHours}
-							onChange={(event) =>
-								onChange({
-									...slot,
-									config: {
-										...slot.config,
-										durationHours: Number(event.target.value) || 12,
-									},
-								})
-							}
-						/>
-					</label>
-				</div>
-			</details>
-			{slot.customDraft && (
-				<p className="mt-2 text-[11px] text-slate-500">
-					Using a customized cycle copied from your saved schedule.
-				</p>
-			)}
-			{Object.keys(slot.overrides).length > 0 && (
-				<p className="mt-1 text-[11px] text-slate-500">
-					Includes {Object.keys(slot.overrides).length} day change
-					{Object.keys(slot.overrides).length === 1 ? '' : 's'} from the saved
-					copy.
-				</p>
-			)}
-		</section>
-	)
 }
 
 export function DaysOffTogetherApp ({
@@ -594,21 +395,25 @@ export function DaysOffTogetherApp ({
 			</div>
 
 			<div className="grid gap-3 lg:grid-cols-2">
-				<ScheduleSlotEditor
+				<DaysOffTogetherSlotEditor
 					slotId="a"
 					slot={slotA}
 					presets={presets}
 					onChange={setSlotA}
 					onImportSaved={() => void handleImport('a')}
 					importBusy={importBusy}
+					selectedDate={selectedDate}
+					t={t}
 				/>
-				<ScheduleSlotEditor
+				<DaysOffTogetherSlotEditor
 					slotId="b"
 					slot={slotB}
 					presets={presets}
 					onChange={setSlotB}
 					onImportSaved={() => void handleImport('b')}
 					importBusy={importBusy}
+					selectedDate={selectedDate}
+					t={t}
 				/>
 			</div>
 

@@ -7,11 +7,14 @@
 
 import {
 	assertOverrideMap,
+	assertScheduleOverridesValid,
 	isValidPublicCivilDate,
 	MAX_CYCLE_LENGTH,
 	MAX_NOMINAL_DURATION_MINUTES,
 	MIN_CYCLE_LENGTH,
 	ShiftWorkDomainError,
+	type AssignmentOverrideMap,
+	type WorkSchedule,
 } from '@/lib/shift-work/domain'
 import {
 	buildScheduleFromCustomDraft,
@@ -334,27 +337,39 @@ export function parsePersistedWorkspace (
 		)
 	}
 
-	let overrides = {}
-	try {
-		overrides = assertOverrideMap(
-			isPlainObject(raw.overrides) ? (raw.overrides as never) : {},
-		)
-	} catch (err) {
+	/*
+	 * Overrides must be a plain object when present. Never silently coerce a
+	 * malformed container (string/array/null) into {} — that masked invalid
+	 * backups during Phase 5D (wrong-shape reproduction).
+	 */
+	let overrides: AssignmentOverrideMap | null = null
+	if (!('overrides' in raw) || raw.overrides === undefined) {
+		overrides = {}
+	} else if (!isPlainObject(raw.overrides)) {
 		errors.push(
-			err instanceof ShiftWorkDomainError
-				? err.message
-				: 'overrides failed validation',
+			'overrides must be a plain object map of assignment-date overrides',
 		)
+	} else {
+		try {
+			overrides = assertOverrideMap(raw.overrides as never)
+		} catch (err) {
+			errors.push(
+				err instanceof ShiftWorkDomainError
+					? err.message
+					: 'overrides failed validation',
+			)
+		}
 	}
 
-	if (!scheduleId || !config || errors.length > 0) {
+	if (!scheduleId || !config || errors.length > 0 || overrides === null) {
 		return { ok: false, errors }
 	}
 
-	// Effective schedule semantics — reject workspaces that cannot build.
+	// Effective schedule + overrides — reject anything that cannot expand safely.
+	let built: WorkSchedule
 	try {
 		if (customDraft) {
-			buildScheduleFromCustomDraft({
+			built = buildScheduleFromCustomDraft({
 				draft: customDraft,
 				anchorDate: config.anchorDate,
 				timezone: config.timezone,
@@ -362,13 +377,26 @@ export function parsePersistedWorkspace (
 				clock: fixedClock,
 			})
 		} else {
-			buildScheduleFromUiConfig(config, fixedClock)
+			built = buildScheduleFromUiConfig(config, fixedClock)
 		}
 	} catch (err) {
 		errors.push(
 			err instanceof ShiftWorkDomainError
 				? `schedule semantics: ${err.message}`
 				: 'schedule semantics: invalid configuration',
+		)
+		return { ok: false, errors }
+	}
+
+	try {
+		// Validates unknown shift refs, overlap/conflict, replacement/cancel
+		// semantics, and approved domain limits against the effective schedule.
+		assertScheduleOverridesValid(built, overrides)
+	} catch (err) {
+		errors.push(
+			err instanceof ShiftWorkDomainError
+				? `override semantics: ${err.message}`
+				: 'override semantics: invalid effective schedule',
 		)
 		return { ok: false, errors }
 	}

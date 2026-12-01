@@ -368,6 +368,108 @@ describe('Phase 5A JSON backup interchange', () => {
 		expect(result.ok).toBe(false)
 	})
 
+	it('rejects unknown shift definition overrides (Phase 5D audited reproduction)', () => {
+		const raw = {
+			...sampleWorkspace({
+				scheduleId: 'QA5D_PRIVATE_A',
+				config: {
+					presetId: '2-on-2-off',
+					anchorDate: '2027-01-01',
+					cycleOffset: 0,
+					startTime: '08:00',
+					durationHours: 12,
+					timezone: 'UTC',
+				},
+				preferences: { view: 'month' as const, year: 2027, month: 1 },
+			}),
+			overrides: {
+				'2027-01-01': {
+					assignmentDate: '2027-01-01',
+					kind: 'replace',
+					shiftDefinitionId: 'DOES_NOT_EXIST',
+				},
+			},
+		}
+		const parsed = parsePersistedWorkspace(raw)
+		expect(parsed.ok).toBe(false)
+		if (parsed.ok) return
+		expect(parsed.errors.join(' ')).toMatch(/DOES_NOT_EXIST|Unknown shift/i)
+
+		const backup = parseBackupDocument(
+			JSON.stringify({
+				formatId: BACKUP_FORMAT_ID,
+				formatVersion: BACKUP_FORMAT_VERSION,
+				exportedAt: '2026-12-01T15:40:29.712Z',
+				schedule: raw,
+				overrides: raw.overrides,
+			}),
+		)
+		expect(backup.status).toBe('invalid')
+	})
+
+	it('rejects overrides supplied as a string (no silent empty-map coercion)', () => {
+		const parsed = parsePersistedWorkspace({
+			...sampleWorkspace(),
+			overrides: 'not-an-override-map',
+		})
+		expect(parsed.ok).toBe(false)
+		if (parsed.ok) return
+		expect(parsed.errors.join(' ')).toMatch(/plain object/i)
+
+		const backup = parseBackupDocument(
+			JSON.stringify({
+				formatId: BACKUP_FORMAT_ID,
+				formatVersion: BACKUP_FORMAT_VERSION,
+				exportedAt: '2026-12-01T15:40:29.747Z',
+				schedule: {
+					...sampleWorkspace({ scheduleId: 'QA5D_PRIVATE_A' }),
+					overrides: 'not-an-override-map',
+				},
+				overrides: 'not-an-override-map',
+			}),
+		)
+		expect(backup.status).toBe('invalid')
+	})
+
+	it('rejects overlapping / invalid replacement override semantics', () => {
+		const parsed = parsePersistedWorkspace({
+			...sampleWorkspace({
+				config: {
+					presetId: '2-on-2-off',
+					anchorDate: '2027-01-01',
+					cycleOffset: 0,
+					startTime: '08:00',
+					durationHours: 12,
+					timezone: 'UTC',
+				},
+			}),
+			overrides: {
+				'2027-01-01': {
+					assignmentDate: '2027-01-01',
+					kind: 'replace',
+					shiftDefinitionId: 'day',
+					nominalDurationMinutes: 4320,
+				},
+			},
+		})
+		expect(parsed.ok).toBe(false)
+	})
+
+	it('does not treat late dirty sessions as applyable load results', () => {
+		expect(
+			shouldApplyLoadResult({
+				loadGeneration: 1,
+				currentGeneration: 1,
+				sessionDirty: true,
+				result: {
+					status: 'valid',
+					workspace: sampleWorkspace(),
+					revision: 1,
+				},
+			}),
+		).toBe(false)
+	})
+
 	it('creates unique schedule ids', () => {
 		expect(createScheduleId()).not.toBe(createScheduleId())
 	})

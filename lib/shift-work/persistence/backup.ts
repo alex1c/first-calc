@@ -123,13 +123,23 @@ export function parseBackupDocument (rawText: string): BackupParseResult {
 
 	// Prefer nested schedule.overrides; top-level overrides may mirror them.
 	const scheduleRaw = { ...(record.schedule as Record<string, unknown>) }
-	if (
-		record.overrides &&
-		typeof record.overrides === 'object' &&
-		!Array.isArray(record.overrides)
-	) {
+	if ('overrides' in record && record.overrides !== undefined) {
+		const topLevel = record.overrides
+		const topLevelIsMap =
+			typeof topLevel === 'object' &&
+			topLevel !== null &&
+			!Array.isArray(topLevel)
+		if (!topLevelIsMap) {
+			// Do not ignore a malformed top-level overrides field — reject.
+			return {
+				status: 'invalid',
+				errors: [
+					'overrides must be a plain object map of assignment-date overrides',
+				],
+			}
+		}
 		// Explicit top-level overrides win when present (format contract).
-		scheduleRaw.overrides = record.overrides
+		scheduleRaw.overrides = topLevel
 	}
 
 	const workspaceResult = parsePersistedWorkspace(scheduleRaw)

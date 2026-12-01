@@ -58,19 +58,24 @@ test.describe('Phase 5A persistence', () => {
 			/Saved on this device/i,
 		)
 
-		// Add a day cancel override when possible.
+		// Always cancel a real work assignment and assert the override persists.
 		const cell = page
-			.locator('[data-testid="shift-work-day-cell"][data-occupancy="occupied"]')
+			.locator(
+				'[data-testid="shift-work-day-cell"][data-occupancy="work"]',
+			)
 			.first()
-		if (await cell.count()) {
-			await cell.click()
-			const cancel = page.getByRole('button', {
-				name: /^Cancel assignment$/i,
+		await expect(cell).toBeVisible()
+		await cell.click()
+		await page.getByRole('button', { name: /^Cancel assignment$/i }).click()
+		await expect
+			.poll(async () => {
+				const raw = await page.evaluate(
+					(key) => localStorage.getItem(key),
+					WORKSPACE_STORAGE_KEY,
+				)
+				return raw && raw.includes('"kind":"cancel"')
 			})
-			if (await cancel.count()) {
-				await cancel.first().click()
-			}
-		}
+			.toBeTruthy()
 
 		await page.reload()
 		await expect(page.getByTestId('shift-work-persistence-status')).toContainText(
@@ -82,6 +87,15 @@ test.describe('Phase 5A persistence', () => {
 				.filter({ hasText: 'Shift pattern' })
 				.locator('select'),
 		).toHaveValue('3-on-3-off')
+		await expect
+			.poll(async () => {
+				const raw = await page.evaluate(
+					(key) => localStorage.getItem(key),
+					WORKSPACE_STORAGE_KEY,
+				)
+				return raw && raw.includes('"kind":"cancel"')
+			})
+			.toBeTruthy()
 
 		await page.setViewportSize({ width: 1280, height: 800 })
 		await page.screenshot({
@@ -329,23 +343,45 @@ test.describe('Phase 5A persistence', () => {
 			})
 			.toBeTruthy()
 
-		// Tab 1 either auto-loads (clean) or shows conflict if dirty.
-		// Make tab 1 dirty first, then write from tab 2 again.
+		// Make tab 1 dirty, then simulate a cross-tab storage notification before
+		// the debounced save clears dirty — conflict banner must appear.
 		await page
 			.locator('label')
 			.filter({ hasText: 'Shift pattern' })
 			.locator('select')
 			.selectOption('5-on-2-off')
-		await page2
+		await expect
+			.poll(async () =>
+				page.getByTestId('shift-work-persistence-status').innerText(),
+			)
+			.toMatch(/Saved on this device/i)
+		await page
 			.locator('label')
 			.filter({ hasText: 'Shift pattern' })
 			.locator('select')
-			.selectOption('3-on-3-off')
+			.selectOption('7-on-7-off')
+		await page.evaluate((key) => {
+			const current = window.localStorage.getItem(key)
+			window.dispatchEvent(
+				new StorageEvent('storage', {
+					key,
+					newValue: current,
+					oldValue: current,
+					url: window.location.href,
+					storageArea: window.localStorage,
+				}),
+			)
+		}, WORKSPACE_STORAGE_KEY)
 
 		await expect(
-			page.getByTestId('shift-work-persistence-conflict').or(
-				page.getByTestId('shift-work-persistence-status'),
-			),
+			page.getByTestId('shift-work-persistence-conflict'),
+		).toBeVisible()
+		await expect(page.getByTestId('shift-work-persistence-status')).toContainText(
+			/another tab|conflict/i,
+		)
+		// Tab 2 remains a real second browsing context for shared-workspace setup.
+		await expect(
+			page2.getByTestId('shift-work-persistence-status'),
 		).toBeVisible()
 	})
 

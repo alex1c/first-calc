@@ -55,13 +55,13 @@ beforeAll(() => {
 	)
 })
 
-function sampleSchedule () {
+function sampleSchedule (idPrefix = 'export') {
 	return createScheduleFromPreset({
 		presetId: '2-on-2-off',
 		anchorDate: '2026-01-01',
 		timezone: 'America/New_York',
 		cycleOffset: 0,
-		idFactory: createIncrementalIdFactory('export'),
+		idFactory: createIncrementalIdFactory(idPrefix),
 		clock: fixedClock,
 		name: '2 on / 2 off',
 	})
@@ -148,6 +148,47 @@ describe('Phase 5B ICS', () => {
 		const long = `DESCRIPTION:${'ä'.repeat(80)}`
 		const folded = foldIcsLine(long)
 		expect(folded.includes('\r\n ')).toBe(true)
+	})
+
+	it('uses persisted schedule identity for distinct stable ICS UIDs', () => {
+		const scheduleA = sampleSchedule('ics-a')
+		const scheduleB = sampleSchedule('ics-b')
+		const modelA = buildExportModel({
+			schedule: { ...scheduleA, id: 'ui_1' },
+			period: { kind: 'month', year: 2027, month: 1 },
+			sharePath: '/shift-work/calendar',
+			clock: fixedClock,
+			persistedScheduleId: 'QA5D_PRIVATE_A',
+		})
+		const modelB = buildExportModel({
+			schedule: { ...scheduleB, id: 'ui_1' },
+			period: { kind: 'month', year: 2027, month: 1 },
+			sharePath: '/shift-work/calendar',
+			clock: fixedClock,
+			persistedScheduleId: 'QA5D_PRIVATE_B',
+		})
+		expect(modelA.scheduleId).toBe('QA5D_PRIVATE_A')
+		expect(modelB.scheduleId).toBe('QA5D_PRIVATE_B')
+		const uidA = buildIcsUid(
+			modelA.scheduleId,
+			modelA.intervals[0]!.assignmentId,
+		)
+		const uidB = buildIcsUid(
+			modelB.scheduleId,
+			modelB.intervals[0]!.assignmentId,
+		)
+		expect(uidA).not.toBe(uidB)
+		expect(uidA.startsWith('QA5D_PRIVATE_A-')).toBe(true)
+		const again = buildExportModel({
+			schedule: { ...scheduleA, id: 'ui_1' },
+			period: { kind: 'month', year: 2027, month: 1 },
+			sharePath: '/shift-work/calendar',
+			clock: fixedClock,
+			persistedScheduleId: 'QA5D_PRIVATE_A',
+		})
+		expect(
+			buildIcsUid(again.scheduleId, again.intervals[0]!.assignmentId),
+		).toBe(uidA)
 	})
 })
 

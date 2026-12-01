@@ -398,6 +398,24 @@
 - **Authority:** Owner (Phase 5C Final Polish + Git Checkpoint #15)  
 - **Summary:** Owner visual review completed. Polish before commit: illustrative default 2/2 vs 3/3 anchored 2027-01-01 (offset 0, 08:00, 12h, UTC) with engine-derived SSR example stats; collapse advanced schedule settings while keeping pattern and first cycle date accessible; clearer labels (Common free days, Both working, Full weekends together, Longest shared break); accessible common-free date list; simplified user-facing wording without changing calculation semantics. Phase **5C COMPLETE**; Phase **5 ready for its planned independent audit**. No Codex audit in this checkpoint. No Phase 6, merge, deploy, or indexing.
 
+### D-20261201-23 — Phase 5D independent audit NO-GO for Phase 5 acceptance
+
+- **Status:** **Approved** (historical verdict preserved)  
+- **Authority:** Independent Phase 5 audit @ `814980ff…` / fingerprint `d526922f…`  
+- **Summary:** Verdict **NO-GO**. P1 backup semantic validation gap (malformed overrides coerced / unknown shift refs accepted at parse); P1 comparison custom editing ineffective against custom drafts (FR-CMP-01); P2 late async load overwrote early edits; P2 ICS UIDs collided on transient `ui_N` builder ids. Evidence under `2026-12-01-evidence`. Privacy/noindex for 24 pages held. Remediation required in Phase 5E before acceptance.
+
+### D-20261201-24 — Phase 5E remediation complete; ready for owner acceptance
+
+- **Status:** **Superseded for program status by D-20261201-25** (5E evidence retained)  
+- **Authority:** Owner Phase 5E brief; D-20261201-23  
+- **Summary:** All four 5D findings remediated in one pass: effective-schedule override validation on backup/workspace parse; Days Off Together custom-cycle/override editing workflow (session-only); pre-hydration edit lock; persisted schedule identity for ICS UIDs (pre-fix ICS not migrated). Strengthened 5A/comparison regressions + 5E browser coverage. Evidence: `PHASE_5E_AUDIT_REMEDIATION.md`.
+
+### D-20261201-25 — Checkpoint #16: Phase 5 COMPLETE; Phase 6 ready not started
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Phase 5E acceptance + Git Checkpoint #16)  
+- **Summary:** Owner accepted Phase 5E based on consolidated status and existing verification (unit 411; Playwright 5A–5E 21; tsc/lint/i18n/build). All four Phase 5D findings resolved; independent comparison schedule and override editing completed (session-only). Historical 5D **NO-GO** verdict preserved. Final remediation verification by Cursor + owner acceptance — **does not claim a new independent Codex GO**. Phase **5 COMPLETE** at Checkpoint #16. Phase **6 READY, NOT STARTED**. Accepted limitations preserved (durable comparison storage open; no comparison PDF/ICS/CSV; pre-5E ICS UIDs not migrated; privacy/noindex on all 24 pages until release gate). No Phase 6 implementation, merge, deploy, or indexing in this checkpoint.
+
 ---
 
 ## Open questions (not decisions)

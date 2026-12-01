@@ -14,8 +14,11 @@ import {
 import {
 	buildDotDemoJanuaryComparison,
 	compareSchedules,
+	createNightOffDraft,
 	DOT_DEMO,
 } from '@/lib/shift-work/comparison'
+import { buildScheduleFromCustomDraft } from '@/lib/shift-work/ui-custom-cycle'
+import { buildScheduleFromUiConfig } from '@/lib/shift-work/ui-schedule-config'
 import {
 	buildComparisonSharePayload,
 	buildPublicToolSourceUrl,
@@ -472,6 +475,77 @@ describe('Phase 5C compareSchedules', () => {
 		expect(payload.summaryText).toContain('Common free days: 4')
 		expect(payload.summaryText).toContain('Full weekends together: 1')
 		expect(payload.summaryText).toContain('Longest shared break:')
+	})
+
+	it('custom night/off duty edit changes effective intervals and common free count', () => {
+		const nightDraft = createNightOffDraft()
+		const scheduleA = buildScheduleFromCustomDraft({
+			draft: nightDraft,
+			anchorDate: '2027-01-01',
+			timezone: 'UTC',
+			cycleOffset: 0,
+			clock,
+		})
+		const scheduleB = buildScheduleFromUiConfig(
+			{
+				presetId: '3-on-3-off',
+				anchorDate: '2027-01-01',
+				cycleOffset: 0,
+				startTime: '08:00',
+				durationHours: 12,
+				timezone: 'UTC',
+			},
+			clock,
+		)
+		const before = compareSchedules({
+			scheduleA,
+			scheduleB,
+			range: {
+				from: '2027-01-01',
+				to: '2027-01-31',
+				reportingTimezone: 'UTC',
+			},
+		})
+		expect(before.ok).toBe(true)
+		if (!before.ok) return
+		expect(before.commonFree.length).toBe(0)
+
+		const shortened = {
+			...nightDraft,
+			slots: nightDraft.slots.map((slot, index) =>
+				index === 0
+					? { ...slot, startTime: '08:00', durationHours: 1 }
+					: slot,
+			),
+		}
+		const scheduleA2 = buildScheduleFromCustomDraft({
+			draft: shortened,
+			anchorDate: '2027-01-01',
+			timezone: 'UTC',
+			cycleOffset: 0,
+			clock,
+		})
+		expect(scheduleA2.shiftDefinitions.some((d) => d.startTime === '08:00')).toBe(
+			true,
+		)
+		expect(
+			scheduleA2.shiftDefinitions.some(
+				(d) => d.countsAsWork && d.nominalDurationMinutes === 60,
+			),
+		).toBe(true)
+
+		const after = compareSchedules({
+			scheduleA: scheduleA2,
+			scheduleB,
+			range: {
+				from: '2027-01-01',
+				to: '2027-01-31',
+				reportingTimezone: 'UTC',
+			},
+		})
+		expect(after.ok).toBe(true)
+		if (!after.ok) return
+		expect(after.commonFree.length).toBe(10)
 	})
 
 	it('canonical Jan 2027 2/2 vs 3/3 demo is engine-derived and illustrative', () => {

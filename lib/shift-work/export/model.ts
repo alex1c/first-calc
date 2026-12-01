@@ -60,6 +60,12 @@ export type BuildExportModelInput = {
 	paperSize?: PaperSize
 	patternLabel?: string
 	clock?: () => Date
+	/**
+	 * Stable persisted workspace schedule identity for ICS UIDs.
+	 * Prefer this over transient builder-generated `schedule.id` (ui_N).
+	 * Pre-fix ICS files that used builder ids will not match new UIDs.
+	 */
+	persistedScheduleId?: string
 }
 
 /**
@@ -120,8 +126,13 @@ export function buildExportModel (
 		: sourceUrl
 
 	const clock = input.clock || (() => new Date())
+	const stableScheduleId =
+		typeof input.persistedScheduleId === 'string' &&
+		input.persistedScheduleId.length > 0
+			? input.persistedScheduleId
+			: input.schedule.id
 	return {
-		scheduleId: input.schedule.id,
+		scheduleId: stableScheduleId,
 		scheduleName: input.patternLabel || input.schedule.name,
 		patternId: input.schedule.patternId,
 		timezone: input.schedule.timezone,

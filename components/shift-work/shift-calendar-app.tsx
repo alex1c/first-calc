@@ -638,7 +638,7 @@ export function ShiftCalendarApp ({
 	// Intentionally omit `t` from deps — useClientT returns a new function each render.
 	const schedule = useMemo(() => {
 		try {
-			const next = appliedCustomDraft
+			const built = appliedCustomDraft
 				? buildScheduleFromCustomDraft({
 						draft: appliedCustomDraft,
 						anchorDate: config.anchorDate,
@@ -646,6 +646,9 @@ export function ShiftCalendarApp ({
 						cycleOffset: config.cycleOffset,
 					})
 				: buildScheduleFromUiConfig(config)
+			// Bind the live WorkSchedule to the persisted schedule identity so
+			// assignment IDs / ICS UIDs stay stable across rebuilds and reloads.
+			const next = { ...built, id: scheduleId }
 			lastValid.current = next
 			return { ok: true as const, value: next }
 		} catch (err) {
@@ -655,7 +658,7 @@ export function ShiftCalendarApp ({
 					: 'INVALID_CONFIGURATION'
 			return { ok: false as const, message, value: lastValid.current }
 		}
-	}, [config, appliedCustomDraft])
+	}, [config, appliedCustomDraft, scheduleId])
 
 	const scheduleError = !schedule.ok
 		? `${
@@ -1290,10 +1293,14 @@ export function ShiftCalendarApp ({
 	]
 
 	function updateConfig (patch: Partial<ShiftCalendarConfig>) {
+		// Block schedule mutations until the first repository hydrate settles so a
+		// delayed load cannot silently overwrite newer user edits (Phase 5E P2).
+		if (!hydrationCompleteRef.current) return
 		setConfig((prev) => ({ ...prev, ...patch }))
 	}
 
 	function applyPresetChange (presetId: string) {
+		if (!hydrationCompleteRef.current) return
 		setAppliedCustomDraft(null)
 		setActiveNurseTemplateId(null)
 		setActiveFifoTemplateId(null)
@@ -1322,6 +1329,7 @@ export function ShiftCalendarApp ({
 	}
 
 	function handlePresetChange (presetId: string) {
+		if (!hydrationCompleteRef.current) return
 		if (presetId === config.presetId && !hasCustomPattern) return
 		if (hasDiscardableChanges) {
 			rememberReplaceInvoker()
@@ -1656,6 +1664,7 @@ export function ShiftCalendarApp ({
 			locale: 'en',
 			paperSize: exportPaperSize,
 			patternLabel: resolveExportPatternLabel(),
+			persistedScheduleId: scheduleId,
 		})
 	}
 
@@ -2382,8 +2391,10 @@ export function ShiftCalendarApp ({
 						</span>
 						<select
 							data-testid="shift-work-preset-select"
-							className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+							className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950 disabled:opacity-60"
 							value={config.presetId}
+							disabled={!hydrationComplete}
+							aria-busy={!hydrationComplete}
 							onChange={(e) => handlePresetChange(e.target.value)}
 						>
 							{releasable.map((preset) => (
