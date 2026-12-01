@@ -5,6 +5,7 @@
 **Branch:** `feature/shift-work-tools`  
 **Worktree:** `D:\petProject\first-calc-shift-work`  
 **Baseline HEAD:** `1b655998760534fda24dcc768dbd570f571c8f19`  
+**Checkpoint #15 feat:** `7341df2d8ba1ead49d42e9d97993a59112e9e83c`  
 **Authority:** Owner Phase 5C brief + Final Polish / Checkpoint #15; Architecture §11; Product Spec FR-CMP / FR-SHARE-05; Phase 3E.1 nested tools route
 
 Checkpoint #15 commits Phase 5C. No Codex audit, Phase 6, merge, deploy, or indexing in this checkpoint.
