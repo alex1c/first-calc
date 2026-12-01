@@ -85,7 +85,7 @@ function presetDisplayLabel (presetId: string): string {
 function domainErrorMessage (err: unknown): string {
 	if (err instanceof ShiftWorkDomainError) return err.message
 	if (err instanceof Error) return err.message
-	return 'Invalid schedule'
+	return 'Invalid schedule' // Visible fallback; callers prefer dictionary when available.
 }
 
 function buildLiveSchedule (slot: DotScheduleSlot) {
@@ -119,7 +119,10 @@ export function DaysOffTogetherSlotEditor ({
 	selectedDate: string | null
 	t: Translate
 }) {
-	const title = slotId === 'a' ? 'Schedule A' : 'Schedule B'
+	const title =
+		slotId === 'a'
+			? t('shift-work/ui.daysOffTogether.scheduleA')
+			: t('shift-work/ui.daysOffTogether.scheduleB')
 	const [editorOpen, setEditorOpen] = useState(false)
 	const [editorDraft, setEditorDraft] = useState<CustomCycleDraft | null>(null)
 	const [editorError, setEditorError] = useState<string | null>(null)
@@ -274,7 +277,7 @@ export function DaysOffTogetherSlotEditor ({
 			liveSchedule.value.shiftDefinitions.find((item) => item.countsAsWork) ||
 			null
 		if (!workDef) {
-			setOverrideError('No work shift definition available to replace with')
+			setOverrideError(t('shift-work/ui.daysOffTogether.noWorkDefinition'))
 			return
 		}
 		try {
@@ -339,7 +342,9 @@ export function DaysOffTogetherSlotEditor ({
 							const presetId = event.target.value
 							if (Object.keys(slot.overrides).length > 0 || slot.customDraft) {
 								const confirmed = window.confirm(
-									'Changing the pattern clears the custom cycle and day changes for this schedule. Continue?',
+									t(
+										'shift-work/ui.daysOffTogether.patternChangeConfirm',
+									),
 								)
 								if (!confirmed) return
 							}

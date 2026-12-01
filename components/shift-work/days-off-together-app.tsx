@@ -243,11 +243,13 @@ export function DaysOffTogetherApp ({
 							? err.code
 							: 'COMPARISON_FAILED',
 					message:
-						err instanceof Error ? err.message : 'Comparison failed',
+						err instanceof Error
+							? err.message
+							: t('shift-work/ui.daysOffTogether.comparisonFailed'),
 				},
 			}
 		}
-	}, [slotA, slotB, reportingTimezone, view, cursor])
+	}, [slotA, slotB, reportingTimezone, view, cursor, t])
 
 	useEffect(() => {
 		if (comparison.ok && !selectedDate) {
@@ -264,8 +266,8 @@ export function DaysOffTogetherApp ({
 			if (loaded.status !== 'valid') {
 				setImportMessage(
 					loaded.status === 'missing'
-						? 'No saved schedule found on this device.'
-						: 'Could not load the saved schedule.',
+						? t('shift-work/ui.daysOffTogether.noSavedSchedule')
+						: t('shift-work/ui.daysOffTogether.loadSavedFailed'),
 				)
 				return
 			}
@@ -291,7 +293,7 @@ export function DaysOffTogetherApp ({
 				: `${cursor.year}-${String(cursor.month).padStart(2, '0')}`
 		const stretch = result.longestCommonFreeStretch
 		const payload = buildComparisonSharePayload({
-			toolName: 'Days Off Together',
+			toolName: t('shift-work/ui.daysOffTogether.title'),
 			periodLabel,
 			reportingTimezone: result.range.reportingTimezone,
 			labelA: slotA.label,
@@ -311,7 +313,7 @@ export function DaysOffTogetherApp ({
 
 	async function confirmShare () {
 		const payload = {
-			toolName: 'Days Off Together',
+			toolName: t('shift-work/ui.daysOffTogether.title'),
 			summaryText: shareText,
 			sourceUrl: buildPublicToolSourceUrl('en', SHARE_PATH),
 			attributionLine: `Source: ${buildPublicToolSourceUrl('en', SHARE_PATH)}`,
@@ -319,23 +321,31 @@ export function DaysOffTogetherApp ({
 		}
 		const outcome = await shareViaWebShare(payload)
 		if (outcome.status === 'shared') {
-			setShareStatus('Shared')
+			setShareStatus(t('shift-work/ui.export.statusShared'))
 			setSharePreviewOpen(false)
 			return
 		}
 		if (outcome.status === 'cancelled') {
-			setShareStatus('Sharing cancelled')
+			setShareStatus(t('shift-work/ui.daysOffTogether.shareCancelled'))
 			setSharePreviewOpen(false)
 			return
 		}
 		const copied = await copyTextToClipboard(shareText)
-		setShareStatus(copied ? 'Summary copied' : 'Could not share')
+		setShareStatus(
+			copied
+				? t('shift-work/ui.daysOffTogether.shareCopied')
+				: t('shift-work/ui.daysOffTogether.shareFailed'),
+		)
 		setSharePreviewOpen(false)
 	}
 
 	async function copyShare () {
 		const copied = await copyTextToClipboard(shareText)
-		setShareStatus(copied ? 'Summary copied' : 'Could not copy')
+		setShareStatus(
+			copied
+				? t('shift-work/ui.daysOffTogether.shareCopied')
+				: t('shift-work/ui.daysOffTogether.copyFailed'),
+		)
 		setSharePreviewOpen(false)
 	}
 
@@ -390,7 +400,7 @@ export function DaysOffTogetherApp ({
 						if (comparison.ok) openSharePreview(comparison)
 					}}
 				>
-					Share results
+					{t('shift-work/ui.daysOffTogether.shareResults')}
 				</button>
 			</div>
 
@@ -429,11 +439,11 @@ export function DaysOffTogetherApp ({
 
 			<section
 				className="flex flex-wrap items-end gap-2 rounded-md border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-900/40"
-				aria-label="Comparison controls"
+				aria-label={t('shift-work/ui.a11y.comparisonControls')}
 			>
 				<label className="text-xs text-slate-600 dark:text-slate-300">
 					<span className="mb-0.5 block font-medium">
-						Common reporting timezone
+						{t('shift-work/ui.daysOffTogether.reportingTimezone')}
 					</span>
 					<select
 						className="rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
@@ -451,7 +461,7 @@ export function DaysOffTogetherApp ({
 				<div
 					className="inline-flex rounded-md border border-slate-300 dark:border-slate-600"
 					role="group"
-					aria-label="Calendar view"
+					aria-label={t('shift-work/ui.a11y.calendarView')}
 				>
 					<button
 						type="button"
@@ -465,7 +475,7 @@ export function DaysOffTogetherApp ({
 						aria-pressed={view === 'month'}
 						onClick={() => setView('month')}
 					>
-						Month
+						{t('shift-work/ui.daysOffTogether.viewMonth')}
 					</button>
 					<button
 						type="button"
@@ -479,7 +489,7 @@ export function DaysOffTogetherApp ({
 						aria-pressed={view === 'year'}
 						onClick={() => setView('year')}
 					>
-						Year
+						{t('shift-work/ui.daysOffTogether.viewYear')}
 					</button>
 				</div>
 				<button
@@ -501,7 +511,7 @@ export function DaysOffTogetherApp ({
 					<>
 						<select
 							className="rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-							aria-label="Month"
+							aria-label={t('shift-work/ui.daysOffTogether.month')}
 							value={cursor.month}
 							onChange={(event) =>
 								setCursor((prev) => ({
@@ -519,7 +529,7 @@ export function DaysOffTogetherApp ({
 						<input
 							type="number"
 							className="w-24 rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-							aria-label="Year"
+							aria-label={t('shift-work/ui.daysOffTogether.year')}
 							value={cursor.year}
 							onChange={(event) =>
 								setCursor((prev) => ({
@@ -533,7 +543,7 @@ export function DaysOffTogetherApp ({
 					<input
 						type="number"
 						className="w-24 rounded border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-950"
-						aria-label="Year"
+						aria-label={t('shift-work/ui.daysOffTogether.year')}
 						value={cursor.year}
 						onChange={(event) =>
 							setCursor((prev) => ({
@@ -573,47 +583,58 @@ export function DaysOffTogetherApp ({
 					<section
 						className="grid gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-900 sm:grid-cols-2 lg:grid-cols-4"
 						data-testid="dot-stats"
-						aria-label="Comparison summary"
+						aria-label={t('shift-work/ui.a11y.comparisonSummary')}
 					>
 						<p>
-							<span className="font-medium">Common free days:</span>{' '}
+							<span className="font-medium">
+								{t('shift-work/ui.daysOffTogether.commonFreeDays')}:
+							</span>{' '}
 							{comparison.commonFree.length}
 						</p>
 						<p>
-							<span className="font-medium">Both working:</span>{' '}
+							<span className="font-medium">
+								{t('shift-work/ui.daysOffTogether.bothWorking')}:
+							</span>{' '}
 							{comparison.bothOccupied.length}
 						</p>
 						<p>
-							<span className="font-medium">Full weekends together:</span>{' '}
+							<span className="font-medium">
+								{t('shift-work/ui.daysOffTogether.fullWeekendsTogether')}:
+							</span>{' '}
 							{comparison.completeCommonFreeWeekends.length}
 						</p>
 						<p>
-							<span className="font-medium">Longest shared break:</span>{' '}
+							<span className="font-medium">
+								{t('shift-work/ui.daysOffTogether.longestSharedBreak')}:
+							</span>{' '}
 							{comparison.longestCommonFreeStretch
-								? `${comparison.longestCommonFreeStretch.lengthDays} days (${comparison.longestCommonFreeStretch.from}–${comparison.longestCommonFreeStretch.to})`
-								: 'none'}
+								? t('shift-work/ui.format.daysCount', {
+										count: comparison.longestCommonFreeStretch.lengthDays,
+									}) +
+									` (${comparison.longestCommonFreeStretch.from}–${comparison.longestCommonFreeStretch.to})`
+								: t('shift-work/ui.format.none')}
 						</p>
 					</section>
 
 					<div
 						className="flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-300"
-						aria-label="Legend"
+						aria-label={t('shift-work/ui.a11y.legend')}
 					>
 						<span className="inline-flex items-center gap-1">
 							<span className="inline-block h-3 w-3 rounded-sm bg-emerald-50 ring-1 ring-emerald-300" />
-							Common free days (F)
+							{t('shift-work/ui.daysOffTogether.legendCommonFree')}
 						</span>
 						<span className="inline-flex items-center gap-1">
 							<span className="inline-block h-3 w-3 rounded-sm bg-slate-200 ring-1 ring-slate-400" />
-							Both working (W)
+							{t('shift-work/ui.daysOffTogether.legendBothWorking')}
 						</span>
 						<span className="inline-flex items-center gap-1">
 							<span className="inline-block h-3 w-3 rounded-sm bg-sky-100 ring-1 ring-sky-300" />
-							A working only (A)
+							{t('shift-work/ui.daysOffTogether.legendAOnly')}
 						</span>
 						<span className="inline-flex items-center gap-1">
 							<span className="inline-block h-3 w-3 rounded-sm bg-amber-100 ring-1 ring-amber-300" />
-							B working only (B)
+							{t('shift-work/ui.daysOffTogether.legendBOnly')}
 						</span>
 					</div>
 
@@ -626,11 +647,11 @@ export function DaysOffTogetherApp ({
 							id="dot-free-list-title"
 							className="text-sm font-semibold text-slate-900 dark:text-slate-100"
 						>
-							Common free dates
+							{t('shift-work/ui.daysOffTogether.commonFreeDates')}
 						</h2>
 						{comparison.commonFree.length === 0 ? (
 							<p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-								No shared free days in this period.
+								{t('shift-work/ui.daysOffTogether.noSharedFree')}
 							</p>
 						) : (
 							<ul className="mt-2 max-h-40 list-disc space-y-0.5 overflow-auto pl-5 text-sm text-slate-700 dark:text-slate-200">
@@ -771,16 +792,16 @@ export function DaysOffTogetherApp ({
 								{selectedDate}
 							</p>
 							<p className="mt-1 text-slate-600 dark:text-slate-300">
-								{selectedState === 'common_free' &&
-									'Common free day — neither schedule has work on this date.'}
-								{selectedState === 'both_occupied' &&
-									'Both working — each schedule has work on this date.'}
+						{selectedState === 'common_free' &&
+							t('shift-work/ui.daysOffTogether.detailCommonFree')}
+						{selectedState === 'both_occupied' &&
+							t('shift-work/ui.daysOffTogether.detailBothWorking')}
 								{selectedState === 'a_only' &&
-									'Only Schedule A is working on this date.'}
+									t('shift-work/ui.daysOffTogether.detailAOnly')}
 								{selectedState === 'b_only' &&
-									'Only Schedule B is working on this date.'}
+									t('shift-work/ui.daysOffTogether.detailBOnly')}
 								{!selectedState &&
-									'Outside the selected month (adjacent padding).'}
+									t('shift-work/ui.daysOffTogether.detailAdjacent')}
 							</p>
 						</section>
 					)}
@@ -793,7 +814,9 @@ export function DaysOffTogetherApp ({
 					role="alertdialog"
 					data-testid="dot-share-preview"
 				>
-					<p className="font-semibold">Share this comparison summary?</p>
+					<p className="font-semibold">
+						{t('shift-work/ui.daysOffTogether.sharePreviewTitle')}
+					</p>
 					<pre className="mt-1.5 max-h-40 overflow-auto whitespace-pre-wrap rounded bg-white/70 p-2 text-[11px] dark:bg-slate-950/50">
 						{shareText}
 					</pre>
@@ -824,7 +847,9 @@ export function DaysOffTogetherApp ({
 							data-testid="dot-share-cancel"
 							onClick={() => {
 								setSharePreviewOpen(false)
-								setShareStatus('Sharing cancelled')
+								setShareStatus(
+									t('shift-work/ui.daysOffTogether.shareCancelled'),
+								)
 							}}
 						>
 							Cancel

@@ -9,6 +9,7 @@ import {
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { YearComparisonTable } from '@/components/shift-work/seo/year-comparison-table'
+import { FifoRosterComparisonTable } from '@/components/shift-work/seo/fifo-roster-comparison-table'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
@@ -153,14 +154,44 @@ export default async function ShiftWorkCalendar2027Page ({ params }: PageProps) 
 						</ul>
 					</section>
 
+					<section className="space-y-3" aria-labelledby="fifo-2027">
+						<h2
+							id="fifo-2027"
+							className="text-xl font-semibold text-slate-900"
+						>
+							FIFO roster planning for 2027
+						</h2>
+						<p className="text-sm text-slate-700">
+							Australian FIFO workers often plan even-time roster cycles as
+							on-site and home swings (weeks on / weeks off). The comparison
+							below uses the same shared 2027 public-example assumptions as the
+							FIFO tools. On-site presence is not continuous working time —
+							each on-site day is a 12-hour planning interval in these examples.
+						</p>
+						<FifoRosterComparisonTable />
+						<p className="text-sm text-slate-700">
+							Open the dedicated{' '}
+							<HardNavLink
+								href="/shift-work/fifo/calendar"
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								FIFO roster calendar
+							</HardNavLink>{' '}
+							for site/home vocabulary, editable 8/6 and 14/7 templates, and
+							year view defaults tuned for long swings.
+						</p>
+					</section>
+
 					<ImplementedShiftWorkLinks
 						ids={[
 							'SW-001',
 							'SW-002',
+							'SW-FIFO-HUB',
+							'SW-FIFO-TOOL',
 							'SW-SCH-INDEX',
+							'SW-SCH-14-14',
+							'SW-SCH-7-7',
 							'SW-SCH-4-4',
-							'SW-SCH-24-48',
-							'SW-SCH-48-96',
 							'SW-METHODOLOGY',
 						]}
 					/>

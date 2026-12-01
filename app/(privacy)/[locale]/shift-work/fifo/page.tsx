@@ -10,6 +10,7 @@ import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
 import { FifoTemplateYearTable } from '@/components/shift-work/seo/fifo-template-year-table'
+import { FifoRosterComparisonTable } from '@/components/shift-work/seo/fifo-roster-comparison-table'
 import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
@@ -29,23 +30,23 @@ const PATTERN_LINKS = [
 		href: '/shift-work/schedules/7-on-7-off',
 		title: '7 on / 7 off pattern page',
 		blurb:
-			'Even-time fortnight swing as a verified civil on/off catalog example.',
+			'Even-time weeks on / weeks off spacing — one-week on-site swing and one-week home swing as a verified civil on/off catalog example.',
 	},
 	{
 		href: '/shift-work/schedules/14-on-14-off',
 		title: '14 on / 14 off pattern page',
 		blurb:
-			'Twenty-eight-day even-time block often discussed beside FIFO 2:2 planning.',
+			'Common 2:2 FIFO roster cycle length (two weeks on-site, two weeks home) kept as a broader verified on/off pattern page.',
 	},
 	{
 		href: '/shift-work/schedules/21-on-21-off',
 		title: '21 on / 21 off pattern page',
-		blurb: 'Longer even-time block for extended site and home periods.',
+		blurb: 'Longer even-time roster cycle for extended on-site and home swings.',
 	},
 	{
 		href: '/shift-work/schedules/28-on-28-off',
 		title: '28 on / 28 off pattern page',
-		blurb: 'Fifty-six-day even-time catalog example for very long swings.',
+		blurb: 'Fifty-six-day even-time catalog example for very long fly-in fly-out style swings.',
 	},
 ] as const
 
@@ -68,12 +69,54 @@ export default function FifoHubPage ({ params }: PageProps) {
 						FIFO roster calendar
 					</h1>
 					<p className="text-lg text-slate-700">
-						Plan personal life around Australian FIFO-style site-on and home /
-						R&R roster blocks. This is a private planning aid — not an employer
-						roster, Fair Work Award calculator, travel itinerary, or fatigue
-						assessment.
+						Plan personal life around Australian fly-in fly-out roster cycles —
+						on-site swings, home swings, and weeks on / weeks off spacing —
+						while keeping broader international even-time search intent. This is
+						a private planning aid — not an employer roster, Fair Work Award
+						calculator, travel itinerary, or fatigue assessment.
 					</p>
 				</header>
+
+				<section className="space-y-2" aria-labelledby="fifo-hub-terms">
+					<h2
+						id="fifo-hub-terms"
+						className="text-xl font-semibold text-slate-900"
+					>
+						FIFO roster terms used here
+					</h2>
+					<dl className="space-y-2 text-sm text-slate-700">
+						<div>
+							<dt className="font-medium text-slate-900">FIFO roster</dt>
+							<dd>
+								A repeating fly-in fly-out roster cycle with rostered on-site
+								and home / R&R positions. Employer awards and camp rules vary.
+							</dd>
+						</div>
+						<div>
+							<dt className="font-medium text-slate-900">On-site swing</dt>
+							<dd>
+								The consecutive on-site roster positions in a cycle. Presence
+								on-site is not treated as continuous working time — each on-site
+								day uses a configurable work interval (12 hours by default).
+							</dd>
+						</div>
+						<div>
+							<dt className="font-medium text-slate-900">Home swing</dt>
+							<dd>
+								The consecutive home / R&R roster positions. First Calc does not
+								infer travel days or claim physical presence at home.
+							</dd>
+						</div>
+						<div>
+							<dt className="font-medium text-slate-900">Roster cycle</dt>
+							<dd>
+								The full on-site plus home pattern length (for example 14/14 is
+								a 28-day even-time cycle). Assignment starts, occupied civil
+								dates, and fully free dates are counted separately.
+							</dd>
+						</div>
+					</dl>
+				</section>
 
 				<section
 					className="rounded-lg border border-teal-200 bg-teal-50/60 p-4"
@@ -135,16 +178,60 @@ export default function FifoHubPage ({ params }: PageProps) {
 						Reproducible roster examples
 					</h2>
 					<p className="text-sm text-slate-700">
-						Reproducible 2027 UTC figures for each planning template under the
-						shared public example. Interactive settings on the calendar tool can
-						differ.
+						Engine-derived 2027 figures under shared public-example assumptions.
+						Compare supported roster cycles first, then open a detailed table for
+						one template. Interactive settings on the calendar tool can differ.
+						8/6 and 14/7 remain editable planning templates only — not verified
+						catalog presets.
 					</p>
+					<FifoRosterComparisonTable />
 					{FIFO_TEMPLATES.map((template) => (
 						<FifoTemplateYearTable
 							key={template.id}
 							templateId={template.id}
 						/>
 					))}
+				</section>
+
+				<section className="space-y-3" aria-labelledby="fifo-hub-faq">
+					<h2
+						id="fifo-hub-faq"
+						className="text-xl font-semibold text-slate-900"
+					>
+						Questions
+					</h2>
+					<dl className="space-y-3 text-sm text-slate-700">
+						<div>
+							<dt className="font-medium text-slate-900">
+								What is an Australian FIFO roster in this tool?
+							</dt>
+							<dd>
+								A personal planning model of on-site and home swings with
+								configurable hours per on-site day. It is not payroll, Fair Work
+								compliance, or a fatigue guarantee.
+							</dd>
+						</div>
+						<div>
+							<dt className="font-medium text-slate-900">
+								Why are 8/6 and 14/7 not catalog presets?
+							</dt>
+							<dd>
+								They ship as editable FIFO templates for industry planning
+								examples. Verified releasable catalog presets require additional
+								owner approval after source verification.
+							</dd>
+						</div>
+						<div>
+							<dt className="font-medium text-slate-900">
+								How do I find shared free days with a partner?
+							</dt>
+							<dd>
+								Use Days Off Together with two personal schedules (including FIFO
+								roster copies). A day is commonly free only when neither schedule
+								has work occupancy that civil date.
+							</dd>
+						</div>
+					</dl>
 				</section>
 
 				<section className="space-y-3" aria-labelledby="fifo-hub-sources">
@@ -254,6 +341,8 @@ export default function FifoHubPage ({ params }: PageProps) {
 						'SW-SCH-14-14',
 						'SW-SCH-21-21',
 						'SW-SCH-28-28',
+						'SW-DAYS-OFF-TOGETHER',
+						'SW-003',
 						'SW-001',
 						'SW-METHODOLOGY',
 					]}

@@ -91,15 +91,24 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		descriptionKey: 'shift-work/seo.calendar2027.description',
 		titleFallback: 'Shift Work Calendar 2027 | First Calc',
 		descriptionFallback:
-			'Plan rotating shifts for 2027 with verified patterns, a setup guide, and example year comparison tables.',
-		relatedPageIds: ['SW-001', 'SW-002', 'SW-SCH-INDEX', 'SW-METHODOLOGY'],
+			'Plan rotating shifts for 2027 with verified patterns, FIFO roster examples, a setup guide, and year comparison tables.',
+		relatedPageIds: [
+			'SW-001',
+			'SW-002',
+			'SW-FIFO-HUB',
+			'SW-FIFO-TOOL',
+			'SW-SCH-INDEX',
+			'SW-METHODOLOGY',
+		],
 		breadcrumbParentId: 'SW-001',
 		breadcrumbLabelFallback: 'Calendar 2027',
 		year: 2027,
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
-		contentRevision: '2026-11-28-3e2a1',
-		notes: 'Independently useful year page; annual lifecycle policy approved.',
+		contentRevision: '2026-12-01-6c',
+		contentModifiedAt: '2026-12-01',
+		notes:
+			'Phase 6C: FIFO roster planning section for 2027; annual lifecycle policy unchanged.',
 	},
 	{
 		id: 'SW-SCH-INDEX',
@@ -420,13 +429,15 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		descriptionKey: 'shift-work/seo.fifoHub.description',
 		titleFallback: 'FIFO Roster Calendar | First Calc',
 		descriptionFallback:
-			'Plan Australian FIFO-style site-on and home R&R roster blocks with private planning examples — not an employer roster or Fair Work calculator.',
+			'Plan Australian FIFO-style on-site and home swings with private roster calendars and verified even-time patterns — not an employer roster or Fair Work calculator.',
 		relatedPageIds: [
 			'SW-FIFO-TOOL',
 			'SW-SCH-7-7',
 			'SW-SCH-14-14',
 			'SW-SCH-21-21',
 			'SW-SCH-28-28',
+			'SW-DAYS-OFF-TOGETHER',
+			'SW-003',
 			'SW-001',
 			'SW-METHODOLOGY',
 		],
@@ -434,10 +445,10 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		breadcrumbLabelFallback: 'FIFO',
 		privacySurface: 'privacy',
 		firstClusterCandidate: false,
-		contentRevision: '2026-12-01-4d',
+		contentRevision: '2026-12-01-6c',
 		contentModifiedAt: '2026-12-01',
 		notes:
-			'Phase 4D profession hub. Templates include 8/6 and 14/7 without expanding the releasable catalog.',
+			'Phase 6C AU FIFO enrichment. Templates include 8/6 and 14/7 without expanding the releasable catalog.',
 	},
 	{
 		id: 'SW-FIFO-TOOL',
@@ -453,24 +464,25 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		descriptionKey: 'shift-work/seo.fifoCalendar.description',
 		titleFallback: 'FIFO Roster Calendar Tool | First Calc',
 		descriptionFallback:
-			'Interactive FIFO roster calendar with 7/7–28/28, 8/6, and 14/7 planning templates, configurable on-site hours, and year-scale site/home overviews.',
+			'Interactive fly-in fly-out roster calendar with editable on-site swings, home swings, and configurable work hours.',
 		relatedPageIds: [
 			'SW-FIFO-HUB',
 			'SW-SCH-7-7',
 			'SW-SCH-14-14',
 			'SW-SCH-21-21',
 			'SW-SCH-28-28',
-			'SW-002',
+			'SW-DAYS-OFF-TOGETHER',
+			'SW-003',
 			'SW-METHODOLOGY',
 		],
 		breadcrumbParentId: 'SW-FIFO-HUB',
 		breadcrumbLabelFallback: 'Calendar',
 		privacySurface: 'privacy',
 		firstClusterCandidate: false,
-		contentRevision: '2026-12-01-4d',
+		contentRevision: '2026-12-01-6c',
 		contentModifiedAt: '2026-12-01',
 		notes:
-			'Phase 4D profession tool. Share copies the public tool URL only. Travel days are not modeled.',
+			'Phase 6C AU FIFO enrichment. Share copies the public tool URL only. Travel days are not modeled.',
 	},
 	{
 		id: 'SW-TOOL-AM-I-WORKING',
@@ -562,9 +574,12 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		descriptionKey: 'shift-work/seo.daysOffTogether.description',
 		titleFallback: 'Days Off Together | First Calc',
 		descriptionFallback:
-			'Compare two personal shift schedules to find common fully free days, weekends, and the longest shared stretch — privately in your browser.',
+			'Find common fully free days between two personal shift schedules, including FIFO roster partners — privately in your browser.',
 		relatedPageIds: [
 			'SW-002',
+			'SW-FIFO-HUB',
+			'SW-FIFO-TOOL',
+			'SW-SCH-14-14',
 			'SW-COMPARE-SCHEDULES',
 			'SW-METHODOLOGY',
 			'SW-001',
@@ -573,9 +588,10 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		breadcrumbLabelFallback: 'Days Off Together',
 		privacySurface: 'privacy',
 		firstClusterCandidate: false,
-		contentRevision: '2026-12-01-5c',
+		contentRevision: '2026-12-01-6c',
+		contentModifiedAt: '2026-12-01',
 		notes:
-			'Phase 5C personal two-schedule comparison. Nested tools route per 3E.1; distinct from static compare-schedules.',
+			'Phase 6C: FIFO partner planning copy. Nested tools route per 3E.1; distinct from static compare-schedules.',
 	},
 	{
 		id: 'SW-RESEARCH-HUB',
@@ -635,7 +651,22 @@ function patternPage (input: {
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
 		contentRevision:
-			input.releaseStatus === 'implemented' ? '2026-11-29-3e2b' : undefined,
+			input.releaseStatus === 'implemented'
+				? input.slug === '7-on-7-off' ||
+					input.slug === '14-on-14-off' ||
+					input.slug === '21-on-21-off' ||
+					input.slug === '28-on-28-off'
+					? '2026-12-01-6c'
+					: '2026-11-29-3e2b'
+				: undefined,
+		contentModifiedAt:
+			input.releaseStatus === 'implemented' &&
+			(input.slug === '7-on-7-off' ||
+				input.slug === '14-on-14-off' ||
+				input.slug === '21-on-21-off' ||
+				input.slug === '28-on-28-off')
+				? '2026-12-01'
+				: undefined,
 	}
 }
 

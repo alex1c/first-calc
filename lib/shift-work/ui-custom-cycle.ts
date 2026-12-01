@@ -155,6 +155,8 @@ export function buildScheduleFromCustomDraft (input: {
 	anchorDate: string
 	timezone: string
 	cycleOffset: number
+	/** Calendar week start preference (display only). */
+	weekStart?: 0 | 1
 	clock?: () => Date
 }): WorkSchedule {
 	assertDraftCycleLength(input.draft.slots.length)
@@ -207,6 +209,7 @@ export function buildScheduleFromCustomDraft (input: {
 		anchorDate: input.anchorDate,
 		timezone: input.timezone,
 		cycleOffset: input.cycleOffset,
+		weekStart: input.weekStart,
 		cycle,
 		shiftDefinitions,
 		idFactory: ids,

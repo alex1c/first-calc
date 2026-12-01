@@ -12,6 +12,10 @@
 		"dayCell": "[fixture] {date}, {status}",
 		"shareTool": "[fixture] Compartilhar",
 		"menuOpen": "[fixture] Abrir menu",
-		"menuClose": "[fixture] Fechar menu"
+		"menuClose": "[fixture] Fechar menu",
+		"calendarView": "[fixture] Visualização",
+		"comparisonControls": "[fixture] Controles",
+		"comparisonSummary": "[fixture] Resumo",
+		"legend": "[fixture] Legenda"
 	}
 }

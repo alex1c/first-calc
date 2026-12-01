@@ -121,6 +121,12 @@ import {
 import { CustomCycleEditor } from '@/components/shift-work/custom-cycle-editor'
 import { DayDetailPanel } from '@/components/shift-work/day-detail-panel'
 import { FirefighterCrewRotationPanel } from '@/components/shift-work/firefighter-crew-rotation-panel'
+import {
+	explicitWeekStartPreference,
+	formatHours,
+	type WeekStart,
+	type WeekStartPreferenceSource,
+} from '@/lib/shift-work/i18n'
 
 type PendingScheduleReplace =
 	| { kind: 'nurse-template'; templateId: NurseTemplateId }
@@ -557,6 +563,10 @@ export function ShiftCalendarApp ({
 	const [sharePreviewOpen, setSharePreviewOpen] = useState(false)
 	const [pendingSharePayload, setPendingSharePayload] =
 		useState<SharePayload | null>(null)
+	// Monday-first preserves pre-6C calendar grids; users can switch explicitly.
+	const [weekStart, setWeekStart] = useState<WeekStart>(1)
+	const [weekStartSource, setWeekStartSource] =
+		useState<WeekStartPreferenceSource>('locale-default')
 	const lastValid = useRef<WorkSchedule | null>(null)
 	const monthGridRef = useRef<HTMLDivElement | null>(null)
 	const discardDialogRef = useRef<HTMLDivElement | null>(null)
@@ -586,6 +596,8 @@ export function ShiftCalendarApp ({
 				view,
 				year: cursor.year,
 				month: cursor.month,
+				weekStart,
+				weekStartSource,
 			},
 		})
 	}
@@ -625,6 +637,18 @@ export function ShiftCalendarApp ({
 				month: workspace.preferences.month,
 			})
 		}
+		// Prefer stored preference; historical workspaces without it stay Monday-first.
+		const restoredWeekStart =
+			workspace.preferences.weekStart === 0 ||
+			workspace.preferences.weekStart === 1
+				? workspace.preferences.weekStart
+				: 1
+		setWeekStart(restoredWeekStart)
+		setWeekStartSource(
+			workspace.preferences.weekStartSource === 'explicit'
+				? 'explicit'
+				: 'locale-default',
+		)
 		seedFingerprintRef.current = fingerprintWorkspace(workspace)
 	}
 
@@ -644,8 +668,9 @@ export function ShiftCalendarApp ({
 						anchorDate: config.anchorDate,
 						timezone: config.timezone,
 						cycleOffset: config.cycleOffset,
+						weekStart,
 					})
-				: buildScheduleFromUiConfig(config)
+				: buildScheduleFromUiConfig({ ...config, weekStart })
 			// Bind the live WorkSchedule to the persisted schedule identity so
 			// assignment IDs / ICS UIDs stay stable across rebuilds and reloads.
 			const next = { ...built, id: scheduleId }
@@ -658,7 +683,7 @@ export function ShiftCalendarApp ({
 					: 'INVALID_CONFIGURATION'
 			return { ok: false as const, message, value: lastValid.current }
 		}
-	}, [config, appliedCustomDraft, scheduleId])
+	}, [config, appliedCustomDraft, scheduleId, weekStart])
 
 	const scheduleError = !schedule.ok
 		? `${
@@ -1272,7 +1297,8 @@ export function ShiftCalendarApp ({
 					: null
 			: null
 
-	const weekdays = [
+	// Monday-first dictionary order; rotate when week starts on Sunday.
+	const weekdaysMonFirst = [
 		t('shift-work/ui.weekdays.mon'),
 		t('shift-work/ui.weekdays.tue'),
 		t('shift-work/ui.weekdays.wed'),
@@ -1281,8 +1307,7 @@ export function ShiftCalendarApp ({
 		t('shift-work/ui.weekdays.sat'),
 		t('shift-work/ui.weekdays.sun'),
 	]
-
-	const weekdaysShort = [
+	const weekdaysShortMonFirst = [
 		t('shift-work/ui.weekdaysShort.mon'),
 		t('shift-work/ui.weekdaysShort.tue'),
 		t('shift-work/ui.weekdaysShort.wed'),
@@ -1291,6 +1316,27 @@ export function ShiftCalendarApp ({
 		t('shift-work/ui.weekdaysShort.sat'),
 		t('shift-work/ui.weekdaysShort.sun'),
 	]
+	const weekdays =
+		weekStart === 0
+			? [
+					weekdaysMonFirst[6]!,
+					...weekdaysMonFirst.slice(0, 6),
+				]
+			: weekdaysMonFirst
+	const weekdaysShort =
+		weekStart === 0
+			? [
+					weekdaysShortMonFirst[6]!,
+					...weekdaysShortMonFirst.slice(0, 6),
+				]
+			: weekdaysShortMonFirst
+
+	function handleWeekStartChange (next: WeekStart) {
+		if (!hydrationCompleteRef.current) return
+		const preference = explicitWeekStartPreference(next)
+		setWeekStart(preference.weekStart)
+		setWeekStartSource(preference.source)
+	}
 
 	function updateConfig (patch: Partial<ShiftCalendarConfig>) {
 		// Block schedule mutations until the first repository hydrate settles so a
@@ -1347,6 +1393,7 @@ export function ShiftCalendarApp ({
 				anchorDate: config.anchorDate,
 				timezone: config.timezone,
 				cycleOffset: config.cycleOffset,
+				weekStart,
 			})
 			setAppliedCustomDraft(cloneCustomDraft(draft))
 			setActiveNurseTemplateId(templateId)
@@ -1368,6 +1415,7 @@ export function ShiftCalendarApp ({
 				anchorDate: config.anchorDate,
 				timezone: config.timezone,
 				cycleOffset: config.cycleOffset,
+				weekStart,
 			})
 			setAppliedCustomDraft(cloneCustomDraft(draft))
 			setActiveFifoTemplateId(templateId)
@@ -1501,6 +1549,7 @@ export function ShiftCalendarApp ({
 				anchorDate: config.anchorDate,
 				timezone: config.timezone,
 				cycleOffset: config.cycleOffset,
+				weekStart,
 			})
 			validated = cloneCustomDraft(editorDraft)
 		} catch (err) {
@@ -1741,8 +1790,14 @@ export function ShiftCalendarApp ({
 				timezone: model.timezone,
 				occupiedDays: model.statistics.occupiedCivilDates,
 				freeDays: model.statistics.fullyFreeCivilDates,
-				nominalHoursLabel: (model.statistics.nominalWorkMinutes / 60).toFixed(1),
-				elapsedHoursLabel: (model.statistics.elapsedWorkMinutes / 60).toFixed(1),
+				nominalHoursLabel: formatHours(
+					model.statistics.nominalWorkMinutes / 60,
+					'en',
+				),
+				elapsedHoursLabel: formatHours(
+					model.statistics.elapsedWorkMinutes / 60,
+					'en',
+				),
 				sourceUrl: buildPublicToolSourceUrl('en', sharePath),
 			})
 			setPendingSharePayload(payload)
@@ -1927,6 +1982,8 @@ export function ShiftCalendarApp ({
 		)
 		setOverrides(emptyOverrideMap())
 		setView(initialView)
+		setWeekStart(1)
+		setWeekStartSource('locale-default')
 		setStorageRevision(null)
 		storageRevisionRef.current = null
 		lastSavedFingerprintRef.current = null
@@ -1952,7 +2009,11 @@ export function ShiftCalendarApp ({
 					? initialFifoTemplateId
 					: null,
 			overrides: emptyOverrideMap(),
-			preferences: { view: initialView },
+			preferences: {
+				view: initialView,
+				weekStart: 1,
+				weekStartSource: 'locale-default',
+			},
 		})
 		seedFingerprintRef.current = fingerprintWorkspace(seed)
 		setPersistenceStatus('missing')
@@ -2666,6 +2727,35 @@ export function ShiftCalendarApp ({
 								))}
 							</select>
 						</label>
+						<label className="text-sm">
+							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
+								{t('shift-work/ui.calendar.weekStart')}
+							</span>
+							<select
+								data-testid="shift-work-week-start"
+								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+								value={weekStart}
+								aria-describedby="shift-week-start-help"
+								onChange={(e) =>
+									handleWeekStartChange(
+										Number(e.target.value) === 0 ? 0 : 1,
+									)
+								}
+							>
+								<option value={1}>
+									{t('shift-work/ui.calendar.weekStartMonday')}
+								</option>
+								<option value={0}>
+									{t('shift-work/ui.calendar.weekStartSunday')}
+								</option>
+							</select>
+							<p
+								id="shift-week-start-help"
+								className="mt-1 text-xs text-slate-500 dark:text-slate-400"
+							>
+								{t('shift-work/ui.calendar.weekStartHelp')}
+							</p>
+						</label>
 					</div>
 				</details>
 			</section>
@@ -2684,7 +2774,7 @@ export function ShiftCalendarApp ({
 			<div className="flex flex-wrap items-center gap-2">
 				<div
 					role="group"
-					aria-label="Calendar view"
+					aria-label={t('shift-work/ui.a11y.calendarView')}
 					className="inline-flex rounded-md border border-slate-300 p-0.5 dark:border-slate-600"
 				>
 					<button
@@ -3291,7 +3381,7 @@ function StatsPanel ({
 						{t('shift-work/ui.stats.nominalHours')}
 					</dt>
 					<dd className="text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-						{(stats.nominalWorkMinutes / 60).toFixed(1)}
+						{formatHours(stats.nominalWorkMinutes / 60, 'en')}
 					</dd>
 				</div>
 			</dl>
@@ -3343,7 +3433,7 @@ function StatsPanel ({
 							{t('shift-work/ui.stats.elapsedHours')}
 						</dt>
 						<dd className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-							{(stats.elapsedWorkMinutes / 60).toFixed(1)}
+							{formatHours(stats.elapsedWorkMinutes / 60, 'en')}
 						</dd>
 					</div>
 					<div>
@@ -3354,7 +3444,7 @@ function StatsPanel ({
 							{t('shift-work/ui.stats.clippedHours')}
 						</dt>
 						<dd className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-							{(stats.clippedElapsedWorkMinutes / 60).toFixed(1)}
+							{formatHours(stats.clippedElapsedWorkMinutes / 60, 'en')}
 						</dd>
 					</div>
 				</dl>

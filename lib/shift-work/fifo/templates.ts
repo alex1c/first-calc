@@ -67,7 +67,7 @@ export const FIFO_TEMPLATES: readonly FifoTemplateDefinition[] = Object.freeze([
 		id: 'fifo-7-7',
 		label: '7 on / 7 off (1:1)',
 		summary:
-			'Seven on-site days then seven home / R&R days. Each on-site day is a 12-hour planning shift by default — not 24-hour continuous work.',
+			'One-week on-site swing then one-week home swing (weeks on / weeks off). Each on-site roster day is a 12-hour planning shift by default — not 24-hour continuous work.',
 		siteDays: 7,
 		homeDays: 7,
 		hoursPerSiteDay: 12,
@@ -78,7 +78,7 @@ export const FIFO_TEMPLATES: readonly FifoTemplateDefinition[] = Object.freeze([
 		id: 'fifo-14-14',
 		label: '14 on / 14 off (2:2)',
 		summary:
-			'Fourteen on-site days then fourteen home / R&R days. Common even-time FIFO planning length.',
+			'Two-week on-site swing then two-week home swing. Common even-time Australian FIFO roster length for personal planning.',
 		siteDays: 14,
 		homeDays: 14,
 		hoursPerSiteDay: 12,
@@ -89,7 +89,7 @@ export const FIFO_TEMPLATES: readonly FifoTemplateDefinition[] = Object.freeze([
 		id: 'fifo-21-21',
 		label: '21 on / 21 off (3:3)',
 		summary:
-			'Twenty-one on-site days then twenty-one home / R&R days.',
+			'Three-week on-site swing then three-week home swing for longer fly-in fly-out roster cycles.',
 		siteDays: 21,
 		homeDays: 21,
 		hoursPerSiteDay: 12,
@@ -100,7 +100,7 @@ export const FIFO_TEMPLATES: readonly FifoTemplateDefinition[] = Object.freeze([
 		id: 'fifo-28-28',
 		label: '28 on / 28 off (4:4)',
 		summary:
-			'Twenty-eight on-site days then twenty-eight home / R&R days.',
+			'Four-week on-site swing then four-week home swing for extended even-time roster cycles.',
 		siteDays: 28,
 		homeDays: 28,
 		hoursPerSiteDay: 12,
@@ -111,7 +111,7 @@ export const FIFO_TEMPLATES: readonly FifoTemplateDefinition[] = Object.freeze([
 		id: 'fifo-8-6',
 		label: '8 on / 6 off',
 		summary:
-			'Eight on-site days then six home / R&R days. Industry planning example — not a catalog preset and not a national standard.',
+			'Eight-day on-site swing then six-day home swing. Editable industry planning template — not a verified catalog preset and not a national standard.',
 		siteDays: 8,
 		homeDays: 6,
 		hoursPerSiteDay: 12,
@@ -122,7 +122,7 @@ export const FIFO_TEMPLATES: readonly FifoTemplateDefinition[] = Object.freeze([
 		id: 'fifo-14-7',
 		label: '14 on / 7 off (2:1)',
 		summary:
-			'Fourteen on-site days then seven home / R&R days. Industry 2:1 planning example — employer travel and award rules vary.',
+			'Fourteen-day on-site swing then seven-day home swing. Editable 2:1 planning template — employer travel and award rules vary; not a verified catalog preset.',
 		siteDays: 14,
 		homeDays: 7,
 		hoursPerSiteDay: 12,

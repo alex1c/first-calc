@@ -116,9 +116,10 @@
 |---|---|---|
 | **6A** | International localization planning | **COMPLETE** — `PHASE_6A_LOCALIZATION_PLAN.md` |
 | **6B** | International localization architecture | **COMPLETE** (owner accepted) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
-| **Checkpoint #17** | Commit/push Phase 6A/6B architecture | **COMPLETE** when local HEAD = remote HEAD |
-| **6C** | English completeness + Australian FIFO adaptation | **NOT STARTED** (starts after #17) |
-| **6D** | Brazilian Portuguese localization (~15–20 pages) | **NOT STARTED** |
+| **Checkpoint #17** | Commit/push Phase 6A/6B architecture | **COMPLETE** — `2ceab923cb048432b5108ccc50ca95bf0ee26d9d` |
+| **6C** | English completeness + Australian FIFO adaptation | **COMPLETE** (owner accepted) — `PHASE_6C_EN_AU_LOCALIZATION.md` |
+| **Checkpoint #18** | Commit/push Phase 6C | **COMPLETE** when local HEAD = remote HEAD |
+| **6D** | Brazilian Portuguese localization (~15–20 pages) | **NOT STARTED** (starts after #18) |
 | **6E** | German localization (~15–20 pages) | **NOT STARTED** |
 | **6F** | Consolidated localization quality gate | **NOT STARTED** |
 

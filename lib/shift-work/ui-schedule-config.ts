@@ -24,6 +24,11 @@ export type ShiftCalendarConfig = {
 	startTime: string
 	durationHours: number
 	timezone: string
+	/**
+	 * Calendar week start (0 = Sunday, 1 = Monday).
+	 * Display preference only — does not change assignment math.
+	 */
+	weekStart?: 0 | 1
 }
 
 /** Nominal hours implied by a releasable preset id. */
@@ -60,6 +65,7 @@ export function buildScheduleFromUiConfig (
 			anchorDate: config.anchorDate,
 			timezone: config.timezone,
 			cycleOffset: config.cycleOffset,
+			weekStart: config.weekStart,
 			idFactory: ids,
 			clock,
 			name: config.presetId,
@@ -99,6 +105,7 @@ export function buildScheduleFromUiConfig (
 		anchorDate: config.anchorDate,
 		timezone: config.timezone,
 		cycleOffset: config.cycleOffset,
+		weekStart: config.weekStart,
 		cycle: rebuilt,
 		shiftDefinitions: [work, off],
 		idFactory: ids,

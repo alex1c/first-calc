@@ -162,6 +162,25 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 									range without its Sunday does not count.
 								</dd>
 							</div>
+							<div>
+								<dt className="font-medium text-slate-900">
+									Can FIFO partners compare on-site and home swings?
+								</dt>
+								<dd>
+									Yes. Recreate or import each fly-in fly-out roster cycle as
+									Schedule A and B. Common free days are fully free civil dates
+									only — home-swing roster positions still count as free only when
+									no work interval overlaps that date. Travel days are not
+									inferred. Open the{' '}
+									<HardNavLink
+										href="/shift-work/fifo"
+										className="font-medium text-sky-800 underline-offset-2 hover:underline"
+									>
+										FIFO roster hub
+									</HardNavLink>{' '}
+									for on-site / home swing vocabulary and 2027 roster examples.
+								</dd>
+							</div>
 						</dl>
 					</section>
 
@@ -189,6 +208,9 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 					<ImplementedShiftWorkLinks
 						ids={[
 							'SW-002',
+							'SW-FIFO-HUB',
+							'SW-FIFO-TOOL',
+							'SW-SCH-14-14',
 							'SW-COMPARE-SCHEDULES',
 							'SW-METHODOLOGY',
 							'SW-001',

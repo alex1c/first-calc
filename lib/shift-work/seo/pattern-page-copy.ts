@@ -147,50 +147,112 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		intentHook:
 			'It resembles a work-heavy week pattern but is still a free-running cycle — not a fixed Monday–Friday roster.',
 	}),
-	'7-on-7-off': onOffCopy({
-		pageId: 'SW-SCH-7-7',
-		presetId: '7-on-7-off',
-		slug: '7-on-7-off',
-		label: '7 on 7 off',
-		onDays: 7,
-		offDays: 7,
-		cycleDays: 14,
-		intentHook:
-			'It splits a fortnight into one week of work starts and one week without new starts.',
-	}),
-	'14-on-14-off': onOffCopy({
-		pageId: 'SW-SCH-14-14',
-		presetId: '14-on-14-off',
-		slug: '14-on-14-off',
-		label: '14 on 14 off',
-		onDays: 14,
-		offDays: 14,
-		cycleDays: 28,
-		intentHook:
-			'Longer blocks can resemble FIFO-style lengths without travel or camp rules.',
-	}),
-	'21-on-21-off': onOffCopy({
-		pageId: 'SW-SCH-21-21',
-		presetId: '21-on-21-off',
-		slug: '21-on-21-off',
-		label: '21 on 21 off',
-		onDays: 21,
-		offDays: 21,
-		cycleDays: 42,
-		intentHook:
-			'It suits planning around long on-site blocks and equally long rest blocks.',
-	}),
-	'28-on-28-off': onOffCopy({
-		pageId: 'SW-SCH-28-28',
-		presetId: '28-on-28-off',
-		slug: '28-on-28-off',
-		label: '28 on 28 off',
-		onDays: 28,
-		offDays: 28,
-		cycleDays: 56,
-		intentHook:
-			'It is a long 56-day cycle for extended work and rest blocks.',
-	}),
+	'7-on-7-off': (() => {
+		const base = onOffCopy({
+			pageId: 'SW-SCH-7-7',
+			presetId: '7-on-7-off',
+			slug: '7-on-7-off',
+			label: '7 on 7 off',
+			onDays: 7,
+			offDays: 7,
+			cycleDays: 14,
+			intentHook:
+				'It splits a fortnight into one week of work starts and one week without new starts — the same weeks-on / weeks-off spacing many FIFO rosters use for a short even-time swing.',
+			extraFaq: {
+				question: 'Is 7 on 7 off the same as an Australian FIFO roster?',
+				answer:
+					'Not automatically. This verified catalog page models civil on/off spacing with daytime 12-hour example duties. Australian FIFO roster planning often uses the same even-time lengths with on-site swing and home swing vocabulary, configurable on-site hours, and no travel-day inference — open the FIFO roster tools for that framing.',
+			},
+		})
+		return {
+			...base,
+			definition: `${base.definition} International searchers often call this an even-time roster cycle; Australian FIFO workers may describe the same spacing as one week on-site and one week home.`,
+			useCases: [
+				...base.useCases,
+				'Comparing a short even-time swing with longer FIFO roster cycles such as 14/14',
+			],
+			faqs: [
+				...base.faqs,
+				{
+					question: 'Where can I plan this as a FIFO on-site / home swing?',
+					answer:
+						'Use the FIFO roster calendar for site/home vocabulary, editable 8/6 and 14/7 planning templates, and configurable hours per on-site day. This pattern page keeps the broader verified on/off catalog framing.',
+				},
+			],
+		}
+	})(),
+	'14-on-14-off': (() => {
+		const base = onOffCopy({
+			pageId: 'SW-SCH-14-14',
+			presetId: '14-on-14-off',
+			slug: '14-on-14-off',
+			label: '14 on 14 off',
+			onDays: 14,
+			offDays: 14,
+			cycleDays: 28,
+			intentHook:
+				'Longer blocks match a common even-time FIFO roster length (two weeks on-site, two weeks home) without modeling travel or camp rules.',
+			extraFaq: {
+				question: 'Does 14/14 mean 24-hour work every on-site day?',
+				answer:
+					'No. First Calc’s verified example uses 12-hour daytime duties on on-days. FIFO tools keep on-site hours configurable and never equate on-site roster presence with continuous 24-hour work.',
+			},
+		})
+		return {
+			...base,
+			definition: `${base.definition} In Australian FIFO language this is often a two-week on-site swing and a two-week home swing inside a 28-day roster cycle.`,
+			useCases: [
+				...base.useCases,
+				'Planning partner free time across a 2:2 fly-in fly-out roster cycle',
+			],
+		}
+	})(),
+	'21-on-21-off': (() => {
+		const base = onOffCopy({
+			pageId: 'SW-SCH-21-21',
+			presetId: '21-on-21-off',
+			slug: '21-on-21-off',
+			label: '21 on 21 off',
+			onDays: 21,
+			offDays: 21,
+			cycleDays: 42,
+			intentHook:
+				'It suits planning around long on-site swings and equally long home swings in even-time FIFO-style roster cycles.',
+		})
+		return {
+			...base,
+			definition: `${base.definition} Treat on-days as assignment starts for the verified daytime example — not as proof of continuous on-site working time.`,
+			faqs: [
+				...base.faqs,
+				{
+					question: 'How do I compare 21/21 with 14/14 or 28/28?',
+					answer:
+						'Open Compare Schedules for public pattern examples, or the FIFO roster hub for engine-derived 2027 tables that keep shared assumptions fixed while you compare roster cycles.',
+				},
+			],
+		}
+	})(),
+	'28-on-28-off': (() => {
+		const base = onOffCopy({
+			pageId: 'SW-SCH-28-28',
+			presetId: '28-on-28-off',
+			slug: '28-on-28-off',
+			label: '28 on 28 off',
+			onDays: 28,
+			offDays: 28,
+			cycleDays: 56,
+			intentHook:
+				'It is a long 56-day even-time roster cycle for extended on-site and home swings used in some fly-in fly-out planning conversations.',
+		})
+		return {
+			...base,
+			definition: `${base.definition} Keep broader international on/off search intent: this page remains a verified catalog pattern, while FIFO tools add site/home vocabulary without inventing travel days.`,
+			useCases: [
+				...base.useCases,
+				'Scanning a long home swing against school terms or partner leave',
+			],
+		}
+	})(),
 	'24-48': {
 		pageId: 'SW-SCH-24-48',
 		presetId: '24-on-48-off',

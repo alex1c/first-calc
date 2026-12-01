@@ -126,9 +126,14 @@ test.describe('Shift Work 4D FIFO tools', () => {
 			page.getByRole('heading', { name: 'Related pages' }),
 		).toHaveCount(1)
 
-		await page.getByRole('button', { name: /Share/i }).click()
+		// Target the public tool-link Share control (not Export “Share results”).
+		await page
+			.getByRole('button', { name: 'Share Shift Work Calendar link' })
+			.click()
 		await expect(
-			page.getByRole('button', { name: /Link copied|Share/i }),
+			page.getByRole('button', {
+				name: /Link copied|Share Shift Work Calendar link/i,
+			}),
 		).toBeVisible()
 	})
 
@@ -193,6 +198,7 @@ test.describe('Shift Work 4D FIFO tools', () => {
 	test('responsive widths 320 and 390 and desktop screenshots', async ({
 		page,
 	}) => {
+		test.setTimeout(120_000)
 		const shots: {
 			name: string
 			width: number

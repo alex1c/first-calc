@@ -11,6 +11,7 @@ import { HardNavLink } from '@/components/hard-nav-link'
 import { ShiftCalendarApp } from '@/components/shift-work/shift-calendar-app'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
 import { FifoTemplateYearTable } from '@/components/shift-work/seo/fifo-template-year-table'
+import { FifoRosterComparisonTable } from '@/components/shift-work/seo/fifo-roster-comparison-table'
 import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
@@ -50,8 +51,10 @@ export default async function FifoCalendarPage ({ params }: PageProps) {
 						FIFO roster calendar tool
 					</h1>
 					<p className="text-sm text-slate-700 sm:text-base">
-						Editable site-on / home R&R planning examples with configurable
-						on-site hours (12h default). Not an employer roster or travel plan.
+						Editable Australian FIFO-style on-site and home swings with
+						configurable on-site hours (12h default). Plan weeks on / weeks off
+						roster cycles privately — not an employer roster, travel itinerary,
+						or award calculator.
 					</p>
 				</header>
 
@@ -121,13 +124,51 @@ export default async function FifoCalendarPage ({ params }: PageProps) {
 						Roster examples (shared 2027 UTC)
 					</h2>
 					<p className="text-sm text-slate-700">
-						Fixed public example for documentation. Your interactive settings
-						above can differ.
+						Fixed public example for documentation. Compare supported roster
+						cycles, then inspect detail tables. Your interactive settings above
+						can differ. 8/6 and 14/7 stay editable templates only.
 					</p>
+					<FifoRosterComparisonTable />
 					<FifoTemplateYearTable templateId="fifo-14-14" />
 					<FifoTemplateYearTable templateId="fifo-8-6" />
 					<FifoTemplateYearTable templateId="fifo-14-7" />
 					<FifoTemplateYearTable templateId="fifo-28-28" />
+				</section>
+
+				<section className="max-w-3xl space-y-2" aria-labelledby="fifo-tool-faq">
+					<h2
+						id="fifo-tool-faq"
+						className="text-xl font-semibold text-slate-900"
+					>
+						Questions
+					</h2>
+					<dl className="space-y-3 text-sm text-slate-700">
+						<div>
+							<dt className="font-medium text-slate-900">
+								What counts as a work day on a FIFO roster here?
+							</dt>
+							<dd>
+								A civil date is a day with work when a work interval overlaps it
+								— including overnight carry-in. On-site roster positions without
+								an overlapping interval are not automatically occupied work days.
+							</dd>
+						</div>
+						<div>
+							<dt className="font-medium text-slate-900">
+								Can I plan shared free days with a partner on another roster?
+							</dt>
+							<dd>
+								Yes — open{' '}
+								<HardNavLink
+									href="/shift-work/tools/days-off-together"
+									className="font-medium text-teal-800 underline-offset-2 hover:underline"
+								>
+									Days Off Together
+								</HardNavLink>{' '}
+								and import or recreate each FIFO roster as Schedule A and B.
+							</dd>
+						</div>
+					</dl>
 				</section>
 
 				<ImplementedShiftWorkLinks
@@ -137,7 +178,8 @@ export default async function FifoCalendarPage ({ params }: PageProps) {
 						'SW-SCH-14-14',
 						'SW-SCH-21-21',
 						'SW-SCH-28-28',
-						'SW-002',
+						'SW-DAYS-OFF-TOGETHER',
+						'SW-003',
 						'SW-METHODOLOGY',
 					]}
 				/>

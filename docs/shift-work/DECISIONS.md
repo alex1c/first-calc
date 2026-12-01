@@ -437,7 +437,15 @@
 - **Status:** **Approved**  
 - **Authority:** Owner Checkpoint #17 brief  
 - **Summary:** Commit and push accepted Phase 6A planning + Phase 6B international localization architecture on `feature/shift-work-tools`. Preserves D-20261201-26 Option B. Excludes generated QA artifacts. Phase **6C** (EN completeness + AU FIFO) follows without merging, deploying, or indexing.  
-- **Source:** Owner Checkpoint #17 + Phase 6C brief
+- **Source:** Owner Checkpoint #17 + Phase 6C brief  
+- **Recorded SHA:** `2ceab923cb048432b5108ccc50ca95bf0ee26d9d` (local = remote)
+
+### D-20261201-29 — Phase 6C English completeness + Australian FIFO adaptation
+
+- **Status:** **Ready for owner acceptance** (no commit until acceptance)  
+- **Authority:** Owner Checkpoint #17 + Phase 6C brief  
+- **Summary:** Completes English UI/SEO dictionary gaps, wires week-start preference (display-only), enriches eight EN pages with Australian FIFO roster terminology and engine-derived 2027 examples, preserves all 24 EN URLs/functionality/privacy/noindex, leaves 8/6 and 14/7 as editable templates only, and keeps pt-BR/de unpublished (404). Phase 6D follows only after acceptance.  
+- **Source:** `PHASE_6C_EN_AU_LOCALIZATION.md`
 
 ---
 

@@ -137,11 +137,11 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Durable comparison persistence | Post-5C decision | **Open** — session-only today; needs owner schema decision before any second workspace key |
 | Pre-5E ICS UID migration | — | **Won’t migrate** — document compatibility only (D-20261201-24) |
 | Localization architecture (routing, hreflang, Intl, contracts) | Phase 6B | **COMPLETE** (acceptance) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
-| EN completeness + Australian FIFO adaptation | Phase 6C | Next after 6B acceptance |
-| Brazil (pt-BR) genuine localization (~15–20 pages) | Phase 6D | Option B / D-20261201-26; no unverified 12x36 presets |
+| EN completeness + Australian FIFO adaptation | Phase 6C | **COMPLETE — ready for owner acceptance** (`PHASE_6C_EN_AU_LOCALIZATION.md`) |
+| Brazil (pt-BR) genuine localization (~15–20 pages) | Phase 6D | Next after 6C acceptance; Option B / D-20261201-26; no unverified 12x36 presets |
 | Germany (de) genuine localization (~15–20 pages) | Phase 6E | Option B; no unverified Kontischicht presets |
 | Consolidated localization quality gate | Phase 6F | |
-| Week-start UI control wiring | 6C+ | Preference fields exist; productize control when approved |
+| Week-start UI control wiring | 6C | **Done** (Advanced settings; Monday default for continuity) |
 | Market locales in global language switcher | 6D/6E+ | After chrome dictionaries exist |
 | Safe analytics + monetization review | Phase 7 | **Mandatory** |
 | Crawler / AI Search readiness audit | Phase 7/8 | |

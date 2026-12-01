@@ -21,6 +21,7 @@ export const SHIFT_WORK_SEO_NAMESPACES = ['shift-work/seo'] as const
 export const SHIFT_WORK_UI_REQUIRED_SECTIONS = [
 	'hub',
 	'calendar',
+	'format',
 	'customEditor',
 	'lookup',
 	'override',
