@@ -165,7 +165,24 @@ export function buildScheduleFromCustomDraft (input: {
 
 	input.draft.slots.forEach((slot, index) => {
 		if (slot.kind === 'off') {
-			cycle.push(off.id)
+			// Preserve labeled off positions (e.g. FIFO Home / R&R) instead of
+			// collapsing every rest slot onto the shared anonymous Off definition.
+			const shortName = (slot.shortName || 'Off').slice(0, 12) || 'Off'
+			const colorToken = slot.colorToken || 'off'
+			const isLabeledOff = shortName !== 'Off' || colorToken !== 'off'
+			if (isLabeledOff) {
+				const defId = `off-${index}`
+				shiftDefinitions.push(
+					createOffShiftDefinition({
+						id: defId,
+						shortName,
+						colorToken,
+					}),
+				)
+				cycle.push(defId)
+			} else {
+				cycle.push(off.id)
+			}
 			return
 		}
 		const defId = `work-${index}`

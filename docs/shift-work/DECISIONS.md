@@ -295,6 +295,30 @@
 - **Authority:** Owner (Checkpoint #10)  
 - **Summary:** Owner accepted Nurse profession hub/calendar (4C) and UX/settings/discard-confirmation polish (4C.1), including seven editable planning template packs, draft-backed summaries, D/E/N indicators, and safe schedule-replace confirmation. Shared D/E/N visual reuse, mobile UX backlog, Phase 5 discard-prevention, pre-release ARIA grid / arrow-key a11y, ISO datetime validation debt, privacy/calculation contracts, and Phase 4E independent audit remain open/required. Phase 4D is **ready, not started**. Indexing, merge, and deploy unchanged.  
 
+### D-20261201-07 — FIFO O-3: configurable hours per on-site day (default 12h)
+
+- **Status:** **Approved** (Phase 4D implementation)  
+- **Authority:** Eng (scoped) under Phase 4A O-3; Phase 4D owner brief proposed decision  
+- **Summary:** Each on-site FIFO roster day is modeled as one configurable working interval (default **12 hours** at **08:00**), never as 24-hour continuous work merely because the person is rostered on-site. Occupancy follows existing half-open intervals; overnight carry appears only when start/duration cross midnight.  
+
+### D-20261201-08 — FIFO O-4: 8/6 and 14/7 as editable templates only
+
+- **Status:** **Approved** (Phase 4D implementation)  
+- **Authority:** Eng (scoped) under Phase 4A O-4; Phase 4D owner brief proposed decision  
+- **Summary:** **8/6** and **14/7** ship as `CustomCycleDraft` planning templates (`fifo-8-6`, `fifo-14-7`) with `catalogMirrored: false`. They do **not** expand the releasable preset catalog. Even-time **7/7–28/28** remain both templates and catalog mirrors.  
+
+### D-20261201-09 — Phase 4D FIFO tools ready for owner review
+
+- **Status:** **Accepted** via Checkpoint #11 (implementation retained)  
+- **Authority:** Owner Phase 4D brief; owner acceptance Checkpoint #11  
+- **Summary:** FIFO hub + calendar implemented under privacy/noindex with six roster templates, site/home vocabulary, configurable on-site hours, reciprocal long-swing links, discard confirmation reuse, and quality gates. Travel days, award compliance, payroll, and fatigue remain out of scope.  
+
+### D-20261201-10 — Checkpoint #11: Phase 4D owner acceptance
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Checkpoint #11)  
+- **Summary:** Owner accepted FIFO profession hub/calendar (4D), including six editable roster templates (7/7, 14/14, 21/21, 28/28, 8/6, 14/7), O-3/O-4 resolutions, S/H roster vs occupancy distinction, year-default calendar, discard confirmation, professional sources/SSR examples, and reciprocal links. Phase 4E is **ready, not started**. Mandatory 4E remediations before independent Codex audit: (1) correct misleading disabled Advanced start/duration values for active custom drafts across professional tools; (2) dedicated overnight carry-in regression for the first FIFO Home roster date. Additional UX backlog recorded in BACKLOG. Pre-release ARIA grid / arrow-key a11y, ISO datetime validation, privacy, calculation, and data-loss prevention requirements remain. Indexing, merge, and deploy unchanged.  
+
 ---
 
 ## Open questions (not decisions)

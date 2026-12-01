@@ -78,4 +78,31 @@ describe('ui-custom-cycle', () => {
 			}),
 		).toThrow(ShiftWorkDomainError)
 	})
+
+	it('preserves labeled off shortName and colorToken (FIFO Home)', () => {
+		const draft = {
+			slots: [
+				defaultWorkSlot('day'),
+				{
+					...defaultOffSlot(),
+					shortName: 'Home',
+					name: 'Home / R&R',
+					colorToken: 'home',
+				},
+			],
+		}
+		const schedule = buildScheduleFromCustomDraft({
+			draft,
+			anchorDate: '2026-01-01',
+			timezone: 'UTC',
+			cycleOffset: 0,
+			clock: fixedClock,
+		})
+		const home = schedule.shiftDefinitions.find((def) => def.id === 'off-1')
+		expect(home?.kind).toBe('off')
+		expect(home?.shortName).toBe('Home')
+		expect(home?.colorToken).toBe('home')
+		expect(home?.countsAsWork).toBe(false)
+		expect(schedule.cycle[1]).toBe('off-1')
+	})
 })

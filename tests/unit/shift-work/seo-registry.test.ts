@@ -114,9 +114,28 @@ describe('Shift Work SEO registry', () => {
 		expect(tool.privacySurface).toBe('privacy')
 	})
 
-	it('keeps all 21 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
+	it('registers FIFO profession pages without indexing', () => {
+		const hub = requireShiftWorkSeoPage('SW-FIFO-HUB')
+		const tool = requireShiftWorkSeoPage('SW-FIFO-TOOL')
+		expect(hub.route).toBe('/shift-work/fifo')
+		expect(tool.route).toBe('/shift-work/fifo/calendar')
+		expect(hub.pageType).toBe('profession')
+		expect(tool.pageType).toBe('profession')
+		expect(hub.releaseStatus).toBe('implemented')
+		expect(tool.releaseStatus).toBe('implemented')
+		expect(hub.firstClusterCandidate).toBe(false)
+		expect(tool.firstClusterCandidate).toBe(false)
+		expect(isShiftWorkIndexable(hub)).toBe(false)
+		expect(isShiftWorkIndexable(tool)).toBe(false)
+		expect(isShiftWorkSitemapEligible(hub)).toBe(false)
+		expect(isShiftWorkSitemapEligible(tool)).toBe(false)
+		expect(hub.privacySurface).toBe('privacy')
+		expect(tool.privacySurface).toBe('privacy')
+	})
+
+	it('keeps all 23 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
 		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
-		expect(implemented).toHaveLength(21)
+		expect(implemented).toHaveLength(23)
 		expect(implemented.every((page) => page.privacySurface === 'privacy')).toBe(
 			true,
 		)
@@ -130,6 +149,8 @@ describe('Shift Work SEO registry', () => {
 			'/shift-work/calendar',
 			'/shift-work/calendar-2027',
 			'/shift-work/compare-schedules',
+			'/shift-work/fifo',
+			'/shift-work/fifo/calendar',
 			'/shift-work/firefighter',
 			'/shift-work/firefighter/calendar',
 			'/shift-work/methodology',

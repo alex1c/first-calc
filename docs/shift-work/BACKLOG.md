@@ -86,7 +86,14 @@ These items gate release quality and must appear in the release quality checklis
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate | 3E.3 | **Accepted** — Checkpoint #7 |
 | Final SEO acceptance | 3F / 3F.2 | **GO** after remediation recheck — still no indexing flip without approval |
-| Profession tools / FIFO | 4 | **In progress** — Firefighter + Nurse accepted (Checkpoints #9–#10); 4D ready not started; **4E independent audit required** before profession release |
+| Profession tools / FIFO | 4 | **In progress** — Firefighter + Nurse + FIFO accepted (Checkpoints #9–#11); **4E ready not started** — mandatory remediations then independent Codex audit before profession release |
+| 4E remediation: Advanced start/duration under custom drafts | 4E | Fix misleading disabled start/duration values when a custom/profession draft is active; inspect shared behavior across Firefighter / Nurse / FIFO tools — **required before Codex audit** |
+| 4E remediation: FIFO Home overnight carry-in test | 4E | Dedicated regression: overnight carry-in onto the first Home roster date is occupied/carry-in, not fully free — **required before Codex audit** |
+| Compact mobile annual calendar | 4E / UX | Improve year-view readability on small screens without sacrificing clarity |
+| S/H indicators in year view | 4E / UX | Surface Site/Home roster marks in year overview (month view already has S/H) |
+| Separate Site/Home roster-day statistics | 4E / UX | Report roster-position counts distinctly from work-occupancy / fully-free metrics |
+| Remove internal developer terminology from public content | 4E / UX | Public copy must not expose engine/dev jargon |
+| Reduce redundant warnings | 4E / UX | Consolidate repeated caution/disclaimer language where safe |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
@@ -113,7 +120,9 @@ These items gate release quality and must appear in the release quality checklis
 |---|---|
 | Nested `/schedules/…` + `/tools/…` URL tree | **Approved** nested routes (3E.1) |
 | Pitman / Panama / DuPont / Continental landings | Verification gate |
-| Firefighter / nurse / FIFO nested trees from research | Firefighter hub+tool **done (4B)**; nurse hub+tool **done (4C, review)**; FIFO remains Phase 4D |
+| Firefighter / nurse / FIFO nested trees from research | Firefighter hub+tool **done (4B)**; nurse hub+tool **done (4C)**; FIFO hub+tool **done (4D, Checkpoint #11)** |
+| Promote FIFO 8/6 or 14/7 to releasable catalog presets | Only after further verification + owner approval (O-4 closed as template-only) |
+| FIFO travel-day modeling | Deferred (disclaimer only in 4D) |
 | Thin `/nurse/3x12` landing | Deferred (cannibalization; parallel to FF O-2) |
 | Promote nurse templates to releasable catalog presets | Only after further verification + owner approval (O-5) |
 | Optional `/shift-work/firefighter/crew-offsets` page | Only if unique SSR content exceeds hub |

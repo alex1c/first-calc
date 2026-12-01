@@ -144,6 +144,29 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 					</HardNavLink>
 				</section>
 
+				<section
+					className="rounded-lg border border-slate-200 bg-white p-4"
+					aria-labelledby="hub-fifo"
+				>
+					<h2
+						id="hub-fifo"
+						className="text-lg font-semibold text-slate-900"
+					>
+						FIFO roster calendar
+					</h2>
+					<p className="mt-1 text-sm text-slate-700">
+						Plan Australian FIFO-style site-on and home / R&R blocks with
+						configurable on-site hours. Professional planning aid — not an
+						employer roster or Fair Work calculator.
+					</p>
+					<HardNavLink
+						href="/shift-work/fifo"
+						className="mt-3 inline-flex font-semibold text-teal-900 underline-offset-2 hover:underline"
+					>
+						Open FIFO tools
+					</HardNavLink>
+				</section>
+
 				<section className="space-y-3" aria-labelledby="hub-popular">
 					<h2
 						id="hub-popular"

@@ -300,6 +300,8 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 		page,
 		request,
 	}) => {
+		// Hub now links firefighter/nurse/FIFO profession trees — allow extra GET budget.
+		test.setTimeout(60_000)
 		const implemented = new Set(IMPLEMENTED_ROUTES)
 		const broken: string[] = []
 		const sampled = [

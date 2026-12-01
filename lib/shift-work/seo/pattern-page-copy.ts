@@ -51,6 +51,15 @@ function onOffCopy (spec: OnOffSpec): PatternLandingCopy {
 	) {
 		relatedIds.splice(1, 0, 'SW-NU-HUB', 'SW-NU-TOOL')
 	}
+	// Reciprocal FIFO profession links for long even-time catalog swings.
+	if (
+		spec.presetId === '7-on-7-off' ||
+		spec.presetId === '14-on-14-off' ||
+		spec.presetId === '21-on-21-off' ||
+		spec.presetId === '28-on-28-off'
+	) {
+		relatedIds.splice(1, 0, 'SW-FIFO-HUB', 'SW-FIFO-TOOL')
+	}
 
 	return {
 		pageId: spec.pageId,

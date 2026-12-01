@@ -76,10 +76,13 @@
 | **4C** | Nurse tools (hub, calendar tool, 8h/12h templates) | **ACCEPTED** — Checkpoint #10 |
 | **4C.1** | Nurse settings summary fix, config UX, discard confirm | **ACCEPTED** — Checkpoint #10 |
 | **Checkpoint #10** | Nurse professional tools commit/push | **COMPLETE** when local HEAD = remote HEAD |
-| **4D** | FIFO tools (hub, calendar tool; optional verified presets) | **READY — NOT STARTED** |
-| **4E** | Profession quality gate (independent audit) | **NOT STARTED** — required before profession release |
+| **4D** | FIFO tools (hub, calendar tool; optional verified presets) | **ACCEPTED** — Checkpoint #11 |
+| **Checkpoint #11** | FIFO professional tools commit/push | **COMPLETE** when local HEAD = remote HEAD |
+| **4E** | Profession quality gate (mandatory remediations + independent Codex audit) | **READY — NOT STARTED** |
 
-**STOP until owner issues a Phase 4D brief:** no FIFO implementation, no indexing changes.
+**Phase 4E mandatory remediations (before Codex audit):** (1) fix misleading disabled Advanced start/duration for active custom drafts across profession tools; (2) dedicated overnight carry-in regression for first FIFO Home roster date.
+
+**STOP until owner issues a Phase 4E brief:** no 4E implementation, no indexing changes, no merge/deploy without owner command.
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
 **STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.

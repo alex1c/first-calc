@@ -142,6 +142,8 @@
 		"day": "Day shift",
 		"evening": "Evening shift",
 		"night": "Night shift",
+		"site": "On-site work start",
+		"home": "Home / R&R roster day",
 		"off": "Fully free",
 		"carry": "Overnight carry-in",
 		"today": "Today",
@@ -207,6 +209,18 @@
 		"spacingPreset": "Civil on/off spacing",
 		"spacingHelp": "Optional daytime 12-hour on/off examples (no day/evening/night kinds).",
 		"usingTemplate": "Using planning template",
+		"statusTemplate": "Planning example",
+		"statusCustomized": "Customized schedule"
+	},
+	"fifo": {
+		"templateLegend": "Roster pattern",
+		"templateHelp": "Editable FIFO planning examples — not an employer roster, award calculator, or travel itinerary.",
+		"templateChoose": "Choose a roster…",
+		"templateBadge": "Roster: {template}",
+		"templateCustomized": "Customized from roster",
+		"catalogPreset": "Catalog on/off pattern",
+		"catalogHelp": "Optional verified civil on/off catalog presets (daytime 12-hour examples). 8/6 and 14/7 stay template-only.",
+		"usingTemplate": "Using FIFO roster template",
 		"statusTemplate": "Planning example",
 		"statusCustomized": "Customized schedule"
 	}

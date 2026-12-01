@@ -50,6 +50,13 @@ import {
 	type FirefighterCrewLabel,
 } from '@/lib/shift-work/firefighter/crew'
 import {
+	buildFifoTemplateDraft,
+	getFifoTemplate,
+	isFifoTemplateId,
+	FIFO_TEMPLATES,
+	type FifoTemplateId,
+} from '@/lib/shift-work/fifo'
+import {
 	buildNurseTemplateDraft,
 	getNurseTemplate,
 	isNurseTemplateId,
@@ -57,6 +64,7 @@ import {
 	type NurseTemplateId,
 } from '@/lib/shift-work/nurse'
 import {
+	isPristineFifoTemplateDraft,
 	isPristineNurseTemplateDraft,
 	scheduleHasDiscardableUserChanges,
 	summarizeActiveSchedule,
@@ -67,6 +75,7 @@ import { FirefighterCrewRotationPanel } from '@/components/shift-work/firefighte
 
 type PendingScheduleReplace =
 	| { kind: 'nurse-template'; templateId: NurseTemplateId }
+	| { kind: 'fifo-template'; templateId: FifoTemplateId }
 	| { kind: 'preset'; presetId: string }
 
 const SHIFT_WORK_NS = ['shift-work/ui'] as const
@@ -167,7 +176,12 @@ function cellStatusLabel (
 /** Shared work / free / adjacent visual tokens (theme-aware Tailwind). */
 function daySurfaceClass (
 	cell: CalendarDayProjection,
-	options: { compact?: boolean; kind?: ShiftKind | null } = {},
+	options: {
+		compact?: boolean
+		kind?: ShiftKind | null
+		/** FIFO home / R&R roster position (no modeled work interval). */
+		fifoHome?: boolean
+	} = {},
 ): string {
 	const compact = options.compact === true
 	if (!cell.inCurrentMonth) {
@@ -191,13 +205,24 @@ function daySurfaceClass (
 			? 'bg-sky-100 text-sky-950 dark:bg-sky-900/50 dark:text-sky-100'
 			: 'bg-sky-100 text-sky-950 dark:bg-sky-900/40 dark:text-sky-50'
 	}
+	// Home roster positions stay free of work intervals but are not unlabeled
+	// generic free days — travel reality remains unknown.
+	if (options.fifoHome) {
+		return compact
+			? 'bg-stone-100 text-stone-900 dark:bg-stone-800/70 dark:text-stone-100'
+			: 'bg-stone-100 text-stone-950 dark:bg-stone-900/50 dark:text-stone-50'
+	}
 	return compact
 		? 'bg-emerald-50 text-emerald-950 dark:bg-emerald-900/40 dark:text-emerald-100'
 		: 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-50'
 }
 
 /** Text symbol for shift kind — required alongside color for a11y. */
-function kindSymbol (kind: ShiftKind | null | undefined): string | null {
+function kindSymbol (
+	kind: ShiftKind | null | undefined,
+	options: { fifoSite?: boolean } = {},
+): string | null {
+	if (options.fifoSite) return 'S'
 	if (kind === 'day') return 'D'
 	if (kind === 'evening') return 'E'
 	if (kind === 'night') return 'N'
@@ -222,6 +247,35 @@ function startingKindForCell (
 			overrides,
 		)
 		return assignment.createsWorkInterval ? assignment.shiftDefinition.kind : null
+	} catch {
+		return null
+	}
+}
+
+/**
+ * FIFO roster cue for a civil date: site work start vs home / R&R position.
+ * Does not infer travel or claim physical presence at home.
+ */
+function fifoRosterMarkForCell (
+	schedule: WorkSchedule | null | undefined,
+	cell: CalendarDayProjection,
+	overrides: AssignmentOverrideMap,
+): 'site' | 'home' | null {
+	if (!schedule || !cell.inCurrentMonth) return null
+	try {
+		const assignment = resolveEffectiveAssignment(
+			schedule,
+			cell.date,
+			overrides,
+		)
+		if (assignment.createsWorkInterval) {
+			return cell.hasAssignmentStart ? 'site' : null
+		}
+		const def = assignment.shiftDefinition
+		if (def.shortName === 'Home' || def.colorToken === 'home') {
+			return 'home'
+		}
+		return null
 	} catch {
 		return null
 	}
@@ -280,10 +334,16 @@ export type ShiftCalendarAppProps = {
 	 * Nurse profession UX: template picker + day/evening/night cell cues.
 	 */
 	enableNurseTemplates?: boolean
-	/** Optional initial custom draft (usually a nurse template pack). */
+	/**
+	 * FIFO profession UX: roster template picker + site/home cell cues.
+	 */
+	enableFifoTemplates?: boolean
+	/** Optional initial custom draft (nurse or FIFO template pack). */
 	initialCustomDraft?: CustomCycleDraft | null
 	/** Optional nurse template id matching initialCustomDraft. */
 	initialNurseTemplateId?: NurseTemplateId
+	/** Optional FIFO template id matching initialCustomDraft. */
+	initialFifoTemplateId?: FifoTemplateId
 	/**
 	 * Server-loaded `shift-work/ui` dictionary from loadNamespaces.
 	 * Prevents raw translation keys in SSR HTML and hydration flash.
@@ -306,8 +366,10 @@ export function ShiftCalendarApp ({
 	enableCrewPicker = false,
 	enableAllCrewOverview = false,
 	enableNurseTemplates = false,
+	enableFifoTemplates = false,
 	initialCustomDraft = null,
 	initialNurseTemplateId,
+	initialFifoTemplateId,
 	initialDict = {},
 }: ShiftCalendarAppProps = {}) {
 	const t = useClientT('en', SHIFT_WORK_NS, initialDict)
@@ -355,6 +417,14 @@ export function ShiftCalendarApp ({
 			}
 			const fromDraft = initialCustomDraft?.sourceTemplateId
 			return fromDraft && isNurseTemplateId(fromDraft) ? fromDraft : null
+		})
+	const [activeFifoTemplateId, setActiveFifoTemplateId] =
+		useState<FifoTemplateId | null>(() => {
+			if (initialFifoTemplateId && isFifoTemplateId(initialFifoTemplateId)) {
+				return initialFifoTemplateId
+			}
+			const fromDraft = initialCustomDraft?.sourceTemplateId
+			return fromDraft && isFifoTemplateId(fromDraft) ? fromDraft : null
 		})
 	const [pendingReplace, setPendingReplace] =
 		useState<PendingScheduleReplace | null>(null)
@@ -491,24 +561,35 @@ export function ShiftCalendarApp ({
 		isFirefighterPresetId(config.presetId) &&
 		!hasCustomPattern
 	const showNurseTemplates = enableNurseTemplates
+	const showFifoTemplates = enableFifoTemplates
+	const showProfessionTemplates = showNurseTemplates || showFifoTemplates
+	const showFifoLegend = showFifoTemplates
 	const showKindLegend =
-		showNurseTemplates ||
-		(hasCustomPattern &&
-			Boolean(
-				appliedCustomDraft?.slots.some(
-					(slot) =>
-						slot.kind === 'day' ||
-						slot.kind === 'evening' ||
-						slot.kind === 'night',
-				),
-			))
+		!showFifoLegend &&
+		(showNurseTemplates ||
+			(hasCustomPattern &&
+				Boolean(
+					appliedCustomDraft?.slots.some(
+						(slot) =>
+							slot.kind === 'day' ||
+							slot.kind === 'evening' ||
+							slot.kind === 'night',
+					),
+				)))
 	const isUntouchedNurseTemplate = isPristineNurseTemplateDraft(
 		appliedCustomDraft,
 		activeNurseTemplateId,
 	)
+	const isUntouchedFifoTemplate = isPristineFifoTemplateDraft(
+		appliedCustomDraft,
+		activeFifoTemplateId,
+	)
+	const isUntouchedProfessionTemplate =
+		isUntouchedNurseTemplate || isUntouchedFifoTemplate
 	const hasDiscardableChanges = scheduleHasDiscardableUserChanges({
 		draft: appliedCustomDraft,
 		activeNurseTemplateId,
+		activeFifoTemplateId,
 		overrides,
 	})
 	const effectiveSummary = summarizeActiveSchedule({
@@ -523,23 +604,35 @@ export function ShiftCalendarApp ({
 			? t('shift-work/ui.nurse.templateBadge', {
 					template: getNurseTemplate(activeNurseTemplateId).label,
 				})
-			: appliedCustomDraft.basedOnPresetId
-				? t('shift-work/ui.calendar.customFromPreset', {
-						preset: t(
-							`shift-work/ui.presets.${appliedCustomDraft.basedOnPresetId}`,
-						),
+			: isUntouchedFifoTemplate && activeFifoTemplateId
+				? t('shift-work/ui.fifo.templateBadge', {
+						template: getFifoTemplate(activeFifoTemplateId).label,
 					})
-				: activeNurseTemplateId
-					? t('shift-work/ui.nurse.templateCustomized')
-					: t('shift-work/ui.calendar.customPatternBadge')
+				: appliedCustomDraft.basedOnPresetId
+					? t('shift-work/ui.calendar.customFromPreset', {
+							preset: t(
+								`shift-work/ui.presets.${appliedCustomDraft.basedOnPresetId}`,
+							),
+						})
+					: activeNurseTemplateId
+						? t('shift-work/ui.nurse.templateCustomized')
+						: activeFifoTemplateId
+							? t('shift-work/ui.fifo.templateCustomized')
+							: t('shift-work/ui.calendar.customPatternBadge')
 		: null
-	const nurseStatusLabel = showNurseTemplates
+	const professionStatusLabel = showNurseTemplates
 		? isUntouchedNurseTemplate
 			? t('shift-work/ui.nurse.statusTemplate')
 			: hasCustomPattern
 				? t('shift-work/ui.nurse.statusCustomized')
 				: null
-		: null
+		: showFifoTemplates
+			? isUntouchedFifoTemplate
+				? t('shift-work/ui.fifo.statusTemplate')
+				: hasCustomPattern
+					? t('shift-work/ui.fifo.statusCustomized')
+					: null
+			: null
 
 	const weekdays = [
 		t('shift-work/ui.weekdays.mon'),
@@ -568,6 +661,7 @@ export function ShiftCalendarApp ({
 	function applyPresetChange (presetId: string) {
 		setAppliedCustomDraft(null)
 		setActiveNurseTemplateId(null)
+		setActiveFifoTemplateId(null)
 		setOverrides(emptyOverrideMap())
 		setOverrideError(null)
 		setPendingReplace(null)
@@ -606,6 +700,28 @@ export function ShiftCalendarApp ({
 			})
 			setAppliedCustomDraft(cloneCustomDraft(draft))
 			setActiveNurseTemplateId(templateId)
+			setActiveFifoTemplateId(null)
+			setOverrides(emptyOverrideMap())
+			setOverrideError(null)
+			setEditorError(null)
+			setPendingReplace(null)
+		} catch (err) {
+			setEditorError(domainErrorMessage(err, t))
+		}
+	}
+
+	function applyFifoTemplate (templateId: FifoTemplateId) {
+		try {
+			const draft = buildFifoTemplateDraft(templateId)
+			buildScheduleFromCustomDraft({
+				draft,
+				anchorDate: config.anchorDate,
+				timezone: config.timezone,
+				cycleOffset: config.cycleOffset,
+			})
+			setAppliedCustomDraft(cloneCustomDraft(draft))
+			setActiveFifoTemplateId(templateId)
+			setActiveNurseTemplateId(null)
 			setOverrides(emptyOverrideMap())
 			setOverrideError(null)
 			setEditorError(null)
@@ -630,10 +746,29 @@ export function ShiftCalendarApp ({
 		applyNurseTemplate(templateId)
 	}
 
+	function handleFifoTemplateSelect (templateId: FifoTemplateId) {
+		if (
+			templateId === activeFifoTemplateId &&
+			isUntouchedFifoTemplate &&
+			Object.keys(overrides).length === 0
+		) {
+			return
+		}
+		if (hasDiscardableChanges) {
+			setPendingReplace({ kind: 'fifo-template', templateId })
+			return
+		}
+		applyFifoTemplate(templateId)
+	}
+
 	function handleConfirmReplace () {
 		if (!pendingReplace) return
 		if (pendingReplace.kind === 'nurse-template') {
 			applyNurseTemplate(pendingReplace.templateId)
+			return
+		}
+		if (pendingReplace.kind === 'fifo-template') {
+			applyFifoTemplate(pendingReplace.templateId)
 			return
 		}
 		applyPresetChange(pendingReplace.presetId)
@@ -695,6 +830,7 @@ export function ShiftCalendarApp ({
 			delete next.sourceTemplateId
 			setAppliedCustomDraft(next)
 			setActiveNurseTemplateId(null)
+			setActiveFifoTemplateId(null)
 			setOverrides(emptyOverrideMap())
 			setOverrideError(null)
 			setEditorError(null)
@@ -843,7 +979,7 @@ export function ShiftCalendarApp ({
 							<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
 								{t('shift-work/ui.calendar.title')}
 							</h1>
-							{hasCustomPattern && !isUntouchedNurseTemplate && (
+							{hasCustomPattern && !isUntouchedProfessionTemplate && (
 								<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
 									{t('shift-work/ui.calendar.customPatternBadge')}
 								</span>
@@ -865,18 +1001,22 @@ export function ShiftCalendarApp ({
 					</div>
 				) : (
 					<div className="min-w-0 flex-1">
-						{nurseStatusLabel && (
+						{professionStatusLabel && (
 							<p
 								className="text-xs font-medium text-slate-600 dark:text-slate-300"
-								data-testid="nurse-schedule-status"
+								data-testid={
+									showFifoTemplates
+										? 'fifo-schedule-status'
+										: 'nurse-schedule-status'
+								}
 							>
-								{nurseStatusLabel}
+								{professionStatusLabel}
 								{customBadgeLabel ? ` · ${customBadgeLabel}` : ''}
 							</p>
 						)}
-						{!showNurseTemplates &&
+						{!showProfessionTemplates &&
 							hasCustomPattern &&
-							!isUntouchedNurseTemplate && (
+							!isUntouchedProfessionTemplate && (
 								<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
 									{t('shift-work/ui.calendar.customPatternBadge')}
 								</span>
@@ -984,6 +1124,67 @@ export function ShiftCalendarApp ({
 							</select>
 							<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
 								{t('shift-work/ui.nurse.templateHelp')}
+							</p>
+						</label>
+						<label className="text-sm">
+							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
+								{t('shift-work/ui.calendar.anchorDate')}
+							</span>
+							<input
+								type="date"
+								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+								value={config.anchorDate}
+								min="1900-01-01"
+								max="2100-12-31"
+								title={t('shift-work/ui.calendar.anchorHelp')}
+								aria-describedby="shift-anchor-help"
+								onChange={(e) => updateConfig({ anchorDate: e.target.value })}
+							/>
+							<p
+								id="shift-anchor-help"
+								className="mt-1 text-xs text-slate-500 dark:text-slate-400"
+							>
+								{t('shift-work/ui.calendar.anchorHelp')}
+							</p>
+						</label>
+					</div>
+				) : showFifoTemplates ? (
+					<div className="grid gap-2.5 sm:grid-cols-2" data-testid="fifo-template-picker">
+						<label className="text-sm">
+							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
+								{t('shift-work/ui.fifo.templateLegend')}
+							</span>
+							<select
+								data-testid="fifo-template-select"
+								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+								value={
+									isUntouchedFifoTemplate && activeFifoTemplateId
+										? activeFifoTemplateId
+										: ''
+								}
+								aria-label={t('shift-work/ui.fifo.templateLegend')}
+								onChange={(e) => {
+									const value = e.target.value
+									if (isFifoTemplateId(value)) {
+										handleFifoTemplateSelect(value)
+									}
+								}}
+							>
+								{!(isUntouchedFifoTemplate && activeFifoTemplateId) && (
+									<option value="" disabled>
+										{hasCustomPattern
+											? t('shift-work/ui.fifo.templateCustomized')
+											: t('shift-work/ui.fifo.templateChoose')}
+									</option>
+								)}
+								{FIFO_TEMPLATES.map((template) => (
+									<option key={template.id} value={template.id}>
+										{template.label}
+									</option>
+								))}
+							</select>
+							<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+								{t('shift-work/ui.fifo.templateHelp')}
 							</p>
 						</label>
 						<label className="text-sm">
@@ -1146,10 +1347,12 @@ export function ShiftCalendarApp ({
 						</span>
 					</summary>
 					<div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-						{showNurseTemplates && (
+						{showProfessionTemplates && (
 							<label className="text-sm sm:col-span-2">
 								<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
-									{t('shift-work/ui.nurse.spacingPreset')}
+									{showFifoTemplates
+										? t('shift-work/ui.fifo.catalogPreset')
+										: t('shift-work/ui.nurse.spacingPreset')}
 								</span>
 								<select
 									data-testid="shift-work-preset-select"
@@ -1159,7 +1362,9 @@ export function ShiftCalendarApp ({
 								>
 									{hasCustomPattern && (
 										<option value="" disabled>
-											{t('shift-work/ui.nurse.usingTemplate')}
+											{showFifoTemplates
+												? t('shift-work/ui.fifo.usingTemplate')
+												: t('shift-work/ui.nurse.usingTemplate')}
 										</option>
 									)}
 									{releasable.map((preset) => (
@@ -1169,7 +1374,9 @@ export function ShiftCalendarApp ({
 									))}
 								</select>
 								<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-									{t('shift-work/ui.nurse.spacingHelp')}
+									{showFifoTemplates
+										? t('shift-work/ui.fifo.catalogHelp')
+										: t('shift-work/ui.nurse.spacingHelp')}
 								</p>
 							</label>
 						)}
@@ -1387,10 +1594,18 @@ export function ShiftCalendarApp ({
 									const isToday = cell.date === today
 									const isSelected = cell.date === selectedDate
 									const work = cell.isOccupied
+									const fifoMark = showFifoLegend
+										? fifoRosterMarkForCell(active, cell, overrides)
+										: null
 									const startKind = showKindLegend
 										? startingKindForCell(active, cell, overrides)
 										: null
-									const symbol = kindSymbol(startKind)
+									const symbol =
+										fifoMark === 'site'
+											? 'S'
+											: fifoMark === 'home'
+												? 'H'
+												: kindSymbol(startKind)
 									const status = cellStatusLabel(cell, t)
 									const occupancy =
 										!cell.inCurrentMonth
@@ -1399,7 +1614,12 @@ export function ShiftCalendarApp ({
 												? cell.hasCarryIn && !cell.hasAssignmentStart
 													? 'carry-in'
 													: 'work'
-												: 'fully-free'
+												: fifoMark === 'home'
+													? 'home'
+													: 'fully-free'
+									const showSymbol =
+										symbol === 'H' ||
+										(work && cell.hasAssignmentStart && Boolean(symbol))
 									return (
 										<button
 											key={cell.date}
@@ -1409,6 +1629,7 @@ export function ShiftCalendarApp ({
 											data-date={cell.date}
 											data-occupancy={occupancy}
 											data-shift-kind={startKind || undefined}
+											data-fifo-mark={fifoMark || undefined}
 											aria-label={t('shift-work/ui.a11y.dayCell', {
 												date: cell.date,
 												status: symbol
@@ -1422,7 +1643,10 @@ export function ShiftCalendarApp ({
 											}}
 											className={[
 												'min-h-[3.5rem] sm:min-h-[3.75rem] border-b border-r border-slate-100 p-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-900 dark:border-slate-800',
-												daySurfaceClass(cell, { kind: startKind }),
+												daySurfaceClass(cell, {
+													kind: startKind,
+													fifoHome: fifoMark === 'home',
+												}),
 												isSelected
 													? 'ring-2 ring-inset ring-slate-900 dark:ring-sky-300'
 													: '',
@@ -1450,17 +1674,24 @@ export function ShiftCalendarApp ({
 															→
 														</span>
 													)}
-												{work && cell.hasAssignmentStart && symbol && (
+												{showSymbol && symbol && (
 													<span
 														className="text-[10px] font-bold uppercase tracking-wide text-slate-800 dark:text-slate-100"
 														aria-hidden="true"
-														title={t('shift-work/ui.calendar.assignmentStart')}
+														title={
+															symbol === 'H'
+																? t('shift-work/ui.legend.home')
+																: t('shift-work/ui.calendar.assignmentStart')
+														}
 														data-testid="shift-work-kind-symbol"
 													>
 														{symbol}
 													</span>
 												)}
-												{work && cell.hasAssignmentStart && !symbol && (
+												{work &&
+													cell.hasAssignmentStart &&
+													!symbol &&
+													!showFifoLegend && (
 													<span
 														className="mt-0.5 h-1.5 w-1.5 rounded-full bg-sky-700 dark:bg-sky-300"
 														aria-hidden="true"
@@ -1474,7 +1705,12 @@ export function ShiftCalendarApp ({
 							</div>
 						</div>
 						)}
-						<Legend t={t} compact showKinds={showKindLegend} />
+						<Legend
+							t={t}
+							compact
+							showKinds={showKindLegend}
+							showFifo={showFifoLegend}
+						/>
 					</div>
 
 					<aside className="space-y-3 lg:sticky lg:top-4">
@@ -1547,13 +1783,19 @@ export function ShiftCalendarApp ({
 									<div className="mt-0.5 grid grid-cols-7 gap-px">
 										{monthCellsYear.map((cell) => {
 											const isToday = cell.date === today
+											const fifoMark = showFifoLegend
+												? fifoRosterMarkForCell(active, cell, overrides)
+												: null
 											return (
 												<span
 													key={cell.date}
 													title={`${cell.date}: ${cellStatusLabel(cell, t)}`}
 													className={[
 														'flex h-5 items-center justify-center rounded-[2px] text-[10px] font-semibold tabular-nums leading-none',
-														daySurfaceClass(cell, { compact: true }),
+														daySurfaceClass(cell, {
+															compact: true,
+															fifoHome: fifoMark === 'home',
+														}),
 														isToday
 															? 'ring-1 ring-slate-900 dark:ring-sky-300'
 															: '',
@@ -1568,7 +1810,12 @@ export function ShiftCalendarApp ({
 							)
 						})}
 					</div>
-					<Legend t={t} compact showKinds={showKindLegend} />
+					<Legend
+						t={t}
+						compact
+						showKinds={showKindLegend}
+						showFifo={showFifoLegend}
+					/>
 				</div>
 			)}
 
@@ -1591,10 +1838,12 @@ function Legend ({
 	t,
 	compact = false,
 	showKinds = false,
+	showFifo = false,
 }: {
 	t: Translate
 	compact?: boolean
 	showKinds?: boolean
+	showFifo?: boolean
 }) {
 	return (
 		<section
@@ -1610,7 +1859,20 @@ function Legend ({
 					compact ? '' : 'text-sm',
 				].join(' ')}
 			>
-				{showKinds ? (
+				{showFifo ? (
+					<>
+						<li className="inline-flex items-center gap-1.5">
+							<span className="inline-block h-3 w-3 rounded-sm bg-sky-100 ring-1 ring-sky-300 dark:bg-sky-900/50" />
+							<span className="font-semibold">S</span>{' '}
+							{t('shift-work/ui.legend.site')}
+						</li>
+						<li className="inline-flex items-center gap-1.5">
+							<span className="inline-block h-3 w-3 rounded-sm bg-stone-100 ring-1 ring-stone-300 dark:bg-stone-800/70" />
+							<span className="font-semibold">H</span>{' '}
+							{t('shift-work/ui.legend.home')}
+						</li>
+					</>
+				) : showKinds ? (
 					<>
 						<li className="inline-flex items-center gap-1.5">
 							<span className="inline-block h-3 w-3 rounded-sm bg-sky-100 ring-1 ring-sky-300 dark:bg-sky-900/50" />
@@ -1634,10 +1896,12 @@ function Legend ({
 						{t('shift-work/ui.legend.work')}
 					</li>
 				)}
-				<li className="inline-flex items-center gap-1.5">
-					<span className="inline-block h-3 w-3 rounded-sm bg-emerald-50 ring-1 ring-emerald-300 dark:bg-emerald-900/40" />
-					{t('shift-work/ui.legend.off')}
-				</li>
+				{!showFifo && (
+					<li className="inline-flex items-center gap-1.5">
+						<span className="inline-block h-3 w-3 rounded-sm bg-emerald-50 ring-1 ring-emerald-300 dark:bg-emerald-900/40" />
+						{t('shift-work/ui.legend.off')}
+					</li>
+				)}
 				<li className="inline-flex items-center gap-1.5">
 					→ {t('shift-work/ui.legend.carry')}
 				</li>

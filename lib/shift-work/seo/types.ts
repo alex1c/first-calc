@@ -32,6 +32,8 @@ export type ShiftWorkPageId =
 	| 'SW-FF-TOOL'
 	| 'SW-NU-HUB'
 	| 'SW-NU-TOOL'
+	| 'SW-FIFO-HUB'
+	| 'SW-FIFO-TOOL'
 
 export type ShiftWorkPageType =
 	| 'hub'

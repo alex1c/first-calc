@@ -7,6 +7,11 @@
 
 import type { AssignmentOverrideMap } from '@/lib/shift-work/domain'
 import {
+	buildFifoTemplateDraft,
+	isFifoTemplateId,
+	type FifoTemplateId,
+} from '@/lib/shift-work/fifo'
+import {
 	buildNurseTemplateDraft,
 	isNurseTemplateId,
 	type NurseTemplateId,
@@ -61,13 +66,24 @@ export function isPristineNurseTemplateDraft (
 	return areCycleDraftsEquivalent(draft, buildNurseTemplateDraft(templateId))
 }
 
+/** True when the draft still matches an untouched named FIFO template. */
+export function isPristineFifoTemplateDraft (
+	draft: CustomCycleDraft | null | undefined,
+	templateId: FifoTemplateId | null | undefined,
+): boolean {
+	if (!draft || !templateId) return false
+	if (draft.sourceTemplateId !== templateId) return false
+	return areCycleDraftsEquivalent(draft, buildFifoTemplateDraft(templateId))
+}
+
 /**
  * User changes that must not be discarded silently when switching templates
- * or civil spacing presets (Phase 4C.1 / Phase 5 persistence foreshadow).
+ * or civil spacing presets (Phase 4C.1 / 4D / Phase 5 persistence foreshadow).
  */
 export function scheduleHasDiscardableUserChanges (input: {
 	draft: CustomCycleDraft | null
-	activeNurseTemplateId: NurseTemplateId | null
+	activeNurseTemplateId?: NurseTemplateId | null
+	activeFifoTemplateId?: FifoTemplateId | null
 	overrides: AssignmentOverrideMap
 }): boolean {
 	if (Object.keys(input.overrides).length > 0) return true
@@ -78,8 +94,21 @@ export function scheduleHasDiscardableUserChanges (input: {
 	) {
 		return false
 	}
+	if (
+		input.activeFifoTemplateId &&
+		isPristineFifoTemplateDraft(input.draft, input.activeFifoTemplateId)
+	) {
+		return false
+	}
 	// Any custom draft that is not an untouched named template is user-owned.
 	return true
+}
+
+export function resolveFifoTemplateId (
+	value: string | null | undefined,
+): FifoTemplateId | null {
+	if (!value) return null
+	return isFifoTemplateId(value) ? value : null
 }
 
 /**
@@ -108,6 +137,14 @@ export function summarizeCustomDraftSchedule (
 	if (starts.size === 1 && hours.size === 1) {
 		const start = [...starts][0]!
 		const hour = [...hours][0]!
+		const siteCount = work.filter((slot) => slot.shortName === 'Site').length
+		const homeCount = draft.slots.length - siteCount
+		if (siteCount > 0 && homeCount >= 0 && siteCount === work.length) {
+			return {
+				isMixed: false,
+				text: `${start} · ${hour}h/site · ${siteCount} site / ${homeCount} home · offset ${offset} · ${timezone}`,
+			}
+		}
 		return {
 			isMixed: false,
 			text: `${start} · ${hour}h · ${cycle}-day cycle · offset ${offset} · ${timezone}`,
