@@ -15,7 +15,7 @@
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
 | **Phase 5E baseline** | `814980ff540a61b236a3ee57bfbcce17e3ffadd6` |
 | **Checkpoint #15** | feat `7341df2d8ba1ead49d42e9d97993a59112e9e83c` |
-| **Checkpoint #16** | See git log after push (fix Phase 5 audit remediation) |
+| **Checkpoint #16** | fix `6c977083d644c03e3d27d3120650e72bb8ed7b13` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All **24** pages noindex; sitemap excludes Shift Work until release-approved |
 

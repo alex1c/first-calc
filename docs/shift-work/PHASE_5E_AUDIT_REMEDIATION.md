@@ -5,6 +5,7 @@
 **Branch:** `feature/shift-work-tools`  
 **Worktree:** `D:\petProject\first-calc-shift-work`  
 **Baseline HEAD:** `814980ff540a61b236a3ee57bfbcce17e3ffadd6`  
+**Checkpoint #16 fix:** `6c977083d644c03e3d27d3120650e72bb8ed7b13`  
 **Authority:** Owner Phase 5E brief + Checkpoint #16 acceptance; Phase 5D independent NO-GO; Architecture §9 / §10 / §11; FR-CMP-01  
 **Prior audit:** [`PHASE_5D_INDEPENDENT_AUDIT.md`](./PHASE_5D_INDEPENDENT_AUDIT.md)
 

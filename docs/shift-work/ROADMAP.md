@@ -102,7 +102,7 @@
 | **Checkpoint #15** | Phase 5C comparison polish commit/push | **COMPLETE** — feat `7341df2d8ba1ead49d42e9d97993a59112e9e83c` |
 | **5D audit** | Independent Phase 5 quality audit | **COMPLETE — NO-GO** — fingerprint `d526922f…` @ `814980ff…` |
 | **5E remediation** | Fix F1–F4 + FR-CMP-01 comparison editing | **COMPLETE** |
-| **Checkpoint #16** | Phase 5 completion commit/push | **COMPLETE** — see STATUS / git log |
+| **Checkpoint #16** | Phase 5 completion commit/push | **COMPLETE** — fix `6c977083d644c03e3d27d3120650e72bb8ed7b13` |
 
 **Phase 4E.1 closed remediations:** Advanced draft-backed start/duration; FIFO Home overnight carry-in test; ISO datetime clock validation; ARIA grid + arrow-key navigation (scoped).
 
