@@ -43,7 +43,8 @@ export function buildWebApplicationJsonLd (input: {
 		input.page.pageType !== 'tool' &&
 		input.page.pageType !== 'hub' &&
 		input.page.pageType !== 'schedule-pattern' &&
-		input.page.pageType !== 'year-calendar'
+		input.page.pageType !== 'year-calendar' &&
+		input.page.pageType !== 'profession'
 	) {
 		return null
 	}
@@ -80,7 +81,8 @@ export function buildArticleJsonLd (input: {
 		input.page.pageType !== 'research-study' &&
 		input.page.pageType !== 'guide' &&
 		input.page.pageType !== 'schedule-index' &&
-		input.page.pageType !== 'compare-patterns'
+		input.page.pageType !== 'compare-patterns' &&
+		input.page.pageType !== 'profession'
 	) {
 		return null
 	}

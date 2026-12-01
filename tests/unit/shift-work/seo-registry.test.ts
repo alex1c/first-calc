@@ -21,6 +21,7 @@ import {
 	isYearPageLifecycleEligible,
 	listFirstClusterCandidates,
 	listSitemapEligibleShiftWorkPages,
+	listShiftWorkPagesByReleaseStatus,
 	listShiftWorkPublicNavPages,
 	listShiftWorkSeoPages,
 	requireShiftWorkSeoPage,
@@ -74,6 +75,58 @@ describe('Shift Work SEO registry', () => {
 		expect(requireShiftWorkSeoPage('SW-SCH-48-96').verifiedPresetId).toBe(
 			'48-on-96-off',
 		)
+	})
+
+	it('registers firefighter profession pages without indexing', () => {
+		const hub = requireShiftWorkSeoPage('SW-FF-HUB')
+		const tool = requireShiftWorkSeoPage('SW-FF-TOOL')
+		expect(hub.route).toBe('/shift-work/firefighter')
+		expect(tool.route).toBe('/shift-work/firefighter/calendar')
+		expect(hub.pageType).toBe('profession')
+		expect(tool.pageType).toBe('profession')
+		expect(hub.releaseStatus).toBe('implemented')
+		expect(tool.releaseStatus).toBe('implemented')
+		expect(hub.firstClusterCandidate).toBe(false)
+		expect(tool.firstClusterCandidate).toBe(false)
+		expect(isShiftWorkIndexable(hub)).toBe(false)
+		expect(isShiftWorkIndexable(tool)).toBe(false)
+		expect(isShiftWorkSitemapEligible(hub)).toBe(false)
+		expect(hub.privacySurface).toBe('privacy')
+		expect(tool.privacySurface).toBe('privacy')
+	})
+
+	it('keeps all 19 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
+		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
+		expect(implemented).toHaveLength(19)
+		expect(implemented.every((page) => page.privacySurface === 'privacy')).toBe(
+			true,
+		)
+		expect(implemented.every((page) => !isShiftWorkIndexable(page))).toBe(true)
+		expect(
+			implemented.every((page) => !isShiftWorkSitemapEligible(page)),
+		).toBe(true)
+		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
+		expect(implemented.map((page) => page.route).sort()).toEqual([
+			'/shift-work',
+			'/shift-work/calendar',
+			'/shift-work/calendar-2027',
+			'/shift-work/compare-schedules',
+			'/shift-work/firefighter',
+			'/shift-work/firefighter/calendar',
+			'/shift-work/methodology',
+			'/shift-work/schedules',
+			'/shift-work/schedules/14-on-14-off',
+			'/shift-work/schedules/2-on-2-off',
+			'/shift-work/schedules/21-on-21-off',
+			'/shift-work/schedules/24-48',
+			'/shift-work/schedules/24-72',
+			'/shift-work/schedules/28-on-28-off',
+			'/shift-work/schedules/3-on-3-off',
+			'/shift-work/schedules/4-on-4-off',
+			'/shift-work/schedules/48-96',
+			'/shift-work/schedules/5-on-2-off',
+			'/shift-work/schedules/7-on-7-off',
+		])
 	})
 
 	it('keeps implemented pages noindex until release-approved', () => {

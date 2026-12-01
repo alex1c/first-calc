@@ -241,6 +241,36 @@
 - **Authority:** Owner (Checkpoint #8)  
 - **Summary:** Phase 3F.1 remediation is accepted. Phase 3F.2 independent Codex recheck returned **GO**; blocking P1 is closed. Phase 3 (English hub & pattern SEO through 3F) is **complete**. Phase 4 is **ready for implementation** but must not start without a separate owner brief. Indexing, merge, and deploy remain unchanged. Mandatory pre-release ARIA grid / arrow-key work and the ISO datetime validation defect remain open quality debt (BACKLOG).  
 
+### D-20261130-06 — Phase 4A professional requirements accepted for Firefighter implementation
+
+- **Status:** **Approved** (via owner Phase 4B brief authorizing implementation against 4A)  
+- **Authority:** Owner  
+- **Summary:** Phase 4A requirements/source verification is the contract for profession tools. Firefighter proceeds first; Nurse/FIFO remain later subphases. Panama/Pitman/DuPont/Kelly stay blocked.  
+
+### D-20261130-07 — Firefighter crew labels are planning conventions
+
+- **Status:** **Approved** (clarified 2026-12-01; corrected 4B.1)  
+- **Authority:** Eng (scoped) under Phase 4B / 4A; owner acceptance + 4B.1  
+- **Summary:** Crew letters are planning conventions. Continuous-coverage maps (civil-day `cycleOffset`): **24/48 → A/B/C = 0/1/2**; **48/96 → A/B/C = 0/2/4** (not 0/1/2 — consecutive offsets leave half-open duty gaps); **24/72 → A/B/C/D = 0/1/2/3**. Arithmetic: `positiveModulo(dayDiff + cycleOffset, cycleLength)`.  
+
+### D-20261130-08 — Firefighter all-crew month matrix accepted as compare-crews UX
+
+- **Status:** **Approved** (clarified 2026-12-01; polished 4B.1)  
+- **Authority:** Eng (scoped) under Phase 4B  
+- **Summary:** Optional all-crew rotation view is a **collapsed-by-default** month matrix below the primary calendar/stats. Distinguishes duty **start** vs **carry** labels; civil-date co-occupancy at handovers must not be read as simultaneous duty.  
+
+### D-20261201-01 — Continuous crew coverage verified on half-open intervals
+
+- **Status:** **Approved**  
+- **Authority:** Eng (scoped) under Phase 4B.1; owner-accepted Checkpoint #9  
+- **Summary:** Multi-crew continuity is verified with half-open `WorkInterval` sweeps (gaps/overlaps), not civil-date occupancy alone. Guaranteed for UTC/fixed-offset examples; DST zones may surface gaps when duties hit nonexistent local times — document limitation, do not silently change the engine.  
+
+### D-20261201-02 — Checkpoint #9: Phase 4A / 4B / 4B.1 owner acceptance
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Checkpoint #9)  
+- **Summary:** Owner accepted Phase 4A professional requirements, Firefighter hub/calendar (4B), and rotation/UX polish (4B.1), including continuous nominal crew offsets **24/48 → 0/1/2**, **48/96 → 0/2/4**, **24/72 → 0/1/2/3**. DST continuity limitations remain documented (D-20261201-01). Non-blocking shared UX debt recorded in BACKLOG. Pre-release ARIA grid / arrow-key a11y and ISO datetime validation debt remain open. Indexing, merge, and deploy unchanged. Phase 4C requires a separate owner brief.  
+
 ---
 
 ## Open questions (not decisions)

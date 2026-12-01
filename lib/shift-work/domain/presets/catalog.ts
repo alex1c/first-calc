@@ -152,6 +152,11 @@ function dutyPreset (input: {
 	offDays: number
 	startTime: string
 	testVectorIds: string[]
+	/**
+	 * Planning crew letters → cycleOffset. Must match approved rotation
+	 * semantics: index = positiveModulo(dayDiff + cycleOffset, cycleLength).
+	 */
+	crewOffsetByLabel: Record<string, number>
 }): ShiftPreset {
 	const work = workHours(
 		`duty-${input.onHours}`,
@@ -161,19 +166,16 @@ function dutyPreset (input: {
 		'work',
 	)
 	const cycle = [work.id, ...Array.from({ length: input.offDays }, () => OFF.id)]
+	const crewLabels = Object.keys(input.crewOffsetByLabel).sort().join('/')
 	return {
 		id: input.id,
 		cycle,
 		shiftDefinitions: [work, OFF],
 		cycleLength: cycle.length,
-		crewOffsetByLabel: {
-			A: 0,
-			B: 1,
-			C: 2,
-		},
+		crewOffsetByLabel: { ...input.crewOffsetByLabel },
 		assumptions: [
 			`One ${input.onHours}h duty starting ${input.startTime} local, then ${input.offDays} off day(s)`,
-			'Crew labels map to explicit cycleOffset values; not a department roster',
+			`Crew labels ${crewLabels} map to explicit cycleOffset values; not a department roster`,
 		],
 		sourceProvenance:
 			'Phase 1B verified candidate: explicit multi-hour duty + off days',
@@ -186,27 +188,34 @@ function dutyPreset (input: {
 
 const EMERGENCY: ShiftPreset[] = [
 	dutyPreset({
+		// Three-day cycle → three planning crews (A/B/C).
 		id: '24-on-48-off',
 		onHours: 24,
 		offDays: 2,
 		startTime: '08:00',
+		crewOffsetByLabel: { A: 0, B: 1, C: 2 },
 		testVectorIds: ['preset-24-48-cycle', 'vector-b-like-48h'],
 	}),
 	dutyPreset({
 		// Six civil-day cycle: 48h duty then five Off positions.
 		// Jan 1 08:00 → Jan 3 08:00 work; next start Jan 7 08:00;
 		// elapsed rest 96h; start-to-start 144h (UTC, no DST).
+		// Three planning crews at offsets 0/2/4 so consecutive 48h duties
+		// tile continuously (A→B→C handovers). Offsets 0/1/2 leave gaps.
 		id: '48-on-96-off',
 		onHours: 48,
 		offDays: 5,
 		startTime: '08:00',
+		crewOffsetByLabel: { A: 0, B: 2, C: 4 },
 		testVectorIds: ['preset-48-96-cycle'],
 	}),
 	dutyPreset({
+		// Four-day cycle → four planning crews (A/B/C/D).
 		id: '24-on-72-off',
 		onHours: 24,
 		offDays: 3,
 		startTime: '08:00',
+		crewOffsetByLabel: { A: 0, B: 1, C: 2, D: 3 },
 		testVectorIds: ['preset-24-72-cycle'],
 	}),
 ]

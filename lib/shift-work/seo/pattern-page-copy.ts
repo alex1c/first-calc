@@ -214,6 +214,8 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		],
 		relatedIds: [
 			'SW-SCH-INDEX',
+			'SW-FF-HUB',
+			'SW-FF-TOOL',
 			'SW-SCH-48-96',
 			'SW-SCH-24-72',
 			'SW-COMPARE-SCHEDULES',
@@ -261,6 +263,8 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		],
 		relatedIds: [
 			'SW-SCH-INDEX',
+			'SW-FF-HUB',
+			'SW-FF-TOOL',
 			'SW-SCH-24-48',
 			'SW-SCH-24-72',
 			'SW-COMPARE-SCHEDULES',
@@ -302,6 +306,8 @@ export const PATTERN_PAGE_COPY: Record<string, PatternLandingCopy> = {
 		],
 		relatedIds: [
 			'SW-SCH-INDEX',
+			'SW-FF-HUB',
+			'SW-FF-TOOL',
 			'SW-SCH-24-48',
 			'SW-SCH-48-96',
 			'SW-COMPARE-SCHEDULES',

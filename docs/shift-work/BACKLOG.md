@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 3 complete (Checkpoint #8); Phase 4 ready (not started)  
+**Status:** Checkpoint #9 — Firefighter accepted; Phase 4C Nurse not started  
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -26,6 +26,18 @@
 3. Improve natural English wording in date details and override actions.  
 4. Browser timezone as initial default for **new** schedules only (never overwrite existing).  
 5. Improve visual differentiation of day, evening, and night shifts.
+
+---
+
+## Non-blocking shared UX backlog (Checkpoint #9 — post–4B.1 visual review)
+
+Address later via **shared** calendar / chrome components — not firefighter-only redesign.
+
+1. Breadcrumb clipping at **320px** width.  
+2. Compact Share placement on tool pages.  
+3. Compact crew selection control.  
+4. Further reduction of mobile calendar vertical offset.  
+5. Compact responsive comparison-table headings.
 
 ---
 
@@ -73,7 +85,7 @@ These items gate release quality and must appear in the release quality checklis
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate | 3E.3 | **Accepted** — Checkpoint #7 |
 | Final SEO acceptance | 3F / 3F.2 | **GO** after remediation recheck — still no indexing flip without approval |
-| Profession tools / FIFO | 4 | **Ready** — start only with explicit owner Phase 4 brief |
+| Profession tools / FIFO | 4 | **In progress** — Firefighter accepted (Checkpoint #9); 4C/4D need owner briefs |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
@@ -99,7 +111,11 @@ These items gate release quality and must appear in the release quality checklis
 |---|---|
 | Nested `/schedules/…` + `/tools/…` URL tree | **Approved** nested routes (3E.1) |
 | Pitman / Panama / DuPont / Continental landings | Verification gate |
-| Firefighter / nurse / FIFO nested trees from research | Phase 4 + verified presets |
+| Firefighter / nurse / FIFO nested trees from research | Firefighter hub+tool **done (4B)**; nurse/FIFO remain Phase 4C/4D |
+| Optional `/shift-work/firefighter/crew-offsets` page | Only if unique SSR content exceeds hub |
+| Thin `/firefighter/{24-48\|48-96\|24-72}` landings | Deferred (cannibalization risk) |
+| Triple full-calendar all-crew simultaneous view | Candidate UX; collapsed month matrix shipped in 4B.1 |
+| DST multi-crew continuous tiling outside UTC | Documented limitation; no engine change without owner approval |
 | IndexNow submissions | Only after approved publish |
 | llms.txt | Experimental only; not an SEO factor per research |
 | Standalone Am I Working page | Distinct intent; else in-tool |

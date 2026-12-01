@@ -39,6 +39,7 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 			'SW-002',
 			'SW-SCH-INDEX',
 			'SW-003',
+			'SW-FF-HUB',
 			'SW-COMPARE-SCHEDULES',
 			'SW-METHODOLOGY',
 		],
@@ -206,6 +207,13 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		phase0cFlatRoute: '/shift-work/24-48',
 		intent: '24/48 firefighter-style shift calendar',
 		releaseStatus: 'implemented',
+		relatedPageIds: [
+			'SW-SCH-INDEX',
+			'SW-FF-HUB',
+			'SW-FF-TOOL',
+			'SW-002',
+			'SW-METHODOLOGY',
+		],
 	}),
 	patternPage({
 		id: 'SW-SCH-48-96',
@@ -215,6 +223,13 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		phase0cFlatRoute: '/shift-work/48-96',
 		intent: '48/96 firefighter-style shift calendar',
 		releaseStatus: 'implemented',
+		relatedPageIds: [
+			'SW-SCH-INDEX',
+			'SW-FF-HUB',
+			'SW-FF-TOOL',
+			'SW-002',
+			'SW-METHODOLOGY',
+		],
 	}),
 	patternPage({
 		id: 'SW-SCH-24-72',
@@ -224,7 +239,78 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		phase0cFlatRoute: '/shift-work/24-72',
 		intent: '24/72 firefighter-style shift calendar',
 		releaseStatus: 'implemented',
+		relatedPageIds: [
+			'SW-SCH-INDEX',
+			'SW-FF-HUB',
+			'SW-FF-TOOL',
+			'SW-002',
+			'SW-METHODOLOGY',
+		],
 	}),
+	{
+		id: 'SW-FF-HUB',
+		route: '/shift-work/firefighter',
+		pageType: 'profession',
+		primaryIntent:
+			'Firefighter shift calendar and platoon planning with verified duty examples',
+		availableLocales: EN,
+		releaseStatus: 'implemented',
+		indexabilityPolicy: 'after-release-gate',
+		hreflangPolicy: 'en-only',
+		titleKey: 'shift-work/seo.firefighterHub.title',
+		descriptionKey: 'shift-work/seo.firefighterHub.description',
+		titleFallback: 'Firefighter Shift Calendar | First Calc',
+		descriptionFallback:
+			'Plan firefighter-style 24/48, 48/96, and 24/72 rotations with crew offsets. Private planning examples — not an official department roster.',
+		relatedPageIds: [
+			'SW-FF-TOOL',
+			'SW-SCH-24-48',
+			'SW-SCH-48-96',
+			'SW-SCH-24-72',
+			'SW-001',
+			'SW-METHODOLOGY',
+		],
+		breadcrumbParentId: 'SW-001',
+		breadcrumbLabelFallback: 'Firefighter',
+		privacySurface: 'privacy',
+		firstClusterCandidate: false,
+		contentRevision: '2026-11-30-4b',
+		contentModifiedAt: '2026-11-30',
+		notes:
+			'Phase 4B profession hub. Distinct from generic /schedules/24-48|48-96|24-72 pattern pages.',
+	},
+	{
+		id: 'SW-FF-TOOL',
+		route: '/shift-work/firefighter/calendar',
+		pageType: 'profession',
+		primaryIntent:
+			'Interactive firefighter platoon calendar with crew A/B/C selection',
+		availableLocales: EN,
+		releaseStatus: 'implemented',
+		indexabilityPolicy: 'after-release-gate',
+		hreflangPolicy: 'en-only',
+		titleKey: 'shift-work/seo.firefighterCalendar.title',
+		descriptionKey: 'shift-work/seo.firefighterCalendar.description',
+		titleFallback: 'Firefighter Platoon Calendar Tool | First Calc',
+		descriptionFallback:
+			'Interactive firefighter shift calendar with verified 24/48, 48/96, and 24/72 presets, crew offsets, and multi-day duty visualization.',
+		relatedPageIds: [
+			'SW-FF-HUB',
+			'SW-SCH-24-48',
+			'SW-SCH-48-96',
+			'SW-SCH-24-72',
+			'SW-002',
+			'SW-METHODOLOGY',
+		],
+		breadcrumbParentId: 'SW-FF-HUB',
+		breadcrumbLabelFallback: 'Calendar',
+		privacySurface: 'privacy',
+		firstClusterCandidate: false,
+		contentRevision: '2026-11-30-4b',
+		contentModifiedAt: '2026-11-30',
+		notes:
+			'Phase 4B profession tool. Share copies the public tool URL only.',
+	},
 	{
 		id: 'SW-TOOL-AM-I-WORKING',
 		route: '/shift-work/tools/am-i-working',
@@ -325,6 +411,7 @@ function patternPage (input: {
 	phase0cFlatRoute: string
 	intent: string
 	releaseStatus?: ShiftWorkReleaseStatus
+	relatedPageIds?: readonly ShiftWorkPageId[]
 }): ShiftWorkSeoPage {
 	return {
 		id: input.id,
@@ -341,7 +428,11 @@ function patternPage (input: {
 		descriptionKey: `shift-work/seo.pattern.${input.slug}.description`,
 		titleFallback: `${input.label} Shift Schedule | First Calc`,
 		descriptionFallback: `${input.label} rotating shift calendar with verified cycle assumptions and example schedule statistics.`,
-		relatedPageIds: ['SW-SCH-INDEX', 'SW-002', 'SW-METHODOLOGY'],
+		relatedPageIds: input.relatedPageIds ?? [
+			'SW-SCH-INDEX',
+			'SW-002',
+			'SW-METHODOLOGY',
+		],
 		breadcrumbParentId: 'SW-SCH-INDEX',
 		breadcrumbLabelFallback: input.label,
 		privacySurface: 'privacy',

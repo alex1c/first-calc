@@ -166,5 +166,27 @@
 		"shareTool": "Share Shift Work Calendar link",
 		"menuOpen": "Open menu",
 		"menuClose": "Close menu"
+	},
+	"firefighter": {
+		"crewLegend": "Your crew",
+		"crewHelp": "Choose the crew that matches your rotation. Labels are planning names, not official department platoon letters.",
+		"crewOption": "Crew {label}",
+		"crewOffsetHint": "Cycle offset numbers stay in More settings for advanced adjustments.",
+		"customOffset": "Custom cycle offset {offset} — not equal to a labeled crew for this pattern.",
+		"allCrewTitle": "Compare all crews this month",
+		"allCrewSummary": "Optional overview — expand to see every crew side by side",
+		"allCrewHelp": "Civil-date overview for {month}/{year} with your current first day of cycle and timezone.",
+		"allCrewHandoverNote": "A date can show work for more than one crew when one duty ends and another starts the same morning. That does not mean both crews are on duty at the same time.",
+		"allCrewCaption": "Crew occupancy by civil date for {month}/{year}",
+		"allCrewError": "Could not build the all-crew overview for these settings.",
+		"dayColumn": "Date",
+		"crewColumn": "Crew {label}",
+		"startShort": "Start",
+		"carryShort": "Carry",
+		"occupiedShort": "Work",
+		"freeShort": "Free",
+		"legendStart": "Duty starts this day",
+		"legendCarry": "Still on from an earlier start",
+		"legendFree": "Fully free"
 	}
 }

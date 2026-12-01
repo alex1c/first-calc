@@ -39,8 +39,17 @@ import {
 	reportingBoundsForView,
 	type CalcResult,
 } from '@/lib/shift-work/ui-projection-state'
+import {
+	crewLabelForOffset,
+	cycleOffsetForCrew,
+	getFirefighterCrewOffsetMap,
+	isFirefighterPresetId,
+	listFirefighterCrewLabels,
+	type FirefighterCrewLabel,
+} from '@/lib/shift-work/firefighter/crew'
 import { CustomCycleEditor } from '@/components/shift-work/custom-cycle-editor'
 import { DayDetailPanel } from '@/components/shift-work/day-detail-panel'
+import { FirefighterCrewRotationPanel } from '@/components/shift-work/firefighter-crew-rotation-panel'
 
 const SHIFT_WORK_NS = ['shift-work/ui'] as const
 
@@ -181,6 +190,10 @@ export type ShiftCalendarAppProps = {
 	/** Verified preset id used for the initial configuration. */
 	initialPresetId?: string
 	initialAnchorDate?: string
+	/** Initial cycle offset (crew A/B/C maps onto this for duty presets). */
+	initialCycleOffset?: number
+	/** Initial local shift start time (HH:mm). */
+	initialStartTime?: string
 	initialTimezone?: string
 	initialYear?: number
 	initialMonth?: number
@@ -189,6 +202,20 @@ export type ShiftCalendarAppProps = {
 	sharePath?: string
 	/** When false, omit the in-app H1 so the SSR page H1 remains unique. */
 	showPageHeader?: boolean
+	/**
+	 * When set, only these releasable presets appear in the pattern selector.
+	 * Used by profession tools that must not dump the full catalog.
+	 */
+	allowedPresetIds?: readonly string[]
+	/**
+	 * Show the firefighter crew / platoon picker when the active preset
+	 * exposes verified crewOffsetByLabel metadata.
+	 */
+	enableCrewPicker?: boolean
+	/**
+	 * Optional all-crew month occupancy matrix (firefighter profession UX).
+	 */
+	enableAllCrewOverview?: boolean
 	/**
 	 * Server-loaded `shift-work/ui` dictionary from loadNamespaces.
 	 * Prevents raw translation keys in SSR HTML and hydration flash.
@@ -199,21 +226,31 @@ export type ShiftCalendarAppProps = {
 export function ShiftCalendarApp ({
 	initialPresetId = '2-on-2-off',
 	initialAnchorDate = '2026-01-01',
+	initialCycleOffset = 0,
+	initialStartTime = '08:00',
 	initialTimezone,
 	initialYear,
 	initialMonth,
 	initialView = 'month',
 	sharePath = '/shift-work/calendar',
 	showPageHeader = true,
+	allowedPresetIds,
+	enableCrewPicker = false,
+	enableAllCrewOverview = false,
 	initialDict = {},
 }: ShiftCalendarAppProps = {}) {
 	const t = useClientT('en', SHIFT_WORK_NS, initialDict)
-	const releasable = useMemo(() => listReleasablePresets(), [])
+	const releasable = useMemo(() => {
+		const all = listReleasablePresets()
+		if (!allowedPresetIds || allowedPresetIds.length === 0) return all
+		const allowed = new Set(allowedPresetIds)
+		return all.filter((preset) => allowed.has(preset.id))
+	}, [allowedPresetIds])
 	const [config, setConfig] = useState<ShiftCalendarConfig>(() => ({
 		presetId: initialPresetId,
 		anchorDate: initialAnchorDate,
-		cycleOffset: 0,
-		startTime: '08:00',
+		cycleOffset: initialCycleOffset,
+		startTime: initialStartTime,
 		durationHours: presetDefaultDurationHours(initialPresetId),
 		timezone: initialTimezone || suggestedTimezone(),
 	}))
@@ -353,6 +390,20 @@ export function ShiftCalendarApp ({
 	const realData = SHIFT_WORK_REAL_DATA_ENABLED
 	const presetLabel = t(`shift-work/ui.presets.${config.presetId}`)
 	const hasCustomPattern = appliedCustomDraft != null
+	const crewOffsets = enableCrewPicker
+		? getFirefighterCrewOffsetMap(config.presetId)
+		: null
+	const crewLabels =
+		crewOffsets != null ? listFirefighterCrewLabels(config.presetId) : []
+	const activeCrewLabel =
+		crewOffsets != null
+			? crewLabelForOffset(config.presetId, config.cycleOffset)
+			: null
+	const showCrewPicker = crewOffsets != null && !hasCustomPattern
+	const showAllCrewOverview =
+		enableAllCrewOverview &&
+		isFirefighterPresetId(config.presetId) &&
+		!hasCustomPattern
 	const customBadgeLabel = hasCustomPattern
 		? t('shift-work/ui.calendar.customFromPreset', {
 				preset: t(
@@ -390,12 +441,25 @@ export function ShiftCalendarApp ({
 		setAppliedCustomDraft(null)
 		setOverrides(emptyOverrideMap())
 		setOverrideError(null)
+		// Keep crew A (offset 0) when switching firefighter duty presets so
+		// platoon selection remains predictable across 24/48, 48/96, 24/72.
+		const nextOffset =
+			enableCrewPicker && isFirefighterPresetId(presetId)
+				? (cycleOffsetForCrew(presetId, 'A') ?? 0)
+				: 0
 		setConfig((prev) => ({
 			...prev,
 			presetId,
+			cycleOffset: nextOffset,
 			durationHours: presetDefaultDurationHours(presetId),
-			startTime: '08:00',
+			startTime: initialStartTime,
 		}))
+	}
+
+	function handleCrewSelect (crewLabel: FirefighterCrewLabel) {
+		const offset = cycleOffsetForCrew(config.presetId, crewLabel)
+		if (offset == null) return
+		updateConfig({ cycleOffset: offset })
 	}
 
 	function openCustomizeEditor () {
@@ -552,7 +616,12 @@ export function ShiftCalendarApp ({
 	}, [cursor.year])
 
 	return (
-		<div className="mx-auto max-w-6xl px-4 py-4 space-y-4">
+		<div
+			className={[
+				'mx-auto max-w-6xl space-y-3',
+				showPageHeader ? 'px-4 py-4' : 'px-0 py-1',
+			].join(' ')}
+		>
 			{!realData && (
 				<div
 					role="status"
@@ -562,7 +631,12 @@ export function ShiftCalendarApp ({
 				</div>
 			)}
 
-			<div className="flex flex-wrap items-start justify-between gap-3">
+			<div
+				className={[
+					'flex flex-wrap items-center justify-between gap-2',
+					showPageHeader ? 'items-start gap-3' : '',
+				].join(' ')}
+			>
 				{showPageHeader ? (
 					<div className="min-w-0 max-w-2xl">
 						<div className="flex flex-wrap items-center gap-2">
@@ -590,7 +664,7 @@ export function ShiftCalendarApp ({
 						)}
 					</div>
 				) : (
-					<div className="min-w-0 max-w-2xl">
+					<div className="min-w-0 flex-1">
 						{hasCustomPattern && (
 							<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
 								{t('shift-work/ui.calendar.customPatternBadge')}
@@ -601,7 +675,7 @@ export function ShiftCalendarApp ({
 				<button
 					type="button"
 					aria-label={t('shift-work/ui.a11y.shareTool')}
-					className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+					className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
 					onClick={() => void handleShare()}
 				>
 					<ShareIcon />
@@ -629,6 +703,7 @@ export function ShiftCalendarApp ({
 							{t('shift-work/ui.calendar.preset')}
 						</span>
 						<select
+							data-testid="shift-work-preset-select"
 							className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
 							value={config.presetId}
 							onChange={(e) => handlePresetChange(e.target.value)}
@@ -662,6 +737,63 @@ export function ShiftCalendarApp ({
 						</p>
 					</label>
 				</div>
+
+				{showCrewPicker && crewOffsets && (
+					<fieldset
+						className="mt-3 rounded-md border border-sky-200 bg-sky-50/50 p-3 dark:border-sky-900 dark:bg-sky-950/30"
+						data-testid="firefighter-crew-picker"
+					>
+						<legend className="px-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+							{t('shift-work/ui.firefighter.crewLegend')}
+						</legend>
+						<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">
+							{t('shift-work/ui.firefighter.crewHelp')}
+						</p>
+						<div
+							className="flex flex-wrap gap-2"
+							role="radiogroup"
+							aria-label={t('shift-work/ui.firefighter.crewLegend')}
+							data-testid="firefighter-crew-labels"
+							data-crew-count={crewLabels.length}
+						>
+							{crewLabels.map((label) => {
+								const selected = activeCrewLabel === label
+								return (
+									<button
+										key={label}
+										type="button"
+										role="radio"
+										aria-checked={selected}
+										data-testid={`firefighter-crew-${label}`}
+										className={
+											selected
+												? 'rounded-md border border-sky-800 bg-sky-800 px-3 py-1.5 text-sm font-semibold text-white'
+												: 'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100'
+										}
+										onClick={() => handleCrewSelect(label)}
+									>
+										{t('shift-work/ui.firefighter.crewOption', {
+											label,
+										})}
+									</button>
+								)
+							})}
+						</div>
+						{activeCrewLabel == null && (
+							<p
+								className="mt-2 text-xs text-amber-800 dark:text-amber-200"
+								data-testid="firefighter-custom-offset"
+							>
+								{t('shift-work/ui.firefighter.customOffset', {
+									offset: config.cycleOffset,
+								})}
+							</p>
+						)}
+						<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+							{t('shift-work/ui.firefighter.crewOffsetHint')}
+						</p>
+					</fieldset>
+				)}
 
 				<div className="mt-3 flex flex-wrap gap-2">
 					<button
@@ -1088,6 +1220,18 @@ export function ShiftCalendarApp ({
 					</div>
 					<Legend t={t} compact />
 				</div>
+			)}
+
+			{showAllCrewOverview && isFirefighterPresetId(config.presetId) && (
+				<FirefighterCrewRotationPanel
+					presetId={config.presetId}
+					anchorDate={config.anchorDate}
+					timezone={config.timezone}
+					year={cursor.year}
+					month={cursor.month}
+					activeCrewLabel={activeCrewLabel}
+					t={t}
+				/>
 			)}
 		</div>
 	)

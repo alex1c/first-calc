@@ -98,6 +98,29 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 					</HardNavLink>
 				</section>
 
+				<section
+					className="rounded-lg border border-slate-200 bg-white p-4"
+					aria-labelledby="hub-firefighter"
+				>
+					<h2
+						id="hub-firefighter"
+						className="text-lg font-semibold text-slate-900"
+					>
+						Firefighter shift calendar
+					</h2>
+					<p className="mt-1 text-sm text-slate-700">
+						Plan verified 24/48, 48/96, and 24/72 duty examples with crew /
+						platoon offsets. Professional planning aid — not an official
+						department roster.
+					</p>
+					<HardNavLink
+						href="/shift-work/firefighter"
+						className="mt-3 inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+					>
+						Open firefighter tools
+					</HardNavLink>
+				</section>
+
 				<section className="space-y-3" aria-labelledby="hub-popular">
 					<h2
 						id="hub-popular"

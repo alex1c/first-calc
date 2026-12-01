@@ -28,6 +28,8 @@ export type ShiftWorkPageId =
 	| 'SW-METHODOLOGY'
 	| 'SW-COMPARE-SCHEDULES'
 	| 'SW-RESEARCH-HUB'
+	| 'SW-FF-HUB'
+	| 'SW-FF-TOOL'
 
 export type ShiftWorkPageType =
 	| 'hub'
