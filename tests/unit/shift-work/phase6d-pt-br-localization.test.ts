@@ -88,7 +88,8 @@ describe('Phase 6D routing and SEO', () => {
 		for (const id of PT_BR_PHASE_6D_PAGE_IDS) {
 			expect(resolveShiftWorkPageLocale(id, 'pt-BR')).toBe('pt-BR')
 			const page = requireShiftWorkSeoPage(id)
-			expect(page.availableLocales).toEqual(['en', 'pt-BR'])
+			expect(page.availableLocales).toContain('en')
+			expect(page.availableLocales).toContain('pt-BR')
 			const languages = buildShiftWorkLanguageAlternates(page)
 			expect(languages?.en).toBeTruthy()
 			expect(languages?.['pt-BR']).toBeTruthy()
@@ -96,7 +97,8 @@ describe('Phase 6D routing and SEO', () => {
 		}
 		expect(resolveShiftWorkPageLocale('SW-FIFO-HUB', 'pt-BR')).toBeNull()
 		expect(resolveShiftWorkPageLocale('SW-SCH-14-14', 'pt-BR')).toBeNull()
-		expect(resolveShiftWorkPageLocale('SW-001', 'de')).toBeNull()
+		// Shared hub is also published in German after Phase 6E.
+		expect(resolveShiftWorkPageLocale('SW-001', 'de')).toBe('de')
 	})
 
 	it('language switch preserves equivalent paths when available', () => {
@@ -120,10 +122,9 @@ describe('Phase 6D routing and SEO', () => {
 		).toBe('/pt-BR/shift-work')
 	})
 
-	it('keeps German unimplemented and all pages noindex until release', () => {
+	it('keeps all pages noindex until release approval', () => {
 		for (const page of listShiftWorkSeoPages()) {
 			if (page.releaseStatus === 'implemented') {
-				expect(page.availableLocales).not.toContain('de')
 				expect(page.indexabilityPolicy).not.toBe('indexable')
 			}
 		}

@@ -11,6 +11,10 @@ import {
 	PT_BR_METHODOLOGY_INTRO,
 	PT_BR_METHODOLOGY_SECTIONS,
 } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import {
+	DE_METHODOLOGY_INTRO,
+	DE_METHODOLOGY_SECTIONS,
+} from '@/lib/shift-work/seo/page-copy-de'
 
 type PageProps = {
 	params: { locale: string }
@@ -96,13 +100,22 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 	}
 
 	const isPt = locale === 'pt-BR'
-	const sections = isPt ? PT_BR_METHODOLOGY_SECTIONS : EN_SECTIONS
+	const isDe = locale === 'de'
+	const sections = isPt
+		? PT_BR_METHODOLOGY_SECTIONS
+		: isDe
+			? DE_METHODOLOGY_SECTIONS
+			: EN_SECTIONS
 	const h1 = isPt
 		? PT_BR_METHODOLOGY_INTRO.h1
-		: 'Shift Work calculation methodology'
+		: isDe
+			? DE_METHODOLOGY_INTRO.h1
+			: 'Shift Work calculation methodology'
 	const intro = isPt
 		? PT_BR_METHODOLOGY_INTRO.intro
-		: 'How First Calc models rotating shifts. This page describes the implemented calculation contracts — not marketing accuracy guarantees or professional certifications.'
+		: isDe
+			? DE_METHODOLOGY_INTRO.intro
+			: 'How First Calc models rotating shifts. This page describes the implemented calculation contracts — not marketing accuracy guarantees or professional certifications.'
 
 	return (
 		<>
@@ -136,7 +149,7 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 
 				<ImplementedShiftWorkLinks
 					locale={locale}
-					heading={isPt ? 'Páginas relacionadas' : 'Related pages'}
+					heading={isPt ? 'Páginas relacionadas' : isDe ? 'Verwandte Seiten' : 'Related pages'}
 					ids={[
 						'SW-001',
 						'SW-002',
@@ -144,7 +157,7 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 						'SW-SCH-INDEX',
 						'SW-SCH-4-4',
 						'SW-SCH-24-48',
-						...(locale === 'en' ? (['SW-SCH-48-96'] as const) : []),
+						...((locale === 'en' || locale === 'de') ? (['SW-SCH-48-96'] as const) : []),
 					]}
 				/>
 			</article>

@@ -111,11 +111,8 @@ describe('Phase 3E.3 registry quality gate', () => {
 				| Record<string, string>
 				| undefined
 			const keys = Object.keys(languages || {}).sort()
-			if (page.availableLocales.includes('pt-BR')) {
-				expect(keys).toEqual(['en', 'pt-BR', 'x-default'])
-			} else {
-				expect(keys).toEqual(['en', 'x-default'])
-			}
+			const expected = ['x-default', ...page.availableLocales].sort()
+			expect(keys).toEqual(expected)
 			expect(Object.values(languages || {}).every((url) => !url.includes('/en/'))).toBe(
 				true,
 			)

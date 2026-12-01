@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #19 (Phase 6D accepted); Phase 6E German localization in progress; Option B (pt-BR/de in Phase 6); Phase 5D historical NO-GO preserved; durable comparison storage decision still open; BR national presets remain blocked for 6F review   
+**Status:** Checkpoint #19 (Phase 6D accepted); Phase 6E German localization complete — ready for owner acceptance; Option B (pt-BR/de in Phase 6); Phase 5D historical NO-GO preserved; durable comparison storage decision still open; BR national presets + DE Kontischicht remain blocked for 6F review   
 
 
 
@@ -139,12 +139,12 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Localization architecture (routing, hreflang, Intl, contracts) | Phase 6B | **COMPLETE** (acceptance) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
 | EN completeness + Australian FIFO adaptation | Phase 6C | **COMPLETE** (Checkpoint #18) |
 | Brazil (pt-BR) genuine localization (~15–20 pages) | Phase 6D | **COMPLETE** (Checkpoint #19; 17 pages) |
-| Germany (de) genuine localization (~15–20 pages) | Phase 6E | **IN PROGRESS**; no unverified Kontischicht presets |
+| Germany (de) genuine localization (~15–20 pages) | Phase 6E | **COMPLETE** (18 pages; awaiting owner acceptance / commit) |
 | Consolidated localization quality gate | Phase 6F | Next after 6E acceptance |
-| Week-start UI control wiring | 6C/6D | **Done** (locale defaults; explicit prefs preserved) |
-| Market locales in privacy Shift Work switcher | 6D/6E | EN↔pt-BR done; add de in 6E |
-| BR national presets 12×36 / 6×1 / BR 5×2 pack | Phase 6F owner review | **Blocked** — keep for 6F; validation proposal in Phase 6D report |
-| DE Kontischicht / complex continuous patterns | Phase 6F owner review | **Blocked** — document gaps in 6E report |
+| Week-start UI control wiring | 6C/6D/6E | **Done** (locale defaults; explicit prefs preserved) |
+| Market locales in privacy Shift Work switcher | 6D/6E | **Done** — EN ↔ pt-BR ↔ de |
+| BR national presets 12×36 / 6×1 / BR 5×2 pack | Phase 6F owner review | **Blocked** — preserve for 6F; validation proposal in Phase 6D report |
+| DE Kontischicht / complex continuous patterns | Phase 6F owner review | **Blocked** — documented in Phase 6E report; no automatic preset approval |
 | Safe analytics + monetization review | Phase 7 | **Mandatory** |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
 | Final QA + release | Phase 8A/8B | |

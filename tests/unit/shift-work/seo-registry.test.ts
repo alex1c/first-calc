@@ -239,18 +239,19 @@ describe('Shift Work SEO metadata', () => {
 		}
 	})
 
-	it('uses reciprocal EN↔pt-BR language alternates on Phase 6D hub without inventing de', () => {
+	it('uses reciprocal EN↔pt-BR↔de language alternates on Phase 6E hub', () => {
 		const metadata = buildShiftWorkMetadataById('en', 'SW-001')
 		const languages = metadata.alternates?.languages as
 			| Record<string, string>
 			| undefined
 		expect(languages).toBeTruthy()
 		expect(Object.keys(languages || {}).sort()).toEqual([
+			'de',
 			'en',
 			'pt-BR',
 			'x-default',
 		])
-		expect(languages?.de).toBeUndefined()
+		expect(languages?.de).toContain('/de/shift-work')
 	})
 })
 
@@ -393,7 +394,7 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 				page.hreflangPolicy === 'en-only' ||
 					page.hreflangPolicy === 'reciprocal',
 			).toBe(true)
-			if (page.availableLocales.includes('pt-BR')) {
+			if (page.availableLocales.length > 1) {
 				expect(page.hreflangPolicy).toBe('reciprocal')
 			} else {
 				expect(page.hreflangPolicy).toBe('en-only')
@@ -427,11 +428,8 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 				| Record<string, string>
 				| undefined
 			const keys = Object.keys(languages || {}).sort()
-			if (page.availableLocales.includes('pt-BR')) {
-				expect(keys).toEqual(['en', 'pt-BR', 'x-default'])
-			} else {
-				expect(keys).toEqual(['en', 'x-default'])
-			}
+			const expected = ['x-default', ...page.availableLocales].sort()
+			expect(keys).toEqual(expected)
 			titles.add(page.titleFallback)
 			descriptions.add(page.descriptionFallback)
 		}

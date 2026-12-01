@@ -16,6 +16,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { routingLocales, defaultLocale } from './lib/i18n'
 import { PT_BR_PATH_REWRITES } from './lib/shift-work/i18n/pt-br-page-matrix'
+import { DE_PATH_REWRITES } from './lib/shift-work/i18n/de-page-matrix'
 import { shouldForceHtmlLangRuForUnprefixedPropisyu } from './lib/propisyu/seo-policy'
 import {
 	HEADER_HTML_LANG,
@@ -28,18 +29,28 @@ import {
  * Rewrite justified pt-BR localized Shift Work pathnames onto the English
  * App Router file segments while keeping the public URL unchanged.
  */
-function rewritePtBrShiftWorkPath (pathname: string): string | null {
-	const withoutLocale = pathname.replace(/^\/pt-BR/, '') || '/'
-	// Longest prefix first so /escalas/4-on-4-off beats /escalas.
-	const sorted = [...PT_BR_PATH_REWRITES].sort(
-		(a, b) => b.from.length - a.from.length,
-	)
+function rewriteMarketShiftWorkPath (
+	pathname: string,
+	localePrefix: '/pt-BR' | '/de',
+	rules: readonly { from: string; to: string }[],
+): string | null {
+	const withoutLocale = pathname.replace(new RegExp(`^${localePrefix}`), '') || '/'
+	// Longest prefix first so nested pattern slugs beat catalog roots.
+	const sorted = [...rules].sort((a, b) => b.from.length - a.from.length)
 	for (const rule of sorted) {
 		if (withoutLocale === rule.from) {
-			return `/pt-BR${rule.to}`
+			return `${localePrefix}${rule.to}`
 		}
 	}
 	return null
+}
+
+function rewritePtBrShiftWorkPath (pathname: string): string | null {
+	return rewriteMarketShiftWorkPath(pathname, '/pt-BR', PT_BR_PATH_REWRITES)
+}
+
+function rewriteDeShiftWorkPath (pathname: string): string | null {
+	return rewriteMarketShiftWorkPath(pathname, '/de', DE_PATH_REWRITES)
 }
 
 /**
@@ -175,11 +186,21 @@ export function middleware(request: NextRequest) {
 	}
 
 	// Case 2: Path starts with other locale (ru, es, tr, hi, pt-BR, de).
-	// pt-BR Shift Work may use justified localized slugs rewritten to English
-	// App Router segments (Phase 6D).
+	// Market Shift Work locales may use justified localized slugs rewritten to
+	// English App Router segments (Phase 6D/6E).
 	if (detectedLocale && detectedLocale !== 'en') {
 		if (detectedLocale === 'pt-BR') {
 			const rewritten = rewritePtBrShiftWorkPath(pathname)
+			if (rewritten && rewritten !== pathname) {
+				const url = request.nextUrl.clone()
+				url.pathname = rewritten
+				return NextResponse.rewrite(url, {
+					request: { headers: requestHeaders },
+				})
+			}
+		}
+		if (detectedLocale === 'de') {
+			const rewritten = rewriteDeShiftWorkPath(pathname)
 			if (rewritten && rewritten !== pathname) {
 				const url = request.nextUrl.clone()
 				url.pathname = rewritten

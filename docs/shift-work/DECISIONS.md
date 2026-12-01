@@ -455,7 +455,16 @@
 - **Summary:** Publishes **17** genuinely localized pt-BR Shift Work pages under `/pt-BR/` with justified slugs, complete UI/SEO/chrome dictionaries, reciprocal EN↔pt-BR hreflang, `America/Sao_Paulo` public examples, Monday week-start default for new prefs, privacy/noindex preserved. Excludes FIFO/long-swing cluster. Does **not** silently unblock BR national presets (12×36, 6×1, BR 5×2 pack). German remains 404 until 6E.  
 - **Source:** `PHASE_6D_PT_BR_LOCALIZATION.md`  
 - **Open owner gate:** dedicated validation approval required before any 12×36 / 6×1 / BR-national 5×2 releasable preset pages (Phase 6F).  
-- **Recorded SHA:** Checkpoint #19 (see STATUS)
+- **Recorded SHA:** `a23e7e4e39cb51aee9351312a1feb3c65f6a672f` (Checkpoint #19; local = remote)
+
+### D-20261201-31 — Phase 6E German localization
+
+- **Status:** **Accepted** (Checkpoint #20)  
+- **Authority:** Owner Checkpoint #19 + Phase 6E brief; D-20261201-26 Option B  
+- **Summary:** Publishes **18** genuinely localized German Shift Work pages under `/de/` with justified slugs (Schichtkalender, Schichtpläne, Pflege, Feuerwehr, Gemeinsame freie Tage), complete UI/SEO/chrome dictionaries, reciprocal EN↔pt-BR↔de hreflang where equivalents exist, `Europe/Berlin` public examples, Monday week-start default for new prefs, privacy/noindex preserved. Includes 48/96; excludes FIFO/long-swing/24-72. Does **not** publish Kontischicht or claim ArbZG/Tarifvertrag compliance. BR national presets remain blocked for Phase 6F.  
+- **Source:** `PHASE_6E_DE_LOCALIZATION.md`  
+- **Open owner gate:** Phase 6F review of Kontischicht / BR 12×36 / 6×1 / BR 5×2 pack before any national preset pages.  
+- **Recorded SHA:** *(Checkpoint #20; recorded after push)*
 
 ---
 

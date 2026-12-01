@@ -10,6 +10,7 @@ import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { listShiftWorkPagesByReleaseStatus, requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 import { getPtBrPatternLandingCopy } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import { getDePatternLandingCopy } from '@/lib/shift-work/seo/page-copy-de'
 
 type PageProps = {
 	params: { locale: string }

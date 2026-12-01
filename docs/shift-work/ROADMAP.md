@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #17 — Phase 6B accepted; Phase 6C next  
+**Status:** GIT CHECKPOINT #20 COMPLETE — Phase 6E accepted; Phase 6F in progress  
 
 
 
@@ -51,7 +51,7 @@
 | **5D** | Independent Phase 5 audit | **COMPLETE — NO-GO** (historical) | See `PHASE_5D_INDEPENDENT_AUDIT.md` |
 | **5E** | Audit remediation | **COMPLETE** | Checkpoint #16; see `PHASE_5E_AUDIT_REMEDIATION.md` |
 | **5** | Persistence + export + comparison (parent) | **COMPLETE** | Checkpoints #13–#16; 5D NO-GO → 5E fix |
-| **6** | Localization (parent; Option B) | **IN PROGRESS** | 6A–6B at Checkpoint #17; **6C next** |
+| **6** | Localization (parent; Option B) | **IN PROGRESS** | 6A–6E done (6E awaiting acceptance); **6F next** |
 | **7** | SEO, analytics, monetization | **NOT STARTED** | **Mandatory** safe analytics/monetization review |
 | **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4 |
 | **8B** | Release | **NOT STARTED** | G5 owner command only |
@@ -120,11 +120,12 @@
 | **6C** | English completeness + Australian FIFO adaptation | **COMPLETE** (owner accepted) — `PHASE_6C_EN_AU_LOCALIZATION.md` |
 | **Checkpoint #18** | Commit/push Phase 6C | **COMPLETE** — `f5bc15cc3030346f32cd1967739fccea4240fe45` (local = remote) |
 | **6D** | Brazilian Portuguese localization (~15–20 pages) | **COMPLETE** (owner accepted) — `PHASE_6D_PT_BR_LOCALIZATION.md` (17 pages) |
-| **Checkpoint #19** | Commit/push Phase 6D | **COMPLETE** — SHA recorded in STATUS after push |
-| **6E** | German localization (~15–20 pages) | **IN PROGRESS** |
-| **6F** | Consolidated localization quality gate | **NOT STARTED** |
+| **Checkpoint #19** | Commit/push Phase 6D | **COMPLETE** — `a23e7e4e39cb51aee9351312a1feb3c65f6a672f` (local = remote) |
+| **6E** | German localization (~15–20 pages) | **COMPLETE** (owner accepted) — `PHASE_6E_DE_LOCALIZATION.md` (18 pages) |
+| **Checkpoint #20** | Commit/push Phase 6E | **COMPLETE** — feat SHA recorded in STATUS |
+| **6F** | Consolidated localization quality gate | **IN PROGRESS** |
 
-No Phase 6E commit, merge, deploy, or indexing without owner command.
+No Phase 6F commit, merge, deploy, or indexing without owner command.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 

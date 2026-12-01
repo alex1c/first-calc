@@ -10,6 +10,7 @@ import { getShiftWorkSeoPageByRoute } from '@/lib/shift-work/seo/registry'
 import type { ShiftWorkPageId } from '@/lib/shift-work/seo/types'
 import { PATTERN_PAGE_COPY } from '@/lib/shift-work/seo/pattern-page-copy'
 import { getPtBrPatternLandingCopy } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import { getDePatternLandingCopy } from '@/lib/shift-work/seo/page-copy-de'
 
 export function PatternSchedulePage ({
 	locale,
@@ -30,7 +31,9 @@ export function PatternSchedulePage ({
 	const copy =
 		resolved === 'pt-BR'
 			? getPtBrPatternLandingCopy(slug) || PATTERN_PAGE_COPY[slug]
-			: PATTERN_PAGE_COPY[slug]
+			: resolved === 'de'
+				? getDePatternLandingCopy(slug) || PATTERN_PAGE_COPY[slug]
+				: PATTERN_PAGE_COPY[slug]
 	if (!copy) {
 		notFound()
 	}

@@ -20,6 +20,10 @@ import {
 } from '@/lib/shift-work/seo/pattern-page-copy'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import {
+	DE_PUBLIC_EXAMPLE_TIMEZONE,
+	stripMarketLocalePrefix,
+} from '@/lib/shift-work/seo/page-copy-de'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
@@ -34,12 +38,15 @@ export async function PatternLanding ({
 }) {
 	const initialDict = await loadShiftWorkUiDictionary(locale)
 	const timezone =
-		locale === 'pt-BR' ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
+		locale === 'pt-BR'
+			? PT_BR_PUBLIC_EXAMPLE_TIMEZONE
+			: locale === 'de'
+				? DE_PUBLIC_EXAMPLE_TIMEZONE
+				: PUBLIC_EXAMPLE.timezone
 	const page = requireShiftWorkSeoPage(copy.pageId)
-	const sharePath = resolveShiftWorkLocalePath(page, locale).replace(
-		/^\/pt-BR/,
-		'',
-	) || copy.slugPath
+	const sharePath =
+		stripMarketLocalePrefix(resolveShiftWorkLocalePath(page, locale)) ||
+		copy.slugPath
 
 	const chrome =
 		locale === 'pt-BR'
@@ -53,16 +60,27 @@ export async function PatternLanding ({
 					faq: 'Perguntas e respostas',
 					related: 'Páginas relacionadas',
 				}
-			: {
-					planningAid:
-						'Uses the same calendar as the main Shift Work tool. This is a planning aid, not an official department roster. Schedules save in this browser with JSON backup, and you can download PDF, ICS, and CSV locally.',
-					interactive: 'Interactive calendar',
-					dutyTitle: 'Assignment starts, days with work, and hours',
-					useCases: 'Practical use cases',
-					limits: 'Assumptions and limitations',
-					faq: 'Questions and answers',
-					related: 'Related pages',
-				}
+			: locale === 'de'
+				? {
+						planningAid:
+							'Nutzt denselben Kalender wie das Haupt-Tool für Schichtarbeit. Das ist eine Planungshilfe, kein offizieller Dienstplan. Schichtpläne bleiben in diesem Browser mit JSON-Backup; PDF, ICS und CSV erzeugen Sie lokal.',
+						interactive: 'Interaktiver Kalender',
+						dutyTitle: 'Schichtbeginne, besetzte Tage und Stunden',
+						useCases: 'Praktische Anwendungsfälle',
+						limits: 'Annahmen und Grenzen',
+						faq: 'Fragen und Antworten',
+						related: 'Verwandte Seiten',
+					}
+				: {
+						planningAid:
+							'Uses the same calendar as the main Shift Work tool. This is a planning aid, not an official department roster. Schedules save in this browser with JSON backup, and you can download PDF, ICS, and CSV locally.',
+						interactive: 'Interactive calendar',
+						dutyTitle: 'Assignment starts, days with work, and hours',
+						useCases: 'Practical use cases',
+						limits: 'Assumptions and limitations',
+						faq: 'Questions and answers',
+						related: 'Related pages',
+					}
 
 	return (
 		<>

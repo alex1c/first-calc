@@ -15,6 +15,7 @@ import {
 } from '@/lib/shift-work/comparison'
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import { PT_BR_DOT_SSR } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import { DE_DOT_SSR } from '@/lib/shift-work/seo/page-copy-de'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
@@ -44,13 +45,18 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 	const demo = buildDotDemoJanuaryComparison()
 	const stretch = demo.longestCommonFreeStretch
 	const isPt = locale === 'pt-BR'
+	const isDe = locale === 'de'
 	const stretchLabel = stretch
 		? isPt
 			? `${stretch.lengthDays} dias (${stretch.from}–${stretch.to})`
-			: `${stretch.lengthDays} days (${stretch.from}–${stretch.to})`
+			: isDe
+				? `${stretch.lengthDays} Tage (${stretch.from}–${stretch.to})`
+				: `${stretch.lengthDays} days (${stretch.from}–${stretch.to})`
 		: isPt
 			? 'nenhum'
-			: 'none'
+			: isDe
+				? 'keine'
+				: 'none'
 	const freePreview = demo.commonFree.slice(0, 8).join(', ')
 	const compareHref = resolveShiftWorkLocalePath(
 		requireShiftWorkSeoPage('SW-COMPARE-SCHEDULES'),
@@ -70,7 +76,9 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 					<p className="text-sm text-slate-600">
 						{isPt
 							? PT_BR_DOT_SSR.lede
-							: 'Find days when both people are free. A day counts as commonly free only when neither schedule has any work that day in the reporting timezone — including overnight work that started the day before.'}
+							: isDe
+								? DE_DOT_SSR.lede
+								: 'Find days when both people are free. A day counts as commonly free only when neither schedule has any work that day in the reporting timezone — including overnight work that started the day before.'}
 					</p>
 				</section>
 
@@ -84,12 +92,16 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 						>
 							{isPt
 								? PT_BR_DOT_SSR.definitionTitle
-								: 'What is a common free day?'}
+								: isDe
+									? DE_DOT_SSR.definitionTitle
+									: 'What is a common free day?'}
 						</h2>
 						<p>
 							{isPt
 								? PT_BR_DOT_SSR.definitionBody
-								: 'A calendar date is commonly free when both Schedule A and Schedule B have no work overlapping that day in the reporting timezone. Partial free hours are not guessed from unpositioned breaks.'}
+								: isDe
+									? DE_DOT_SSR.definitionBody
+									: 'A calendar date is commonly free when both Schedule A and Schedule B have no work overlapping that day in the reporting timezone. Partial free hours are not guessed from unpositioned breaks.'}
 						</p>
 					</section>
 
@@ -130,12 +142,16 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 						>
 							{isPt
 								? PT_BR_DOT_SSR.overnightTitle
-								: 'Overnight shifts and timezones'}
+								: isDe
+									? DE_DOT_SSR.overnightTitle
+									: 'Overnight shifts and timezones'}
 						</h2>
 						<p>
 							{isPt
 								? PT_BR_DOT_SSR.overnightBody
-								: 'Overnight and multi-day duties can cover calendar dates after the shift starts. Comparison uses the same interval engine as the calendar, then checks occupancy in one shared reporting timezone — which may differ from either person’s schedule timezone.'}
+								: isDe
+									? DE_DOT_SSR.overnightBody
+									: 'Overnight and multi-day duties can cover calendar dates after the shift starts. Comparison uses the same interval engine as the calendar, then checks occupancy in one shared reporting timezone — which may differ from either person’s schedule timezone.'}
 						</p>
 					</section>
 
@@ -144,53 +160,65 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 							id="dot-faq"
 							className="text-xl font-semibold text-slate-900"
 						>
-							{isPt ? PT_BR_DOT_SSR.questionsTitle : 'Questions'}
+							{isPt ? PT_BR_DOT_SSR.questionsTitle : isDe ? DE_DOT_SSR.questionsTitle : 'Questions'}
 						</h2>
 						<dl className="space-y-3">
 							<div>
 								<dt className="font-medium text-slate-900">
 									{isPt
 										? 'Isto é o mesmo que Comparar escalas?'
-										: 'Is this the same as Compare Schedules?'}
+										: isDe
+											? 'Ist das dasselbe wie Schichtpläne vergleichen?'
+											: 'Is this the same as Compare Schedules?'}
 								</dt>
 								<dd>
-									{isPt ? 'Não. ' : 'No. '}
+									{isPt ? 'Não. ' : isDe ? 'Nein. ' : 'No. '}
 									<HardNavLink
 										href={compareHref}
 										className="font-medium text-sky-800 underline-offset-2 hover:underline"
 									>
-										{isPt ? 'Comparar escalas' : 'Compare Schedules'}
+										{isPt ? 'Comparar escalas' : isDe ? 'Schichtpläne vergleichen' : 'Compare Schedules'}
 									</HardNavLink>{' '}
 									{isPt
 										? 'mostra exemplos públicos compartilhados de padrões verificados. Folgas em comum compara duas escalas pessoais que você monta aqui.'
-										: 'shows shared public examples for verified patterns. Days Off Together compares two personal schedules you set up here.'}
+										: isDe
+											? 'zeigt gemeinsame öffentliche Beispiele geprüfter Muster. Gemeinsame freie Tage vergleicht zwei persönliche Schichtpläne, die Sie hier anlegen.'
+											: 'shows shared public examples for verified patterns. Days Off Together compares two personal schedules you set up here.'}
 								</dd>
 							</div>
 							<div>
 								<dt className="font-medium text-slate-900">
 									{isPt
 										? 'Importar minha escala salva a sobrescreve?'
-										: 'Does importing my saved schedule overwrite it?'}
+										: isDe
+											? 'Überschreibt der Import meines gespeicherten Plans diesen?'
+											: 'Does importing my saved schedule overwrite it?'}
 								</dt>
 								<dd>
 									{isPt
 										? 'Não. “Usar cópia da escala salva” carrega uma cópia profunda na Escala A ou B só nesta sessão. Seu espaço de trabalho principal do calendário não é substituído pelas edições da comparação.'
-										: 'No. “Use saved schedule copy” loads a deep copy into Schedule A or B for this session only. Your main saved calendar workspace is not replaced by comparison edits.'}
+										: isDe
+											? 'Nein. „Kopie des gespeicherten Plans verwenden“ lädt nur in dieser Sitzung eine tiefe Kopie in Plan A oder B. Ihr Haupt-Arbeitsbereich im Kalender wird durch Vergleichsänderungen nicht ersetzt.'
+											: 'No. “Use saved schedule copy” loads a deep copy into Schedule A or B for this session only. Your main saved calendar workspace is not replaced by comparison edits.'}
 								</dd>
 							</div>
 							<div>
 								<dt className="font-medium text-slate-900">
 									{isPt
 										? 'O que é um fim de semana completo juntos?'
-										: 'What is a full weekend together?'}
+										: isDe
+											? 'Was ist ein vollständiges gemeinsames Wochenende?'
+											: 'What is a full weekend together?'}
 								</dt>
 								<dd>
 									{isPt
 										? 'Sábado e domingo precisam ser ambos folgas em comum e ambos devem cair dentro do período selecionado. Um sábado no fim do intervalo sem o respectivo domingo não conta.'
-										: 'Saturday and Sunday must both be commonly free and both must fall inside the selected period. A Saturday at the end of the range without its Sunday does not count.'}
+										: isDe
+											? 'Samstag und Sonntag müssen beide gemeinsame freie Tage sein und beide im gewählten Zeitraum liegen. Ein Samstag am Ende des Intervalls ohne den zugehörigen Sonntag zählt nicht.'
+											: 'Saturday and Sunday must both be commonly free and both must fall inside the selected period. A Saturday at the end of the range without its Sunday does not count.'}
 								</dd>
 							</div>
-							{!isPt ? (
+							{!isPt && !isDe ? (
 								<div>
 									<dt className="font-medium text-slate-900">
 										Can FIFO partners compare on-site and home swings?
@@ -219,28 +247,30 @@ export default async function DaysOffTogetherPage ({ params }: PageProps) {
 							id="dot-method"
 							className="text-xl font-semibold text-slate-900"
 						>
-							{isPt ? PT_BR_DOT_SSR.methodTitle : 'Methodology'}
+							{isPt ? PT_BR_DOT_SSR.methodTitle : isDe ? DE_DOT_SSR.methodTitle : 'Methodology'}
 						</h2>
 						<p>
-							{isPt ? 'Veja a ' : 'See '}
+							{isPt ? 'Veja a ' : isDe ? 'Siehe die ' : 'See '}
 							<HardNavLink
 								href={methodHref}
 								className="font-medium text-sky-800 underline-offset-2 hover:underline"
 							>
-								{isPt ? 'metodologia de escalas' : 'Shift Work methodology'}
+								{isPt ? 'metodologia de escalas' : isDe ? 'Methodik Schichtarbeit' : 'Shift Work methodology'}
 							</HardNavLink>{' '}
 							{isPt
 								? 'para aritmética de ciclo, horas nominais versus decorridas e premissas de fuso. A comparação usa o mesmo motor; quando dois intervalos livres compartilhados têm o mesmo comprimento, o mais cedo é preferido.'
-								: 'for cycle arithmetic, nominal vs elapsed hours, and DST assumptions. Comparison uses the same engine; when two shared breaks are the same length, the earlier one is preferred.'}
+								: isDe
+									? 'für Zyklusarithmetik, nominale versus verstrichene Stunden und Sommerzeit-Annahmen. Der Vergleich nutzt denselben Motor; bei gleich langen gemeinsamen Pausen wird die frühere bevorzugt.'
+									: 'for cycle arithmetic, nominal vs elapsed hours, and DST assumptions. Comparison uses the same engine; when two shared breaks are the same length, the earlier one is preferred.'}
 						</p>
 					</section>
 
 					<ImplementedShiftWorkLinks
 						locale={locale}
-						heading={isPt ? 'Páginas relacionadas' : 'Related pages'}
+						heading={isPt ? 'Páginas relacionadas' : isDe ? 'Verwandte Seiten' : 'Related pages'}
 						ids={[
 							'SW-002',
-							...(isPt
+							...((isPt || isDe)
 								? []
 								: (['SW-FIFO-HUB', 'SW-FIFO-TOOL', 'SW-SCH-14-14'] as const)),
 							'SW-COMPARE-SCHEDULES',

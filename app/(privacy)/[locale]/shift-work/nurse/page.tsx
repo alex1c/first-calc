@@ -68,12 +68,16 @@ export default function NurseHubPage ({ params }: PageProps) {
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
 						{locale === 'pt-BR'
 							? 'Calendário de escala para enfermagem'
-							: 'Nurse shift calendar'}
+							: locale === 'de'
+								? 'Pflege-Schichtkalender'
+								: 'Nurse shift calendar'}
 					</h1>
 					<p className="text-lg text-slate-700">
 						{locale === 'pt-BR'
 							? 'Planeje a vida pessoal em torno de exemplos de 8 e 12 horas (diurno, vespertino e noturno) — fixos ou rotativos. Auxílio privado de planejamento, não escala do empregador nem orientação clínica.'
-							: 'Plan personal life around 8-hour and 12-hour day, evening, and night examples — fixed or rotating. This is a private planning aid, not an employer e-roster, NHS scheduling system, or clinical advice tool.'}
+							: locale === 'de'
+								? 'Planen Sie den Alltag um 8- und 12-Stunden-Beispiele für Früh-, Spät- und Nachtschicht — fest oder rotierend. Private Planungshilfe, kein Arbeitgeber-Dienstplan und keine klinische Beratung.'
+								: 'Plan personal life around 8-hour and 12-hour day, evening, and night examples — fixed or rotating. This is a private planning aid, not an employer e-roster, NHS scheduling system, or clinical advice tool.'}
 					</p>
 				</header>
 

@@ -25,6 +25,10 @@ import {
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import {
+	DE_PUBLIC_EXAMPLE_TIMEZONE,
+	stripMarketLocalePrefix,
+} from '@/lib/shift-work/seo/page-copy-de'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
@@ -47,11 +51,16 @@ export default async function NurseCalendarPage ({ params }: PageProps) {
 
 	const initialDict = await loadShiftWorkUiDictionary(locale)
 	const exampleTimezone =
-		locale === 'pt-BR' ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
-	const sharePath = resolveShiftWorkLocalePath(
-		requireShiftWorkSeoPage('SW-NU-TOOL'),
-		locale,
-	).replace(/^\/pt-BR/, '') || '/shift-work/nurse/calendar'
+		locale === 'pt-BR'
+		? PT_BR_PUBLIC_EXAMPLE_TIMEZONE
+		: locale === 'de'
+			? DE_PUBLIC_EXAMPLE_TIMEZONE
+			: PUBLIC_EXAMPLE.timezone
+	const sharePath =
+		stripMarketLocalePrefix(resolveShiftWorkLocalePath(
+			requireShiftWorkSeoPage('SW-NU-TOOL'),
+			locale,
+		)) || '/shift-work/nurse/calendar'
 	const initialCustomDraft = buildNurseTemplateDraft(NURSE_DEFAULT_TEMPLATE_ID)
 
 	return (
@@ -60,11 +69,13 @@ export default async function NurseCalendarPage ({ params }: PageProps) {
 			<ShiftWorkBreadcrumbs pageId="SW-NU-TOOL" locale={locale} />
 			<article className="mx-auto max-w-6xl space-y-4 px-4 pb-12 pt-1">
 				<header className="max-w-3xl space-y-0.5">
-					<h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{locale === 'pt-BR' ? 'Ferramenta de calendário de escala para enfermagem' : 'Nurse shift calendar tool'}</h1>
+					<h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{locale === 'pt-BR' ? 'Ferramenta de calendário de escala para enfermagem' : locale === 'de' ? 'Pflege-Schichtkalender-Tool' : 'Nurse shift calendar tool'}</h1>
 					<p className="text-sm text-slate-700 sm:text-base">
 						{locale === 'pt-BR'
 							? 'Exemplos editáveis de 8h/12h diurno, vespertino e noturno — incluindo plantões overnight. Não é escala do empregador.'
-							: 'Editable 8h/12h day, evening, and night planning examples — including overnight shifts. Not an employer roster.'}
+							: locale === 'de'
+								? 'Bearbeitbare 8-/12-Stunden-Beispiele für Früh-, Spät- und Nachtschicht — inklusive Nachtfortsetzung. Kein Arbeitgeber-Dienstplan.'
+								: 'Editable 8h/12h day, evening, and night planning examples — including overnight shifts. Not an employer roster.'}
 					</p>
 				</header>
 

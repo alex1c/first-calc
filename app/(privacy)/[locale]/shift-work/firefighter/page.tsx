@@ -67,12 +67,16 @@ export default function FirefighterHubPage ({ params }: PageProps) {
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
 						{locale === 'pt-BR'
 							? 'Calendário de plantão para bombeiros'
-							: 'Firefighter shift calendar'}
+							: locale === 'de'
+								? 'Feuerwehr-Schichtkalender'
+								: 'Firefighter shift calendar'}
 					</h1>
 					<p className="text-lg text-slate-700">
 						{locale === 'pt-BR'
 							? 'Planeje a vida pessoal em torno de exemplos verificados 24x48, 48x96 e 24x72 com deslocamentos de equipe. Auxílio privado de planejamento — não é escala oficial de corporação.'
-							: 'Plan personal life around verified 24/48, 48/96, and 24/72 duty examples with crew / platoon offsets. This is a private planning aid — not an official fire department roster.'}
+							: locale === 'de'
+								? 'Planen Sie den Alltag um geprüfte 24/48- und 48/96-Beispiele mit Zugversätzen. Private Planungshilfe — kein offizieller Feuerwehr-Dienstplan.'
+								: 'Plan personal life around verified 24/48, 48/96, and 24/72 duty examples with crew / platoon offsets. This is a private planning aid — not an official fire department roster.'}
 					</p>
 				</header>
 

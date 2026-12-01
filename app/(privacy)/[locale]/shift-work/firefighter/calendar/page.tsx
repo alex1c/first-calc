@@ -20,6 +20,10 @@ import { FIREFIGHTER_PRESET_IDS } from '@/lib/shift-work/firefighter/crew'
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import {
+	DE_PUBLIC_EXAMPLE_TIMEZONE,
+	stripMarketLocalePrefix,
+} from '@/lib/shift-work/seo/page-copy-de'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
@@ -42,11 +46,16 @@ export default async function FirefighterCalendarPage ({ params }: PageProps) {
 
 	const initialDict = await loadShiftWorkUiDictionary(locale)
 	const exampleTimezone =
-		locale === 'pt-BR' ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
-	const sharePath = resolveShiftWorkLocalePath(
-		requireShiftWorkSeoPage('SW-FF-TOOL'),
-		locale,
-	).replace(/^\/pt-BR/, '') || '/shift-work/firefighter/calendar'
+		locale === 'pt-BR'
+		? PT_BR_PUBLIC_EXAMPLE_TIMEZONE
+		: locale === 'de'
+			? DE_PUBLIC_EXAMPLE_TIMEZONE
+			: PUBLIC_EXAMPLE.timezone
+	const sharePath =
+		stripMarketLocalePrefix(resolveShiftWorkLocalePath(
+			requireShiftWorkSeoPage('SW-FF-TOOL'),
+			locale,
+		)) || '/shift-work/firefighter/calendar'
 
 	return (
 		<>
@@ -54,11 +63,13 @@ export default async function FirefighterCalendarPage ({ params }: PageProps) {
 			<ShiftWorkBreadcrumbs pageId="SW-FF-TOOL" locale={locale} />
 			<article className="mx-auto max-w-6xl space-y-5 px-4 pb-12 pt-2">
 				<header className="max-w-3xl space-y-1">
-					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">{locale === 'pt-BR' ? 'Calendário de plantão para bombeiros' : 'Firefighter platoon calendar'}</h1>
+					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">{locale === 'pt-BR' ? 'Calendário de plantão para bombeiros' : locale === 'de' ? 'Feuerwehr-Zugkalender' : 'Firefighter platoon calendar'}</h1>
 					<p className="text-base text-slate-700">
 						{locale === 'pt-BR'
 							? 'Planeje exemplos 24x48, 48x96 e 24x72 com sua equipe. Ferramenta privada no navegador — não é escala oficial de corporação.'
-							: 'Plan 24/48, 48/96, and 24/72 duty examples with your crew. Private browser tool — not an official department roster.'}
+							: locale === 'de'
+								? 'Planen Sie 24/48- und 48/96-Beispiele mit Ihrem Zug. Privates Browser-Tool — kein offizieller Feuerwehr-Dienstplan.'
+								: 'Plan 24/48, 48/96, and 24/72 duty examples with your crew. Private browser tool — not an official department roster.'}
 					</p>
 				</header>
 

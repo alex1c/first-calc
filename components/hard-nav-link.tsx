@@ -36,6 +36,7 @@ export function isShiftWorkPrivacyPath (pathname: string | null): boolean {
 		pathname.startsWith('/shift-work/') ||
 		pathname === '/en/shift-work' ||
 		pathname.startsWith('/en/shift-work/') ||
-		/\/[a-z]{2}\/shift-work(\/|$)/.test(pathname)
+		// Site locales (ru/es/…) and Shift Work markets (pt-BR, de).
+		/\/(pt-BR|de|[a-z]{2})\/shift-work(\/|$)/.test(pathname)
 	)
 }

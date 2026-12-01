@@ -15,6 +15,10 @@ import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import {
+	DE_PUBLIC_EXAMPLE_TIMEZONE,
+	stripMarketLocalePrefix,
+} from '@/lib/shift-work/seo/page-copy-de'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
@@ -37,11 +41,16 @@ export default async function ShiftWorkCalendar2027Page ({ params }: PageProps) 
 
 	const initialDict = await loadShiftWorkUiDictionary(locale)
 	const exampleTimezone =
-		locale === 'pt-BR' ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
-	const sharePath = resolveShiftWorkLocalePath(
-		requireShiftWorkSeoPage('SW-003'),
-		locale,
-	).replace(/^\/pt-BR/, '') || '/shift-work/calendar-2027'
+		locale === 'pt-BR'
+		? PT_BR_PUBLIC_EXAMPLE_TIMEZONE
+		: locale === 'de'
+			? DE_PUBLIC_EXAMPLE_TIMEZONE
+			: PUBLIC_EXAMPLE.timezone
+	const sharePath =
+		stripMarketLocalePrefix(resolveShiftWorkLocalePath(
+			requireShiftWorkSeoPage('SW-003'),
+			locale,
+		)) || '/shift-work/calendar-2027'
 
 	return (
 		<>
@@ -49,11 +58,17 @@ export default async function ShiftWorkCalendar2027Page ({ params }: PageProps) 
 			<ShiftWorkBreadcrumbs pageId="SW-003" locale={locale} />
 			<article className="space-y-6 pb-12">
 				<header className="mx-auto max-w-6xl space-y-2 px-4 pt-2">
-					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">{locale === 'pt-BR' ? 'Calendário de Escalas 2027' : 'Shift Work Calendar 2027'}</h1>
+					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">{locale === 'pt-BR'
+						? 'Calendário de Escalas 2027'
+						: locale === 'de'
+							? 'Schichtkalender 2027'
+							: 'Shift Work Calendar 2027'}</h1>
 					<p className="max-w-3xl text-base text-slate-700">
 						{locale === 'pt-BR'
 							? 'Planeje escalas rotativas para o ano civil de 2027. A ferramenta interativa abre na visão anual. Os exemplos públicos fixos abaixo usam uma configuração compartilhada para comparar padrões; seus resultados interativos podem diferir quando você altera as configurações.'
-							: 'Plan rotating shifts for calendar year 2027. The interactive tool defaults to year view. Fixed public examples below use one shared setup so you can compare patterns; your interactive results can differ when you change settings.'}
+							: locale === 'de'
+								? 'Planen Sie rotierende Schichten für das Kalenderjahr 2027. Das interaktive Tool öffnet die Jahresansicht. Die festen öffentlichen Beispiele unten nutzen eine gemeinsame Konfiguration zum Vergleich; Ihre interaktiven Ergebnisse können abweichen, wenn Sie Einstellungen ändern.'
+								: 'Plan rotating shifts for calendar year 2027. The interactive tool defaults to year view. Fixed public examples below use one shared setup so you can compare patterns; your interactive results can differ when you change settings.'}
 					</p>
 				</header>
 
@@ -90,9 +105,9 @@ export default async function ShiftWorkCalendar2027Page ({ params }: PageProps) 
 							? 'Premissas do exemplo público compartilhado: primeiro dia do ciclo '
 							: 'Shared public-example assumptions: first day of cycle '}
 						{PUBLIC_EXAMPLE.anchorDate}
-						{locale === 'pt-BR' ? ', fuso ' : ', timezone '}
+						{locale === 'pt-BR' ? ', fuso ' : locale === 'de' ? ', Zeitzone ' : ', timezone '}
 						{exampleTimezone}
-						{locale === 'pt-BR' ? ', deslocamento ' : ', offset '}
+						{locale === 'pt-BR' ? ', deslocamento ' : locale === 'de' ? ', Versatz ' : ', offset '}
 						{PUBLIC_EXAMPLE.cycleOffset}.{' '}
 						{locale === 'pt-BR'
 							? 'Mudar qualquer um destes altera os totais anuais — eles não são iguais para todas as pessoas no padrão.'
@@ -209,10 +224,9 @@ export default async function ShiftWorkCalendar2027Page ({ params }: PageProps) 
 							'SW-001',
 							'SW-002',
 							...(locale === 'en'
-								? (['SW-FIFO-HUB', 'SW-FIFO-TOOL'] as const)
+								? (['SW-FIFO-HUB', 'SW-FIFO-TOOL', 'SW-SCH-14-14'] as const)
 								: []),
 							'SW-SCH-INDEX',
-							'SW-SCH-14-14',
 							'SW-SCH-7-7',
 							'SW-SCH-4-4',
 							'SW-METHODOLOGY',

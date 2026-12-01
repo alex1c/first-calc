@@ -6,8 +6,8 @@
  * route tree so previously loaded third-party scripts cannot retain access
  * to personal schedule UI (Phase 2A owner privacy decision).
  *
- * Phase 6D: loads pt-BR navigation/footer chrome when the routing locale is
- * pt-BR so privacy pages are not mixed-language.
+ * Phase 6D/6E: loads pt-BR or de navigation/footer chrome when the routing
+ * locale is a Shift Work market locale so privacy pages are not mixed-language.
  */
 
 import type { Metadata } from 'next'
@@ -77,13 +77,12 @@ export default async function ShiftWorkPrivacyLayout ({
 		'en',
 	)
 	/*
-	 * Chrome dictionaries: site locales use their own files; pt-BR Shift Work
-	 * loads dedicated navigation/footer; other market locales (de) stay on EN
-	 * chrome until Phase 6E ships dictionaries.
+	 * Chrome dictionaries: site locales use their own files; Shift Work market
+	 * locales (pt-BR, de) load dedicated navigation/footer dictionaries.
 	 */
 	const chromeLocale: RoutingLocale =
-		routingLocale === 'pt-BR'
-			? 'pt-BR'
+		routingLocale === 'pt-BR' || routingLocale === 'de'
+			? routingLocale
 			: isSiteLocale(routingLocale)
 				? parseLocaleHeader(
 						headerList.get(HEADER_UI_LOCALE),
@@ -106,6 +105,10 @@ export default async function ShiftWorkPrivacyLayout ({
 	const footerLocale: Locale = isSiteLocale(chromeLocale)
 		? chromeLocale
 		: 'en'
+	const marketOverride =
+		chromeLocale === 'pt-BR' || chromeLocale === 'de'
+			? chromeLocale
+			: undefined
 
 	return (
 		<html lang={htmlLang} data-privacy-surface="shift-work">
@@ -130,9 +133,7 @@ export default async function ShiftWorkPrivacyLayout ({
 						initialLocale={footerLocale}
 						initialDict={chromeDict}
 						hardNavigateExternal
-						routingLocaleOverride={
-							chromeLocale === 'pt-BR' ? 'pt-BR' : undefined
-						}
+						routingLocaleOverride={marketOverride}
 					/>
 				</SearchProvider>
 			</body>

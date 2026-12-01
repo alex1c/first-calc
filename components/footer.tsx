@@ -96,7 +96,7 @@ interface FooterProps {
 	/** Hard-navigate all footer links (privacy root layout). */
 	hardNavigateExternal?: boolean
 	/**
-	 * Privacy Shift Work may pass pt-BR so footer copy is not silent EN.
+	 * Privacy Shift Work may pass pt-BR/de so footer copy is not silent EN.
 	 * Calculator category links still resolve through site locales only.
 	 */
 	routingLocaleOverride?: RoutingLocale
@@ -113,15 +113,16 @@ export function Footer({
 	const routingLocale: RoutingLocale =
 		routingLocaleOverride || pathLocale
 	const locale: Locale = isSiteLocale(routingLocale) ? routingLocale : 'en'
-	const tLocale: RoutingLocale =
-		routingLocale === 'pt-BR' ? 'pt-BR' : locale
+	const isMarketChrome =
+		routingLocale === 'pt-BR' || routingLocale === 'de'
+	const tLocale: RoutingLocale = isMarketChrome ? routingLocale : locale
 	const year = new Date().getFullYear()
 	const telegramLink = getTelegramContactLink()
 	const t = useClientT(
 		tLocale,
 		['footer', 'navigation'],
 		tLocale === initialLocale ||
-			(tLocale === 'pt-BR' && routingLocaleOverride === 'pt-BR')
+			(isMarketChrome && routingLocaleOverride === tLocale)
 			? initialDict
 			: {},
 	)

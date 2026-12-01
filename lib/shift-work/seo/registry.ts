@@ -12,6 +12,12 @@ import {
 	PT_BR_LOCALE_ROUTES,
 	type PtBrPhase6dPageId,
 } from '@/lib/shift-work/i18n/pt-br-page-matrix'
+import {
+	isDePhase6ePage,
+	DE_LOCALE_ROUTES,
+	type DePhase6ePageId,
+} from '@/lib/shift-work/i18n/de-page-matrix'
+import type { RoutingLocale } from '@/lib/i18n'
 import type {
 	ShiftWorkPageId,
 	ShiftWorkReleaseStatus,
@@ -19,27 +25,49 @@ import type {
 } from './types'
 
 const EN = ['en'] as const
-/** English + Brazilian Portuguese (Phase 6D first-wave pages). */
-const EN_PT_BR = ['en', 'pt-BR'] as const
 
 /**
- * Apply Phase 6D pt-BR availability, reciprocal hreflang, and justified
- * localized pathnames onto a registry page when it is in the wave matrix.
+ * Apply Phase 6D/6E market availability, reciprocal hreflang, and justified
+ * localized pathnames. Pages may be EN-only, EN+pt-BR, EN+de, or all three.
  */
-function withPhase6dLocales (page: ShiftWorkSeoPage): ShiftWorkSeoPage {
-	if (!isPtBrPhase6dPage(page.id)) return page
-	const ptRoute = PT_BR_LOCALE_ROUTES[page.id as PtBrPhase6dPageId]
+function withPhase6MarketLocales (page: ShiftWorkSeoPage): ShiftWorkSeoPage {
+	const inPt = isPtBrPhase6dPage(page.id)
+	const inDe = isDePhase6ePage(page.id)
+	if (!inPt && !inDe) return page
+
+	const availableLocales: RoutingLocale[] = ['en']
+	if (inPt) availableLocales.push('pt-BR')
+	if (inDe) availableLocales.push('de')
+
+	const localeRoutes: Partial<Record<RoutingLocale, string>> = {
+		...page.localeRoutes,
+	}
+	if (inPt) {
+		const ptRoute = PT_BR_LOCALE_ROUTES[page.id as PtBrPhase6dPageId]
+		if (ptRoute) localeRoutes['pt-BR'] = ptRoute
+	}
+	if (inDe) {
+		const deRoute = DE_LOCALE_ROUTES[page.id as DePhase6ePageId]
+		if (deRoute) localeRoutes.de = deRoute
+	}
+
+	const revisionParts = [
+		page.contentRevision,
+		inPt && !page.contentRevision?.includes('6d') ? '6d' : null,
+		inDe ? '6e' : null,
+	].filter(Boolean)
+	const contentRevision = revisionParts.join('-').includes('6e')
+		? '2026-12-01-6e'
+		: page.contentRevision?.includes('6d')
+			? page.contentRevision
+			: '2026-12-01-6d'
+
 	return {
 		...page,
-		availableLocales: EN_PT_BR,
+		availableLocales,
 		hreflangPolicy: 'reciprocal',
-		localeRoutes: {
-			...page.localeRoutes,
-			...(ptRoute ? { 'pt-BR': ptRoute } : {}),
-		},
-		contentRevision: page.contentRevision?.includes('6d')
-			? page.contentRevision
-			: '2026-12-01-6d',
+		localeRoutes,
+		contentRevision,
 		contentModifiedAt: '2026-12-01',
 	}
 }
@@ -650,7 +678,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
  * first-wave matrix. German remains unavailable until Phase 6E.
  */
 export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze(
-	SHIFT_WORK_SEO_PAGES_BASE.map(withPhase6dLocales),
+	SHIFT_WORK_SEO_PAGES_BASE.map(withPhase6MarketLocales),
 )
 
 function patternPage (input: {

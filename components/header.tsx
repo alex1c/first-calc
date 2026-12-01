@@ -3,8 +3,8 @@
 /**
  * Site header with desktop nav and accessible mobile menu.
  * Hard-navigates across the Shift Work privacy boundary.
- * On Shift Work privacy surfaces, language switch offers EN ↔ pt-BR
- * equivalents (Phase 6D) without exposing incomplete de routes.
+ * On Shift Work privacy surfaces, language switch offers EN ↔ pt-BR ↔ de
+ * equivalents (Phase 6D/6E) for published market pages only.
  */
 
 import { useEffect, useId, useState } from 'react'
@@ -61,8 +61,10 @@ export function Header ({
 		(pathname || '').includes('/shift-work')
 
 	// Market locales keep their own chrome dictionaries on privacy surfaces.
+	const isMarketShiftWorkLocale =
+		routingLocale === 'pt-BR' || routingLocale === 'de'
 	const chromeLocale: RoutingLocale =
-		onShiftWork && (routingLocale === 'pt-BR' || routingLocale === 'en')
+		onShiftWork && (isMarketShiftWorkLocale || routingLocale === 'en')
 			? routingLocale
 			: isSiteLocale(routingLocale)
 				? routingLocale
@@ -93,15 +95,23 @@ export function Header ({
 		item: (typeof menuItems)[number],
 		className: string,
 	) {
-		// Shift Work nav item: show on EN and on pt-BR privacy hub paths.
+		// Shift Work nav item: show on EN and market privacy hub paths.
 		if ('englishOnly' in item && item.englishOnly) {
-			if (tLocale !== 'en' && tLocale !== 'pt-BR') return null
+			if (
+				tLocale !== 'en' &&
+				tLocale !== 'pt-BR' &&
+				tLocale !== 'de'
+			) {
+				return null
+			}
 		}
 		const href =
 			item.href === '/shift-work'
 				? tLocale === 'pt-BR'
 					? '/pt-BR/shift-work'
-					: '/shift-work'
+					: tLocale === 'de'
+						? '/de/shift-work'
+						: '/shift-work'
 				: getLocalizedPath(item.href)
 		const label = t(`navigation.menu.${item.key}`)
 		const needsHardNav =
@@ -124,6 +134,7 @@ export function Header ({
 		? [
 				{ value: 'en', label: 'EN' },
 				{ value: 'pt-BR', label: 'PT-BR' },
+				{ value: 'de', label: 'DE' },
 			]
 		: siteLocales.map((loc) => ({
 				value: loc,
@@ -131,15 +142,18 @@ export function Header ({
 			}))
 
 	const selectValue = onShiftWork
-		? routingLocale === 'pt-BR'
-			? 'pt-BR'
+		? routingLocale === 'pt-BR' || routingLocale === 'de'
+			? routingLocale
 			: 'en'
 		: currentLocale
 
 	function handleLanguageChange (next: string) {
 		if (onShiftWork) {
 			const target = next as RoutingLocale
-			const from = routingLocale === 'pt-BR' ? 'pt-BR' : 'en'
+			const from =
+				routingLocale === 'pt-BR' || routingLocale === 'de'
+					? routingLocale
+					: 'en'
 			window.location.href = resolveShiftWorkLanguageSwitchHref(
 				pathname,
 				from,

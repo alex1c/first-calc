@@ -54,13 +54,11 @@ test.describe('Phase 6C EN/AU localization', () => {
 		await expect(page.getByText(/on-site swing/i).first()).toBeVisible()
 	})
 
-	test('de Shift Work routes remain unavailable; FIFO stays EN-only after 6D', async ({
+	test('FIFO stays EN-only across market locales after 6D/6E', async ({
 		page,
 	}) => {
-		// Phase 6D publishes selected pt-BR pages; FIFO and German stay 404.
 		for (const route of [
 			'/pt-BR/shift-work/fifo',
-			'/de/shift-work',
 			'/de/shift-work/fifo',
 		]) {
 			const response = await page.goto(route)

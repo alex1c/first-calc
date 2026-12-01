@@ -1,0 +1,48 @@
+{
+	"menu": {
+		"calculators": "Rechner",
+		"standards": "Normen",
+		"tools": "Tools",
+		"shiftWork": "Schichtarbeit",
+		"learn": "Lernen",
+		"api": "API",
+		"about": "Über uns",
+		"contact": "Kontakt"
+	},
+	"breadcrumb": {
+		"home": "Start",
+		"calculators": "Rechner",
+		"standards": "Normen",
+		"learn": "Lernen",
+		"tools": "Tools"
+	},
+	"categories": {
+		"math": "Mathematik",
+		"finance": "Finanzen",
+		"auto": "Auto",
+		"health": "Gesundheit",
+		"geometry": "Geometrie",
+		"everyday": "Alltag",
+		"engineering": "Technik",
+		"business": "Business",
+		"construction": "Bau",
+		"compatibility": "Kompatibilität"
+	},
+	"categoryDescriptions": {
+		"math": "Mathematische Rechner für Algebra, Analysis und Zahlenoperationen",
+		"finance": "Finanzrechner für Kredite, Anlagen und Geldverwaltung",
+		"auto": "Autorechner für Besitzkosten, Kraftstoff und Wartung",
+		"health": "Gesundheitsrechner für BMI, Körpermaße und Wohlbefinden",
+		"geometry": "Geometrierechner für Fläche, Volumen und Formen",
+		"everyday": "Alltagsrechner für häufige Berechnungen und Umrechnungen",
+		"engineering": "Technische Rechner für wissenschaftliche Berechnungen",
+		"business": "Business-Rechner für Gewinn, ROI und Kennzahlen",
+		"construction": "Baurechner für Materialien und Bauvorhaben",
+		"compatibility": "Unterhaltsame Reflexions-Tools auf Basis von Daten und einfachen Mustern."
+	},
+	"previous": "Zurück",
+	"next": "Weiter",
+	"menuToggle": "Menü",
+	"menuOpen": "Menü öffnen",
+	"menuClose": "Menü schließen"
+}

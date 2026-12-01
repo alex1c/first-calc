@@ -51,8 +51,8 @@ test.describe('Phase 6D pt-BR localization', () => {
 		for (const route of [
 			'/pt-BR/shift-work/fifo',
 			'/pt-BR/shift-work/escalas/14-on-14-off',
-			'/de/shift-work',
-			'/de/shift-work/calendario',
+			'/pt-BR/shift-work/escalas/48-96',
+			'/de/shift-work/schichtplaene/14-on-14-off',
 			'/ru/shift-work',
 		]) {
 			const response = await page.goto(route)

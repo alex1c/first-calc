@@ -13,6 +13,7 @@ import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
 import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import { DE_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-de'
 
 type PageProps = {
 	params: { locale: string }
@@ -32,8 +33,12 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 	}
 
 	const isPt = locale === 'pt-BR'
-	const exampleTz =
-		isPt ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
+	const isDe = locale === 'de'
+	const exampleTz = isPt
+		? PT_BR_PUBLIC_EXAMPLE_TIMEZONE
+		: isDe
+			? DE_PUBLIC_EXAMPLE_TIMEZONE
+			: PUBLIC_EXAMPLE.timezone
 	const dotHref = resolveShiftWorkLocalePath(
 		requireShiftWorkSeoPage('SW-DAYS-OFF-TOGETHER'),
 		locale,
@@ -46,7 +51,11 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 			<article className="mx-auto max-w-6xl space-y-6 px-4 py-6">
 				<header className="max-w-3xl space-y-2">
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-						{isPt ? 'Comparar escalas de trabalho' : 'Compare shift schedules'}
+						{isPt
+						? 'Comparar escalas de trabalho'
+						: isDe
+							? 'Schichtpläne vergleichen'
+							: 'Compare shift schedules'}
 					</h1>
 					<p className="text-base text-slate-700">
 						{isPt ? (
@@ -90,15 +99,15 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 					</h2>
 					<ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
 						<li>
-							{isPt ? 'Primeiro dia do ciclo: ' : 'First day of cycle: '}
+							{isPt ? 'Primeiro dia do ciclo: ' : isDe ? 'Erster Zyklustag: ' : 'First day of cycle: '}
 							{PUBLIC_EXAMPLE.anchorDate}
 						</li>
 						<li>
-							{isPt ? 'Fuso: ' : 'Timezone: '}
+							{isPt ? 'Fuso: ' : isDe ? 'Zeitzone: ' : 'Timezone: '}
 							{exampleTz}
 						</li>
 						<li>
-							{isPt ? 'Deslocamento do ciclo: ' : 'Cycle offset: '}
+							{isPt ? 'Deslocamento do ciclo: ' : isDe ? 'Zyklusversatz: ' : 'Cycle offset: '}
 							{PUBLIC_EXAMPLE.cycleOffset}
 						</li>
 						<li>
@@ -153,7 +162,7 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 
 				<ImplementedShiftWorkLinks
 					locale={locale}
-					heading={isPt ? 'Páginas relacionadas' : 'Related pages'}
+					heading={isPt ? 'Páginas relacionadas' : isDe ? 'Verwandte Seiten' : 'Related pages'}
 					ids={[
 						'SW-001',
 						'SW-SCH-INDEX',
