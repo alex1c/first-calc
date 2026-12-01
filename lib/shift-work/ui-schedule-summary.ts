@@ -25,6 +25,21 @@ export type ScheduleSummaryParts = {
 	isMixed: boolean
 }
 
+/**
+ * Effective start/duration shown in Advanced settings when a custom draft is
+ * active. Never surfaces stale preset config fields.
+ */
+export type EffectiveAdvancedScheduleFields = {
+	/** Single start time when uniform; null when mixed or off-only. */
+	startTime: string | null
+	/** Single duration hours when uniform; null when mixed or off-only. */
+	durationHours: number | null
+	isMixed: boolean
+	/** Short label for disabled inputs / read-only display. */
+	displayStart: string
+	displayDuration: string
+}
+
 function workSlots (draft: CustomCycleDraft): CycleSlotDraft[] {
 	return draft.slots.filter((slot) => slot.kind !== 'off')
 }
@@ -182,6 +197,64 @@ export function summarizeActiveSchedule (input: {
 	return {
 		isMixed: false,
 		text: `${input.startTime} · ${input.durationHours}h · offset ${input.cycleOffset} · ${input.timezone}`,
+	}
+}
+
+/**
+ * Resolve Advanced start/duration display for the active schedule.
+ * Custom drafts never fall back to stale preset config values.
+ */
+export function resolveEffectiveAdvancedScheduleFields (input: {
+	draft: CustomCycleDraft | null
+	startTime: string
+	durationHours: number
+}): EffectiveAdvancedScheduleFields {
+	if (!input.draft) {
+		return {
+			startTime: input.startTime,
+			durationHours: input.durationHours,
+			isMixed: false,
+			displayStart: input.startTime,
+			displayDuration: String(input.durationHours),
+		}
+	}
+
+	const work = workSlots(input.draft)
+	if (work.length === 0) {
+		return {
+			startTime: null,
+			durationHours: null,
+			isMixed: false,
+			displayStart: '—',
+			displayDuration: '—',
+		}
+	}
+
+	const starts = new Set(work.map((slot) => slot.startTime))
+	const hours = new Set(work.map((slot) => slot.durationHours))
+	if (starts.size === 1 && hours.size === 1) {
+		const start = [...starts][0]!
+		const hour = [...hours][0]!
+		return {
+			startTime: start,
+			durationHours: hour,
+			isMixed: false,
+			displayStart: start,
+			displayDuration: String(hour),
+		}
+	}
+
+	const startLabel = [...starts].sort().join(' / ')
+	const hourLabel = [...hours]
+		.sort((a, b) => a - b)
+		.map((value) => `${value}h`)
+		.join(' / ')
+	return {
+		startTime: null,
+		durationHours: null,
+		isMixed: true,
+		displayStart: `Mixed (${startLabel})`,
+		displayDuration: `Mixed (${hourLabel})`,
 	}
 }
 

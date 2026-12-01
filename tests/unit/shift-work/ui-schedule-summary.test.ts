@@ -11,10 +11,12 @@ import {
 import {
 	areCycleDraftsEquivalent,
 	isPristineNurseTemplateDraft,
+	resolveEffectiveAdvancedScheduleFields,
 	scheduleHasDiscardableUserChanges,
 	summarizeActiveSchedule,
 	summarizeCustomDraftSchedule,
 } from '@/lib/shift-work/ui-schedule-summary'
+import { buildFifoTemplateDraft } from '@/lib/shift-work/fifo'
 
 describe('summarizeActiveSchedule', () => {
 	it('uses preset fields when no custom draft is active', () => {
@@ -111,5 +113,48 @@ describe('scheduleHasDiscardableUserChanges', () => {
 			}),
 		).toBe(true)
 		expect(isPristineNurseTemplateDraft(draft, 'rotating-8h-den')).toBe(false)
+	})
+})
+
+describe('resolveEffectiveAdvancedScheduleFields', () => {
+	it('uses preset config when no custom draft is active', () => {
+		const fields = resolveEffectiveAdvancedScheduleFields({
+			draft: null,
+			startTime: '07:00',
+			durationHours: 12,
+		})
+		expect(fields.isMixed).toBe(false)
+		expect(fields.displayStart).toBe('07:00')
+		expect(fields.displayDuration).toBe('12')
+	})
+
+	it('shows draft start/duration instead of stale preset config', () => {
+		const draft = buildFifoTemplateDraft('fifo-14-14')
+		const fields = resolveEffectiveAdvancedScheduleFields({
+			draft,
+			startTime: '09:00',
+			durationHours: 10,
+		})
+		expect(fields.isMixed).toBe(false)
+		expect(fields.displayStart).toBe('08:00')
+		expect(fields.displayDuration).toBe('12')
+		expect(fields.startTime).toBe('08:00')
+		expect(fields.durationHours).toBe(12)
+	})
+
+	it('uses an accurate mixed representation for rotating nurse packs', () => {
+		const draft = buildNurseTemplateDraft('rotating-8h-den')
+		const fields = resolveEffectiveAdvancedScheduleFields({
+			draft,
+			startTime: '07:00',
+			durationHours: 12,
+		})
+		expect(fields.isMixed).toBe(true)
+		expect(fields.startTime).toBeNull()
+		expect(fields.durationHours).toBeNull()
+		expect(fields.displayStart).toMatch(/^Mixed \(/)
+		expect(fields.displayDuration).toMatch(/^Mixed \(/)
+		expect(fields.displayStart).not.toBe('07:00')
+		expect(fields.displayDuration).not.toBe('12')
 	})
 })

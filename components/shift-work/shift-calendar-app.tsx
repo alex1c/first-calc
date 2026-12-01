@@ -5,7 +5,13 @@
  * assignment overrides, and domain-backed day lookup.
  */
 
-import { useMemo, useRef, useState } from 'react'
+import {
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+	type KeyboardEvent as ReactKeyboardEvent,
+} from 'react'
 import {
 	listReleasablePresets,
 	applyValidatedOverride,
@@ -14,6 +20,8 @@ import {
 	replaceAssignmentOverride,
 	emptyOverrideMap,
 	resolveEffectiveAssignment,
+	addCalendarDays,
+	isValidPublicCivilDate,
 	ShiftWorkDomainError,
 	type AssignmentOverrideMap,
 	type CalendarDayProjection,
@@ -64,8 +72,10 @@ import {
 	type NurseTemplateId,
 } from '@/lib/shift-work/nurse'
 import {
+	areCycleDraftsEquivalent,
 	isPristineFifoTemplateDraft,
 	isPristineNurseTemplateDraft,
+	resolveEffectiveAdvancedScheduleFields,
 	scheduleHasDiscardableUserChanges,
 	summarizeActiveSchedule,
 } from '@/lib/shift-work/ui-schedule-summary'
@@ -77,6 +87,7 @@ type PendingScheduleReplace =
 	| { kind: 'nurse-template'; templateId: NurseTemplateId }
 	| { kind: 'fifo-template'; templateId: FifoTemplateId }
 	| { kind: 'preset'; presetId: string }
+	| { kind: 'editor-apply'; draft: CustomCycleDraft }
 
 const SHIFT_WORK_NS = ['shift-work/ui'] as const
 
@@ -126,6 +137,42 @@ function cloneCustomDraft (draft: CustomCycleDraft): CustomCycleDraft {
 	return {
 		...draft,
 		slots: draft.slots.map((slot) => ({ ...slot })),
+	}
+}
+
+/** Pad civil month/day for ISO YYYY-MM-DD helpers. */
+function pad2 (value: number): string {
+	return String(value).padStart(2, '0')
+}
+
+/**
+ * Shift a civil date by whole months, clamping the day into the destination
+ * month (e.g. Jan 31 + 1 month → Feb 28/29). Used for PageUp/PageDown focus.
+ */
+function shiftCivilDateByMonths (iso: string, deltaMonths: number): string {
+	const [yearRaw, monthRaw, dayRaw] = iso.split('-').map(Number)
+	const year = yearRaw ?? 1970
+	const month = monthRaw ?? 1
+	const day = dayRaw ?? 1
+	const absolute = year * 12 + (month - 1) + deltaMonths
+	const nextYear = Math.floor(absolute / 12)
+	const nextMonth = (absolute % 12) + 1
+	const lastDay = new Date(Date.UTC(nextYear, nextMonth, 0)).getUTCDate()
+	const nextDay = Math.min(day, lastDay)
+	return `${nextYear}-${pad2(nextMonth)}-${pad2(nextDay)}`
+}
+
+/**
+ * Arrow-key navigation target via civil-day arithmetic (±1 / ±7).
+ * Returns null when the candidate is outside supported public dates so the
+ * focused cell stays put at the boundary instead of clamping a grid index.
+ */
+function shiftCivilDateByDays (iso: string, deltaDays: number): string | null {
+	try {
+		const next = addCalendarDays(iso, deltaDays)
+		return isValidPublicCivilDate(next) ? next : null
+	} catch {
+		return null
 	}
 }
 
@@ -289,8 +336,8 @@ function ShareIcon () {
 			fill="none"
 			stroke="currentColor"
 			strokeWidth="2"
-			strokeLinecap="round"
 			strokeLinejoin="round"
+			strokeLinecap="round"
 			aria-hidden
 		>
 			<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
@@ -298,6 +345,17 @@ function ShareIcon () {
 			<line x1="12" y1="2" x2="12" y2="15" />
 		</svg>
 	)
+}
+
+/** Split a flat month projection into ARIA grid rows of seven civil dates. */
+function chunkCalendarWeeks (
+	cells: CalendarDayProjection[],
+): CalendarDayProjection[][] {
+	const weeks: CalendarDayProjection[][] = []
+	for (let i = 0; i < cells.length; i += 7) {
+		weeks.push(cells.slice(i, i + 7))
+	}
+	return weeks
 }
 
 export type ShiftCalendarAppProps = {
@@ -434,6 +492,10 @@ export function ShiftCalendarApp ({
 	const [overrideError, setOverrideError] = useState<string | null>(null)
 	const [editorError, setEditorError] = useState<string | null>(null)
 	const lastValid = useRef<WorkSchedule | null>(null)
+	const monthGridRef = useRef<HTMLDivElement | null>(null)
+	const discardDialogRef = useRef<HTMLDivElement | null>(null)
+	const discardCancelRef = useRef<HTMLButtonElement | null>(null)
+	const replaceFocusRestoreRef = useRef<HTMLElement | null>(null)
 	const today = todayIso()
 
 	// Intentionally omit `t` from deps — useClientT returns a new function each render.
@@ -484,10 +546,208 @@ export function ShiftCalendarApp ({
 		return projectYearSafe(active, cursor.year, overrides)
 	}, [active, cursor.year, view, overrides])
 
-	const monthCells =
-		monthProjection.status === 'ok' ? monthProjection.value : []
-	const yearMonths =
-		yearProjection.status === 'ok' ? yearProjection.value : []
+	const monthCells = useMemo(
+		() => (monthProjection.status === 'ok' ? monthProjection.value : []),
+		[monthProjection],
+	)
+	const monthWeeks = useMemo(
+		() => chunkCalendarWeeks(monthCells),
+		[monthCells],
+	)
+	const yearMonths = useMemo(
+		() => (yearProjection.status === 'ok' ? yearProjection.value : []),
+		[yearProjection],
+	)
+
+	// Keep keyboard focus on the selected day cell after navigation/rerender.
+	useEffect(() => {
+		if (view !== 'month' || !selectedDate || !monthGridRef.current) return
+		if (pendingReplace) return
+		const target = monthGridRef.current.querySelector<HTMLElement>(
+			`[data-testid="shift-work-day-cell"][data-date="${selectedDate}"]`,
+		)
+		if (target && document.activeElement !== target) {
+			target.focus()
+		}
+	}, [
+		selectedDate,
+		view,
+		cursor.year,
+		cursor.month,
+		monthCells.length,
+		pendingReplace,
+	])
+
+	/**
+	 * Accessible alertdialog lifecycle: move focus inside on open (prefer the
+	 * non-destructive Cancel control), trap Tab, Escape cancels, restore focus.
+	 */
+	useEffect(() => {
+		if (!pendingReplace) return
+		const previouslyFocused =
+			replaceFocusRestoreRef.current ||
+			(document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null)
+		replaceFocusRestoreRef.current = previouslyFocused
+		const focusCancel = () => {
+			discardCancelRef.current?.focus()
+		}
+		// Defer so the dialog buttons exist in the DOM after paint.
+		const timer = window.setTimeout(focusCancel, 0)
+
+		function handleDocumentKeyDown (event: KeyboardEvent) {
+			if (event.key === 'Escape') {
+				event.preventDefault()
+				event.stopPropagation()
+				setPendingReplace(null)
+				return
+			}
+			if (event.key !== 'Tab' || !discardDialogRef.current) return
+			const focusable = Array.from(
+				discardDialogRef.current.querySelectorAll<HTMLElement>(
+					'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+				),
+			).filter((el) => el.offsetParent !== null || el === document.activeElement)
+			if (focusable.length === 0) return
+			const first = focusable[0]!
+			const last = focusable[focusable.length - 1]!
+			const active = document.activeElement
+			if (event.shiftKey) {
+				if (active === first || !discardDialogRef.current.contains(active)) {
+					event.preventDefault()
+					last.focus()
+				}
+			} else if (active === last || !discardDialogRef.current.contains(active)) {
+				event.preventDefault()
+				first.focus()
+			}
+		}
+
+		document.addEventListener('keydown', handleDocumentKeyDown, true)
+		return () => {
+			window.clearTimeout(timer)
+			document.removeEventListener('keydown', handleDocumentKeyDown, true)
+		}
+	}, [pendingReplace])
+
+	// Restore focus to the invoking control after the confirm dialog closes.
+	useEffect(() => {
+		if (pendingReplace) return
+		const restore = replaceFocusRestoreRef.current
+		if (!restore) return
+		replaceFocusRestoreRef.current = null
+		window.setTimeout(() => {
+			if (document.contains(restore)) {
+				restore.focus()
+				return
+			}
+			// Fallback: edit control or first focusable day cell.
+			const edit = document.querySelector<HTMLElement>(
+				'[data-testid="shift-work-edit-schedule"]',
+			)
+			if (edit) {
+				edit.focus()
+				return
+			}
+			monthGridRef.current
+				?.querySelector<HTMLElement>(
+					'[data-testid="shift-work-day-cell"][tabindex="0"]',
+				)
+				?.focus()
+		}, 0)
+	}, [pendingReplace])
+
+	function handleMonthGridKeyDown (event: ReactKeyboardEvent<HTMLDivElement>) {
+		if (monthCells.length === 0) return
+		const currentDate =
+			selectedDate && monthCells.some((cell) => cell.date === selectedDate)
+				? selectedDate
+				: (monthCells.find((cell) => cell.inCurrentMonth)?.date ??
+					monthCells[0]?.date)
+		if (!currentDate) return
+		const index = monthCells.findIndex((cell) => cell.date === currentDate)
+		if (index < 0) return
+
+		/**
+		 * Commit a keyboard navigation target: update month cursor when the
+		 * civil date leaves the visible month, keep one roving tabindex via
+		 * selectedDate, and clear stale override errors.
+		 */
+		function commitNavigatedDate (nextDate: string) {
+			if (nextDate === currentDate) return
+			event.preventDefault()
+			event.stopPropagation()
+			const [nextYear, nextMonth] = nextDate.split('-').map(Number)
+			if (nextYear !== cursor.year || nextMonth !== cursor.month) {
+				setCursor({ year: nextYear!, month: nextMonth! })
+			}
+			setSelectedDate(nextDate)
+			setOverrideError(null)
+		}
+
+		switch (event.key) {
+			case 'ArrowLeft':
+			case 'ArrowRight':
+			case 'ArrowUp':
+			case 'ArrowDown': {
+				// Civil ±1 / ±7 — do not clamp to the rendered grid index, or
+				// months that start on Monday (no leading padding) trap focus.
+				const dayDelta =
+					event.key === 'ArrowLeft'
+						? -1
+						: event.key === 'ArrowRight'
+							? 1
+							: event.key === 'ArrowUp'
+								? -7
+								: 7
+				const nextDate = shiftCivilDateByDays(currentDate, dayDelta)
+				if (!nextDate) {
+					event.preventDefault()
+					event.stopPropagation()
+					return
+				}
+				commitNavigatedDate(nextDate)
+				return
+			}
+			case 'Home': {
+				const nextIndex = index - (index % 7)
+				const next = monthCells[nextIndex]
+				if (!next || next.date === currentDate) return
+				commitNavigatedDate(next.date)
+				return
+			}
+			case 'End': {
+				const nextIndex = Math.min(
+					monthCells.length - 1,
+					index - (index % 7) + 6,
+				)
+				const next = monthCells[nextIndex]
+				if (!next || next.date === currentDate) return
+				commitNavigatedDate(next.date)
+				return
+			}
+			case 'PageUp':
+			case 'PageDown': {
+				// One key event → one month step. Stop bubbling so the grid and
+				// focused cell do not both handle PageUp/PageDown.
+				const delta = event.key === 'PageDown' ? 1 : -1
+				const candidate = shiftCivilDateByMonths(currentDate, delta)
+				const nextDate = isValidPublicCivilDate(candidate)
+					? candidate
+					: null
+				if (!nextDate) {
+					event.preventDefault()
+					event.stopPropagation()
+					return
+				}
+				commitNavigatedDate(nextDate)
+				return
+			}
+			default:
+				return
+		}
+	}
 
 	const viewProjectionError =
 		view === 'month' && monthProjection.status === 'error'
@@ -576,6 +836,44 @@ export function ShiftCalendarApp ({
 							slot.kind === 'night',
 					),
 				)))
+
+	/** Site/Home roster-position counts for the active reporting window (FIFO). */
+	const fifoRosterDayCounts = useMemo(() => {
+		if (!showFifoLegend || !active) return null
+		const cells =
+			view === 'month'
+				? monthCells
+				: yearMonths.flatMap((weekRows) => weekRows)
+		let site = 0
+		let home = 0
+		for (const cell of cells) {
+			if (!cell.inCurrentMonth) continue
+			try {
+				const assignment = resolveEffectiveAssignment(
+					active,
+					cell.date,
+					overrides,
+				)
+				const def = assignment.shiftDefinition
+				if (def.shortName === 'Site' || def.colorToken === 'site') {
+					site += 1
+				} else if (def.shortName === 'Home' || def.colorToken === 'home') {
+					home += 1
+				}
+			} catch {
+				// Skip dates that cannot resolve; stats remain occupancy-based.
+			}
+		}
+		return { site, home }
+	}, [
+		showFifoLegend,
+		active,
+		view,
+		monthCells,
+		yearMonths,
+		overrides,
+	])
+
 	const isUntouchedNurseTemplate = isPristineNurseTemplateDraft(
 		appliedCustomDraft,
 		activeNurseTemplateId,
@@ -598,6 +896,12 @@ export function ShiftCalendarApp ({
 		durationHours: config.durationHours,
 		cycleOffset: config.cycleOffset,
 		timezone: config.timezone,
+	})
+	// Advanced start/duration must mirror the active draft, never stale preset fields.
+	const effectiveAdvancedFields = resolveEffectiveAdvancedScheduleFields({
+		draft: appliedCustomDraft,
+		startTime: config.startTime,
+		durationHours: config.durationHours,
 	})
 	const customBadgeLabel = hasCustomPattern
 		? isUntouchedNurseTemplate && activeNurseTemplateId
@@ -680,9 +984,16 @@ export function ShiftCalendarApp ({
 		}))
 	}
 
+	function rememberReplaceInvoker () {
+		if (document.activeElement instanceof HTMLElement) {
+			replaceFocusRestoreRef.current = document.activeElement
+		}
+	}
+
 	function handlePresetChange (presetId: string) {
 		if (presetId === config.presetId && !hasCustomPattern) return
 		if (hasDiscardableChanges) {
+			rememberReplaceInvoker()
 			setPendingReplace({ kind: 'preset', presetId })
 			return
 		}
@@ -740,6 +1051,7 @@ export function ShiftCalendarApp ({
 			return
 		}
 		if (hasDiscardableChanges) {
+			rememberReplaceInvoker()
 			setPendingReplace({ kind: 'nurse-template', templateId })
 			return
 		}
@@ -755,6 +1067,7 @@ export function ShiftCalendarApp ({
 			return
 		}
 		if (hasDiscardableChanges) {
+			rememberReplaceInvoker()
 			setPendingReplace({ kind: 'fifo-template', templateId })
 			return
 		}
@@ -771,10 +1084,16 @@ export function ShiftCalendarApp ({
 			applyFifoTemplate(pendingReplace.templateId)
 			return
 		}
+		if (pendingReplace.kind === 'editor-apply') {
+			commitEditorDraft(pendingReplace.draft)
+			return
+		}
 		applyPresetChange(pendingReplace.presetId)
 	}
 
 	function handleCancelReplace () {
+		// Cancellation must preserve the complete active schedule, overrides,
+		// and calculated results — only dismiss the pending replacement.
 		setPendingReplace(null)
 	}
 
@@ -815,29 +1134,71 @@ export function ShiftCalendarApp ({
 		}
 	}
 
+	/**
+	 * Commit a validated editor draft, clearing overrides and template badges.
+	 * Call only after validation and any required destructive confirmation.
+	 */
+	function commitEditorDraft (draft: CustomCycleDraft) {
+		// Changed schedule leaves the named template — avoid implying pristine pack.
+		const next = cloneCustomDraft(draft)
+		delete next.sourceTemplateId
+		setAppliedCustomDraft(next)
+		setActiveNurseTemplateId(null)
+		setActiveFifoTemplateId(null)
+		setOverrides(emptyOverrideMap())
+		setOverrideError(null)
+		setEditorError(null)
+		setEditorOpen(false)
+		setPendingReplace(null)
+	}
+
 	function handleApplyEditor () {
 		if (!editorDraft) return
+		let validated: CustomCycleDraft
 		try {
+			// Validate the candidate before any destructive state mutation.
 			buildScheduleFromCustomDraft({
 				draft: editorDraft,
 				anchorDate: config.anchorDate,
 				timezone: config.timezone,
 				cycleOffset: config.cycleOffset,
 			})
-			// Editor apply means the user customized the cycle — drop template id
-			// so the badge does not imply an unchanged named planning template.
-			const next = cloneCustomDraft(editorDraft)
-			delete next.sourceTemplateId
-			setAppliedCustomDraft(next)
-			setActiveNurseTemplateId(null)
-			setActiveFifoTemplateId(null)
-			setOverrides(emptyOverrideMap())
-			setOverrideError(null)
+			validated = cloneCustomDraft(editorDraft)
+		} catch (err) {
+			// Failed validation must never clear overrides or mutate the schedule.
+			setEditorError(domainErrorMessage(err, t))
+			return
+		}
+
+		const baseline =
+			appliedCustomDraft != null
+				? appliedCustomDraft
+				: draftFromPreset(config.presetId)
+
+		// Unchanged Apply is a non-destructive no-op for schedule data.
+		if (areCycleDraftsEquivalent(validated, baseline)) {
 			setEditorError(null)
 			setEditorOpen(false)
-		} catch (err) {
-			setEditorError(domainErrorMessage(err, t))
+			return
 		}
+
+		const hasOverrides = Object.keys(overrides).length > 0
+		if (hasOverrides) {
+			// Capture the Edit control for focus restore after confirmation.
+			replaceFocusRestoreRef.current =
+				document.querySelector<HTMLElement>(
+					'[data-testid="shift-work-edit-schedule"]',
+				) ||
+				(document.activeElement instanceof HTMLElement
+					? document.activeElement
+					: null)
+			setEditorOpen(false)
+			setEditorError(null)
+			setPendingReplace({ kind: 'editor-apply', draft: validated })
+			return
+		}
+
+		commitEditorDraft(validated)
 	}
 
 	function handleCloseEditor () {
@@ -1049,42 +1410,56 @@ export function ShiftCalendarApp ({
 				className="rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3 dark:border-slate-700 dark:bg-slate-900"
 			>
 				{pendingReplace && (
-					<div
-						role="alertdialog"
-						aria-modal="true"
-						aria-labelledby="shift-discard-title"
-						aria-describedby="shift-discard-body"
-						data-testid="shift-work-discard-confirm"
-						className="mb-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
-					>
-						<p
-							id="shift-discard-title"
-							className="font-semibold text-slate-900 dark:text-slate-50"
+					<>
+						{/* Scrim blocks background pointer interaction while modal. */}
+						<div
+							className="fixed inset-0 z-40 bg-slate-900/40"
+							aria-hidden="true"
+							data-testid="shift-work-discard-scrim"
+							onClick={handleCancelReplace}
+						/>
+						<div
+							ref={discardDialogRef}
+							role="alertdialog"
+							aria-modal="true"
+							aria-labelledby="shift-discard-title"
+							aria-describedby="shift-discard-body"
+							data-testid="shift-work-discard-confirm"
+							className="relative z-50 mb-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 shadow-lg dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
 						>
-							{t('shift-work/ui.calendar.discardConfirmTitle')}
-						</p>
-						<p id="shift-discard-body" className="mt-1 text-slate-700 dark:text-slate-200">
-							{t('shift-work/ui.calendar.discardConfirmBody')}
-						</p>
-						<div className="mt-3 flex flex-wrap gap-2">
-							<button
-								type="button"
-								data-testid="shift-work-discard-confirm-continue"
-								className="rounded-md bg-amber-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-amber-900"
-								onClick={handleConfirmReplace}
+							<p
+								id="shift-discard-title"
+								className="font-semibold text-slate-900 dark:text-slate-50"
 							>
-								{t('shift-work/ui.calendar.discardConfirmContinue')}
-							</button>
-							<button
-								type="button"
-								data-testid="shift-work-discard-confirm-cancel"
-								className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100"
-								onClick={handleCancelReplace}
+								{t('shift-work/ui.calendar.discardConfirmTitle')}
+							</p>
+							<p
+								id="shift-discard-body"
+								className="mt-1 text-slate-700 dark:text-slate-200"
 							>
-								{t('shift-work/ui.calendar.discardConfirmCancel')}
-							</button>
+								{t('shift-work/ui.calendar.discardConfirmBody')}
+							</p>
+							<div className="mt-3 flex flex-wrap gap-2">
+								<button
+									type="button"
+									data-testid="shift-work-discard-confirm-continue"
+									className="rounded-md bg-amber-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-amber-900"
+									onClick={handleConfirmReplace}
+								>
+									{t('shift-work/ui.calendar.discardConfirmContinue')}
+								</button>
+								<button
+									ref={discardCancelRef}
+									type="button"
+									data-testid="shift-work-discard-confirm-cancel"
+									className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100"
+									onClick={handleCancelReplace}
+								>
+									{t('shift-work/ui.calendar.discardConfirmCancel')}
+								</button>
+							</div>
 						</div>
-					</div>
+					</>
 				)}
 
 				{showNurseTemplates ? (
@@ -1405,32 +1780,70 @@ export function ShiftCalendarApp ({
 							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
 								{t('shift-work/ui.calendar.startTime')}
 							</span>
-							<input
-								type="time"
-								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
-								value={config.startTime}
-								disabled={hasCustomPattern}
-								onChange={(e) => updateConfig({ startTime: e.target.value })}
-							/>
+							{hasCustomPattern ? (
+								<>
+									<input
+										type="text"
+										readOnly
+										data-testid="shift-work-advanced-start"
+										data-effective-mixed={
+											effectiveAdvancedFields.isMixed ? 'true' : 'false'
+										}
+										className="w-full rounded-md border border-slate-300 bg-slate-50 px-2 py-2 text-slate-800 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+										value={effectiveAdvancedFields.displayStart}
+										aria-describedby="shift-advanced-start-help"
+									/>
+									<p
+										id="shift-advanced-start-help"
+										className="mt-1 text-xs text-slate-500 dark:text-slate-400"
+									>
+										{t('shift-work/ui.calendar.draftFieldsHelp')}
+									</p>
+								</>
+							) : (
+								<input
+									type="time"
+									data-testid="shift-work-advanced-start"
+									className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+									value={config.startTime}
+									onChange={(e) =>
+										updateConfig({ startTime: e.target.value })
+									}
+								/>
+							)}
 						</label>
 						<label className="text-sm">
 							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
 								{t('shift-work/ui.calendar.durationHours')}
 							</span>
-							<input
-								type="number"
-								min={1}
-								max={72}
-								step={1}
-								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
-								value={config.durationHours}
-								disabled={hasCustomPattern}
-								onChange={(e) =>
-									updateConfig({
-										durationHours: Number(e.target.value) || 1,
-									})
-								}
-							/>
+							{hasCustomPattern ? (
+								<input
+									type="text"
+									readOnly
+									data-testid="shift-work-advanced-duration"
+									data-effective-mixed={
+										effectiveAdvancedFields.isMixed ? 'true' : 'false'
+									}
+									className="w-full rounded-md border border-slate-300 bg-slate-50 px-2 py-2 text-slate-800 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+									value={effectiveAdvancedFields.displayDuration}
+									aria-describedby="shift-advanced-start-help"
+								/>
+							) : (
+								<input
+									type="number"
+									min={1}
+									max={72}
+									step={1}
+									data-testid="shift-work-advanced-duration"
+									className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+									value={config.durationHours}
+									onChange={(e) =>
+										updateConfig({
+											durationHours: Number(e.target.value) || 1,
+										})
+									}
+								/>
+							)}
 						</label>
 						<label className="text-sm">
 							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
@@ -1517,6 +1930,7 @@ export function ShiftCalendarApp ({
 								{t('shift-work/ui.calendar.jumpMonth')}
 							</span>
 							<select
+								data-testid="shift-work-jump-month"
 								className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold dark:border-slate-600 dark:bg-slate-900"
 								value={cursor.month}
 								onChange={(e) =>
@@ -1539,6 +1953,7 @@ export function ShiftCalendarApp ({
 							{t('shift-work/ui.calendar.jumpYear')}
 						</span>
 						<select
+							data-testid="shift-work-jump-year"
 							className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold dark:border-slate-600 dark:bg-slate-900"
 							value={cursor.year}
 							onChange={(e) =>
@@ -1578,131 +1993,179 @@ export function ShiftCalendarApp ({
 							</p>
 						) : (
 						<div
+							ref={monthGridRef}
 							role="grid"
 							aria-label={t('shift-work/ui.a11y.calendarGrid')}
+							aria-activedescendant={
+								selectedDate
+									? `shift-day-${selectedDate}`
+									: undefined
+							}
+							tabIndex={-1}
+							onKeyDown={handleMonthGridKeyDown}
 							className="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
 						>
-							<div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-semibold uppercase tracking-wide text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+							<div
+								role="row"
+								className="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-semibold uppercase tracking-wide text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+							>
 								{weekdays.map((day) => (
-									<div key={day} className="px-1 py-2">
+									<div
+										key={day}
+										role="columnheader"
+										className="px-1 py-2"
+									>
 										{day}
 									</div>
 								))}
 							</div>
-							<div className="grid grid-cols-7 auto-rows-fr">
-								{monthCells.map((cell) => {
-									const isToday = cell.date === today
-									const isSelected = cell.date === selectedDate
-									const work = cell.isOccupied
-									const fifoMark = showFifoLegend
-										? fifoRosterMarkForCell(active, cell, overrides)
-										: null
-									const startKind = showKindLegend
-										? startingKindForCell(active, cell, overrides)
-										: null
-									const symbol =
-										fifoMark === 'site'
-											? 'S'
-											: fifoMark === 'home'
-												? 'H'
-												: kindSymbol(startKind)
-									const status = cellStatusLabel(cell, t)
-									const occupancy =
-										!cell.inCurrentMonth
-											? 'adjacent'
-											: work
-												? cell.hasCarryIn && !cell.hasAssignmentStart
-													? 'carry-in'
-													: 'work'
+							{monthWeeks.map((week, weekIndex) => (
+								<div
+									key={`week-${weekIndex}-${week[0]?.date ?? weekIndex}`}
+									role="row"
+									className="grid grid-cols-7 auto-rows-fr"
+								>
+									{week.map((cell) => {
+										const isToday = cell.date === today
+										const isSelected = cell.date === selectedDate
+										const work = cell.isOccupied
+										const fifoMark = showFifoLegend
+											? fifoRosterMarkForCell(active, cell, overrides)
+											: null
+										const startKind = showKindLegend
+											? startingKindForCell(active, cell, overrides)
+											: null
+										const symbol =
+											fifoMark === 'site'
+												? 'S'
 												: fifoMark === 'home'
-													? 'home'
-													: 'fully-free'
-									const showSymbol =
-										symbol === 'H' ||
-										(work && cell.hasAssignmentStart && Boolean(symbol))
-									return (
-										<button
-											key={cell.date}
-											type="button"
-											role="gridcell"
-											data-testid="shift-work-day-cell"
-											data-date={cell.date}
-											data-occupancy={occupancy}
-											data-shift-kind={startKind || undefined}
-											data-fifo-mark={fifoMark || undefined}
-											aria-label={t('shift-work/ui.a11y.dayCell', {
-												date: cell.date,
-												status: symbol
-													? `${status}, ${symbol}`
-													: status,
-											})}
-											aria-selected={isSelected}
-											onClick={() => {
-												setSelectedDate(cell.date)
-												setOverrideError(null)
-											}}
-											className={[
-												'min-h-[3.5rem] sm:min-h-[3.75rem] border-b border-r border-slate-100 p-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-900 dark:border-slate-800',
-												daySurfaceClass(cell, {
-													kind: startKind,
-													fifoHome: fifoMark === 'home',
-												}),
-												isSelected
-													? 'ring-2 ring-inset ring-slate-900 dark:ring-sky-300'
-													: '',
-											].join(' ')}
-										>
-											<div className="flex items-start justify-between gap-1">
-												<span
-													className={[
-														'inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-full px-1 text-sm font-bold tabular-nums',
-														isToday
-															? 'bg-slate-900 text-white dark:bg-sky-300 dark:text-slate-900'
-															: '',
-													].join(' ')}
-												>
-													{dayNumber(cell.date)}
-												</span>
-												{work &&
-													cell.hasCarryIn &&
-													!cell.hasAssignmentStart && (
+													? 'H'
+													: kindSymbol(startKind)
+										const status = cellStatusLabel(cell, t)
+										const occupancy =
+											!cell.inCurrentMonth
+												? 'adjacent'
+												: work
+													? cell.hasCarryIn && !cell.hasAssignmentStart
+														? 'carry-in'
+														: 'work'
+													: fifoMark === 'home'
+														? 'home'
+														: 'fully-free'
+										const showSymbol =
+											symbol === 'H' ||
+											(work && cell.hasAssignmentStart && Boolean(symbol))
+										const focusable =
+											isSelected ||
+											(!selectedDate &&
+												cell.inCurrentMonth &&
+												cell.date ===
+													monthCells.find((item) => item.inCurrentMonth)
+														?.date)
+										return (
+											<button
+												key={cell.date}
+												id={`shift-day-${cell.date}`}
+												type="button"
+												role="gridcell"
+												tabIndex={focusable ? 0 : -1}
+												data-testid="shift-work-day-cell"
+												data-date={cell.date}
+												data-occupancy={occupancy}
+												data-shift-kind={startKind || undefined}
+												data-fifo-mark={fifoMark || undefined}
+												aria-label={t('shift-work/ui.a11y.dayCell', {
+													date: cell.date,
+													status: symbol
+														? `${status}, ${symbol}`
+														: status,
+												})}
+												aria-selected={isSelected}
+												onClick={() => {
+													setSelectedDate(cell.date)
+													setOverrideError(null)
+												}}
+												onKeyDown={(event) => {
+													// Keep arrows on the grid; Space/Enter activate the button.
+													if (
+														event.key.startsWith('Arrow') ||
+														event.key === 'Home' ||
+														event.key === 'End' ||
+														event.key === 'PageUp' ||
+														event.key === 'PageDown'
+													) {
+														handleMonthGridKeyDown(
+															event as unknown as ReactKeyboardEvent<HTMLDivElement>,
+														)
+													}
+												}}
+												className={[
+													'min-h-[3.5rem] sm:min-h-[3.75rem] border-b border-r border-slate-100 p-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-900 dark:border-slate-800',
+													daySurfaceClass(cell, {
+														kind: startKind,
+														fifoHome: fifoMark === 'home',
+													}),
+													isSelected
+														? 'ring-2 ring-inset ring-slate-900 dark:ring-sky-300'
+														: '',
+												].join(' ')}
+											>
+												<div className="flex items-start justify-between gap-1">
+													<span
+														className={[
+															'inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-full px-1 text-sm font-bold tabular-nums',
+															isToday
+																? 'bg-slate-900 text-white dark:bg-sky-300 dark:text-slate-900'
+																: '',
+														].join(' ')}
+													>
+														{dayNumber(cell.date)}
+													</span>
+													{work &&
+														cell.hasCarryIn &&
+														!cell.hasAssignmentStart && (
+															<span
+																className="text-xs font-semibold text-sky-800 dark:text-sky-200"
+																aria-hidden="true"
+																title={t('shift-work/ui.calendar.carryIn')}
+															>
+																→
+															</span>
+														)}
+													{showSymbol && symbol && (
 														<span
-															className="text-xs font-semibold text-sky-800 dark:text-sky-200"
+															className="text-[10px] font-bold uppercase tracking-wide text-slate-800 dark:text-slate-100"
 															aria-hidden="true"
-															title={t('shift-work/ui.calendar.carryIn')}
+															title={
+																symbol === 'H'
+																	? t('shift-work/ui.legend.home')
+																	: t(
+																			'shift-work/ui.calendar.assignmentStart',
+																		)
+															}
+															data-testid="shift-work-kind-symbol"
 														>
-															→
+															{symbol}
 														</span>
 													)}
-												{showSymbol && symbol && (
-													<span
-														className="text-[10px] font-bold uppercase tracking-wide text-slate-800 dark:text-slate-100"
-														aria-hidden="true"
-														title={
-															symbol === 'H'
-																? t('shift-work/ui.legend.home')
-																: t('shift-work/ui.calendar.assignmentStart')
-														}
-														data-testid="shift-work-kind-symbol"
-													>
-														{symbol}
-													</span>
-												)}
-												{work &&
-													cell.hasAssignmentStart &&
-													!symbol &&
-													!showFifoLegend && (
-													<span
-														className="mt-0.5 h-1.5 w-1.5 rounded-full bg-sky-700 dark:bg-sky-300"
-														aria-hidden="true"
-														title={t('shift-work/ui.calendar.assignmentStart')}
-													/>
-												)}
-											</div>
-										</button>
-									)
-								})}
-							</div>
+													{work &&
+														cell.hasAssignmentStart &&
+														!symbol &&
+														!showFifoLegend && (
+														<span
+															className="mt-0.5 h-1.5 w-1.5 rounded-full bg-sky-700 dark:bg-sky-300"
+															aria-hidden="true"
+															title={t(
+																'shift-work/ui.calendar.assignmentStart',
+															)}
+														/>
+													)}
+												</div>
+											</button>
+										)
+									})}
+								</div>
+							))}
 						</div>
 						)}
 						<Legend
@@ -1730,6 +2193,7 @@ export function ShiftCalendarApp ({
 								bounds={reportingBounds}
 								t={t}
 								patternLabel={presetLabel}
+								fifoRosterDays={fifoRosterDayCounts}
 							/>
 						)}
 					</aside>
@@ -1744,6 +2208,7 @@ export function ShiftCalendarApp ({
 							patternLabel={presetLabel}
 							horizontal
 							defaultAdvancedCollapsed
+							fifoRosterDays={fifoRosterDayCounts}
 						/>
 					)}
 					{viewProjectionError ? (
@@ -1786,12 +2251,20 @@ export function ShiftCalendarApp ({
 											const fifoMark = showFifoLegend
 												? fifoRosterMarkForCell(active, cell, overrides)
 												: null
+											const yearMark =
+												fifoMark === 'site'
+													? 'S'
+													: fifoMark === 'home'
+														? 'H'
+														: null
 											return (
 												<span
 													key={cell.date}
-													title={`${cell.date}: ${cellStatusLabel(cell, t)}`}
+													title={`${cell.date}: ${cellStatusLabel(cell, t)}${
+														yearMark ? `, ${yearMark}` : ''
+													}`}
 													className={[
-														'flex h-5 items-center justify-center rounded-[2px] text-[10px] font-semibold tabular-nums leading-none',
+														'relative flex h-5 items-center justify-center rounded-[2px] text-[10px] font-semibold tabular-nums leading-none',
 														daySurfaceClass(cell, {
 															compact: true,
 															fifoHome: fifoMark === 'home',
@@ -1802,6 +2275,14 @@ export function ShiftCalendarApp ({
 													].join(' ')}
 												>
 													{cell.inCurrentMonth ? dayNumber(cell.date) : ''}
+													{cell.inCurrentMonth && yearMark ? (
+														<span
+															className="absolute bottom-0 right-0 text-[7px] font-bold leading-none"
+															aria-hidden="true"
+														>
+															{yearMark}
+														</span>
+													) : null}
 												</span>
 											)
 										})}
@@ -1922,6 +2403,7 @@ function StatsPanel ({
 	t,
 	horizontal = false,
 	defaultAdvancedCollapsed = false,
+	fifoRosterDays = null,
 }: {
 	stats: {
 		occupiedCivilDates: number
@@ -1941,6 +2423,8 @@ function StatsPanel ({
 	patternLabel?: string
 	horizontal?: boolean
 	defaultAdvancedCollapsed?: boolean
+	/** Optional FIFO roster-position counts (distinct from work occupancy). */
+	fifoRosterDays?: { site: number; home: number } | null
 }) {
 	const stretch = stats.longestFullyFreeStretch
 	const longest =
@@ -2006,6 +2490,22 @@ function StatsPanel ({
 					</dd>
 				</div>
 			</dl>
+
+			{fifoRosterDays ? (
+				<p
+					className="mt-2 text-xs text-slate-600 dark:text-slate-300"
+					data-testid="shift-work-fifo-roster-stats"
+				>
+					<span className="font-medium">
+						{t('shift-work/ui.fifo.rosterStatsLabel')}:
+					</span>{' '}
+					{t('shift-work/ui.fifo.rosterStatsValues', {
+						site: fifoRosterDays.site,
+						home: fifoRosterDays.home,
+					})}
+					. {t('shift-work/ui.fifo.rosterStatsHint')}
+				</p>
+			) : null}
 
 			<p className="mt-3 text-sm text-slate-700 dark:text-slate-200">
 				<span className="font-medium">

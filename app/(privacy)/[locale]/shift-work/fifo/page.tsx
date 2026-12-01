@@ -105,7 +105,7 @@ export default function FifoHubPage ({ params }: PageProps) {
 						Roster patterns
 					</h2>
 					<p className="text-sm text-slate-700">
-						Templates are verified engine drafts for personal planning. Employer
+						These are editable planning examples for personal use. Employer
 						ratios, travel-day treatment, and camp rules vary. On-site days use a
 						configurable working interval (12 hours by default) — never equated
 						with 24 hours of continuous work. Home / R&R days are roster
@@ -119,8 +119,8 @@ export default function FifoHubPage ({ params }: PageProps) {
 								</span>{' '}
 								{template.summary}
 								{template.catalogMirrored
-									? ' Mirrored by a verified catalog on/off preset.'
-									: ' Template-only — not added to the releasable catalog.'}
+									? ' Also available as a standard on/off pattern page.'
+									: ' Planning example only — not a universal employer roster.'}
 							</li>
 						))}
 					</ul>

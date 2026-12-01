@@ -7,6 +7,7 @@ import {
 	computeScheduleStatistics,
 	projectMonthCalendar,
 	emptyOverrideMap,
+	resolveEffectiveAssignment,
 } from '@/lib/shift-work/domain'
 import { buildScheduleFromCustomDraft } from '@/lib/shift-work/ui-custom-cycle'
 import {
@@ -168,6 +169,81 @@ describe('fifo template calculation correctness', () => {
 		expect(start?.hasAssignmentStart).toBe(true)
 		expect(carry?.hasCarryIn).toBe(true)
 		expect(carry?.isOccupied).toBe(true)
+	})
+
+	it('treats overnight carry onto the first Home roster date as occupied, not fully free', () => {
+		// Phase 4E.1 mandatory boundary: 7/7, 20:00×12h UTC, no breaks/overrides.
+		const draft = buildFifoTemplateDraft('fifo-7-7')
+		draft.slots = draft.slots.map((slot) =>
+			slot.kind === 'off'
+				? slot
+				: {
+						...slot,
+						startTime: '20:00',
+						durationHours: 12,
+						breakMinutes: 0,
+					},
+		)
+		const schedule = buildScheduleFromCustomDraft({
+			draft,
+			anchorDate: '2027-01-01',
+			timezone: 'UTC',
+			cycleOffset: 0,
+			clock: () => new Date('2026-01-01T00:00:00.000Z'),
+		})
+		const month = projectMonthCalendar(
+			schedule,
+			2027,
+			1,
+			emptyOverrideMap(),
+		)
+		// Site days 1–7 (Jan 1–7); first Home roster day is Jan 8.
+		const firstHome = month.find((cell) => cell.date === '2027-01-08')
+		expect(firstHome?.inCurrentMonth).toBe(true)
+		expect(firstHome?.isOccupied).toBe(true)
+		expect(firstHome?.hasCarryIn).toBe(true)
+		expect(firstHome?.hasAssignmentStart).toBe(false)
+
+		const assignment = resolveEffectiveAssignment(
+			schedule,
+			'2027-01-08',
+			emptyOverrideMap(),
+		)
+		expect(assignment.shiftDefinition.shortName).toBe('Home')
+		expect(assignment.createsWorkInterval).toBe(false)
+
+		const monthStats = computeScheduleStatistics(schedule, {
+			from: '2027-01-01',
+			to: '2027-01-31',
+			reportingTimezone: 'UTC',
+		})
+		/*
+		 * Independently verified January 2027 expectations (UTC, 20:00×12h):
+		 * - 17 Site assignment starts (1–7, 15–21, 29–31)
+		 * - 19 occupied civil dates (includes Jan 8 and Jan 22 carry-in mornings)
+		 * - 12 fully free civil dates
+		 * - 204 nominal gross hours (17 × 12)
+		 * - 196 clipped elapsed hours (Jan 31 shift contributes only 4h inside January)
+		 */
+		expect(monthStats.assignmentsStartingInRange).toBe(17)
+		expect(monthStats.occupiedCivilDates).toBe(19)
+		expect(monthStats.fullyFreeCivilDates).toBe(12)
+		expect(monthStats.nominalWorkMinutes).toBe(204 * 60)
+		// Unclipped elapsed for starts-in-range stays nominal; clipping trims
+		// the Jan 31 overnight tail that ends on 2027-02-01.
+		expect(monthStats.elapsedWorkMinutes).toBe(204 * 60)
+		expect(monthStats.clippedElapsedWorkMinutes).toBe(196 * 60)
+
+		const yearStats = computeScheduleStatistics(schedule, {
+			from: '2027-01-01',
+			to: '2027-12-31',
+			reportingTimezone: 'UTC',
+		})
+		expect(yearStats.occupiedCivilDates).toBeGreaterThan(
+			yearStats.assignmentsStartingInRange,
+		)
+		// Year bounds include every overnight tail, so nominal matches elapsed.
+		expect(yearStats.nominalWorkMinutes).toBe(yearStats.elapsedWorkMinutes)
 	})
 
 	it('preserves leap-year February occupancy for long site blocks', () => {

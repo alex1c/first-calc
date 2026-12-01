@@ -16,6 +16,7 @@
 		"offsetHelp": "Positions skipped from the first day of cycle before the pattern begins.",
 		"startTime": "Shift start time",
 		"durationHours": "Shift duration (hours)",
+		"draftFieldsHelp": "Shown from your edited schedule. Use Edit schedule to change per-day start times and durations.",
 		"timezone": "Schedule timezone",
 		"advanced": "More settings",
 		"advancedSummary": "{start} · {hours}h · offset {offset} · {timezone}",
@@ -183,11 +184,12 @@
 		"crewOption": "Crew {label}",
 		"crewOffsetHint": "Cycle offset numbers stay in More settings for advanced adjustments.",
 		"customOffset": "Custom cycle offset {offset} — not equal to a labeled crew for this pattern.",
-		"allCrewTitle": "Compare all crews this month",
-		"allCrewSummary": "Optional overview — expand to see every crew side by side",
-		"allCrewHelp": "Civil-date overview for {month}/{year} with your current first day of cycle and timezone.",
+		"allCrewTitle": "Standard crew rotation reference",
+		"allCrewSummary": "Reference view of the base crew offsets — not your personalized calendar",
+		"allCrewHelp": "Standard base rotation for {month}/{year} using the selected first day of cycle, timezone, and catalog duty length. Use it to compare nominal crew offsets.",
+		"allCrewReferenceNote": "This matrix shows the standard base crew rotation only. Personal day overrides and custom shift-time changes on your calendar are excluded, so a cancelled day can still appear as Start or Carry here.",
 		"allCrewHandoverNote": "A date can show work for more than one crew when one duty ends and another starts the same morning. That does not mean both crews are on duty at the same time.",
-		"allCrewCaption": "Crew occupancy by civil date for {month}/{year}",
+		"allCrewCaption": "Standard crew occupancy by civil date for {month}/{year}",
 		"allCrewError": "Could not build the all-crew overview for these settings.",
 		"dayColumn": "Date",
 		"crewColumn": "Crew {label}",
@@ -222,6 +224,9 @@
 		"catalogHelp": "Optional verified civil on/off catalog presets (daytime 12-hour examples). 8/6 and 14/7 stay template-only.",
 		"usingTemplate": "Using FIFO roster template",
 		"statusTemplate": "Planning example",
-		"statusCustomized": "Customized schedule"
+		"statusCustomized": "Customized schedule",
+		"rosterStatsLabel": "Roster positions in range",
+		"rosterStatsValues": "{site} site / {home} home",
+		"rosterStatsHint": "Roster positions are not the same as days with work intervals or fully free civil dates."
 	}
 }

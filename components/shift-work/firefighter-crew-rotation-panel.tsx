@@ -1,8 +1,10 @@
 'use client'
 
 /**
- * Collapsible all-crew month matrix for firefighter planning (Phase 4B.1).
+ * Collapsible all-crew month matrix for firefighter planning (Phase 4B.1 / 4E.3).
  *
+ * Reference view of the standard base crew rotation only — personal overrides
+ * and custom shift-time changes on the main calendar are excluded.
  * Distinguishes duty starts from carry-in occupancy. Sharing a civil date
  * does not imply overlapping half-open duty intervals.
  */
@@ -113,6 +115,12 @@ export function FirefighterCrewRotationPanel ({
 						month,
 						year,
 					})}
+				</p>
+				<p
+					className="text-xs text-slate-600 dark:text-slate-300"
+					data-testid="firefighter-crew-matrix-reference-note"
+				>
+					{t('shift-work/ui.firefighter.allCrewReferenceNote')}
 				</p>
 				<p className="text-xs text-slate-500 dark:text-slate-400">
 					{t('shift-work/ui.firefighter.allCrewHandoverNote')}

@@ -1,6 +1,9 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Checkpoint #10 COMPLETE — Phase 4C/4C.1 owner-accepted; 4D ready not started; 4E not started; 3F.2 recheck GO  
+**Status:** GIT CHECKPOINT #12 COMPLETE — PHASE 4 COMPLETE — READY FOR PHASE 5A   
+
+
+
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)  
@@ -35,8 +38,8 @@
 | **2A** | Core calendar UI | **COMPLETE** | |
 | **2B** | Advanced calendar UI | **COMPLETE** | Checkpoint #3 `4af072da…` |
 | **3** | English hub & pattern pages | **COMPLETE** | Through 3F.2 GO; Checkpoint #8 |
-| **4** | Profession tools | **IN PROGRESS (Firefighter + Nurse accepted)** | 4A–4C.1 owner-accepted (Checkpoints #9–#10); 4D ready not started; 4E not started |
-| **5A** | Persistence + JSON backup/restore | **NOT STARTED** | Retention feature |
+| **4** | Profession tools | **COMPLETE** | Checkpoints #9–#12; 4E audit findings F1–F5 closed |
+| **5A** | Persistence + JSON backup/restore | **READY, NOT STARTED** | Retention feature — requires separate owner brief |
 | **5B** | PDF spike + print + ICS + CSV + share text | **NOT STARTED** | Retention / share |
 | **5C** | Days Off Together | **NOT STARTED** | Strategic differentiator (personal comparison) |
 | **6** | Localization completeness & intl architecture | **NOT STARTED** | |
@@ -78,11 +81,19 @@
 | **Checkpoint #10** | Nurse professional tools commit/push | **COMPLETE** when local HEAD = remote HEAD |
 | **4D** | FIFO tools (hub, calendar tool; optional verified presets) | **ACCEPTED** — Checkpoint #11 |
 | **Checkpoint #11** | FIFO professional tools commit/push | **COMPLETE** when local HEAD = remote HEAD |
-| **4E** | Profession quality gate (mandatory remediations + independent Codex audit) | **READY — NOT STARTED** |
+| **4E.1** | Internal professional quality gate (mandatory remediations + audits) | **COMPLETE** |
+| **4E.2** | Independent Codex profession quality audit | **COMPLETE — NO-GO for Phase 5** (`PHASE_4E2_INDEPENDENT_AUDIT.md`) |
+| **4E.3** | Independent audit remediation | **COMPLETE** |
+| **4E.4** | Independent targeted recheck | **COMPLETE** — F1/F3/F4/F5 fixed; F2 residual; no P0/P1 (`PHASE_4E4_INDEPENDENT_RECHECK.md`) |
+| **4E.5** | Final F2 keyboard boundary fix (Cursor-verified) | **COMPLETE** |
+| **4E** | Profession quality audit parent | **COMPLETE** |
+| **Checkpoint #12** | Phase 4 completion commit/push | **COMPLETE** when local HEAD = remote HEAD |
 
-**Phase 4E mandatory remediations (before Codex audit):** (1) fix misleading disabled Advanced start/duration for active custom drafts across profession tools; (2) dedicated overnight carry-in regression for first FIFO Home roster date.
+**Phase 4E.1 closed remediations:** Advanced draft-backed start/duration; FIFO Home overnight carry-in test; ISO datetime clock validation; ARIA grid + arrow-key navigation (scoped).
 
-**STOP until owner issues a Phase 4E brief:** no 4E implementation, no indexing changes, no merge/deploy without owner command.
+**Phase 4E.2 NO-GO findings (historical verdict preserved):** closed in 4E.3; 4E.4 confirmed F1/F3/F4/F5; 4E.5 closed residual F2 month-start arrow navigation (Cursor verification per D-20261201-14). Accepted audit closure: independent NO-GO → remediation → targeted recheck → Cursor residual F2 → Checkpoint #12.
+
+**Phase 5A READY, NOT STARTED.** No Phase 5 implementation, merge, deploy, or indexing without owner command.
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
 **STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.
@@ -142,4 +153,4 @@ Also preserve **`/shift-work/research`** as a future original-research section c
 
 ## Codex checkpoints
 
-Cursor implements. Codex is selective: after 0C.2, 1B, 2B, 5C, 8A (see Implementation Plan §3).
+Cursor is the default implementation/verification agent (D-20261201-14). Codex is selective: major phase audits and difficult problems (Implementation Plan §3 gates after 0C.2, 1B, 2B, 5C, 8A). Git checkpoints do not automatically require Codex; do not repeat completed audits without material changes.

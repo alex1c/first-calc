@@ -68,7 +68,7 @@
 
 ### D-20261127-08 — Cursor primary; Codex selective
 
-- **Status:** Approved  
+- **Status:** **Superseded in detail by D-20261201-14** (original selective-Codex intent retained)  
 - **Authority:** Implementation Plan §1 / §3  
 - **Summary:** Cursor implements. Codex at checkpoints after 0C.2, 1B, 2B, 5C, 8A (and as owner requests for complex issues).  
 
@@ -318,6 +318,49 @@
 - **Status:** **Approved**  
 - **Authority:** Owner (Checkpoint #11)  
 - **Summary:** Owner accepted FIFO profession hub/calendar (4D), including six editable roster templates (7/7, 14/14, 21/21, 28/28, 8/6, 14/7), O-3/O-4 resolutions, S/H roster vs occupancy distinction, year-default calendar, discard confirmation, professional sources/SSR examples, and reciprocal links. Phase 4E is **ready, not started**. Mandatory 4E remediations before independent Codex audit: (1) correct misleading disabled Advanced start/duration values for active custom drafts across professional tools; (2) dedicated overnight carry-in regression for the first FIFO Home roster date. Additional UX backlog recorded in BACKLOG. Pre-release ARIA grid / arrow-key a11y, ISO datetime validation, privacy, calculation, and data-loss prevention requirements remain. Indexing, merge, and deploy unchanged.  
+
+### D-20261201-11 — Phase 4E.1 internal quality gate complete; Codex ready
+
+- **Status:** **Superseded for program status by D-20261201-12 / D-20261201-13** (4E.1 evidence retained)  
+- **Authority:** Owner Phase 4E.1 brief; evidence in `PHASE_4E1_INTERNAL_QUALITY_GATE.md`  
+- **Summary:** Internal gate closed mandatory remediations: draft-backed Advanced start/duration; FIFO first-Home overnight carry-in regression; ISO 8601 clock validation rejecting impossible times; month calendar ARIA grid structure with arrow-key navigation (scoped — not a full WCAG claim). Calculation, discard-prevention, SEO/privacy smoke, and profession e2e suites passed. Dense 320px two-column year layout deferred. Indexing/merge/deploy unchanged. Independent Codex audit must not be skipped.  
+
+### D-20261201-12 — Phase 4E.2 independent audit NO-GO for Phase 5
+
+- **Status:** **Approved record** (audit verdict; not a product design decision)  
+- **Authority:** Independent Codex audit; evidence in `PHASE_4E2_INDEPENDENT_AUDIT.md` and `qa-artifacts/phase-4e2-independent-audit/`  
+- **Summary:** Audited fingerprint `40c33857…`; committed HEAD `e1f0ab2c…`. Verdict **NO-GO for Phase 5**. Findings: P1 editor Apply silent override discard; P2 PageDown double navigation/lost focus; P2 confirmation dialog focus lifecycle; P2 firefighter crew matrix ambiguity vs overrides; P3 ISO timezone offset validation. Phase 4 completion not granted.  
+
+### D-20261201-13 — Phase 4E.3 remediation; crew matrix is reference-only; Apply data-loss contract
+
+- **Status:** **Approved** (eng scoped under owner 4E.3 brief)  
+- **Authority:** Owner Phase 4E.3 brief; evidence in `PHASE_4E3_AUDIT_REMEDIATION.md`  
+- **Summary:** All five 4E.2 findings remediated. Editor Apply uses semantic draft equality (`areCycleDraftsEquivalent`) for non-destructive no-ops; destructive Apply with overrides requires shared confirmation; validation precedes mutation. Firefighter all-crew matrix is explicitly a **standard base crew rotation reference** and excludes personal overrides/custom shift times. ISO offsets range-checked. Shared data-loss prevention contract recorded for Phase 5. Ready for **targeted Codex recheck** only — Phase 4 not complete; no Phase 5.  
+
+### D-20261201-14 — Owner-directed Codex usage policy (Cursor default)
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Phase 4E.5 documentation update); aligns with Implementation Plan selective-Codex intent and ForestMusic DevTools practice  
+- **Summary:**
+  - **Cursor** is the default implementation and verification agent.
+  - **Git checkpoints do not automatically require Codex.**
+  - Routine fixes and minor regressions are verified by **Cursor**.
+  - **Codex** is reserved for major phase audits and genuinely difficult technical problems.
+  - Additional independent audits outside the agreed plan require **owner approval**.
+  - Avoid repeating previously completed audits without material changes.
+  - Example: Phase 4E.4 residual F2 keyboard boundary fix (4E.5) is Cursor-verified; no extra Codex audit.
+
+### D-20261201-15 — Phase 4E.4 recheck + Phase 4E.5 F2 keyboard boundary closure
+
+- **Status:** **Approved** (eng scoped under owner 4E.5 brief)  
+- **Authority:** Owner Phase 4E.4/4E.5 briefs; evidence in `PHASE_4E4_INDEPENDENT_RECHECK.md`, `PHASE_4E5_KEYBOARD_BOUNDARY_FIX.md`  
+- **Summary:** Independent 4E.4 recheck confirmed F1/F3/F4/F5 fixed; no P0/P1 remain; F2 residual was month-start arrow trapping without leading padding. Phase 4E.5 switches arrow navigation to civil ±1/±7 with public-bound respect. Final F2 verification by Cursor. Ready for final owner acceptance and Checkpoint #12 — Phase 4 not self-completed; no Phase 5.
+
+### D-20261201-16 — Checkpoint #12: Phase 4 COMPLETE; Phase 5A ready not started
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Checkpoint #12)  
+- **Summary:** Owner accepted Phase 4 professional tools quality gate and audit remediation (4E.1–4E.5). All five independent-audit findings resolved. Historical NO-GO verdicts remain on record. Final F2 residual was Cursor-verified under D-20261201-14 (no extra Codex audit). Phase 4 is **COMPLETE**. Phase **5A is READY, NOT STARTED**. Indexing, merge, and deploy remain unchanged; all 23 Shift Work pages stay privacy-isolated, noindex, and sitemap-excluded until a release gate.
 
 ---
 

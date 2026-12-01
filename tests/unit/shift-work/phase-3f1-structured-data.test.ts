@@ -27,6 +27,23 @@ describe('isTrustworthyIso8601Date', () => {
 		expect(isTrustworthyIso8601Date('')).toBe(false)
 		expect(isTrustworthyIso8601Date('build-time')).toBe(false)
 	})
+
+	it('rejects impossible clock components while accepting valid date-times', () => {
+		expect(isTrustworthyIso8601Date('2026-11-29T99:99:99Z')).toBe(false)
+		expect(isTrustworthyIso8601Date('2026-11-29T24:00:00Z')).toBe(false)
+		expect(isTrustworthyIso8601Date('2026-11-29T12:60:00Z')).toBe(false)
+		expect(isTrustworthyIso8601Date('2026-11-29T12:00:60Z')).toBe(false)
+		expect(isTrustworthyIso8601Date('2026-11-29T12:00:00+99:99')).toBe(false)
+		expect(isTrustworthyIso8601Date('2026-11-29T12:00:00+00:60')).toBe(false)
+		expect(isTrustworthyIso8601Date('2026-11-29T12:00:00-14:00')).toBe(true)
+		expect(isTrustworthyIso8601Date('2026-11-29T23:59:59Z')).toBe(true)
+		expect(isTrustworthyIso8601Date('2026-11-29T00:00Z')).toBe(true)
+		expect(isTrustworthyIso8601Date('2026-11-29T12:30:45.123Z')).toBe(true)
+		expect(isTrustworthyIso8601Date('2026-11-29T08:00:00+03:00')).toBe(true)
+		expect(
+			resolveArticleDateModified('2026-11-29T99:99:99Z'),
+		).toBeUndefined()
+	})
 })
 
 describe('Article dateModified separation from contentRevision', () => {

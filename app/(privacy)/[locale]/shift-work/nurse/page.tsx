@@ -100,9 +100,9 @@ export default function NurseHubPage ({ params }: PageProps) {
 						Planning templates
 					</h2>
 					<p className="text-sm text-slate-700">
-						Templates are verified engine drafts for personal planning. They do
-						not define a universal nurse roster. Wards choose different start
-						times, handover rules, and rest policies.
+						These are editable planning examples for personal use. They do not
+						define a universal nurse roster. Wards choose different start times,
+						handover rules, and rest policies.
 					</p>
 					<ul className="list-disc space-y-2 pl-5 text-sm text-slate-700">
 						{NURSE_TEMPLATES.map((template) => (

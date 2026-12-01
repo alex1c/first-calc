@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-01 (Git Checkpoint #11 — FIFO tools accepted)  
+**Last updated:** 2026-12-01 (Git Checkpoint #12 — Phase 4 COMPLETE)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,63 +9,29 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **Checkpoint #11 COMPLETE** — Phase 4D owner-accepted |
-| **Next** | **Phase 4E** — ready, **not started**; requires owner brief. Mandatory remediations (disabled Advanced start/duration for custom drafts; FIFO Home overnight carry-in regression) **before** independent Codex audit |
+| **Phase** | **GIT CHECKPOINT #12 COMPLETE — PHASE 4 COMPLETE — READY FOR PHASE 5A** |
+| **Next** | Phase **5A READY, NOT STARTED** (separate owner brief). No Phase 5 implementation without owner command. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #9** | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` |
-| **Checkpoint #10** | `0ddbd1b1cd601402a5569fa023de8721084e5f88` |
-| **4D baseline HEAD** | `039cb786560f559cea433856188437ab74b9e8e5` |
-| **Checkpoint #11** | `c8934710181f52ee0a330b5c9d5274564788282b` |
+| **Checkpoint #12** | Recorded after this commit; local HEAD must equal `origin/feature/shift-work-tools` |
+| **Prior baseline** | `e1f0ab2cb2e3925f476b412b1c507000fbdad38d` (pre–4E.1–4E.5) |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All **23** pages noindex; sitemap excludes Shift Work until release-approved |
 
-**Specs:**  
-[`PHASE_4A_PROFESSIONAL_REQUIREMENTS.md`](./PHASE_4A_PROFESSIONAL_REQUIREMENTS.md)  
-[`PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md`](./PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md)  
-[`PHASE_4B1_ROTATION_UX.md`](./PHASE_4B1_ROTATION_UX.md)  
-[`PHASE_4C_NURSE_IMPLEMENTATION.md`](./PHASE_4C_NURSE_IMPLEMENTATION.md)  
-[`PHASE_4C1_NURSE_UX.md`](./PHASE_4C1_NURSE_UX.md)  
-[`PHASE_4D_FIFO_IMPLEMENTATION.md`](./PHASE_4D_FIFO_IMPLEMENTATION.md)
+**Phase 4 audit closure:** All five independent-audit findings (F1–F5) resolved. Historical NO-GO verdicts preserved in `PHASE_4E2_INDEPENDENT_AUDIT.md` / `PHASE_4E4_INDEPENDENT_RECHECK.md`. Final F2 keyboard boundary verified by **Cursor** (D-20261201-14); no extra Codex audit required for that residual.
+
+**Reports:**  
+[`PHASE_4E1_INTERNAL_QUALITY_GATE.md`](./PHASE_4E1_INTERNAL_QUALITY_GATE.md)  
+[`PHASE_4E2_INDEPENDENT_AUDIT.md`](./PHASE_4E2_INDEPENDENT_AUDIT.md)  
+[`PHASE_4E3_AUDIT_REMEDIATION.md`](./PHASE_4E3_AUDIT_REMEDIATION.md)  
+[`PHASE_4E4_INDEPENDENT_RECHECK.md`](./PHASE_4E4_INDEPENDENT_RECHECK.md)  
+[`PHASE_4E5_KEYBOARD_BOUNDARY_FIX.md`](./PHASE_4E5_KEYBOARD_BOUNDARY_FIX.md)
 
 ---
 
 ## Implemented Shift Work pages (EN) — 23
 
-### Core / patterns (17)
-
-- `/shift-work`
-- `/shift-work/calendar`
-- `/shift-work/calendar-2027`
-- `/shift-work/schedules`
-- `/shift-work/schedules/2-on-2-off`
-- `/shift-work/schedules/3-on-3-off`
-- `/shift-work/schedules/4-on-4-off`
-- `/shift-work/schedules/5-on-2-off`
-- `/shift-work/schedules/7-on-7-off`
-- `/shift-work/schedules/14-on-14-off`
-- `/shift-work/schedules/21-on-21-off`
-- `/shift-work/schedules/28-on-28-off`
-- `/shift-work/schedules/24-48`
-- `/shift-work/schedules/48-96`
-- `/shift-work/schedules/24-72`
-- `/shift-work/methodology`
-- `/shift-work/compare-schedules`
-
-### Profession — Firefighter (2) — Phase 4B / 4B.1 accepted
-
-- `/shift-work/firefighter`
-- `/shift-work/firefighter/calendar`
-
-### Profession — Nurse (2) — Phase 4C / 4C.1 accepted
-
-- `/shift-work/nurse`
-- `/shift-work/nurse/calendar`
-
-### Profession — FIFO (2) — Phase 4D accepted (Checkpoint #11)
-
-- `/shift-work/fifo`
-- `/shift-work/fifo/calendar`
+Profession tools: Firefighter, Nurse, FIFO hubs + calendars. All remain privacy-isolated, noindex, sitemap-excluded.
 
 ---
 
@@ -73,59 +39,22 @@
 
 | Milestone | Evidence |
 |---|---|
-| Checkpoint #8 / Phase 3 complete | `a1f7c2ac…` |
-| Workspace hygiene tip | `c5285db…` |
-| Phase 4A requirements | `PHASE_4A_PROFESSIONAL_REQUIREMENTS.md` — **owner accepted** |
-| Phase 4B firefighter tools | `PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md` — **owner accepted** |
-| Phase 4B.1 rotation + UX | `PHASE_4B1_ROTATION_UX.md` — **owner accepted** |
-| Checkpoint #9 | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` — Firefighter professional tools |
-| Phase 4C nurse tools | `PHASE_4C_NURSE_IMPLEMENTATION.md` — **owner accepted** |
-| Phase 4C.1 UX polish | `PHASE_4C1_NURSE_UX.md` — **owner accepted** |
-| Checkpoint #10 | `0ddbd1b1cd601402a5569fa023de8721084e5f88` — Nurse professional tools |
-| Phase 4D FIFO tools | `PHASE_4D_FIFO_IMPLEMENTATION.md` — **owner accepted** |
-| Checkpoint #11 | `c8934710181f52ee0a330b5c9d5274564788282b` — FIFO professional tools |
+| Checkpoint #11 | FIFO professional tools accepted |
+| Phase 4E.1–4E.5 | Quality gate, independent audit NO-GO, remediation, recheck, F2 Cursor fix |
+| **Checkpoint #12** | Phase 4 COMPLETE — ready for Phase 5A |
 
 ---
 
-## Quality gates (Checkpoint #11 / Phase 4D evidence)
+## Deferred release requirements (preserved)
 
-| Gate | Result |
-|---|---|
-| Full repo unit tests | **353 passed** |
-| Shift Work unit tests | **232 passed** |
-| `tsc --noEmit` | Pass |
-| ESLint | Pass (pre-existing unrelated warnings) |
-| i18n validate | Pass with pre-existing locale warnings |
-| Production build | Pass (FIFO routes present) |
-| `e2e/shift-work-4d.spec.ts` + `4c` + `4b` (chromium) | **21 passed** |
-| `e2e/shift-work-3e3.spec.ts` + `3f1` (chromium) | **52 passed** |
-| 23 pages privacy / noindex / sitemap-excluded | Confirmed |
-
----
-
-## Phase 4E readiness (not started)
-
-**Mandatory remediations before independent Codex audit:**
-
-1. Correct misleading disabled Advanced start/duration values for active custom drafts (shared across professional tools).  
-2. Add a dedicated overnight carry-in regression test for the first FIFO Home roster date.
-
-**Additional UX backlog (4E / later):** compact mobile annual calendar; S/H in year view; separate Site/Home roster-day statistics; remove internal developer terminology from public content; reduce redundant warnings.
-
-Preserve pre-release ARIA grid / arrow-key a11y, ISO datetime validation, privacy, calculation contracts, and discard-prevention requirements.
-
----
-
-## Open content / methodology questions
-
-1. Exact first indexed release subset timing (still noindex).  
-2. Whether additional FAQ schema should be added later (currently plain HTML Q&A).  
-3. 2028 year page timing.  
+- Dense 320px two-column year calendar  
+- Formal WCAG-oriented accessibility assessment  
+- Indexing / IndexNow / crawler-policy flips  
+- Phase 5 persistence / PDF / ICS / CSV / Days Off Together  
+- Site-wide GPTBot / Google-Extended opt-out (needs explicit apply)
 
 ---
 
 ## Agent operating reminder
 
-Read STRATEGY, ROADMAP, STATUS, DECISIONS, SEO_AEO_GEO, RESEARCH, Phase 0C contracts, and Phase 4A–4D docs before further implementation.
-
-**Checkpoint #11 is complete when local HEAD equals remote HEAD.** Do **not** start Phase 4E without an explicit owner Phase 4E brief. Indexing remains unchanged.
+**Phase 4 is complete via Checkpoint #12.** Do not merge, deploy, activate indexing, or start Phase 5 without an explicit owner brief. Preserve privacy isolation and noindex on all 23 Shift Work pages.

@@ -1,6 +1,7 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #10 — Nurse accepted; Phase 4D ready not started  
+**Status:** Checkpoint #12 — Phase 4 COMPLETE; Phase 5A READY, NOT STARTED   
+
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -59,19 +60,31 @@ Address later via **shared** calendar / chrome components — not firefighter-on
 
 ## Mandatory pre-release accessibility (quality gate)
 
-Recorded from Phase 3F independent audit / 3F.1 remediation / 3F.2 recheck. **Not claimed complete.**
+Recorded from Phase 3F; **partially closed in Phase 4E.1** (see `PHASE_4E1_INTERNAL_QUALITY_GATE.md`).
 
-1. **ARIA grid structure** for the interactive month calendar (roles, ownership, accessible matrix semantics beyond isolated `gridcell` buttons).  
-2. **Arrow-key navigation** within the calendar grid (mandatory pre-release).  
-3. Formal WCAG-oriented pass remains deferred; cell aria-label / legend assertions improved in 3F.1 do **not** constitute full WCAG compliance.
+1. **ARIA grid structure** — **addressed in 4E.1** (row/columnheader/gridcell matrix).  
+2. **Arrow-key / Page navigation** — **addressed in 4E.1**, **hardened in 4E.3**, **F2 month-start residual closed in 4E.5** (civil ±1/±7; Cursor-verified).  
+3. Formal WCAG-oriented pass remains **deferred**; interaction smoke does **not** constitute full WCAG compliance.
 
-These items gate release quality and must appear in the release quality checklist before Phase 8B.
+Remaining a11y items gate final release quality (Phase 8B checklist).
 
 ---
 
 ## Open structured-data quality debt (3F.2)
 
-1. **ISO datetime validation defect** — remaining defect in ISO 8601 date-time validation used for optional Article `dateModified` / `contentModifiedAt` (`lib/shift-work/seo/iso-date.ts` and callers). Date-only paths and omission of untrustworthy revision tokens remain; extend/fix datetime validation before relying on date-time freshness fields. Do not invent build-time dates.
+1. **ISO datetime validation defect** — **closed in Phase 4E.1** (clock components) and **tightened in Phase 4E.3** (timezone offset components; rejects e.g. `+99:99`, `+00:60`). Continue omitting untrustworthy revision tokens; do not invent build-time dates.
+
+---
+
+## Phase 5 foreshadow — data-loss prevention contract
+
+Recorded from Phase 4E.3 (do not implement Phase 5 here):
+
+1. Semantic schedule equality for no-op Apply / replace decisions.  
+2. Explicit confirmation before discarding overrides or customized schedules.  
+3. Cancellation preserves complete active schedule, overrides, and results.  
+4. Validate candidates before destructive state mutation.  
+5. Persistence/restore paths must reuse the same confirm semantics.
 
 ---
 
@@ -86,19 +99,16 @@ These items gate release quality and must appear in the release quality checklis
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate | 3E.3 | **Accepted** — Checkpoint #7 |
 | Final SEO acceptance | 3F / 3F.2 | **GO** after remediation recheck — still no indexing flip without approval |
-| Profession tools / FIFO | 4 | **In progress** — Firefighter + Nurse + FIFO accepted (Checkpoints #9–#11); **4E ready not started** — mandatory remediations then independent Codex audit before profession release |
-| 4E remediation: Advanced start/duration under custom drafts | 4E | Fix misleading disabled start/duration values when a custom/profession draft is active; inspect shared behavior across Firefighter / Nurse / FIFO tools — **required before Codex audit** |
-| 4E remediation: FIFO Home overnight carry-in test | 4E | Dedicated regression: overnight carry-in onto the first Home roster date is occupied/carry-in, not fully free — **required before Codex audit** |
-| Compact mobile annual calendar | 4E / UX | Improve year-view readability on small screens without sacrificing clarity |
-| S/H indicators in year view | 4E / UX | Surface Site/Home roster marks in year overview (month view already has S/H) |
-| Separate Site/Home roster-day statistics | 4E / UX | Report roster-position counts distinctly from work-occupancy / fully-free metrics |
-| Remove internal developer terminology from public content | 4E / UX | Public copy must not expose engine/dev jargon |
-| Reduce redundant warnings | 4E / UX | Consolidate repeated caution/disclaimer language where safe |
+| Profession tools / FIFO | 4 | **COMPLETE** (Checkpoint #12) — F1–F5 closed; historical NO-GO preserved |
+| Compact mobile annual calendar | 4E / UX | Dense 320px two-column year **deferred** in 4E.1 (readability/touch); existing responsive year layout retained |
+| Reduce redundant warnings | 4E / UX | Partial copy cleanup in 4E.1; further disclaimer consolidation deferred |
+| Formal WCAG-oriented calendar pass | Pre-release | 4E.1 ARIA grid/arrows + 4E.3 modal/Page keys (scoped); full WCAG claim still deferred |
+| Editor Apply / replacement data-loss contract | 5A | Preserve 4E.3 semantic no-op + confirm-before-discard semantics in persistence |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
 | Profession tools + Australia FIFO | Phase 4 | Verified presets |
-| Persistence + JSON backup | Phase 5A | Retention; **must preserve 4C.1 discard-confirm semantics** before replacing session schedules |
+| Persistence + JSON backup | Phase 5A | **READY, NOT STARTED** — Retention; must preserve 4C.1/4E.3 discard-confirm + semantic Apply no-op contracts |
 | Session discard confirmation for schedule replace | 4C.1 / 5A | Shared data-loss prevention — confirm when overrides or customized drafts would be lost |
 | PDF, print, ICS, CSV, share text | Phase 5B | Retention / share |
 | Days Off Together (personal) | Phase 5C | Differentiator; ≠ compare-schedules |
