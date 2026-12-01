@@ -5,6 +5,7 @@
  */
 
 import type { Metadata } from 'next'
+import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ShiftCalendarApp } from '@/components/shift-work/shift-calendar-app'
@@ -17,14 +18,21 @@ import {
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { FIREFIGHTER_PRESET_IDS } from '@/lib/shift-work/firefighter/crew'
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
-import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
+import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-FF-TOOL')
+export async function generateMetadata ({
+	params,
+}: PageProps): Promise<Metadata> {
+	return generateShiftWorkPageMetadata('SW-FF-TOOL', params.locale)
+}
+
 
 export default async function FirefighterCalendarPage ({ params }: PageProps) {
 	const locale = requireImplementedShiftWorkLocale('SW-FF-TOOL', params.locale)
@@ -33,19 +41,24 @@ export default async function FirefighterCalendarPage ({ params }: PageProps) {
 	}
 
 	const initialDict = await loadShiftWorkUiDictionary(locale)
+	const exampleTimezone =
+		locale === 'pt-BR' ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
+	const sharePath = resolveShiftWorkLocalePath(
+		requireShiftWorkSeoPage('SW-FF-TOOL'),
+		locale,
+	).replace(/^\/pt-BR/, '') || '/shift-work/firefighter/calendar'
 
 	return (
 		<>
-			<ShiftWorkJsonLd pageId="SW-FF-TOOL" variant="tool" />
-			<ShiftWorkBreadcrumbs pageId="SW-FF-TOOL" />
+			<ShiftWorkJsonLd pageId="SW-FF-TOOL" variant="tool" locale={locale} />
+			<ShiftWorkBreadcrumbs pageId="SW-FF-TOOL" locale={locale} />
 			<article className="mx-auto max-w-6xl space-y-5 px-4 pb-12 pt-2">
 				<header className="max-w-3xl space-y-1">
-					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-						Firefighter platoon calendar
-					</h1>
+					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">{locale === 'pt-BR' ? 'Calendário de plantão para bombeiros' : 'Firefighter platoon calendar'}</h1>
 					<p className="text-base text-slate-700">
-						Plan 24/48, 48/96, and 24/72 duty examples with your crew. Private
-						browser tool — not an official department roster.
+						{locale === 'pt-BR'
+							? 'Planeje exemplos 24x48, 48x96 e 24x72 com sua equipe. Ferramenta privada no navegador — não é escala oficial de corporação.'
+							: 'Plan 24/48, 48/96, and 24/72 duty examples with your crew. Private browser tool — not an official department roster.'}
 					</p>
 				</header>
 
@@ -55,15 +68,16 @@ export default async function FirefighterCalendarPage ({ params }: PageProps) {
 						initialAnchorDate={PUBLIC_EXAMPLE.anchorDate}
 						initialCycleOffset={0}
 						initialStartTime="08:00"
-						initialTimezone={PUBLIC_EXAMPLE.timezone}
+						initialTimezone={exampleTimezone}
 						initialYear={PUBLIC_EXAMPLE.year}
 						initialView="month"
-						sharePath="/shift-work/firefighter/calendar"
+						sharePath={sharePath}
 						showPageHeader={false}
 						allowedPresetIds={FIREFIGHTER_PRESET_IDS}
 						enableCrewPicker
 						enableAllCrewOverview
 						initialDict={initialDict}
+						locale={locale}
 					/>
 				</section>
 

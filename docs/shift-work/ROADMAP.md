@@ -118,12 +118,13 @@
 | **6B** | International localization architecture | **COMPLETE** (owner accepted) — `PHASE_6B_LOCALIZATION_ARCHITECTURE.md` |
 | **Checkpoint #17** | Commit/push Phase 6A/6B architecture | **COMPLETE** — `2ceab923cb048432b5108ccc50ca95bf0ee26d9d` |
 | **6C** | English completeness + Australian FIFO adaptation | **COMPLETE** (owner accepted) — `PHASE_6C_EN_AU_LOCALIZATION.md` |
-| **Checkpoint #18** | Commit/push Phase 6C | **COMPLETE** when local HEAD = remote HEAD |
-| **6D** | Brazilian Portuguese localization (~15–20 pages) | **NOT STARTED** (starts after #18) |
-| **6E** | German localization (~15–20 pages) | **NOT STARTED** |
+| **Checkpoint #18** | Commit/push Phase 6C | **COMPLETE** — `f5bc15cc3030346f32cd1967739fccea4240fe45` (local = remote) |
+| **6D** | Brazilian Portuguese localization (~15–20 pages) | **COMPLETE** (owner accepted) — `PHASE_6D_PT_BR_LOCALIZATION.md` (17 pages) |
+| **Checkpoint #19** | Commit/push Phase 6D | **COMPLETE** — SHA recorded in STATUS after push |
+| **6E** | German localization (~15–20 pages) | **IN PROGRESS** |
 | **6F** | Consolidated localization quality gate | **NOT STARTED** |
 
-No mass translation of pt-BR/de, merge, deploy, or indexing without owner command.
+No Phase 6E commit, merge, deploy, or indexing without owner command.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 

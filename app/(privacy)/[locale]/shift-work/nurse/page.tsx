@@ -6,6 +6,7 @@
  */
 
 import type { Metadata } from 'next'
+import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
@@ -16,13 +17,17 @@ import {
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { NURSE_TEMPLATES } from '@/lib/shift-work/nurse'
-import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-NU-HUB')
+export async function generateMetadata ({
+	params,
+}: PageProps): Promise<Metadata> {
+	return generateShiftWorkPageMetadata('SW-NU-HUB', params.locale)
+}
+
 
 const PATTERN_LINKS = [
 	{
@@ -53,20 +58,22 @@ export default function NurseHubPage ({ params }: PageProps) {
 
 	return (
 		<>
-			<ShiftWorkJsonLd pageId="SW-NU-HUB" variant="article" />
-			<ShiftWorkBreadcrumbs pageId="SW-NU-HUB" />
+			<ShiftWorkJsonLd pageId="SW-NU-HUB" variant="article" locale={locale} />
+			<ShiftWorkBreadcrumbs pageId="SW-NU-HUB" locale={locale} />
 			<article className="mx-auto max-w-3xl space-y-8 px-4 py-6">
 				<header className="space-y-2">
 					<p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
 						First Calc · Profession tools
 					</p>
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-						Nurse shift calendar
+						{locale === 'pt-BR'
+							? 'Calendário de escala para enfermagem'
+							: 'Nurse shift calendar'}
 					</h1>
 					<p className="text-lg text-slate-700">
-						Plan personal life around 8-hour and 12-hour day, evening, and night
-						examples — fixed or rotating. This is a private planning aid, not an
-						employer e-roster, NHS scheduling system, or clinical advice tool.
+						{locale === 'pt-BR'
+							? 'Planeje a vida pessoal em torno de exemplos de 8 e 12 horas (diurno, vespertino e noturno) — fixos ou rotativos. Auxílio privado de planejamento, não escala do empregador nem orientação clínica.'
+							: 'Plan personal life around 8-hour and 12-hour day, evening, and night examples — fixed or rotating. This is a private planning aid, not an employer e-roster, NHS scheduling system, or clinical advice tool.'}
 					</p>
 				</header>
 

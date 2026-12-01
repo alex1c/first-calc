@@ -3,18 +3,27 @@
 /**
  * Site header with desktop nav and accessible mobile menu.
  * Hard-navigates across the Shift Work privacy boundary.
+ * On Shift Work privacy surfaces, language switch offers EN ↔ pt-BR
+ * equivalents (Phase 6D) without exposing incomplete de routes.
  */
 
 import { useEffect, useId, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { isSiteLocale, siteLocales, type Locale } from '@/lib/i18n'
+import {
+	isSiteLocale,
+	routingLocaleNames,
+	siteLocales,
+	type Locale,
+	type RoutingLocale,
+} from '@/lib/i18n'
 import { SearchButton } from '@/components/search/search-button'
 import { Logo } from '@/components/logo'
 import { HardNavLink, isShiftWorkPrivacyPath } from '@/components/hard-nav-link'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
+import { resolveShiftWorkLanguageSwitchHref } from '@/lib/shift-work/i18n/language-switch'
 
 const menuItems = [
 	{ href: '/calculators', key: 'calculators' },
@@ -27,7 +36,8 @@ const menuItems = [
 ] as const
 
 interface HeaderProps {
-	initialLocale: Locale
+	/** SSR chrome locale — may be a market locale on privacy Shift Work. */
+	initialLocale: RoutingLocale
 	initialNav?: Record<string, unknown>
 	/**
 	 * When true (privacy root layout), all chrome links use hard navigation so
@@ -42,23 +52,36 @@ export function Header ({
 	hardNavigateExternal = false,
 }: HeaderProps) {
 	const pathname = usePathname()
-	// Market locales (pt-BR/de) may appear in the path; chrome stays on site
-	// locales until dedicated chrome dictionaries ship (Phase 6D/6E+).
-	const routingLocale = resolveUiLocaleFromPathname(pathname) || initialLocale
-	const currentLocale: Locale = isSiteLocale(routingLocale)
-		? routingLocale
-		: 'en'
-	const initialDict: Dictionary =
-		currentLocale === initialLocale
-			? { navigation: initialNav as Dictionary }
-			: {}
-	const t = useClientT(currentLocale, ['navigation'], initialDict)
+	const routingLocale: RoutingLocale =
+		resolveUiLocaleFromPathname(pathname) || initialLocale
 	const onPrivacySurface =
 		hardNavigateExternal || isShiftWorkPrivacyPath(pathname)
+	const onShiftWork =
+		onPrivacySurface ||
+		(pathname || '').includes('/shift-work')
+
+	// Market locales keep their own chrome dictionaries on privacy surfaces.
+	const chromeLocale: RoutingLocale =
+		onShiftWork && (routingLocale === 'pt-BR' || routingLocale === 'en')
+			? routingLocale
+			: isSiteLocale(routingLocale)
+				? routingLocale
+				: 'en'
+
+	const currentLocale: Locale = isSiteLocale(chromeLocale)
+		? chromeLocale
+		: 'en'
+	const tLocale: RoutingLocale = chromeLocale
+	const initialDict: Dictionary =
+		tLocale === initialLocale
+			? { navigation: initialNav as Dictionary }
+			: {}
+	const t = useClientT(tLocale, ['navigation'], initialDict)
 	const [mobileOpen, setMobileOpen] = useState(false)
 	const mobileMenuId = useId()
 
-	const getLocalizedPath = (path: string) => localePath(currentLocale, path)
+	const getLocalizedPath = (path: string) =>
+		localePath(isSiteLocale(tLocale) ? tLocale : 'en', path)
 	const currentLogicalPath = localePath('en', pathname || '/')
 
 	// Close the drawer after route changes (hard or soft).
@@ -70,12 +93,15 @@ export function Header ({
 		item: (typeof menuItems)[number],
 		className: string,
 	) {
-		if ('englishOnly' in item && item.englishOnly && currentLocale !== 'en') {
-			return null
+		// Shift Work nav item: show on EN and on pt-BR privacy hub paths.
+		if ('englishOnly' in item && item.englishOnly) {
+			if (tLocale !== 'en' && tLocale !== 'pt-BR') return null
 		}
 		const href =
 			item.href === '/shift-work'
-				? '/shift-work'
+				? tLocale === 'pt-BR'
+					? '/pt-BR/shift-work'
+					: '/shift-work'
 				: getLocalizedPath(item.href)
 		const label = t(`navigation.menu.${item.key}`)
 		const needsHardNav =
@@ -94,11 +120,50 @@ export function Header ({
 		)
 	}
 
+	const languageOptions: { value: string; label: string }[] = onShiftWork
+		? [
+				{ value: 'en', label: 'EN' },
+				{ value: 'pt-BR', label: 'PT-BR' },
+			]
+		: siteLocales.map((loc) => ({
+				value: loc,
+				label: loc.toUpperCase(),
+			}))
+
+	const selectValue = onShiftWork
+		? routingLocale === 'pt-BR'
+			? 'pt-BR'
+			: 'en'
+		: currentLocale
+
+	function handleLanguageChange (next: string) {
+		if (onShiftWork) {
+			const target = next as RoutingLocale
+			const from = routingLocale === 'pt-BR' ? 'pt-BR' : 'en'
+			window.location.href = resolveShiftWorkLanguageSwitchHref(
+				pathname,
+				from,
+				target,
+			)
+			return
+		}
+		const newLocale = next as Locale
+		window.location.href = localePath(
+			newLocale,
+			currentLogicalPath.startsWith('/shift-work')
+				? '/'
+				: currentLogicalPath,
+		)
+	}
+
 	return (
 		<header className="border-b border-slate-200 bg-white">
 			<div className="container mx-auto px-4 py-3 sm:py-4">
 				<div className="flex items-center justify-between gap-3">
-					<Logo locale={currentLocale} hardNavigate={onPrivacySurface} />
+					<Logo
+						locale={isSiteLocale(tLocale) ? tLocale : 'en'}
+						hardNavigate={onPrivacySurface}
+					/>
 
 					<nav
 						className="hidden lg:flex items-center gap-5"
@@ -115,23 +180,16 @@ export function Header ({
 					<div className="flex items-center gap-2 sm:gap-3">
 						{!onPrivacySurface && <SearchButton />}
 						<select
-							aria-label="Language"
+							aria-label={
+								routingLocaleNames[tLocale] || 'Language'
+							}
 							className="px-2 py-1 sm:px-3 border border-slate-300 rounded-md text-sm"
-							value={currentLocale}
-							onChange={(e) => {
-								const newLocale = e.target.value as Locale
-								// Full document navigation preserves privacy boundaries.
-								window.location.href = localePath(
-									newLocale,
-									currentLogicalPath.startsWith('/shift-work')
-										? '/'
-										: currentLogicalPath,
-								)
-							}}
+							value={selectValue}
+							onChange={(e) => handleLanguageChange(e.target.value)}
 						>
-							{siteLocales.map((loc) => (
-								<option key={loc} value={loc}>
-									{loc.toUpperCase()}
+							{languageOptions.map((opt) => (
+								<option key={opt.value} value={opt.value}>
+									{opt.label}
 								</option>
 							))}
 						</select>

@@ -6,6 +6,7 @@
  */
 
 import type { Metadata } from 'next'
+import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ShiftCalendarApp } from '@/components/shift-work/shift-calendar-app'
@@ -22,14 +23,21 @@ import {
 	NURSE_SPACING_PRESET_IDS,
 } from '@/lib/shift-work/nurse'
 import { loadShiftWorkUiDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
-import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
+import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-NU-TOOL')
+export async function generateMetadata ({
+	params,
+}: PageProps): Promise<Metadata> {
+	return generateShiftWorkPageMetadata('SW-NU-TOOL', params.locale)
+}
+
 
 export default async function NurseCalendarPage ({ params }: PageProps) {
 	const locale = requireImplementedShiftWorkLocale('SW-NU-TOOL', params.locale)
@@ -38,20 +46,25 @@ export default async function NurseCalendarPage ({ params }: PageProps) {
 	}
 
 	const initialDict = await loadShiftWorkUiDictionary(locale)
+	const exampleTimezone =
+		locale === 'pt-BR' ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
+	const sharePath = resolveShiftWorkLocalePath(
+		requireShiftWorkSeoPage('SW-NU-TOOL'),
+		locale,
+	).replace(/^\/pt-BR/, '') || '/shift-work/nurse/calendar'
 	const initialCustomDraft = buildNurseTemplateDraft(NURSE_DEFAULT_TEMPLATE_ID)
 
 	return (
 		<>
-			<ShiftWorkJsonLd pageId="SW-NU-TOOL" variant="tool" />
-			<ShiftWorkBreadcrumbs pageId="SW-NU-TOOL" />
+			<ShiftWorkJsonLd pageId="SW-NU-TOOL" variant="tool" locale={locale} />
+			<ShiftWorkBreadcrumbs pageId="SW-NU-TOOL" locale={locale} />
 			<article className="mx-auto max-w-6xl space-y-4 px-4 pb-12 pt-1">
 				<header className="max-w-3xl space-y-0.5">
-					<h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-						Nurse shift calendar tool
-					</h1>
+					<h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{locale === 'pt-BR' ? 'Ferramenta de calendário de escala para enfermagem' : 'Nurse shift calendar tool'}</h1>
 					<p className="text-sm text-slate-700 sm:text-base">
-						Editable 8h/12h day, evening, and night planning examples —
-						including overnight shifts. Not an employer roster.
+						{locale === 'pt-BR'
+							? 'Exemplos editáveis de 8h/12h diurno, vespertino e noturno — incluindo plantões overnight. Não é escala do empregador.'
+							: 'Editable 8h/12h day, evening, and night planning examples — including overnight shifts. Not an employer roster.'}
 					</p>
 				</header>
 
@@ -61,17 +74,18 @@ export default async function NurseCalendarPage ({ params }: PageProps) {
 						initialAnchorDate={PUBLIC_EXAMPLE.anchorDate}
 						initialCycleOffset={0}
 						initialStartTime="07:00"
-						initialTimezone={PUBLIC_EXAMPLE.timezone}
+						initialTimezone={exampleTimezone}
 						initialYear={PUBLIC_EXAMPLE.year}
 						initialMonth={1}
 						initialView="month"
-						sharePath="/shift-work/nurse/calendar"
+						sharePath={sharePath}
 						showPageHeader={false}
 						allowedPresetIds={NURSE_SPACING_PRESET_IDS}
 						enableNurseTemplates
 						initialCustomDraft={initialCustomDraft}
 						initialNurseTemplateId={NURSE_DEFAULT_TEMPLATE_ID}
 						initialDict={initialDict}
+						locale={locale}
 					/>
 				</section>
 

@@ -182,10 +182,12 @@ function monthGridDates (year: number, month: number): string[] {
 
 export function DaysOffTogetherApp ({
 	initialDict,
+	locale = 'en',
 }: {
 	initialDict?: Dictionary
+	locale?: import('@/lib/i18n').RoutingLocale
 }) {
-	const t = useClientT('en', ['shift-work/ui'], initialDict || {})
+	const t = useClientT(locale, ['shift-work/ui'], initialDict || {})
 	const presets = useMemo(() => listReleasablePresets(), [])
 	const [slotA, setSlotA] = useState<ScheduleSlot>(() => ({
 		config: defaultConfig(DOT_DEMO.presetA, DOT_DEMO.cycleOffset),
@@ -304,7 +306,7 @@ export function DaysOffTogetherApp ({
 				? `${stretch.from} to ${stretch.to} (${stretch.lengthDays} days)`
 				: 'none',
 			commonFreePreview: result.commonFree.slice(0, 12),
-			sourceUrl: buildPublicToolSourceUrl('en', SHARE_PATH),
+			sourceUrl: buildPublicToolSourceUrl(locale, SHARE_PATH),
 		})
 		setShareText(`${payload.summaryText}\n\n${payload.attributionLine}`)
 		setSharePreviewOpen(true)
@@ -315,8 +317,8 @@ export function DaysOffTogetherApp ({
 		const payload = {
 			toolName: t('shift-work/ui.daysOffTogether.title'),
 			summaryText: shareText,
-			sourceUrl: buildPublicToolSourceUrl('en', SHARE_PATH),
-			attributionLine: `Source: ${buildPublicToolSourceUrl('en', SHARE_PATH)}`,
+			sourceUrl: buildPublicToolSourceUrl(locale, SHARE_PATH),
+			attributionLine: `Source: ${buildPublicToolSourceUrl(locale, SHARE_PATH)}`,
 			containsPersonalData: true as const,
 		}
 		const outcome = await shareViaWebShare(payload)

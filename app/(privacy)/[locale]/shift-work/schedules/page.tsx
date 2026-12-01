@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import {
@@ -6,16 +7,19 @@ import {
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
-import {
-	buildShiftWorkMetadataById,
-	listShiftWorkPagesByReleaseStatus,
-} from '@/lib/shift-work/seo'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { listShiftWorkPagesByReleaseStatus, requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
+import { getPtBrPatternLandingCopy } from '@/lib/shift-work/seo/page-copy-pt-BR'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-SCH-INDEX')
+export async function generateMetadata ({
+	params,
+}: PageProps): Promise<Metadata> {
+	return generateShiftWorkPageMetadata('SW-SCH-INDEX', params.locale)
+}
 
 export default function ShiftWorkSchedulesIndexPage ({ params }: PageProps) {
 	const locale = requireImplementedShiftWorkLocale('SW-SCH-INDEX', params.locale)
@@ -24,67 +28,119 @@ export default function ShiftWorkSchedulesIndexPage ({ params }: PageProps) {
 	}
 
 	const patterns = listShiftWorkPagesByReleaseStatus('implemented').filter(
-		(page) => page.pageType === 'schedule-pattern',
+		(page) =>
+			page.pageType === 'schedule-pattern' &&
+			page.availableLocales.includes(locale),
 	)
+
+	const isPt = locale === 'pt-BR'
 
 	return (
 		<>
-			<ShiftWorkJsonLd pageId="SW-SCH-INDEX" variant="article" />
-			<ShiftWorkBreadcrumbs pageId="SW-SCH-INDEX" />
+			<ShiftWorkJsonLd pageId="SW-SCH-INDEX" variant="article" locale={locale} />
+			<ShiftWorkBreadcrumbs pageId="SW-SCH-INDEX" locale={locale} />
 			<article className="mx-auto max-w-3xl space-y-6 px-4 py-6">
 				<header className="space-y-2">
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-						Shift schedules
+						{isPt ? 'Catálogo de escalas' : 'Shift schedules'}
 					</h1>
 					<p className="text-base text-slate-700">
-						Browse verified rotating patterns that include an interactive calendar
-						and example year statistics. Named industrial rotations that are not
-						yet independently checked are left out on purpose.
+						{isPt
+							? 'Navegue por padrões rotativos verificados com calendário interativo e estatísticas anuais de exemplo. Rotações industriais nomeadas ainda não verificadas ficam de fora de propósito.'
+							: 'Browse verified rotating patterns that include an interactive calendar and example year statistics. Named industrial rotations that are not yet independently checked are left out on purpose.'}
 					</p>
 				</header>
 
 				<ul className="space-y-3">
-					{patterns.map((page) => (
-						<li
-							key={page.id}
-							className="rounded-lg border border-slate-200 bg-white p-4"
-						>
-							<HardNavLink
-								href={page.route}
-								className="text-base font-semibold text-sky-900 hover:underline"
+					{patterns.map((page) => {
+						const slug = page.route.split('/').pop() || ''
+						const ptCopy = isPt ? getPtBrPatternLandingCopy(slug) : null
+						const title =
+							ptCopy?.h1 ||
+							page.localizedBreadcrumbLabel?.[locale] ||
+							page.breadcrumbLabelFallback
+						const description =
+							ptCopy?.definition ||
+							page.localizedDescriptionFallback?.[locale] ||
+							page.descriptionFallback
+						return (
+							<li
+								key={page.id}
+								className="rounded-lg border border-slate-200 bg-white p-4"
 							>
-								{page.breadcrumbLabelFallback}
-							</HardNavLink>
-							<p className="mt-1 text-sm text-slate-600">
-								{page.descriptionFallback}
-							</p>
-						</li>
-					))}
+								<HardNavLink
+									href={resolveShiftWorkLocalePath(page, locale)}
+									className="text-base font-semibold text-sky-900 hover:underline"
+								>
+									{title}
+								</HardNavLink>
+								<p className="mt-1 text-sm text-slate-600">{description}</p>
+							</li>
+						)
+					})}
 				</ul>
 
 				<p className="text-sm text-slate-600">
-					Need a custom cycle? Use the{' '}
-					<HardNavLink
-						href="/shift-work/calendar"
-						className="font-medium text-sky-800 underline-offset-2 hover:underline"
-					>
-						main calendar
-					</HardNavLink>
-					. Compare shared 2027 example figures on{' '}
-					<HardNavLink
-						href="/shift-work/compare-schedules"
-						className="font-medium text-sky-800 underline-offset-2 hover:underline"
-					>
-						compare schedules
-					</HardNavLink>
-					. Read the{' '}
-					<HardNavLink
-						href="/shift-work/methodology"
-						className="font-medium text-sky-800 underline-offset-2 hover:underline"
-					>
-						methodology
-					</HardNavLink>{' '}
-					before treating year totals as universal.
+					{isPt ? (
+						<>
+							Precisa de um ciclo personalizado? Use o{' '}
+							<HardNavLink
+								href={resolveShiftWorkLocalePath(
+									requireShiftWorkSeoPage('SW-002'),
+									locale,
+								)}
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								calendário principal
+							</HardNavLink>
+							. Compare figuras de exemplo de 2027 em{' '}
+							<HardNavLink
+								href={resolveShiftWorkLocalePath(
+									requireShiftWorkSeoPage('SW-COMPARE-SCHEDULES'),
+									locale,
+								)}
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								comparar escalas
+							</HardNavLink>
+							. Leia a{' '}
+							<HardNavLink
+								href={resolveShiftWorkLocalePath(
+									requireShiftWorkSeoPage('SW-METHODOLOGY'),
+									locale,
+								)}
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								metodologia
+							</HardNavLink>{' '}
+							antes de tratar totais anuais como universais.
+						</>
+					) : (
+						<>
+							Need a custom cycle? Use the{' '}
+							<HardNavLink
+								href="/shift-work/calendar"
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								main calendar
+							</HardNavLink>
+							. Compare shared 2027 example figures on{' '}
+							<HardNavLink
+								href="/shift-work/compare-schedules"
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								compare schedules
+							</HardNavLink>
+							. Read the{' '}
+							<HardNavLink
+								href="/shift-work/methodology"
+								className="font-medium text-sky-800 underline-offset-2 hover:underline"
+							>
+								methodology
+							</HardNavLink>{' '}
+							before treating year totals as universal.
+						</>
+					)}
 				</p>
 			</article>
 		</>

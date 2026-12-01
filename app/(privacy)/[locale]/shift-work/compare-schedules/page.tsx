@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
@@ -8,17 +9,21 @@ import {
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { CompareSchedulesTables } from '@/components/shift-work/seo/year-comparison-table'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
-import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
 import { PUBLIC_EXAMPLE } from '@/lib/shift-work/seo/public-examples'
+import { PT_BR_PUBLIC_EXAMPLE_TIMEZONE } from '@/lib/shift-work/seo/page-copy-pt-BR'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = buildShiftWorkMetadataById(
-	'en',
-	'SW-COMPARE-SCHEDULES',
-)
+export async function generateMetadata ({
+	params,
+}: PageProps): Promise<Metadata> {
+	return generateShiftWorkPageMetadata('SW-COMPARE-SCHEDULES', params.locale)
+}
+
 
 export default function CompareSchedulesPage ({ params }: PageProps) {
 	const locale = requireImplementedShiftWorkLocale('SW-COMPARE-SCHEDULES', params.locale)
@@ -26,26 +31,51 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 		notFound()
 	}
 
+	const isPt = locale === 'pt-BR'
+	const exampleTz =
+		isPt ? PT_BR_PUBLIC_EXAMPLE_TIMEZONE : PUBLIC_EXAMPLE.timezone
+	const dotHref = resolveShiftWorkLocalePath(
+		requireShiftWorkSeoPage('SW-DAYS-OFF-TOGETHER'),
+		locale,
+	)
+
 	return (
 		<>
-			<ShiftWorkJsonLd pageId="SW-COMPARE-SCHEDULES" variant="article" />
-			<ShiftWorkBreadcrumbs pageId="SW-COMPARE-SCHEDULES" />
+			<ShiftWorkJsonLd pageId="SW-COMPARE-SCHEDULES" variant="article" locale={locale} />
+			<ShiftWorkBreadcrumbs pageId="SW-COMPARE-SCHEDULES" locale={locale} />
 			<article className="mx-auto max-w-6xl space-y-6 px-4 py-6">
 				<header className="max-w-3xl space-y-2">
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-						Compare shift schedules
+						{isPt ? 'Comparar escalas de trabalho' : 'Compare shift schedules'}
 					</h1>
 					<p className="text-base text-slate-700">
-						Side-by-side figures for verified First Calc patterns using one shared
-						public example. This page compares standard patterns — not two personal
-						calendars. For personal planning, use{' '}
-						<HardNavLink
-							href="/shift-work/tools/days-off-together"
-							className="font-medium text-sky-800 underline-offset-2 hover:underline"
-						>
-							Days Off Together
-						</HardNavLink>
-						.
+						{isPt ? (
+							<>
+								Figuras lado a lado dos padrões verificados do First Calc com um
+								exemplo público compartilhado. Esta página compara padrões padrão —
+								não dois calendários pessoais. Para planejamento pessoal, use{' '}
+								<HardNavLink
+									href={dotHref}
+									className="font-medium text-sky-800 underline-offset-2 hover:underline"
+								>
+									Folgas em comum
+								</HardNavLink>
+								.
+							</>
+						) : (
+							<>
+								Side-by-side figures for verified First Calc patterns using one shared
+								public example. This page compares standard patterns — not two personal
+								calendars. For personal planning, use{' '}
+								<HardNavLink
+									href={dotHref}
+									className="font-medium text-sky-800 underline-offset-2 hover:underline"
+								>
+									Days Off Together
+								</HardNavLink>
+								.
+							</>
+						)}
 					</p>
 				</header>
 
@@ -54,12 +84,23 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 						id="compare-assumptions"
 						className="text-xl font-semibold text-slate-900"
 					>
-						Shared example assumptions
+						{isPt
+							? 'Premissas do exemplo compartilhado'
+							: 'Shared example assumptions'}
 					</h2>
 					<ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
-						<li>First day of cycle: {PUBLIC_EXAMPLE.anchorDate}</li>
-						<li>Timezone: {PUBLIC_EXAMPLE.timezone}</li>
-						<li>Cycle offset: {PUBLIC_EXAMPLE.cycleOffset}</li>
+						<li>
+							{isPt ? 'Primeiro dia do ciclo: ' : 'First day of cycle: '}
+							{PUBLIC_EXAMPLE.anchorDate}
+						</li>
+						<li>
+							{isPt ? 'Fuso: ' : 'Timezone: '}
+							{exampleTz}
+						</li>
+						<li>
+							{isPt ? 'Deslocamento do ciclo: ' : 'Cycle offset: '}
+							{PUBLIC_EXAMPLE.cycleOffset}
+						</li>
 						<li>
 							Reporting window: {PUBLIC_EXAMPLE.reportingFrom} →{' '}
 							{PUBLIC_EXAMPLE.reportingTo}
@@ -111,6 +152,8 @@ export default function CompareSchedulesPage ({ params }: PageProps) {
 				</section>
 
 				<ImplementedShiftWorkLinks
+					locale={locale}
+					heading={isPt ? 'Páginas relacionadas' : 'Related pages'}
 					ids={[
 						'SW-001',
 						'SW-SCH-INDEX',

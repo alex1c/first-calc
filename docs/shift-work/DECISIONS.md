@@ -442,10 +442,20 @@
 
 ### D-20261201-29 — Phase 6C English completeness + Australian FIFO adaptation
 
-- **Status:** **Ready for owner acceptance** (no commit until acceptance)  
+- **Status:** **Accepted** (Checkpoint #18)  
 - **Authority:** Owner Checkpoint #17 + Phase 6C brief  
-- **Summary:** Completes English UI/SEO dictionary gaps, wires week-start preference (display-only), enriches eight EN pages with Australian FIFO roster terminology and engine-derived 2027 examples, preserves all 24 EN URLs/functionality/privacy/noindex, leaves 8/6 and 14/7 as editable templates only, and keeps pt-BR/de unpublished (404). Phase 6D follows only after acceptance.  
-- **Source:** `PHASE_6C_EN_AU_LOCALIZATION.md`
+- **Summary:** Completes English UI/SEO dictionary gaps, wires week-start preference (display-only), enriches eight EN pages with Australian FIFO roster terminology and engine-derived 2027 examples, preserves all 24 EN URLs/functionality/privacy/noindex, leaves 8/6 and 14/7 as editable templates only.  
+- **Source:** `PHASE_6C_EN_AU_LOCALIZATION.md`  
+- **Recorded SHA:** `f5bc15cc3030346f32cd1967739fccea4240fe45` (Checkpoint #18; local = remote)
+
+### D-20261201-30 — Phase 6D Brazilian Portuguese localization
+
+- **Status:** **Accepted** (Checkpoint #19)  
+- **Authority:** Owner Checkpoint #18 + Phase 6D brief; D-20261201-26 Option B  
+- **Summary:** Publishes **17** genuinely localized pt-BR Shift Work pages under `/pt-BR/` with justified slugs, complete UI/SEO/chrome dictionaries, reciprocal EN↔pt-BR hreflang, `America/Sao_Paulo` public examples, Monday week-start default for new prefs, privacy/noindex preserved. Excludes FIFO/long-swing cluster. Does **not** silently unblock BR national presets (12×36, 6×1, BR 5×2 pack). German remains 404 until 6E.  
+- **Source:** `PHASE_6D_PT_BR_LOCALIZATION.md`  
+- **Open owner gate:** dedicated validation approval required before any 12×36 / 6×1 / BR-national 5×2 releasable preset pages (Phase 6F).  
+- **Recorded SHA:** Checkpoint #19 (see STATUS)
 
 ---
 

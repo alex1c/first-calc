@@ -7,6 +7,11 @@
  */
 
 import { getShiftPreset } from '@/lib/shift-work/domain/presets/catalog'
+import {
+	isPtBrPhase6dPage,
+	PT_BR_LOCALE_ROUTES,
+	type PtBrPhase6dPageId,
+} from '@/lib/shift-work/i18n/pt-br-page-matrix'
 import type {
 	ShiftWorkPageId,
 	ShiftWorkReleaseStatus,
@@ -14,12 +19,36 @@ import type {
 } from './types'
 
 const EN = ['en'] as const
+/** English + Brazilian Portuguese (Phase 6D first-wave pages). */
+const EN_PT_BR = ['en', 'pt-BR'] as const
+
+/**
+ * Apply Phase 6D pt-BR availability, reciprocal hreflang, and justified
+ * localized pathnames onto a registry page when it is in the wave matrix.
+ */
+function withPhase6dLocales (page: ShiftWorkSeoPage): ShiftWorkSeoPage {
+	if (!isPtBrPhase6dPage(page.id)) return page
+	const ptRoute = PT_BR_LOCALE_ROUTES[page.id as PtBrPhase6dPageId]
+	return {
+		...page,
+		availableLocales: EN_PT_BR,
+		hreflangPolicy: 'reciprocal',
+		localeRoutes: {
+			...page.localeRoutes,
+			...(ptRoute ? { 'pt-BR': ptRoute } : {}),
+		},
+		contentRevision: page.contentRevision?.includes('6d')
+			? page.contentRevision
+			: '2026-12-01-6d',
+		contentModifiedAt: '2026-12-01',
+	}
+}
 
 /**
  * Canonical nested topical routes (owner-approved in Phase 3E.1 finalization).
  * Phase 0C flat alternatives remain on `phase0cFlatRoute` for redirect history.
  */
-export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
+const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 	{
 		id: 'SW-001',
 		route: '/shift-work',
@@ -615,6 +644,14 @@ export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze([
 		notes: 'Future original-research section candidate (not in the first 18).',
 	},
 ])
+
+/**
+ * Public registry view with Phase 6D pt-BR locales applied to the selected
+ * first-wave matrix. German remains unavailable until Phase 6E.
+ */
+export const SHIFT_WORK_SEO_PAGES: readonly ShiftWorkSeoPage[] = Object.freeze(
+	SHIFT_WORK_SEO_PAGES_BASE.map(withPhase6dLocales),
+)
 
 function patternPage (input: {
 	id: ShiftWorkPageId

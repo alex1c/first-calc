@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation'
 import { ShareButtons } from './footer/share-buttons'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { getTelegramContactLink, hasTelegramBot } from '@/lib/contact'
-import { isSiteLocale, type Locale } from '@/lib/i18n'
+import { isSiteLocale, type Locale, type RoutingLocale } from '@/lib/i18n'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -95,22 +95,35 @@ interface FooterProps {
 	initialDict?: Dictionary
 	/** Hard-navigate all footer links (privacy root layout). */
 	hardNavigateExternal?: boolean
+	/**
+	 * Privacy Shift Work may pass pt-BR so footer copy is not silent EN.
+	 * Calculator category links still resolve through site locales only.
+	 */
+	routingLocaleOverride?: RoutingLocale
 }
 
 export function Footer({
 	initialLocale,
 	initialDict = {},
 	hardNavigateExternal = false,
+	routingLocaleOverride,
 }: FooterProps) {
 	const pathname = usePathname()
-	const routingLocale = resolveUiLocaleFromPathname(pathname) || initialLocale
+	const pathLocale = resolveUiLocaleFromPathname(pathname) || initialLocale
+	const routingLocale: RoutingLocale =
+		routingLocaleOverride || pathLocale
 	const locale: Locale = isSiteLocale(routingLocale) ? routingLocale : 'en'
+	const tLocale: RoutingLocale =
+		routingLocale === 'pt-BR' ? 'pt-BR' : locale
 	const year = new Date().getFullYear()
 	const telegramLink = getTelegramContactLink()
 	const t = useClientT(
-		locale,
+		tLocale,
 		['footer', 'navigation'],
-		locale === initialLocale ? initialDict : {},
+		tLocale === initialLocale ||
+			(tLocale === 'pt-BR' && routingLocaleOverride === 'pt-BR')
+			? initialDict
+			: {},
 	)
 	const footerCalcLocale: Locale =
 		locale === 'en' || locale === 'ru' ? locale : 'en'

@@ -83,9 +83,10 @@ describe('Phase 6B locale routing architecture', () => {
 		expect(shiftWorkMarketLocales).toEqual(['pt-BR', 'de'])
 	})
 
-	it('supports partial coverage — market locales 404 until availableLocales expands', () => {
+	it('supports partial coverage — de/ru stay unavailable; pt-BR only on 6D matrix', () => {
 		expect(resolveShiftWorkPageLocale('SW-002', 'en')).toBe('en')
-		expect(resolveShiftWorkPageLocale('SW-002', 'pt-BR')).toBeNull()
+		expect(resolveShiftWorkPageLocale('SW-002', 'pt-BR')).toBe('pt-BR')
+		expect(resolveShiftWorkPageLocale('SW-FIFO-HUB', 'pt-BR')).toBeNull()
 		expect(resolveShiftWorkPageLocale('SW-002', 'de')).toBeNull()
 		expect(resolveShiftWorkPageLocale('SW-002', 'ru')).toBeNull()
 		expect(resolveShiftWorkPageLocale('SW-TOOL-AM-I-WORKING', 'en')).toBeNull()
@@ -201,19 +202,22 @@ describe('Phase 6B formatting and week-start', () => {
 })
 
 describe('Phase 6B SEO hreflang and metadata', () => {
-	it('registry remains valid and EN-only for production pages', () => {
+	it('registry remains valid; Phase 6D pages expose en+pt-BR, others EN-only', () => {
 		expect(validateShiftWorkSeoRegistry()).toEqual([])
-		for (const page of listShiftWorkSeoPages()) {
-			if (page.releaseStatus === 'implemented') {
-				expect(page.availableLocales).toEqual(['en'])
-			}
-		}
+		const calendar = requireShiftWorkSeoPage('SW-002')
+		expect(calendar.availableLocales).toEqual(['en', 'pt-BR'])
+		const fifo = requireShiftWorkSeoPage('SW-FIFO-HUB')
+		expect(fifo.availableLocales).toEqual(['en'])
 	})
 
 	it('emits reciprocal alternates only for available locales with correct x-default', () => {
 		const page = requireShiftWorkSeoPage('SW-002')
 		const languages = buildShiftWorkLanguageAlternates(page)
-		expect(Object.keys(languages || {}).sort()).toEqual(['en', 'x-default'])
+		expect(Object.keys(languages || {}).sort()).toEqual([
+			'en',
+			'pt-BR',
+			'x-default',
+		])
 		expect(languages?.['x-default']).toBe(languages?.en)
 
 		const nationalOnly = {

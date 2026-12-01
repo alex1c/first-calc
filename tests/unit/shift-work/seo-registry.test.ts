@@ -239,13 +239,18 @@ describe('Shift Work SEO metadata', () => {
 		}
 	})
 
-	it('uses en-only language alternates without inventing locales', () => {
+	it('uses reciprocal EN↔pt-BR language alternates on Phase 6D hub without inventing de', () => {
 		const metadata = buildShiftWorkMetadataById('en', 'SW-001')
 		const languages = metadata.alternates?.languages as
 			| Record<string, string>
 			| undefined
 		expect(languages).toBeTruthy()
-		expect(Object.keys(languages || {}).sort()).toEqual(['en', 'x-default'])
+		expect(Object.keys(languages || {}).sort()).toEqual([
+			'en',
+			'pt-BR',
+			'x-default',
+		])
+		expect(languages?.de).toBeUndefined()
 	})
 })
 
@@ -384,7 +389,15 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 			expect(page.releaseStatus).not.toBe('release-approved')
 			expect(isShiftWorkIndexable(page)).toBe(false)
 			expect(isShiftWorkSitemapEligible(page)).toBe(false)
-			expect(page.hreflangPolicy).toBe('en-only')
+			expect(
+				page.hreflangPolicy === 'en-only' ||
+					page.hreflangPolicy === 'reciprocal',
+			).toBe(true)
+			if (page.availableLocales.includes('pt-BR')) {
+				expect(page.hreflangPolicy).toBe('reciprocal')
+			} else {
+				expect(page.hreflangPolicy).toBe('en-only')
+			}
 			expect(page.privacySurface).toBe('privacy')
 		}
 
@@ -399,7 +412,7 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 		)
 	})
 
-	it('emits absolute canonical URLs and EN-only alternates for every implemented page', () => {
+	it('emits absolute canonical URLs and locale-aware alternates for every implemented page', () => {
 		const implemented = listShiftWorkSeoPages().filter(
 			(page) => page.releaseStatus === 'implemented',
 		)
@@ -413,7 +426,12 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 			const languages = metadata.alternates?.languages as
 				| Record<string, string>
 				| undefined
-			expect(Object.keys(languages || {}).sort()).toEqual(['en', 'x-default'])
+			const keys = Object.keys(languages || {}).sort()
+			if (page.availableLocales.includes('pt-BR')) {
+				expect(keys).toEqual(['en', 'pt-BR', 'x-default'])
+			} else {
+				expect(keys).toEqual(['en', 'x-default'])
+			}
 			titles.add(page.titleFallback)
 			descriptions.add(page.descriptionFallback)
 		}

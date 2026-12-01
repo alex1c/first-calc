@@ -6,34 +6,26 @@ import {
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
-import { buildShiftWorkMetadataById } from '@/lib/shift-work/seo'
+import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
+import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
+import { requireShiftWorkSeoPage } from '@/lib/shift-work/seo'
+import { PT_BR_HUB_COPY } from '@/lib/shift-work/seo/page-copy-pt-BR'
+import type { RoutingLocale } from '@/lib/i18n'
+import type { ShiftWorkPageId } from '@/lib/shift-work/seo/types'
 
 type PageProps = {
 	params: { locale: string }
 }
 
-export const metadata: Metadata = buildShiftWorkMetadataById('en', 'SW-001')
+export async function generateMetadata ({
+	params,
+}: PageProps): Promise<Metadata> {
+	return generateShiftWorkPageMetadata('SW-001', params.locale)
+}
 
-const POPULAR = [
-	{
-		href: '/shift-work/schedules/4-on-4-off',
-		title: '4 on 4 off',
-		blurb:
-			'Eight-day rotation: four work days, then four days off. Common for planning life around a repeating block.',
-	},
-	{
-		href: '/shift-work/schedules/24-48',
-		title: '24/48',
-		blurb:
-			'Nominal 24-hour duty followed by two cycle positions without a new start — useful for overnight occupancy examples.',
-	},
-	{
-		href: '/shift-work/schedules/48-96',
-		title: '48/96',
-		blurb:
-			'Nominal 48-hour duty with about 96 hours of nominal civil rest spacing; continuous elapsed rest can differ across DST.',
-	},
-] as const
+function href (pageId: ShiftWorkPageId, locale: RoutingLocale): string {
+	return resolveShiftWorkLocalePath(requireShiftWorkSeoPage(pageId), locale)
+}
 
 export default function ShiftWorkHubPage ({ params }: PageProps) {
 	const locale = requireImplementedShiftWorkLocale('SW-001', params.locale)
@@ -41,22 +33,143 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 		notFound()
 	}
 
+	const isPt = locale === 'pt-BR'
+	const copy = isPt
+		? {
+				eyebrow: PT_BR_HUB_COPY.eyebrow,
+				h1: PT_BR_HUB_COPY.h1,
+				intro: PT_BR_HUB_COPY.intro,
+				openCalendar: PT_BR_HUB_COPY.openCalendar,
+				openCalendarHelp: PT_BR_HUB_COPY.openCalendarHelp,
+				cal2027Title: 'Calendário de Escalas 2027',
+				cal2027Blurb:
+					'Visão anual de 2027 com guia prático e comparação de exemplos dos padrões disponíveis.',
+				cal2027Cta: 'Abrir Calendário 2027',
+				ffTitle: 'Calendário de plantão para bombeiros',
+				ffBlurb:
+					'Planeje exemplos verificados 24x48 e escalas de plantão com deslocamentos de equipe. Auxílio de planejamento — não é escala oficial de corporação.',
+				ffCta: 'Abrir ferramentas de bombeiros',
+				nuTitle: 'Calendário de escala para enfermagem',
+				nuBlurb:
+					'Planeje exemplos de 8 e 12 horas (diurno, vespertino e noturno) com ocupação overnight. Auxílio de planejamento — não é escala do empregador nem orientação clínica.',
+				nuCta: 'Abrir ferramentas de enfermagem',
+				popularTitle: 'Escalas populares',
+				popular: [
+					{
+						id: 'SW-SCH-4-4' as const,
+						title: 'Escala 4x4',
+						blurb:
+							'Ciclo de oito dias: quatro inícios de plantão e quatro posições sem novo início. Comum para planejar a vida em torno de um bloco repetido.',
+					},
+					{
+						id: 'SW-SCH-24-48' as const,
+						title: 'Escala 24x48',
+						blurb:
+							'Plantão nominal de 24 horas seguido de cerca de 48 horas de espaçamento civil de descanso — útil para exemplos de ocupação noturna.',
+					},
+					{
+						id: 'SW-SCH-2-2' as const,
+						title: 'Escala 2x2',
+						blurb:
+							'Ciclo curto de revezamento com dois plantões e duas folgas de posição — fácil de explicar para a família.',
+					},
+				],
+				catalogTitle: 'Catálogo de escalas',
+				catalogBlurb:
+					'Navegue pelos padrões verificados com página dedicada, ou compare figuras de exemplo de 2027 entre escalas.',
+				catalogCta: 'Ver todas as escalas',
+				compareCta: 'Comparar escalas',
+				methodTitle: PT_BR_HUB_COPY.methodologyTitle,
+				methodBlurb: PT_BR_HUB_COPY.methodologyBlurb,
+				methodCta: 'Ler metodologia',
+				howTitle: 'Como usar estas ferramentas',
+				howSteps: [
+					'Abra o calendário principal ou uma página de escala.',
+					'Defina o primeiro dia do ciclo e o fuso horário.',
+					'Reveja dias com trabalho e dias de folga completa na visão mensal ou anual; use a consulta por data para saber se há plantão naquele dia.',
+					'Totais anuais mudam quando o primeiro dia do ciclo, o deslocamento ou o fuso mudam — veja a metodologia para as definições.',
+				],
+				dotTitle: 'Folgas em comum',
+				dotBlurb:
+					'Encontre dias em que duas pessoas estão de folga completa na mesma data civil.',
+				dotCta: 'Abrir Folgas em comum',
+			}
+		: {
+				eyebrow: 'First Calc',
+				h1: 'Shift Work Tools',
+				intro:
+					'Plan your life around your shifts — private, browser-first calendars built on verified rotating patterns.',
+				openCalendar: 'Open shift calendar',
+				openCalendarHelp:
+					'Build a custom cycle, apply overrides, and look up any date.',
+				cal2027Title: 'Shift Work Calendar 2027',
+				cal2027Blurb:
+					'Year view for 2027 with a practical setup guide and a shared-example comparison of the patterns available today.',
+				cal2027Cta: 'Open Calendar 2027',
+				ffTitle: 'Firefighter shift calendar',
+				ffBlurb:
+					'Plan verified 24/48, 48/96, and 24/72 duty examples with crew / platoon offsets. Professional planning aid — not an official department roster.',
+				ffCta: 'Open firefighter tools',
+				nuTitle: 'Nurse shift calendar',
+				nuBlurb:
+					'Plan 8-hour and 12-hour day, evening, and night examples with overnight occupancy. Professional planning aid — not an employer roster or clinical advice tool.',
+				nuCta: 'Open nurse tools',
+				popularTitle: 'Popular shift schedules',
+				popular: [
+					{
+						id: 'SW-SCH-4-4' as const,
+						title: '4 on 4 off',
+						blurb:
+							'Eight-day rotation: four work days, then four days off. Common for planning life around a repeating block.',
+					},
+					{
+						id: 'SW-SCH-24-48' as const,
+						title: '24/48',
+						blurb:
+							'Nominal 24-hour duty followed by two cycle positions without a new start — useful for overnight occupancy examples.',
+					},
+					{
+						id: 'SW-SCH-48-96' as const,
+						title: '48/96',
+						blurb:
+							'Nominal 48-hour duty with about 96 hours of nominal civil rest spacing; continuous elapsed rest can differ across DST.',
+					},
+				],
+				catalogTitle: 'Schedule catalog',
+				catalogBlurb:
+					'Browse every verified pattern that currently has a dedicated page, or compare shared 2027 example figures across patterns.',
+				catalogCta: 'View all schedules',
+				compareCta: 'Compare schedules',
+				methodTitle: 'Methodology and privacy',
+				methodBlurb:
+					'This section runs without third-party analytics or ads. Personal schedules stay in your browser. Read how cycle arithmetic, hours, and timezones are calculated before comparing year totals.',
+				methodCta: 'Read methodology',
+				howTitle: 'How to use these tools',
+				howSteps: [
+					'Open the main calendar or a pattern page.',
+					'Set the first day of cycle and timezone.',
+					'Review days with work and full days off in month or year view; use date lookup to answer “Am I working that day?”',
+					'Year totals change when the first day of cycle, offset, or timezone changes — see methodology for the definitions.',
+				],
+				dotTitle: 'Days Off Together',
+				dotBlurb:
+					'Find calendar dates when two people are both fully free.',
+				dotCta: 'Open Days Off Together',
+			}
+
 	return (
 		<>
-			<ShiftWorkJsonLd pageId="SW-001" variant="tool" />
-			<ShiftWorkBreadcrumbs pageId="SW-001" />
+			<ShiftWorkJsonLd pageId="SW-001" variant="tool" locale={locale} />
+			<ShiftWorkBreadcrumbs pageId="SW-001" locale={locale} />
 			<article className="mx-auto max-w-3xl space-y-6 px-4 py-6">
 				<header className="space-y-2">
 					<p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
-						First Calc
+						{copy.eyebrow}
 					</p>
 					<h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-						Shift Work Tools
+						{copy.h1}
 					</h1>
-					<p className="text-lg text-slate-700">
-						Plan your life around your shifts — private, browser-first calendars
-						built on verified rotating patterns.
-					</p>
+					<p className="text-lg text-slate-700">{copy.intro}</p>
 				</header>
 
 				<section
@@ -64,16 +177,14 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 					aria-labelledby="hub-primary-cta"
 				>
 					<h2 id="hub-primary-cta" className="sr-only">
-						Open the shift calendar
+						{copy.openCalendar}
 					</h2>
-					<p className="text-sm text-slate-600">
-						Build a custom cycle, apply overrides, and look up any date.
-					</p>
+					<p className="text-sm text-slate-600">{copy.openCalendarHelp}</p>
 					<HardNavLink
-						href="/shift-work/calendar"
+						href={href('SW-002', locale)}
 						className="mt-3 inline-flex items-center justify-center rounded-md bg-sky-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-900"
 					>
-						Open shift calendar
+						{copy.openCalendar}
 					</HardNavLink>
 				</section>
 
@@ -85,17 +196,14 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						id="hub-2027"
 						className="text-lg font-semibold text-slate-900"
 					>
-						Shift Work Calendar 2027
+						{copy.cal2027Title}
 					</h2>
-					<p className="mt-1 text-sm text-slate-700">
-						Year view for 2027 with a practical setup guide and a shared-example
-						comparison of the patterns available today.
-					</p>
+					<p className="mt-1 text-sm text-slate-700">{copy.cal2027Blurb}</p>
 					<HardNavLink
-						href="/shift-work/calendar-2027"
+						href={href('SW-003', locale)}
 						className="mt-3 inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
 					>
-						Open Calendar 2027
+						{copy.cal2027Cta}
 					</HardNavLink>
 				</section>
 
@@ -107,18 +215,14 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						id="hub-firefighter"
 						className="text-lg font-semibold text-slate-900"
 					>
-						Firefighter shift calendar
+						{copy.ffTitle}
 					</h2>
-					<p className="mt-1 text-sm text-slate-700">
-						Plan verified 24/48, 48/96, and 24/72 duty examples with crew /
-						platoon offsets. Professional planning aid — not an official
-						department roster.
-					</p>
+					<p className="mt-1 text-sm text-slate-700">{copy.ffBlurb}</p>
 					<HardNavLink
-						href="/shift-work/firefighter"
+						href={href('SW-FF-HUB', locale)}
 						className="mt-3 inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
 					>
-						Open firefighter tools
+						{copy.ffCta}
 					</HardNavLink>
 				</section>
 
@@ -130,59 +234,58 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						id="hub-nurse"
 						className="text-lg font-semibold text-slate-900"
 					>
-						Nurse shift calendar
+						{copy.nuTitle}
 					</h2>
-					<p className="mt-1 text-sm text-slate-700">
-						Plan 8-hour and 12-hour day, evening, and night examples with
-						overnight occupancy. Professional planning aid — not an employer
-						roster or clinical advice tool.
-					</p>
+					<p className="mt-1 text-sm text-slate-700">{copy.nuBlurb}</p>
 					<HardNavLink
-						href="/shift-work/nurse"
+						href={href('SW-NU-HUB', locale)}
 						className="mt-3 inline-flex font-semibold text-teal-900 underline-offset-2 hover:underline"
 					>
-						Open nurse tools
+						{copy.nuCta}
 					</HardNavLink>
 				</section>
 
-				<section
-					className="rounded-lg border border-slate-200 bg-white p-4"
-					aria-labelledby="hub-fifo"
-				>
-					<h2
-						id="hub-fifo"
-						className="text-lg font-semibold text-slate-900"
+				{/* FIFO vertical stays EN-only in Phase 6D (excluded from pt-BR matrix). */}
+				{!isPt && (
+					<section
+						className="rounded-lg border border-slate-200 bg-white p-4"
+						aria-labelledby="hub-fifo"
 					>
-						FIFO roster calendar
-					</h2>
-					<p className="mt-1 text-sm text-slate-700">
-						Plan Australian FIFO-style site-on and home / R&R blocks with
-						configurable on-site hours. Professional planning aid — not an
-						employer roster or Fair Work calculator.
-					</p>
-					<HardNavLink
-						href="/shift-work/fifo"
-						className="mt-3 inline-flex font-semibold text-teal-900 underline-offset-2 hover:underline"
-					>
-						Open FIFO tools
-					</HardNavLink>
-				</section>
+						<h2
+							id="hub-fifo"
+							className="text-lg font-semibold text-slate-900"
+						>
+							FIFO roster calendar
+						</h2>
+						<p className="mt-1 text-sm text-slate-700">
+							Plan Australian FIFO-style site-on and home / R&R blocks with
+							configurable on-site hours. Professional planning aid — not an
+							employer roster or Fair Work calculator.
+						</p>
+						<HardNavLink
+							href={href('SW-FIFO-HUB', locale)}
+							className="mt-3 inline-flex font-semibold text-teal-900 underline-offset-2 hover:underline"
+						>
+							Open FIFO tools
+						</HardNavLink>
+					</section>
+				)}
 
 				<section className="space-y-3" aria-labelledby="hub-popular">
 					<h2
 						id="hub-popular"
 						className="text-xl font-semibold text-slate-900"
 					>
-						Popular shift schedules
+						{copy.popularTitle}
 					</h2>
 					<ul className="space-y-3">
-						{POPULAR.map((item) => (
+						{copy.popular.map((item) => (
 							<li
-								key={item.href}
+								key={item.id}
 								className="rounded-lg border border-slate-200 bg-white p-4"
 							>
 								<HardNavLink
-									href={item.href}
+									href={href(item.id, locale)}
 									className="text-base font-semibold text-sky-900 hover:underline"
 								>
 									{item.title}
@@ -198,26 +301,30 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						id="hub-catalog"
 						className="text-xl font-semibold text-slate-900"
 					>
-						Schedule catalog
+						{copy.catalogTitle}
 					</h2>
-					<p className="text-sm text-slate-700">
-						Browse every verified pattern that currently has a dedicated page, or
-						compare shared 2027 example figures across patterns.
-					</p>
+					<p className="text-sm text-slate-700">{copy.catalogBlurb}</p>
 					<div className="flex flex-wrap gap-x-4 gap-y-2">
 						<HardNavLink
-							href="/shift-work/schedules"
+							href={href('SW-SCH-INDEX', locale)}
 							className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
 						>
-							View all schedules
+							{copy.catalogCta}
 						</HardNavLink>
 						<HardNavLink
-							href="/shift-work/compare-schedules"
+							href={href('SW-COMPARE-SCHEDULES', locale)}
 							className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
 						>
-							Compare schedules
+							{copy.compareCta}
+						</HardNavLink>
+						<HardNavLink
+							href={href('SW-DAYS-OFF-TOGETHER', locale)}
+							className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
+						>
+							{copy.dotCta}
 						</HardNavLink>
 					</div>
+					<p className="text-sm text-slate-600">{copy.dotBlurb}</p>
 				</section>
 
 				<section className="space-y-2" aria-labelledby="hub-method">
@@ -225,36 +332,25 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						id="hub-method"
 						className="text-xl font-semibold text-slate-900"
 					>
-						Methodology and privacy
+						{copy.methodTitle}
 					</h2>
-					<p className="text-sm text-slate-700">
-						This section runs without third-party analytics or ads. Personal
-						schedules stay in your browser. Read how cycle arithmetic, hours, and
-						timezones are calculated before comparing year totals.
-					</p>
+					<p className="text-sm text-slate-700">{copy.methodBlurb}</p>
 					<HardNavLink
-						href="/shift-work/methodology"
+						href={href('SW-METHODOLOGY', locale)}
 						className="inline-flex font-semibold text-sky-900 underline-offset-2 hover:underline"
 					>
-						Read methodology
+						{copy.methodCta}
 					</HardNavLink>
 				</section>
 
 				<section className="space-y-2" aria-labelledby="hub-how">
 					<h2 id="hub-how" className="text-lg font-semibold text-slate-900">
-						How to use these tools
+						{copy.howTitle}
 					</h2>
 					<ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
-						<li>Open the main calendar or a pattern page.</li>
-						<li>Set the first day of cycle and timezone.</li>
-						<li>
-							Review days with work and full days off in month or year view; use
-							date lookup to answer “Am I working that day?”
-						</li>
-						<li>
-							Year totals change when the first day of cycle, offset, or timezone
-							changes — see methodology for the definitions.
-						</li>
+						{copy.howSteps.map((step) => (
+							<li key={step}>{step}</li>
+						))}
 					</ol>
 				</section>
 			</article>

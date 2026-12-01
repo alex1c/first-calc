@@ -3,15 +3,16 @@
  * Recomputed at share time — never freeze a mount-only URL (Architecture §10.4).
  */
 
-import type { Locale } from '@/lib/i18n'
+import type { RoutingLocale } from '@/lib/i18n'
 import { PRODUCTION_ORIGIN, localeUrl } from '@/lib/site-url'
 
 /**
  * Build the public canonical tool URL for attribution and sharing.
  * Personal schedule parameters must never appear in this URL.
+ * Accepts market locales (pt-BR) so shares keep the localized public path.
  */
 export function buildPublicToolSourceUrl (
-	locale: Locale,
+	locale: RoutingLocale,
 	sharePath: string,
 ): string {
 	const path = sharePath.startsWith('/') ? sharePath : `/${sharePath}`

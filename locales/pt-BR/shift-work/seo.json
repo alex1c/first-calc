@@ -1,0 +1,135 @@
+{
+	"homeLabel": "Início",
+	"hub": {
+		"title": "Ferramentas de Escala de Trabalho | First Calc",
+		"description": "Planeje sua vida em torno da escala com calendários privados no navegador e padrões rotativos verificados.",
+		"breadcrumb": "Escala de Trabalho"
+	},
+	"calendar": {
+		"title": "Calendário de Escalas | First Calc",
+		"description": "Calendário privado de escala de trabalho com padrões personalizados, alterações por dia e consulta de data.",
+		"breadcrumb": "Calendário"
+	},
+	"calendar2027": {
+		"title": "Calendário de Escalas 2027 | First Calc",
+		"description": "Planeje escalas rotativas para 2027 com padrões verificados, exemplos e calendário interativo privado.",
+		"breadcrumb": "Calendário 2027"
+	},
+	"schedulesIndex": {
+		"title": "Escalas de Trabalho | First Calc",
+		"description": "Navegue por padrões rotativos verificados com premissas claras de ciclo e estatísticas de exemplo.",
+		"breadcrumb": "Escalas"
+	},
+	"firefighterHub": {
+		"title": "Calendário de Escala de Bombeiros | First Calc",
+		"description": "Planeje rotações de turmas de bombeiros com calendários privados e exemplos verificados 24x48.",
+		"breadcrumb": "Bombeiros"
+	},
+	"firefighterCalendar": {
+		"title": "Ferramenta de Calendário de Turmas | First Calc",
+		"description": "Calendário interativo de turmas de bombeiros com deslocamentos, alterações e armazenamento privado no navegador.",
+		"breadcrumb": "Calendário"
+	},
+	"nurseHub": {
+		"title": "Calendário de Escala de Enfermagem | First Calc",
+		"description": "Planeje turnos diurnos, vespertinos e noturnos de enfermagem com modelos editáveis de planejamento.",
+		"breadcrumb": "Enfermagem"
+	},
+	"nurseCalendar": {
+		"title": "Ferramenta de Escala de Enfermagem | First Calc",
+		"description": "Calendário interativo de enfermagem com modelos de planejamento, alterações e armazenamento privado.",
+		"breadcrumb": "Calendário"
+	},
+	"fifoHub": {
+		"title": "Calendário de Escala FIFO | First Calc",
+		"description": "Planeje períodos no local e em casa no estilo FIFO com calendários privados.",
+		"breadcrumb": "FIFO"
+	},
+	"fifoCalendar": {
+		"title": "Ferramenta de Escala FIFO | First Calc",
+		"description": "Calendário interativo FIFO com períodos editáveis e horas configuráveis.",
+		"breadcrumb": "Calendário"
+	},
+	"amIWorking": {
+		"title": "Estou de Plantão? | First Calc",
+		"description": "Consulte se uma data civil está ocupada por trabalho, incluindo continuação noturna.",
+		"breadcrumb": "Estou de Plantão"
+	},
+	"methodology": {
+		"title": "Metodologia de Escalas | First Calc",
+		"description": "Como o First Calc modela posições da escala, inícios de plantão, datas ocupadas e dias de folga completa.",
+		"breadcrumb": "Metodologia"
+	},
+	"compareSchedules": {
+		"title": "Comparar Escalas | First Calc",
+		"description": "Compare exemplos públicos de padrões de escala lado a lado com premissas compartilhadas.",
+		"breadcrumb": "Comparar Escalas"
+	},
+	"daysOffTogether": {
+		"title": "Folgas em Comum | First Calc",
+		"description": "Encontre dias de folga completa em comum entre duas escalas pessoais — em privado no navegador.",
+		"breadcrumb": "Folgas em Comum"
+	},
+	"researchHub": {
+		"title": "Pesquisa de Escalas | First Calc",
+		"description": "Notas de pesquisa e limites de evidência para ferramentas de escala.",
+		"breadcrumb": "Pesquisa"
+	},
+	"pattern": {
+		"2-on-2-off": {
+			"title": "Escala 2x2 | First Calc",
+			"description": "Calendário de escala 2x2 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "2x2"
+		},
+		"3-on-3-off": {
+			"title": "Escala 3x3 | First Calc",
+			"description": "Calendário de escala 3x3 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "3x3"
+		},
+		"4-on-4-off": {
+			"title": "Escala 4x4 | First Calc",
+			"description": "Calendário de escala 4x4 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "4x4"
+		},
+		"5-on-2-off": {
+			"title": "Escala 5x2 | First Calc",
+			"description": "Calendário de escala 5x2 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "5x2"
+		},
+		"7-on-7-off": {
+			"title": "Escala 7x7 | First Calc",
+			"description": "Calendário de ciclo 7x7 para planejamento de semanas de trabalho e folga.",
+			"breadcrumb": "7x7"
+		},
+		"14-on-14-off": {
+			"title": "Escala 14x14 | First Calc",
+			"description": "Calendário de ciclo 14x14 para blocos longos de trabalho e folga.",
+			"breadcrumb": "14x14"
+		},
+		"21-on-21-off": {
+			"title": "Escala 21x21 | First Calc",
+			"description": "Calendário de ciclo 21x21 para períodos longos de trabalho e folga.",
+			"breadcrumb": "21x21"
+		},
+		"28-on-28-off": {
+			"title": "Escala 28x28 | First Calc",
+			"description": "Calendário de ciclo 28x28 para blocos longos de planejamento.",
+			"breadcrumb": "28x28"
+		},
+		"24-48": {
+			"title": "Escala 24x48 | First Calc",
+			"description": "Calendário de escala 24x48 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "24x48"
+		},
+		"48-96": {
+			"title": "Escala 48x96 | First Calc",
+			"description": "Calendário de escala 48x96 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "48x96"
+		},
+		"24-72": {
+			"title": "Escala 24x72 | First Calc",
+			"description": "Calendário de escala 24x72 com premissas verificadas e estatísticas de exemplo.",
+			"breadcrumb": "24x72"
+		}
+	}
+}

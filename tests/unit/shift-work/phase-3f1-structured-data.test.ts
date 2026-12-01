@@ -66,9 +66,10 @@ describe('Article dateModified separation from contentRevision', () => {
 		}
 	})
 
-	it('methodology Article JSON-LD omits dateModified without contentModifiedAt', () => {
+	it('methodology Article JSON-LD emits dateModified only from trustworthy contentModifiedAt', () => {
 		const page = requireShiftWorkSeoPage('SW-METHODOLOGY')
-		expect(page.contentModifiedAt).toBeUndefined()
+		// Phase 6D localized methodology sets contentModifiedAt; revision tokens alone never emit.
+		expect(page.contentModifiedAt).toBe('2026-12-01')
 		const jsonLd = buildArticleJsonLd({
 			page,
 			headline: page.breadcrumbLabelFallback,
@@ -77,7 +78,16 @@ describe('Article dateModified separation from contentRevision', () => {
 			dateModified: resolveArticleDateModified(page.contentModifiedAt),
 		})
 		expect(jsonLd).toBeTruthy()
-		expect(jsonLd).not.toHaveProperty('dateModified')
+		expect(jsonLd?.dateModified).toBe('2026-12-01')
+
+		const withoutDate = buildArticleJsonLd({
+			page: { ...page, contentModifiedAt: undefined },
+			headline: page.breadcrumbLabelFallback,
+			description: page.descriptionFallback,
+			canonicalUrl: 'https://first-calc.com/shift-work/methodology',
+			dateModified: resolveArticleDateModified(undefined),
+		})
+		expect(withoutDate).not.toHaveProperty('dateModified')
 	})
 
 	it('includes dateModified only when a trustworthy ISO date is supplied', () => {

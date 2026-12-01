@@ -1,8 +1,9 @@
 /**
- * Shared SSR chrome for Shift Work SEO pages (Phase 3E.2A).
+ * Shared SSR chrome for Shift Work SEO pages (Phase 3E.2A / 6D).
  */
 
 import { Breadcrumbs } from '@/components/navigation/breadcrumbs'
+import type { RoutingLocale } from '@/lib/i18n'
 import {
 	buildArticleJsonLd,
 	buildBreadcrumbListJsonLd,
@@ -12,11 +13,17 @@ import {
 	serializeShiftWorkJsonLd,
 	type ShiftWorkPageId,
 } from '@/lib/shift-work/seo'
+import { resolveShiftWorkLocaleUrl } from '@/lib/shift-work/i18n/routes'
 import { resolveArticleDateModified } from '@/lib/shift-work/seo/iso-date'
-import { localeUrl } from '@/lib/site-url'
 
-export function ShiftWorkBreadcrumbs ({ pageId }: { pageId: ShiftWorkPageId }) {
-	const items = getShiftWorkBreadcrumbs('en', pageId)
+export function ShiftWorkBreadcrumbs ({
+	pageId,
+	locale = 'en',
+}: {
+	pageId: ShiftWorkPageId
+	locale?: RoutingLocale
+}) {
+	const items = getShiftWorkBreadcrumbs(locale, pageId)
 	return (
 		<div className="mx-auto max-w-6xl px-4 pt-4">
 			<Breadcrumbs items={items} />
@@ -27,26 +34,34 @@ export function ShiftWorkBreadcrumbs ({ pageId }: { pageId: ShiftWorkPageId }) {
 export function ShiftWorkJsonLd ({
 	pageId,
 	variant,
+	locale = 'en',
 }: {
 	pageId: ShiftWorkPageId
 	variant: 'tool' | 'article'
+	locale?: RoutingLocale
 }) {
 	const page = requireShiftWorkSeoPage(pageId)
-	const crumbs = getShiftWorkBreadcrumbs('en', pageId)
-	const canonical = localeUrl('en', page.route)
+	const crumbs = getShiftWorkBreadcrumbs(locale, pageId)
+	const canonical = resolveShiftWorkLocaleUrl(page, locale)
+	const name =
+		page.localizedTitleFallback?.[locale] || page.titleFallback
+	const description =
+		page.localizedDescriptionFallback?.[locale] || page.descriptionFallback
 	const breadcrumb = buildBreadcrumbListJsonLd(crumbs)
 	const primary =
 		variant === 'tool'
 			? buildWebApplicationJsonLd({
 					page,
-					name: page.titleFallback,
-					description: page.descriptionFallback,
+					name,
+					description,
 					canonicalUrl: canonical,
 				})
 			: buildArticleJsonLd({
 					page,
-					headline: page.breadcrumbLabelFallback,
-					description: page.descriptionFallback,
+					headline:
+						page.localizedBreadcrumbLabel?.[locale] ||
+						page.breadcrumbLabelFallback,
+					description,
 					canonicalUrl: canonical,
 					// contentRevision is governance-only — never emit as dateModified.
 					dateModified: resolveArticleDateModified(page.contentModifiedAt),

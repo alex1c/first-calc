@@ -122,6 +122,7 @@ import { CustomCycleEditor } from '@/components/shift-work/custom-cycle-editor'
 import { DayDetailPanel } from '@/components/shift-work/day-detail-panel'
 import { FirefighterCrewRotationPanel } from '@/components/shift-work/firefighter-crew-rotation-panel'
 import {
+	defaultWeekStartForLocale,
 	explicitWeekStartPreference,
 	formatHours,
 	type WeekStart,
@@ -453,6 +454,11 @@ export type ShiftCalendarAppProps = {
 	 */
 	initialDict?: Dictionary
 	/**
+	 * Active UI / formatting locale (EN or market locales such as pt-BR).
+	 * Does not change calculation semantics.
+	 */
+	locale?: import('@/lib/i18n').RoutingLocale
+	/**
 	 * Optional storage repository override (unit / browser tests).
 	 * Production uses the localStorage adapter created on the client.
 	 */
@@ -479,9 +485,10 @@ export function ShiftCalendarApp ({
 	initialNurseTemplateId,
 	initialFifoTemplateId,
 	initialDict = {},
+	locale = 'en',
 	storage: storageProp,
 }: ShiftCalendarAppProps = {}) {
-	const t = useClientT('en', SHIFT_WORK_NS, initialDict)
+	const t = useClientT(locale, SHIFT_WORK_NS, initialDict)
 	const releasable = useMemo(() => {
 		const all = listReleasablePresets()
 		if (!allowedPresetIds || allowedPresetIds.length === 0) return all
@@ -563,8 +570,11 @@ export function ShiftCalendarApp ({
 	const [sharePreviewOpen, setSharePreviewOpen] = useState(false)
 	const [pendingSharePayload, setPendingSharePayload] =
 		useState<SharePayload | null>(null)
-	// Monday-first preserves pre-6C calendar grids; users can switch explicitly.
-	const [weekStart, setWeekStart] = useState<WeekStart>(1)
+	// New sessions seed from locale default (EN Sunday / pt-BR Monday).
+	// Explicit prefs and restored workspaces always win over language.
+	const [weekStart, setWeekStart] = useState<WeekStart>(() =>
+		defaultWeekStartForLocale(locale),
+	)
 	const [weekStartSource, setWeekStartSource] =
 		useState<WeekStartPreferenceSource>('locale-default')
 	const lastValid = useRef<WorkSchedule | null>(null)
@@ -850,6 +860,9 @@ export function ShiftCalendarApp ({
 		view,
 		cursor.year,
 		cursor.month,
+		// Week-start preference must persist across language switches (Phase 6D).
+		weekStart,
+		weekStartSource,
 	])
 
 	/**
@@ -1645,8 +1658,9 @@ export function ShiftCalendarApp ({
 	}
 
 	async function handleShare () {
-		// Share only the canonical tool URL — never personal schedule configuration.
-		const url = `${window.location.origin}${sharePath}`
+		// Share only the canonical public tool URL — never personal configuration.
+		// Locale-aware builder keeps /pt-BR/… prefixes on market pages.
+		const url = buildPublicToolSourceUrl(locale, sharePath)
 		try {
 			if (typeof navigator.share === 'function') {
 				await navigator.share({
@@ -1710,7 +1724,7 @@ export function ShiftCalendarApp ({
 			overrides,
 			period,
 			sharePath,
-			locale: 'en',
+			locale,
 			paperSize: exportPaperSize,
 			patternLabel: resolveExportPatternLabel(),
 			persistedScheduleId: scheduleId,
@@ -1792,13 +1806,13 @@ export function ShiftCalendarApp ({
 				freeDays: model.statistics.fullyFreeCivilDates,
 				nominalHoursLabel: formatHours(
 					model.statistics.nominalWorkMinutes / 60,
-					'en',
+					locale,
 				),
 				elapsedHoursLabel: formatHours(
 					model.statistics.elapsedWorkMinutes / 60,
-					'en',
+					locale,
 				),
-				sourceUrl: buildPublicToolSourceUrl('en', sharePath),
+				sourceUrl: buildPublicToolSourceUrl(locale, sharePath),
 			})
 			setPendingSharePayload(payload)
 			setSharePreviewOpen(true)
@@ -1982,7 +1996,7 @@ export function ShiftCalendarApp ({
 		)
 		setOverrides(emptyOverrideMap())
 		setView(initialView)
-		setWeekStart(1)
+		setWeekStart(defaultWeekStartForLocale(locale))
 		setWeekStartSource('locale-default')
 		setStorageRevision(null)
 		storageRevisionRef.current = null
@@ -2265,7 +2279,7 @@ export function ShiftCalendarApp ({
 				</p>
 				<p>
 					Occupied / free stats appear in the on-screen period summary. Source:{' '}
-					{buildPublicToolSourceUrl('en', sharePath)}
+					{buildPublicToolSourceUrl(locale, sharePath)}
 				</p>
 			</section>
 
@@ -3087,6 +3101,7 @@ export function ShiftCalendarApp ({
 								stats={reporting.value}
 								bounds={reportingBounds}
 								t={t}
+								locale={locale}
 								patternLabel={presetLabel}
 								fifoRosterDays={fifoRosterDayCounts}
 							/>
@@ -3100,6 +3115,7 @@ export function ShiftCalendarApp ({
 							stats={reporting.value}
 							bounds={reportingBounds}
 							t={t}
+							locale={locale}
 							patternLabel={presetLabel}
 							horizontal
 							defaultAdvancedCollapsed
@@ -3296,6 +3312,7 @@ function StatsPanel ({
 	stats,
 	bounds,
 	t,
+	locale = 'en',
 	horizontal = false,
 	defaultAdvancedCollapsed = false,
 	fifoRosterDays = null,
@@ -3315,6 +3332,8 @@ function StatsPanel ({
 	}
 	bounds: { from: string; to: string }
 	t: Translate
+	/** Display locale for Intl hour formatting (math unchanged). */
+	locale?: import('@/lib/i18n').RoutingLocale
 	patternLabel?: string
 	horizontal?: boolean
 	defaultAdvancedCollapsed?: boolean
@@ -3381,7 +3400,7 @@ function StatsPanel ({
 						{t('shift-work/ui.stats.nominalHours')}
 					</dt>
 					<dd className="text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-						{formatHours(stats.nominalWorkMinutes / 60, 'en')}
+						{formatHours(stats.nominalWorkMinutes / 60, locale)}
 					</dd>
 				</div>
 			</dl>
@@ -3433,7 +3452,7 @@ function StatsPanel ({
 							{t('shift-work/ui.stats.elapsedHours')}
 						</dt>
 						<dd className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-							{formatHours(stats.elapsedWorkMinutes / 60, 'en')}
+							{formatHours(stats.elapsedWorkMinutes / 60, locale)}
 						</dd>
 					</div>
 					<div>
@@ -3444,7 +3463,7 @@ function StatsPanel ({
 							{t('shift-work/ui.stats.clippedHours')}
 						</dt>
 						<dd className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-							{formatHours(stats.clippedElapsedWorkMinutes / 60, 'en')}
+							{formatHours(stats.clippedElapsedWorkMinutes / 60, locale)}
 						</dd>
 					</div>
 				</dl>

@@ -5,6 +5,9 @@
  * Autoplacement. Paired with hard document navigation into/out of this
  * route tree so previously loaded third-party scripts cannot retain access
  * to personal schedule UI (Phase 2A owner privacy decision).
+ *
+ * Phase 6D: loads pt-BR navigation/footer chrome when the routing locale is
+ * pt-BR so privacy pages are not mixed-language.
  */
 
 import type { Metadata } from 'next'
@@ -15,7 +18,11 @@ import { Footer } from '@/components/footer'
 import { HtmlLangSync } from '@/components/html-lang-sync'
 import { SearchProvider } from '@/components/search/search-provider'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
-import { isSiteLocale, type Locale } from '@/lib/i18n'
+import {
+	isSiteLocale,
+	type Locale,
+	type RoutingLocale,
+} from '@/lib/i18n'
 import { loadNamespaces } from '@/lib/i18n'
 import {
 	GOOGLE_SITE_VERIFICATION,
@@ -69,20 +76,36 @@ export default async function ShiftWorkPrivacyLayout ({
 		headerList.get(HEADER_ROUTING_LOCALE),
 		'en',
 	)
-	// Chrome dictionaries exist only for site locales; market locales fall back
-	// to English chrome until 6D/6E ship navigation/footer translations.
-	const uiLocaleHeader = parseLocaleHeader(headerList.get(HEADER_UI_LOCALE), 'en')
-	const uiLocale: Locale = isSiteLocale(routingLocale)
-		? parseLocaleHeader(headerList.get(HEADER_UI_LOCALE), routingLocale)
-		: uiLocaleHeader
+	/*
+	 * Chrome dictionaries: site locales use their own files; pt-BR Shift Work
+	 * loads dedicated navigation/footer; other market locales (de) stay on EN
+	 * chrome until Phase 6E ships dictionaries.
+	 */
+	const chromeLocale: RoutingLocale =
+		routingLocale === 'pt-BR'
+			? 'pt-BR'
+			: isSiteLocale(routingLocale)
+				? parseLocaleHeader(
+						headerList.get(HEADER_UI_LOCALE),
+						routingLocale,
+					)
+				: parseLocaleHeader(headerList.get(HEADER_UI_LOCALE), 'en')
+
 	const htmlLangOverride = headerList.get(HEADER_HTML_LANG)
-	// Prefer routing locale for html lang (includes pt-BR/de). Propisyu override
-	// still forces ru/en when middleware sets HEADER_HTML_LANG.
 	const htmlLang =
 		htmlLangOverride === 'ru' || htmlLangOverride === 'en'
 			? htmlLangOverride
 			: routingLocale
-	const chromeDict = await loadNamespaces(uiLocale, ['navigation', 'footer'])
+
+	const chromeDict = await loadNamespaces(chromeLocale, [
+		'navigation',
+		'footer',
+	])
+
+	// Footer still types initialLocale as site Locale; pass EN when market.
+	const footerLocale: Locale = isSiteLocale(chromeLocale)
+		? chromeLocale
+		: 'en'
 
 	return (
 		<html lang={htmlLang} data-privacy-surface="shift-work">
@@ -94,7 +117,7 @@ export default async function ShiftWorkPrivacyLayout ({
 				<SearchProvider>
 					<HtmlLangSync />
 					<Header
-						initialLocale={uiLocale}
+						initialLocale={chromeLocale}
 						initialNav={
 							(chromeDict.navigation as Record<string, unknown>) || {}
 						}
@@ -104,9 +127,12 @@ export default async function ShiftWorkPrivacyLayout ({
 						{children}
 					</main>
 					<Footer
-						initialLocale={uiLocale}
+						initialLocale={footerLocale}
 						initialDict={chromeDict}
 						hardNavigateExternal
+						routingLocaleOverride={
+							chromeLocale === 'pt-BR' ? 'pt-BR' : undefined
+						}
 					/>
 				</SearchProvider>
 			</body>

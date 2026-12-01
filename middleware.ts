@@ -15,6 +15,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { routingLocales, defaultLocale } from './lib/i18n'
+import { PT_BR_PATH_REWRITES } from './lib/shift-work/i18n/pt-br-page-matrix'
 import { shouldForceHtmlLangRuForUnprefixedPropisyu } from './lib/propisyu/seo-policy'
 import {
 	HEADER_HTML_LANG,
@@ -22,6 +23,24 @@ import {
 	HEADER_UI_LOCALE,
 	stripUntrustedInternalHeaders,
 } from './lib/request-headers'
+
+/**
+ * Rewrite justified pt-BR localized Shift Work pathnames onto the English
+ * App Router file segments while keeping the public URL unchanged.
+ */
+function rewritePtBrShiftWorkPath (pathname: string): string | null {
+	const withoutLocale = pathname.replace(/^\/pt-BR/, '') || '/'
+	// Longest prefix first so /escalas/4-on-4-off beats /escalas.
+	const sorted = [...PT_BR_PATH_REWRITES].sort(
+		(a, b) => b.from.length - a.from.length,
+	)
+	for (const rule of sorted) {
+		if (withoutLocale === rule.from) {
+			return `/pt-BR${rule.to}`
+		}
+	}
+	return null
+}
 
 /**
  * Route-local Russian UI + html lang for unprefixed historical propisyu
@@ -155,10 +174,20 @@ export function middleware(request: NextRequest) {
 		return NextResponse.redirect(newUrl, { status: 301 })
 	}
 
-	// Case 2: Path starts with other locale (ru, es, tr, hi) - allow through
-	// These locales require prefix for clarity
-	// Example: /ru/calculators → allowed as-is
+	// Case 2: Path starts with other locale (ru, es, tr, hi, pt-BR, de).
+	// pt-BR Shift Work may use justified localized slugs rewritten to English
+	// App Router segments (Phase 6D).
 	if (detectedLocale && detectedLocale !== 'en') {
+		if (detectedLocale === 'pt-BR') {
+			const rewritten = rewritePtBrShiftWorkPath(pathname)
+			if (rewritten && rewritten !== pathname) {
+				const url = request.nextUrl.clone()
+				url.pathname = rewritten
+				return NextResponse.rewrite(url, {
+					request: { headers: requestHeaders },
+				})
+			}
+		}
 		return NextResponse.next({ request: { headers: requestHeaders } })
 	}
 

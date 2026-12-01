@@ -110,7 +110,12 @@ describe('Phase 3E.3 registry quality gate', () => {
 			const languages = metadata.alternates?.languages as
 				| Record<string, string>
 				| undefined
-			expect(Object.keys(languages || {}).sort()).toEqual(['en', 'x-default'])
+			const keys = Object.keys(languages || {}).sort()
+			if (page.availableLocales.includes('pt-BR')) {
+				expect(keys).toEqual(['en', 'pt-BR', 'x-default'])
+			} else {
+				expect(keys).toEqual(['en', 'x-default'])
+			}
 			expect(Object.values(languages || {}).every((url) => !url.includes('/en/'))).toBe(
 				true,
 			)
