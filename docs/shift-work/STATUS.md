@@ -16,7 +16,7 @@
 | **Checkpoint #9** | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` |
 | **Checkpoint #10** | `0ddbd1b1cd601402a5569fa023de8721084e5f88` |
 | **4D baseline HEAD** | `039cb786560f559cea433856188437ab74b9e8e5` |
-| **Checkpoint #11** | *(recorded after push — feature commit SHA)* |
+| **Checkpoint #11** | `c8934710181f52ee0a330b5c9d5274564788282b` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
 | **Indexability** | All **23** pages noindex; sitemap excludes Shift Work until release-approved |
 
@@ -83,7 +83,7 @@
 | Phase 4C.1 UX polish | `PHASE_4C1_NURSE_UX.md` — **owner accepted** |
 | Checkpoint #10 | `0ddbd1b1cd601402a5569fa023de8721084e5f88` — Nurse professional tools |
 | Phase 4D FIFO tools | `PHASE_4D_FIFO_IMPLEMENTATION.md` — **owner accepted** |
-| Checkpoint #11 | FIFO professional tools commit/push — **COMPLETE** when local HEAD = remote HEAD |
+| Checkpoint #11 | `c8934710181f52ee0a330b5c9d5274564788282b` — FIFO professional tools |
 
 ---
 
