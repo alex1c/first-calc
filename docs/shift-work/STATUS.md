@@ -13,7 +13,7 @@
 | **Next** | Phase **5B READY, NOT STARTED** (separate owner brief). No 5B implementation without owner command. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #13** | *(recorded after push — local HEAD must equal remote HEAD)* |
+| **Checkpoint #13** | `a8a599087bd7efc0bbfb6b75b7ab806b1d8648e0` |
 | **Phase 5A baseline** | `8d2ddd09528a0c251738857b43664198375a7646` |
 | **Checkpoint #12** | `aa132aa8a3942131e91f65e88a8b6f45b1c6afae` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
