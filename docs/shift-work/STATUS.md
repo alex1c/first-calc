@@ -13,7 +13,7 @@
 | **Next** | Owner may authorize Phase 5C. No Phase 5C implementation, merge, deploy, or indexing without owner command. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #14** | feat commit: local PDF calendar export and result sharing (see git log) |
+| **Checkpoint #14** | feat `8d473582cbb519480c1c3e6312c79fce9f87e0c1` |
 | **Checkpoint #13** | feat `a8a599087bd7efc0bbfb6b75b7ab806b1d8648e0` |
 | **Phase 5B baseline** | `32c2b9fae35047e212fb1c29576baed2b6d422fe` |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
