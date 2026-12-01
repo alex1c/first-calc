@@ -95,9 +95,28 @@ describe('Shift Work SEO registry', () => {
 		expect(tool.privacySurface).toBe('privacy')
 	})
 
-	it('keeps all 19 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
+	it('registers nurse profession pages without indexing', () => {
+		const hub = requireShiftWorkSeoPage('SW-NU-HUB')
+		const tool = requireShiftWorkSeoPage('SW-NU-TOOL')
+		expect(hub.route).toBe('/shift-work/nurse')
+		expect(tool.route).toBe('/shift-work/nurse/calendar')
+		expect(hub.pageType).toBe('profession')
+		expect(tool.pageType).toBe('profession')
+		expect(hub.releaseStatus).toBe('implemented')
+		expect(tool.releaseStatus).toBe('implemented')
+		expect(hub.firstClusterCandidate).toBe(false)
+		expect(tool.firstClusterCandidate).toBe(false)
+		expect(isShiftWorkIndexable(hub)).toBe(false)
+		expect(isShiftWorkIndexable(tool)).toBe(false)
+		expect(isShiftWorkSitemapEligible(hub)).toBe(false)
+		expect(isShiftWorkSitemapEligible(tool)).toBe(false)
+		expect(hub.privacySurface).toBe('privacy')
+		expect(tool.privacySurface).toBe('privacy')
+	})
+
+	it('keeps all 21 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
 		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
-		expect(implemented).toHaveLength(19)
+		expect(implemented).toHaveLength(21)
 		expect(implemented.every((page) => page.privacySurface === 'privacy')).toBe(
 			true,
 		)
@@ -114,6 +133,8 @@ describe('Shift Work SEO registry', () => {
 			'/shift-work/firefighter',
 			'/shift-work/firefighter/calendar',
 			'/shift-work/methodology',
+			'/shift-work/nurse',
+			'/shift-work/nurse/calendar',
 			'/shift-work/schedules',
 			'/shift-work/schedules/14-on-14-off',
 			'/shift-work/schedules/2-on-2-off',

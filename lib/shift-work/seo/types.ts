@@ -30,6 +30,8 @@ export type ShiftWorkPageId =
 	| 'SW-RESEARCH-HUB'
 	| 'SW-FF-HUB'
 	| 'SW-FF-TOOL'
+	| 'SW-NU-HUB'
+	| 'SW-NU-TOOL'
 
 export type ShiftWorkPageType =
 	| 'hub'

@@ -13,9 +13,11 @@ import {
 	cancelAssignmentOverride,
 	replaceAssignmentOverride,
 	emptyOverrideMap,
+	resolveEffectiveAssignment,
 	ShiftWorkDomainError,
 	type AssignmentOverrideMap,
 	type CalendarDayProjection,
+	type ShiftKind,
 	type WorkSchedule,
 } from '@/lib/shift-work/domain'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -47,9 +49,25 @@ import {
 	listFirefighterCrewLabels,
 	type FirefighterCrewLabel,
 } from '@/lib/shift-work/firefighter/crew'
+import {
+	buildNurseTemplateDraft,
+	getNurseTemplate,
+	isNurseTemplateId,
+	NURSE_TEMPLATES,
+	type NurseTemplateId,
+} from '@/lib/shift-work/nurse'
+import {
+	isPristineNurseTemplateDraft,
+	scheduleHasDiscardableUserChanges,
+	summarizeActiveSchedule,
+} from '@/lib/shift-work/ui-schedule-summary'
 import { CustomCycleEditor } from '@/components/shift-work/custom-cycle-editor'
 import { DayDetailPanel } from '@/components/shift-work/day-detail-panel'
 import { FirefighterCrewRotationPanel } from '@/components/shift-work/firefighter-crew-rotation-panel'
+
+type PendingScheduleReplace =
+	| { kind: 'nurse-template'; templateId: NurseTemplateId }
+	| { kind: 'preset'; presetId: string }
 
 const SHIFT_WORK_NS = ['shift-work/ui'] as const
 
@@ -149,7 +167,7 @@ function cellStatusLabel (
 /** Shared work / free / adjacent visual tokens (theme-aware Tailwind). */
 function daySurfaceClass (
 	cell: CalendarDayProjection,
-	options: { compact?: boolean } = {},
+	options: { compact?: boolean; kind?: ShiftKind | null } = {},
 ): string {
 	const compact = options.compact === true
 	if (!cell.inCurrentMonth) {
@@ -158,6 +176,17 @@ function daySurfaceClass (
 			: 'bg-slate-50 text-slate-400 dark:bg-slate-900/40 dark:text-slate-500'
 	}
 	if (cell.isOccupied) {
+		// Nurse / custom-kind tinting — symbols remain the primary differentiator.
+		if (options.kind === 'night') {
+			return compact
+				? 'bg-indigo-100 text-indigo-950 dark:bg-indigo-900/50 dark:text-indigo-100'
+				: 'bg-indigo-100 text-indigo-950 dark:bg-indigo-900/40 dark:text-indigo-50'
+		}
+		if (options.kind === 'evening') {
+			return compact
+				? 'bg-amber-100 text-amber-950 dark:bg-amber-900/50 dark:text-amber-100'
+				: 'bg-amber-100 text-amber-950 dark:bg-amber-900/40 dark:text-amber-50'
+		}
 		return compact
 			? 'bg-sky-100 text-sky-950 dark:bg-sky-900/50 dark:text-sky-100'
 			: 'bg-sky-100 text-sky-950 dark:bg-sky-900/40 dark:text-sky-50'
@@ -165,6 +194,37 @@ function daySurfaceClass (
 	return compact
 		? 'bg-emerald-50 text-emerald-950 dark:bg-emerald-900/40 dark:text-emerald-100'
 		: 'bg-emerald-50 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-50'
+}
+
+/** Text symbol for shift kind — required alongside color for a11y. */
+function kindSymbol (kind: ShiftKind | null | undefined): string | null {
+	if (kind === 'day') return 'D'
+	if (kind === 'evening') return 'E'
+	if (kind === 'night') return 'N'
+	if (kind === 'work' || kind === 'custom') return 'W'
+	return null
+}
+
+/**
+ * Resolve the starting shift kind for a civil date when an assignment begins.
+ * Carry-in-only days return null so the carry arrow stays the primary cue.
+ */
+function startingKindForCell (
+	schedule: WorkSchedule | null | undefined,
+	cell: CalendarDayProjection,
+	overrides: AssignmentOverrideMap,
+): ShiftKind | null {
+	if (!schedule || !cell.hasAssignmentStart) return null
+	try {
+		const assignment = resolveEffectiveAssignment(
+			schedule,
+			cell.date,
+			overrides,
+		)
+		return assignment.createsWorkInterval ? assignment.shiftDefinition.kind : null
+	} catch {
+		return null
+	}
 }
 
 function ShareIcon () {
@@ -217,6 +277,14 @@ export type ShiftCalendarAppProps = {
 	 */
 	enableAllCrewOverview?: boolean
 	/**
+	 * Nurse profession UX: template picker + day/evening/night cell cues.
+	 */
+	enableNurseTemplates?: boolean
+	/** Optional initial custom draft (usually a nurse template pack). */
+	initialCustomDraft?: CustomCycleDraft | null
+	/** Optional nurse template id matching initialCustomDraft. */
+	initialNurseTemplateId?: NurseTemplateId
+	/**
 	 * Server-loaded `shift-work/ui` dictionary from loadNamespaces.
 	 * Prevents raw translation keys in SSR HTML and hydration flash.
 	 */
@@ -237,6 +305,9 @@ export function ShiftCalendarApp ({
 	allowedPresetIds,
 	enableCrewPicker = false,
 	enableAllCrewOverview = false,
+	enableNurseTemplates = false,
+	initialCustomDraft = null,
+	initialNurseTemplateId,
 	initialDict = {},
 }: ShiftCalendarAppProps = {}) {
 	const t = useClientT('en', SHIFT_WORK_NS, initialDict)
@@ -271,7 +342,22 @@ export function ShiftCalendarApp ({
 		null,
 	)
 	const [appliedCustomDraft, setAppliedCustomDraft] =
-		useState<CustomCycleDraft | null>(null)
+		useState<CustomCycleDraft | null>(() =>
+			initialCustomDraft ? cloneCustomDraft(initialCustomDraft) : null,
+		)
+	const [activeNurseTemplateId, setActiveNurseTemplateId] =
+		useState<NurseTemplateId | null>(() => {
+			if (
+				initialNurseTemplateId &&
+				isNurseTemplateId(initialNurseTemplateId)
+			) {
+				return initialNurseTemplateId
+			}
+			const fromDraft = initialCustomDraft?.sourceTemplateId
+			return fromDraft && isNurseTemplateId(fromDraft) ? fromDraft : null
+		})
+	const [pendingReplace, setPendingReplace] =
+		useState<PendingScheduleReplace | null>(null)
 	const [overrides, setOverrides] = useState<AssignmentOverrideMap>(() =>
 		emptyOverrideMap(),
 	)
@@ -404,12 +490,55 @@ export function ShiftCalendarApp ({
 		enableAllCrewOverview &&
 		isFirefighterPresetId(config.presetId) &&
 		!hasCustomPattern
-	const customBadgeLabel = hasCustomPattern
-		? t('shift-work/ui.calendar.customFromPreset', {
-				preset: t(
-					`shift-work/ui.presets.${appliedCustomDraft.basedOnPresetId || config.presetId}`,
+	const showNurseTemplates = enableNurseTemplates
+	const showKindLegend =
+		showNurseTemplates ||
+		(hasCustomPattern &&
+			Boolean(
+				appliedCustomDraft?.slots.some(
+					(slot) =>
+						slot.kind === 'day' ||
+						slot.kind === 'evening' ||
+						slot.kind === 'night',
 				),
-			})
+			))
+	const isUntouchedNurseTemplate = isPristineNurseTemplateDraft(
+		appliedCustomDraft,
+		activeNurseTemplateId,
+	)
+	const hasDiscardableChanges = scheduleHasDiscardableUserChanges({
+		draft: appliedCustomDraft,
+		activeNurseTemplateId,
+		overrides,
+	})
+	const effectiveSummary = summarizeActiveSchedule({
+		draft: appliedCustomDraft,
+		startTime: config.startTime,
+		durationHours: config.durationHours,
+		cycleOffset: config.cycleOffset,
+		timezone: config.timezone,
+	})
+	const customBadgeLabel = hasCustomPattern
+		? isUntouchedNurseTemplate && activeNurseTemplateId
+			? t('shift-work/ui.nurse.templateBadge', {
+					template: getNurseTemplate(activeNurseTemplateId).label,
+				})
+			: appliedCustomDraft.basedOnPresetId
+				? t('shift-work/ui.calendar.customFromPreset', {
+						preset: t(
+							`shift-work/ui.presets.${appliedCustomDraft.basedOnPresetId}`,
+						),
+					})
+				: activeNurseTemplateId
+					? t('shift-work/ui.nurse.templateCustomized')
+					: t('shift-work/ui.calendar.customPatternBadge')
+		: null
+	const nurseStatusLabel = showNurseTemplates
+		? isUntouchedNurseTemplate
+			? t('shift-work/ui.nurse.statusTemplate')
+			: hasCustomPattern
+				? t('shift-work/ui.nurse.statusCustomized')
+				: null
 		: null
 
 	const weekdays = [
@@ -436,11 +565,12 @@ export function ShiftCalendarApp ({
 		setConfig((prev) => ({ ...prev, ...patch }))
 	}
 
-	function handlePresetChange (presetId: string) {
-		if (presetId === config.presetId) return
+	function applyPresetChange (presetId: string) {
 		setAppliedCustomDraft(null)
+		setActiveNurseTemplateId(null)
 		setOverrides(emptyOverrideMap())
 		setOverrideError(null)
+		setPendingReplace(null)
 		// Keep crew A (offset 0) when switching firefighter duty presets so
 		// platoon selection remains predictable across 24/48, 48/96, 24/72.
 		const nextOffset =
@@ -454,6 +584,71 @@ export function ShiftCalendarApp ({
 			durationHours: presetDefaultDurationHours(presetId),
 			startTime: initialStartTime,
 		}))
+	}
+
+	function handlePresetChange (presetId: string) {
+		if (presetId === config.presetId && !hasCustomPattern) return
+		if (hasDiscardableChanges) {
+			setPendingReplace({ kind: 'preset', presetId })
+			return
+		}
+		applyPresetChange(presetId)
+	}
+
+	function applyNurseTemplate (templateId: NurseTemplateId) {
+		try {
+			const draft = buildNurseTemplateDraft(templateId)
+			buildScheduleFromCustomDraft({
+				draft,
+				anchorDate: config.anchorDate,
+				timezone: config.timezone,
+				cycleOffset: config.cycleOffset,
+			})
+			setAppliedCustomDraft(cloneCustomDraft(draft))
+			setActiveNurseTemplateId(templateId)
+			setOverrides(emptyOverrideMap())
+			setOverrideError(null)
+			setEditorError(null)
+			setPendingReplace(null)
+		} catch (err) {
+			setEditorError(domainErrorMessage(err, t))
+		}
+	}
+
+	function handleNurseTemplateSelect (templateId: NurseTemplateId) {
+		if (
+			templateId === activeNurseTemplateId &&
+			isUntouchedNurseTemplate &&
+			Object.keys(overrides).length === 0
+		) {
+			return
+		}
+		if (hasDiscardableChanges) {
+			setPendingReplace({ kind: 'nurse-template', templateId })
+			return
+		}
+		applyNurseTemplate(templateId)
+	}
+
+	function handleConfirmReplace () {
+		if (!pendingReplace) return
+		if (pendingReplace.kind === 'nurse-template') {
+			applyNurseTemplate(pendingReplace.templateId)
+			return
+		}
+		applyPresetChange(pendingReplace.presetId)
+	}
+
+	function handleCancelReplace () {
+		setPendingReplace(null)
+	}
+
+	function openScheduleEditor () {
+		if (hasCustomPattern) {
+			openEditCustomEditor()
+			return
+		}
+		openCustomizeEditor()
 	}
 
 	function handleCrewSelect (crewLabel: FirefighterCrewLabel) {
@@ -494,7 +689,12 @@ export function ShiftCalendarApp ({
 				timezone: config.timezone,
 				cycleOffset: config.cycleOffset,
 			})
-			setAppliedCustomDraft(cloneCustomDraft(editorDraft))
+			// Editor apply means the user customized the cycle — drop template id
+			// so the badge does not imply an unchanged named planning template.
+			const next = cloneCustomDraft(editorDraft)
+			delete next.sourceTemplateId
+			setAppliedCustomDraft(next)
+			setActiveNurseTemplateId(null)
 			setOverrides(emptyOverrideMap())
 			setOverrideError(null)
 			setEditorError(null)
@@ -643,7 +843,7 @@ export function ShiftCalendarApp ({
 							<h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
 								{t('shift-work/ui.calendar.title')}
 							</h1>
-							{hasCustomPattern && (
+							{hasCustomPattern && !isUntouchedNurseTemplate && (
 								<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
 									{t('shift-work/ui.calendar.customPatternBadge')}
 								</span>
@@ -665,11 +865,22 @@ export function ShiftCalendarApp ({
 					</div>
 				) : (
 					<div className="min-w-0 flex-1">
-						{hasCustomPattern && (
-							<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
-								{t('shift-work/ui.calendar.customPatternBadge')}
-							</span>
+						{nurseStatusLabel && (
+							<p
+								className="text-xs font-medium text-slate-600 dark:text-slate-300"
+								data-testid="nurse-schedule-status"
+							>
+								{nurseStatusLabel}
+								{customBadgeLabel ? ` · ${customBadgeLabel}` : ''}
+							</p>
 						)}
+						{!showNurseTemplates &&
+							hasCustomPattern &&
+							!isUntouchedNurseTemplate && (
+								<span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900 dark:bg-violet-950/60 dark:text-violet-100">
+									{t('shift-work/ui.calendar.customPatternBadge')}
+								</span>
+							)}
 					</div>
 				)}
 				<button
@@ -695,8 +906,109 @@ export function ShiftCalendarApp ({
 
 			<section
 				aria-label={t('shift-work/ui.calendar.controls')}
-				className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900"
+				className="rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3 dark:border-slate-700 dark:bg-slate-900"
 			>
+				{pendingReplace && (
+					<div
+						role="alertdialog"
+						aria-modal="true"
+						aria-labelledby="shift-discard-title"
+						aria-describedby="shift-discard-body"
+						data-testid="shift-work-discard-confirm"
+						className="mb-3 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
+					>
+						<p
+							id="shift-discard-title"
+							className="font-semibold text-slate-900 dark:text-slate-50"
+						>
+							{t('shift-work/ui.calendar.discardConfirmTitle')}
+						</p>
+						<p id="shift-discard-body" className="mt-1 text-slate-700 dark:text-slate-200">
+							{t('shift-work/ui.calendar.discardConfirmBody')}
+						</p>
+						<div className="mt-3 flex flex-wrap gap-2">
+							<button
+								type="button"
+								data-testid="shift-work-discard-confirm-continue"
+								className="rounded-md bg-amber-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-amber-900"
+								onClick={handleConfirmReplace}
+							>
+								{t('shift-work/ui.calendar.discardConfirmContinue')}
+							</button>
+							<button
+								type="button"
+								data-testid="shift-work-discard-confirm-cancel"
+								className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100"
+								onClick={handleCancelReplace}
+							>
+								{t('shift-work/ui.calendar.discardConfirmCancel')}
+							</button>
+						</div>
+					</div>
+				)}
+
+				{showNurseTemplates ? (
+					<div className="grid gap-2.5 sm:grid-cols-2" data-testid="nurse-template-picker">
+						<label className="text-sm">
+							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
+								{t('shift-work/ui.nurse.templateLegend')}
+							</span>
+							<select
+								data-testid="nurse-template-select"
+								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+								value={
+									isUntouchedNurseTemplate && activeNurseTemplateId
+										? activeNurseTemplateId
+										: ''
+								}
+								aria-label={t('shift-work/ui.nurse.templateLegend')}
+								onChange={(e) => {
+									const value = e.target.value
+									if (isNurseTemplateId(value)) {
+										handleNurseTemplateSelect(value)
+									}
+								}}
+							>
+								{!(isUntouchedNurseTemplate && activeNurseTemplateId) && (
+									<option value="" disabled>
+										{hasCustomPattern
+											? t('shift-work/ui.nurse.templateCustomized')
+											: t('shift-work/ui.nurse.templateChoose')}
+									</option>
+								)}
+								{NURSE_TEMPLATES.map((template) => (
+									<option key={template.id} value={template.id}>
+										{template.label}
+									</option>
+								))}
+							</select>
+							<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+								{t('shift-work/ui.nurse.templateHelp')}
+							</p>
+						</label>
+						<label className="text-sm">
+							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
+								{t('shift-work/ui.calendar.anchorDate')}
+							</span>
+							<input
+								type="date"
+								className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+								value={config.anchorDate}
+								min="1900-01-01"
+								max="2100-12-31"
+								title={t('shift-work/ui.calendar.anchorHelp')}
+								aria-describedby="shift-anchor-help"
+								onChange={(e) => updateConfig({ anchorDate: e.target.value })}
+							/>
+							<p
+								id="shift-anchor-help"
+								className="mt-1 text-xs text-slate-500 dark:text-slate-400"
+							>
+								{t('shift-work/ui.calendar.anchorHelp')}
+							</p>
+						</label>
+					</div>
+				) : (
 				<div className="grid gap-3 sm:grid-cols-2">
 					<label className="text-sm">
 						<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
@@ -737,6 +1049,7 @@ export function ShiftCalendarApp ({
 						</p>
 					</label>
 				</div>
+				)}
 
 				{showCrewPicker && crewOffsets && (
 					<fieldset
@@ -795,27 +1108,19 @@ export function ShiftCalendarApp ({
 					</fieldset>
 				)}
 
-				<div className="mt-3 flex flex-wrap gap-2">
+				<div className="mt-2.5 flex flex-wrap gap-2">
 					<button
 						type="button"
+						data-testid="shift-work-edit-schedule"
 						className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100"
-						onClick={openCustomizeEditor}
+						onClick={openScheduleEditor}
 					>
-						{t('shift-work/ui.calendar.customizePreset')}
+						{t('shift-work/ui.calendar.editPattern')}
 					</button>
-					{hasCustomPattern && (
-						<button
-							type="button"
-							className="rounded-md border border-violet-300 bg-violet-50 px-3 py-1.5 text-sm font-medium text-violet-950 hover:bg-violet-100 dark:border-violet-700 dark:bg-violet-950/40 dark:text-violet-100"
-							onClick={openEditCustomEditor}
-						>
-							{t('shift-work/ui.calendar.editPattern')}
-						</button>
-					)}
 				</div>
 
 				<details
-					className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800"
+					className="mt-2.5 border-t border-slate-100 pt-2.5 dark:border-slate-800"
 					open={advancedOpen}
 					onToggle={(e) =>
 						setAdvancedOpen((e.target as HTMLDetailsElement).open)
@@ -827,12 +1132,13 @@ export function ShiftCalendarApp ({
 							<span className="inline-flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
 								<span>{t('shift-work/ui.calendar.advanced')}</span>
 								{!advancedOpen && (
-									<span className="font-normal text-slate-500 dark:text-slate-400">
-										{t('shift-work/ui.calendar.advancedSummary', {
-											start: config.startTime,
-											hours: config.durationHours,
-											offset: config.cycleOffset,
-											timezone: config.timezone,
+									<span
+										className="font-normal text-slate-500 dark:text-slate-400"
+										data-testid="shift-work-advanced-summary"
+										data-summary-mixed={effectiveSummary.isMixed ? 'true' : 'false'}
+									>
+										{t('shift-work/ui.calendar.advancedSummaryText', {
+											text: effectiveSummary.text,
 										})}
 									</span>
 								)}
@@ -840,6 +1146,33 @@ export function ShiftCalendarApp ({
 						</span>
 					</summary>
 					<div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+						{showNurseTemplates && (
+							<label className="text-sm sm:col-span-2">
+								<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
+									{t('shift-work/ui.nurse.spacingPreset')}
+								</span>
+								<select
+									data-testid="shift-work-preset-select"
+									className="w-full rounded-md border border-slate-300 px-2 py-2 dark:border-slate-600 dark:bg-slate-950"
+									value={hasCustomPattern ? '' : config.presetId}
+									onChange={(e) => handlePresetChange(e.target.value)}
+								>
+									{hasCustomPattern && (
+										<option value="" disabled>
+											{t('shift-work/ui.nurse.usingTemplate')}
+										</option>
+									)}
+									{releasable.map((preset) => (
+										<option key={preset.id} value={preset.id}>
+											{t(`shift-work/ui.presets.${preset.id}`)}
+										</option>
+									))}
+								</select>
+								<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+									{t('shift-work/ui.nurse.spacingHelp')}
+								</p>
+							</label>
+						)}
 						<label className="text-sm">
 							<span className="mb-1 block font-medium text-slate-700 dark:text-slate-200">
 								{t('shift-work/ui.calendar.cycleOffset')}
@@ -1054,6 +1387,10 @@ export function ShiftCalendarApp ({
 									const isToday = cell.date === today
 									const isSelected = cell.date === selectedDate
 									const work = cell.isOccupied
+									const startKind = showKindLegend
+										? startingKindForCell(active, cell, overrides)
+										: null
+									const symbol = kindSymbol(startKind)
 									const status = cellStatusLabel(cell, t)
 									const occupancy =
 										!cell.inCurrentMonth
@@ -1071,9 +1408,12 @@ export function ShiftCalendarApp ({
 											data-testid="shift-work-day-cell"
 											data-date={cell.date}
 											data-occupancy={occupancy}
+											data-shift-kind={startKind || undefined}
 											aria-label={t('shift-work/ui.a11y.dayCell', {
 												date: cell.date,
-												status,
+												status: symbol
+													? `${status}, ${symbol}`
+													: status,
 											})}
 											aria-selected={isSelected}
 											onClick={() => {
@@ -1082,7 +1422,7 @@ export function ShiftCalendarApp ({
 											}}
 											className={[
 												'min-h-[3.5rem] sm:min-h-[3.75rem] border-b border-r border-slate-100 p-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-slate-900 dark:border-slate-800',
-												daySurfaceClass(cell),
+												daySurfaceClass(cell, { kind: startKind }),
 												isSelected
 													? 'ring-2 ring-inset ring-slate-900 dark:ring-sky-300'
 													: '',
@@ -1110,7 +1450,17 @@ export function ShiftCalendarApp ({
 															→
 														</span>
 													)}
-												{work && cell.hasAssignmentStart && (
+												{work && cell.hasAssignmentStart && symbol && (
+													<span
+														className="text-[10px] font-bold uppercase tracking-wide text-slate-800 dark:text-slate-100"
+														aria-hidden="true"
+														title={t('shift-work/ui.calendar.assignmentStart')}
+														data-testid="shift-work-kind-symbol"
+													>
+														{symbol}
+													</span>
+												)}
+												{work && cell.hasAssignmentStart && !symbol && (
 													<span
 														className="mt-0.5 h-1.5 w-1.5 rounded-full bg-sky-700 dark:bg-sky-300"
 														aria-hidden="true"
@@ -1124,7 +1474,7 @@ export function ShiftCalendarApp ({
 							</div>
 						</div>
 						)}
-						<Legend t={t} compact />
+						<Legend t={t} compact showKinds={showKindLegend} />
 					</div>
 
 					<aside className="space-y-3 lg:sticky lg:top-4">
@@ -1218,7 +1568,7 @@ export function ShiftCalendarApp ({
 							)
 						})}
 					</div>
-					<Legend t={t} compact />
+					<Legend t={t} compact showKinds={showKindLegend} />
 				</div>
 			)}
 
@@ -1240,9 +1590,11 @@ export function ShiftCalendarApp ({
 function Legend ({
 	t,
 	compact = false,
+	showKinds = false,
 }: {
 	t: Translate
 	compact?: boolean
+	showKinds?: boolean
 }) {
 	return (
 		<section
@@ -1258,10 +1610,30 @@ function Legend ({
 					compact ? '' : 'text-sm',
 				].join(' ')}
 			>
-				<li className="inline-flex items-center gap-1.5">
-					<span className="inline-block h-3 w-3 rounded-sm bg-sky-100 ring-1 ring-sky-300 dark:bg-sky-900/50" />
-					{t('shift-work/ui.legend.work')}
-				</li>
+				{showKinds ? (
+					<>
+						<li className="inline-flex items-center gap-1.5">
+							<span className="inline-block h-3 w-3 rounded-sm bg-sky-100 ring-1 ring-sky-300 dark:bg-sky-900/50" />
+							<span className="font-semibold">D</span>{' '}
+							{t('shift-work/ui.legend.day')}
+						</li>
+						<li className="inline-flex items-center gap-1.5">
+							<span className="inline-block h-3 w-3 rounded-sm bg-amber-100 ring-1 ring-amber-300 dark:bg-amber-900/50" />
+							<span className="font-semibold">E</span>{' '}
+							{t('shift-work/ui.legend.evening')}
+						</li>
+						<li className="inline-flex items-center gap-1.5">
+							<span className="inline-block h-3 w-3 rounded-sm bg-indigo-100 ring-1 ring-indigo-300 dark:bg-indigo-900/50" />
+							<span className="font-semibold">N</span>{' '}
+							{t('shift-work/ui.legend.night')}
+						</li>
+					</>
+				) : (
+					<li className="inline-flex items-center gap-1.5">
+						<span className="inline-block h-3 w-3 rounded-sm bg-sky-100 ring-1 ring-sky-300 dark:bg-sky-900/50" />
+						{t('shift-work/ui.legend.work')}
+					</li>
+				)}
 				<li className="inline-flex items-center gap-1.5">
 					<span className="inline-block h-3 w-3 rounded-sm bg-emerald-50 ring-1 ring-emerald-300 dark:bg-emerald-900/40" />
 					{t('shift-work/ui.legend.off')}

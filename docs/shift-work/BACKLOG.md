@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #9 — Firefighter accepted; Phase 4C Nurse not started  
+**Status:** Checkpoint #10 — Nurse accepted; Phase 4D ready not started  
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
 
@@ -25,7 +25,8 @@
 2. Remove developer-oriented wording from the custom editor.  
 3. Improve natural English wording in date details and override actions.  
 4. Browser timezone as initial default for **new** schedules only (never overwrite existing).  
-5. Improve visual differentiation of day, evening, and night shifts.
+5. Improve visual differentiation of day, evening, and night shifts on the **generic** calendar (nurse/template mode now shows D/E/N symbols + tints; shared default work/off palette remains for catalog presets).  
+6. **Reuse the nurse D/E/N visual system** (letter + tint + legend) as a shared calendar UX component for all kind-aware custom cycles — do not leave the implementation nurse-route-only long term.
 
 ---
 
@@ -85,12 +86,13 @@ These items gate release quality and must appear in the release quality checklis
 | Standalone Am I Working landing | Later | **Deferred** — keep integrated lookup; candidate preserved |
 | Internal SEO quality gate | 3E.3 | **Accepted** — Checkpoint #7 |
 | Final SEO acceptance | 3F / 3F.2 | **GO** after remediation recheck — still no indexing flip without approval |
-| Profession tools / FIFO | 4 | **In progress** — Firefighter accepted (Checkpoint #9); 4C/4D need owner briefs |
+| Profession tools / FIFO | 4 | **In progress** — Firefighter + Nurse accepted (Checkpoints #9–#10); 4D ready not started; **4E independent audit required** before profession release |
 | Apply GPTBot / Google-Extended opt-out | Post-release | Proposed; site-wide robots change needs explicit apply |
 | First 18 SEO cluster candidates | Phase 3 | Registered; subset shipped in 3E.2A |
 | `/shift-work/research` section | Later Phase 3+ | Original-research candidate |
 | Profession tools + Australia FIFO | Phase 4 | Verified presets |
-| Persistence + JSON backup | Phase 5A | Retention |
+| Persistence + JSON backup | Phase 5A | Retention; **must preserve 4C.1 discard-confirm semantics** before replacing session schedules |
+| Session discard confirmation for schedule replace | 4C.1 / 5A | Shared data-loss prevention — confirm when overrides or customized drafts would be lost |
 | PDF, print, ICS, CSV, share text | Phase 5B | Retention / share |
 | Days Off Together (personal) | Phase 5C | Differentiator; ≠ compare-schedules |
 | EN completeness + national-only hreflang | Phase 6 | |
@@ -111,7 +113,9 @@ These items gate release quality and must appear in the release quality checklis
 |---|---|
 | Nested `/schedules/…` + `/tools/…` URL tree | **Approved** nested routes (3E.1) |
 | Pitman / Panama / DuPont / Continental landings | Verification gate |
-| Firefighter / nurse / FIFO nested trees from research | Firefighter hub+tool **done (4B)**; nurse/FIFO remain Phase 4C/4D |
+| Firefighter / nurse / FIFO nested trees from research | Firefighter hub+tool **done (4B)**; nurse hub+tool **done (4C, review)**; FIFO remains Phase 4D |
+| Thin `/nurse/3x12` landing | Deferred (cannibalization; parallel to FF O-2) |
+| Promote nurse templates to releasable catalog presets | Only after further verification + owner approval (O-5) |
 | Optional `/shift-work/firefighter/crew-offsets` page | Only if unique SSR content exceeds hub |
 | Thin `/firefighter/{24-48\|48-96\|24-72}` landings | Deferred (cannibalization risk) |
 | Triple full-calendar all-crew simultaneous view | Candidate UX; collapsed month matrix shipped in 4B.1 |

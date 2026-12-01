@@ -19,10 +19,15 @@
 		"timezone": "Schedule timezone",
 		"advanced": "More settings",
 		"advancedSummary": "{start} · {hours}h · offset {offset} · {timezone}",
-		"editPattern": "Edit custom pattern",
-		"customizePreset": "Customize this pattern",
-		"customPatternBadge": "Custom pattern",
+		"advancedSummaryText": "{text}",
+		"editPattern": "Edit schedule",
+		"customizePreset": "Edit schedule",
+		"customPatternBadge": "Customized schedule",
 		"customFromPreset": "Customized from {preset}",
+		"discardConfirmTitle": "Replace your current schedule?",
+		"discardConfirmBody": "Switching will discard your edited pattern and any day overrides. This cannot be undone in this session.",
+		"discardConfirmContinue": "Replace schedule",
+		"discardConfirmCancel": "Keep current schedule",
 		"month": "Month",
 		"year": "Year",
 		"today": "Today",
@@ -134,6 +139,9 @@
 	"legend": {
 		"title": "Legend",
 		"work": "Work day",
+		"day": "Day shift",
+		"evening": "Evening shift",
+		"night": "Night shift",
 		"off": "Fully free",
 		"carry": "Overnight carry-in",
 		"today": "Today",
@@ -188,5 +196,18 @@
 		"legendStart": "Duty starts this day",
 		"legendCarry": "Still on from an earlier start",
 		"legendFree": "Fully free"
+	},
+	"nurse": {
+		"templateLegend": "Planning template",
+		"templateHelp": "Editable planning examples — not an employer roster.",
+		"templateChoose": "Choose a template…",
+		"templateBadge": "Template: {template}",
+		"templateCustomized": "Customized from template",
+		"templateDisclaimer": "Start times vary by ward. Not Working Time, payroll, or staffing advice.",
+		"spacingPreset": "Civil on/off spacing",
+		"spacingHelp": "Optional daytime 12-hour on/off examples (no day/evening/night kinds).",
+		"usingTemplate": "Using planning template",
+		"statusTemplate": "Planning example",
+		"statusCustomized": "Customized schedule"
 	}
 }

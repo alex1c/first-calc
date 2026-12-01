@@ -38,6 +38,11 @@ export type CustomCycleDraft = {
 	slots: CycleSlotDraft[]
 	/** Preset the user started from, if any (for “customized from …” labeling). */
 	basedOnPresetId?: string
+	/**
+	 * Optional profession / planning template id (Phase 4C nurse packs).
+	 * Not a releasable catalog preset — used only for UI labeling.
+	 */
+	sourceTemplateId?: string
 }
 
 let slotSeq = 0

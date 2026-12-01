@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-01 (Git Checkpoint #9 — Firefighter tools accepted)  
+**Last updated:** 2026-12-01 (Git Checkpoint #10 — Nurse tools accepted)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,22 +9,25 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **Checkpoint #9 COMPLETE** — Phase 4A / 4B / 4B.1 owner-accepted |
-| **Next** | **Phase 4C** (Nurse tools) — **not started**; requires owner brief |
+| **Phase** | **Checkpoint #10 COMPLETE** — Phase 4C / 4C.1 owner-accepted |
+| **Next** | **Phase 4D** (FIFO tools) — **ready, not started**; requires owner brief |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
 | **Checkpoint #9** | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` |
+| **Checkpoint #10** | See Completed milestones (SHA recorded after push) |
 | **Privacy root** | All Shift Work routes under `(privacy)` |
-| **Indexability** | All 19 pages noindex; sitemap excludes Shift Work until release-approved |
+| **Indexability** | All **21** pages noindex; sitemap excludes Shift Work until release-approved |
 
 **Specs:**  
 [`PHASE_4A_PROFESSIONAL_REQUIREMENTS.md`](./PHASE_4A_PROFESSIONAL_REQUIREMENTS.md)  
 [`PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md`](./PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md)  
-[`PHASE_4B1_ROTATION_UX.md`](./PHASE_4B1_ROTATION_UX.md)
+[`PHASE_4B1_ROTATION_UX.md`](./PHASE_4B1_ROTATION_UX.md)  
+[`PHASE_4C_NURSE_IMPLEMENTATION.md`](./PHASE_4C_NURSE_IMPLEMENTATION.md)  
+[`PHASE_4C1_NURSE_UX.md`](./PHASE_4C1_NURSE_UX.md)
 
 ---
 
-## Implemented Shift Work pages (EN) — 19
+## Implemented Shift Work pages (EN) — 21
 
 ### Core / patterns (17)
 
@@ -51,7 +54,12 @@
 - `/shift-work/firefighter`
 - `/shift-work/firefighter/calendar`
 
-Nurse / FIFO profession routes — **not implemented**.
+### Profession — Nurse (2) — Phase 4C / 4C.1 accepted
+
+- `/shift-work/nurse`
+- `/shift-work/nurse/calendar`
+
+FIFO profession routes — **not implemented**.
 
 ---
 
@@ -65,6 +73,24 @@ Nurse / FIFO profession routes — **not implemented**.
 | Phase 4B firefighter tools | `PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md` — **owner accepted** |
 | Phase 4B.1 rotation + UX | `PHASE_4B1_ROTATION_UX.md` — **owner accepted** |
 | Checkpoint #9 | `40dca67f8ccb2c3bdf685ef78a260bbc2969b108` — Firefighter professional tools |
+| Phase 4C nurse tools | `PHASE_4C_NURSE_IMPLEMENTATION.md` — **owner accepted** |
+| Phase 4C.1 UX polish | `PHASE_4C1_NURSE_UX.md` — **owner accepted** |
+| Checkpoint #10 | Commit SHA after push — Nurse professional tools |
+
+---
+
+## Quality gates (Checkpoint #10 evidence)
+
+| Gate | Result |
+|---|---|
+| Full repo unit tests | **335 passed** |
+| Shift Work unit tests | **214 passed** |
+| `tsc --noEmit` | Pass |
+| ESLint | Pass (pre-existing unrelated warnings) |
+| i18n validate | Pass with pre-existing locale warnings |
+| Production build | Pass (nurse routes present) |
+| `e2e/shift-work-4c.spec.ts` + `4b` | **13 passed** |
+| 21 pages privacy / noindex / sitemap-excluded | Confirmed |
 
 ---
 
@@ -73,12 +99,12 @@ Nurse / FIFO profession routes — **not implemented**.
 1. Exact first indexed release subset timing (still noindex).  
 2. Whether additional FAQ schema should be added later (currently plain HTML Q&A).  
 3. 2028 year page timing.  
-4. Remaining 4A owner decisions for Nurse/FIFO (O-3–O-5).
+4. Remaining 4A owner decisions for FIFO (O-3–O-4). Nurse O-5 closed as template drafts (accepted).
 
 ---
 
 ## Agent operating reminder
 
-Read STRATEGY, ROADMAP, STATUS, DECISIONS, SEO_AEO_GEO, RESEARCH, Phase 0C contracts, and Phase 4A/4B docs before further implementation.
+Read STRATEGY, ROADMAP, STATUS, DECISIONS, SEO_AEO_GEO, RESEARCH, Phase 0C contracts, and Phase 4A–4C.1 docs before further implementation.
 
-**Checkpoint #9 is complete.** Do **not** start Phase 4C without an explicit owner Phase 4C brief. Indexing remains unchanged. Phase 5–9 priorities unchanged. Pre-release ARIA grid / arrow-key a11y and ISO datetime validation debt remain open (BACKLOG).
+**Checkpoint #10 is complete.** Do **not** start Phase 4D without an explicit owner Phase 4D brief. Indexing remains unchanged. Phase 4E independent profession quality gate remains required before profession release. Pre-release ARIA grid / arrow-key a11y and ISO datetime validation debt remain open (BACKLOG). Shared D/E/N visual reuse, mobile UX backlog, and Phase 5 discard-prevention requirements remain open.

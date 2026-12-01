@@ -43,6 +43,14 @@ function onOffCopy (spec: OnOffSpec): PatternLandingCopy {
 	} else {
 		relatedIds.splice(2, 0, 'SW-SCH-2-2')
 	}
+	// Reciprocal profession links for short on/off patterns nurses often reuse.
+	if (
+		spec.presetId === '2-on-2-off' ||
+		spec.presetId === '3-on-3-off' ||
+		spec.presetId === '5-on-2-off'
+	) {
+		relatedIds.splice(1, 0, 'SW-NU-HUB', 'SW-NU-TOOL')
+	}
 
 	return {
 		pageId: spec.pageId,

@@ -271,6 +271,30 @@
 - **Authority:** Owner (Checkpoint #9)  
 - **Summary:** Owner accepted Phase 4A professional requirements, Firefighter hub/calendar (4B), and rotation/UX polish (4B.1), including continuous nominal crew offsets **24/48 → 0/1/2**, **48/96 → 0/2/4**, **24/72 → 0/1/2/3**. DST continuity limitations remain documented (D-20261201-01). Non-blocking shared UX debt recorded in BACKLOG. Pre-release ARIA grid / arrow-key a11y and ISO datetime validation debt remain open. Indexing, merge, and deploy unchanged. Phase 4C requires a separate owner brief.  
 
+### D-20261201-03 — Nurse templates ship as custom drafts (O-5)
+
+- **Status:** **Approved** (Phase 4C implementation)  
+- **Authority:** Eng (scoped) under Phase 4A O-5; Phase 4C owner brief  
+- **Summary:** Nurse 8h/12h day·evening·night packs ship as `CustomCycleDraft` planning templates (`sourceTemplateId`), **not** as releasable catalog presets. Promote to catalog only after further verification + owner approval. NHS/UHB sources provide caution language only — never Working Time / payroll / staffing compliance.  
+
+### D-20261201-04 — Phase 4C Nurse tools ready for owner review
+
+- **Status:** **Accepted** via Checkpoint #10 (implementation retained)  
+- **Authority:** Owner Phase 4C brief; owner acceptance Checkpoint #10  
+- **Summary:** Nurse hub + calendar implemented under privacy/noindex with seven verified template drafts, overnight semantics, reciprocal links, and quality gates recorded in `PHASE_4C_NURSE_IMPLEMENTATION.md`.  
+
+### D-20261201-05 — Phase 4C.1 settings summary + discard confirmation
+
+- **Status:** **Accepted** via Checkpoint #10  
+- **Authority:** Owner Phase 4C.1 brief; owner acceptance Checkpoint #10  
+- **Summary:** Stale “More settings” summaries for custom/nurse drafts were **display-only** (domain intervals remained draft-backed). Effective summaries now derive from the active cycle. Template/spacing switches require confirmation when customized drafts or overrides would be discarded; untouched planning templates switch without a dialog; cancel preserves schedule, overrides, and results. This discard-prevention pattern is a shared requirement for Phase 5 persistence.  
+
+### D-20261201-06 — Checkpoint #10: Phase 4C / 4C.1 owner acceptance
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Checkpoint #10)  
+- **Summary:** Owner accepted Nurse profession hub/calendar (4C) and UX/settings/discard-confirmation polish (4C.1), including seven editable planning template packs, draft-backed summaries, D/E/N indicators, and safe schedule-replace confirmation. Shared D/E/N visual reuse, mobile UX backlog, Phase 5 discard-prevention, pre-release ARIA grid / arrow-key a11y, ISO datetime validation debt, privacy/calculation contracts, and Phase 4E independent audit remain open/required. Phase 4D is **ready, not started**. Indexing, merge, and deploy unchanged.  
+
 ---
 
 ## Open questions (not decisions)

@@ -1,12 +1,14 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** Checkpoint #9 COMPLETE — Phase 4A/4B/4B.1 owner-accepted; 4C–4E not started; 3F.2 recheck GO  
+**Status:** Checkpoint #10 COMPLETE — Phase 4C/4C.1 owner-accepted; 4D ready not started; 4E not started; 3F.2 recheck GO  
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **Deferred / candidates:** [`BACKLOG.md`](./BACKLOG.md)  
 **Phase 4A spec:** [`PHASE_4A_PROFESSIONAL_REQUIREMENTS.md`](./PHASE_4A_PROFESSIONAL_REQUIREMENTS.md)  
 **Phase 4B report:** [`PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md`](./PHASE_4B_FIREFIGHTER_IMPLEMENTATION.md)  
-**Phase 4B.1 report:** [`PHASE_4B1_ROTATION_UX.md`](./PHASE_4B1_ROTATION_UX.md)
+**Phase 4B.1 report:** [`PHASE_4B1_ROTATION_UX.md`](./PHASE_4B1_ROTATION_UX.md)  
+**Phase 4C report:** [`PHASE_4C_NURSE_IMPLEMENTATION.md`](./PHASE_4C_NURSE_IMPLEMENTATION.md)  
+**Phase 4C.1 report:** [`PHASE_4C1_NURSE_UX.md`](./PHASE_4C1_NURSE_UX.md)
 
 ---
 
@@ -33,7 +35,7 @@
 | **2A** | Core calendar UI | **COMPLETE** | |
 | **2B** | Advanced calendar UI | **COMPLETE** | Checkpoint #3 `4af072da…` |
 | **3** | English hub & pattern pages | **COMPLETE** | Through 3F.2 GO; Checkpoint #8 |
-| **4** | Profession tools | **IN PROGRESS (Firefighter accepted)** | 4A+4B+4B.1 owner-accepted (Checkpoint #9); 4C–4E not started |
+| **4** | Profession tools | **IN PROGRESS (Firefighter + Nurse accepted)** | 4A–4C.1 owner-accepted (Checkpoints #9–#10); 4D ready not started; 4E not started |
 | **5A** | Persistence + JSON backup/restore | **NOT STARTED** | Retention feature |
 | **5B** | PDF spike + print + ICS + CSV + share text | **NOT STARTED** | Retention / share |
 | **5C** | Days Off Together | **NOT STARTED** | Strategic differentiator (personal comparison) |
@@ -71,11 +73,13 @@
 | **4B** | Firefighter tools (hub, calendar tool, crew UX) | **ACCEPTED** — Checkpoint #9 |
 | **4B.1** | Rotation correctness (48/96 0/2/4) + UX polish | **ACCEPTED** — Checkpoint #9 |
 | **Checkpoint #9** | Firefighter professional tools commit/push | **COMPLETE** when local HEAD = remote HEAD |
-| **4C** | Nurse tools (hub, calendar tool, 8h/12h templates) | **NOT STARTED** |
-| **4D** | FIFO tools (hub, calendar tool; optional verified presets) | **NOT STARTED** |
-| **4E** | Profession quality gate | **NOT STARTED** |
+| **4C** | Nurse tools (hub, calendar tool, 8h/12h templates) | **ACCEPTED** — Checkpoint #10 |
+| **4C.1** | Nurse settings summary fix, config UX, discard confirm | **ACCEPTED** — Checkpoint #10 |
+| **Checkpoint #10** | Nurse professional tools commit/push | **COMPLETE** when local HEAD = remote HEAD |
+| **4D** | FIFO tools (hub, calendar tool; optional verified presets) | **READY — NOT STARTED** |
+| **4E** | Profession quality gate (independent audit) | **NOT STARTED** — required before profession release |
 
-**STOP until owner issues a Phase 4C brief:** no Nurse/FIFO implementation, no indexing changes.
+**STOP until owner issues a Phase 4D brief:** no FIFO implementation, no indexing changes.
 
 **STOP until approved release/indexing gate:** preserve privacy isolation and **noindex** on sensitive Shift Work surfaces.  
 **STOP for 3E.1:** no full landing content, no disputed public URL routes, no IndexNow/submissions, no production indexing changes.
