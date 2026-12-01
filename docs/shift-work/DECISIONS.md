@@ -374,6 +374,18 @@
 - **Authority:** Owner (Checkpoint #13 / Phase 5A acceptance)  
 - **Summary:** Owner accepted Phase 5A technical and visual delivery. Public copy no longer claims schedule saving is unavailable; PDF / ICS / CSV remain marked unavailable until Phase 5B. Restore previews use human-readable pattern labels. Phase **5A COMPLETE**; Phase **5B READY, NOT STARTED**. Phase 5B must keep mobile controls compact, consider a collapsible saved-schedule panel, organize export/Share without excessive vertical space, and preserve clear save/conflict/error status. Persistence, privacy isolation, noindex/sitemap exclusion, and data-loss prevention contracts remain mandatory. No merge, deploy, or indexing in this checkpoint.
 
+### D-20261201-19 — Phase 5B pdf-lib + Noto Sans; local exports; Share First preserved
+
+- **Status:** **Approved** (eng implementation under owner Phase 5B brief)  
+- **Authority:** Owner Phase 5B brief; Architecture §10; Product Spec FR-EXPORT / FR-SHARE; D-20261201-18 UX constraints  
+- **Summary:** Phase 5B ships client-side PDF (`pdf-lib` + `@pdf-lib/fontkit`, self-hosted Noto Sans OFL), browser print, ICS (UTC/exclusive DTEND/octet fold/stable UIDs), CSV (BOM + formula-injection protection), and result-share preview/confirm with Web Share + copy fallback. Spike **GO** (`PHASE_5B_PDF_SPIKE.md`). Source URLs are public tool canonicals only — no personal schedule parameters. Cancelled shares do not copy or report success. Compact export controls + collapsible saved-schedule panel satisfy Checkpoint #13 UX notes. PDF/UA not claimed. Evidence: `PHASE_5B_EXPORT_IMPLEMENTATION.md`.
+
+### D-20261201-20 — Checkpoint #14: Phase 5B accepted with export polish
+
+- **Status:** **Approved**  
+- **Authority:** Owner (Phase 5B export polish + Git Checkpoint #14)  
+- **Summary:** Owner accepted Phase 5B export functionality after reviewing PDF/ICS/CSV/screenshots. Polish before commit: remove production Unicode probe text; clarify elapsed hours as actual instant duration with DST (not wall-clock); improve monthly PDF layout/hierarchy with website-aligned W/F/C colors; prefer one-page (max two) annual overview with human-readable month names; add public canonical `URL` on ICS events; consolidate downloads into an expandable Export panel while keeping public-link Share vs personal result-share distinct and save status visible. Phase **5B COMPLETE**; Phase **5C READY, NOT STARTED**. No merge, deploy, indexing, or Phase 5C implementation in this checkpoint.
+
 ---
 
 ## Open questions (not decisions)

@@ -61,7 +61,7 @@ describe('Shift Work privacy surface', () => {
 			),
 			'utf8',
 		)
-		expect(calendar).toMatch(/PDF, calendar export \(ICS\), and CSV/)
-		expect(calendar).toMatch(/not available/)
+		expect(calendar).toMatch(/download PDF, print, ICS, and CSV locally/)
+		expect(calendar).not.toMatch(/not available yet/)
 	})
 })

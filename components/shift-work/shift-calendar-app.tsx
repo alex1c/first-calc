@@ -91,6 +91,25 @@ import {
 	type PersistenceUiStatus,
 } from '@/lib/shift-work/persistence/session'
 import { PersistenceControls } from '@/components/shift-work/persistence-controls'
+import { ExportControls } from '@/components/shift-work/export-controls'
+import {
+	buildExportModel,
+	downloadCsvFile,
+	downloadIcsFile,
+	downloadPdfBytes,
+	generateShiftWorkPdf,
+	serializeCsv,
+	serializeIcsCalendar,
+	type ExportPeriodKind,
+	type PaperSize,
+} from '@/lib/shift-work/export'
+import {
+	buildPublicToolSourceUrl,
+	buildScheduleSharePayload,
+	copyTextToClipboard,
+	shareViaWebShare,
+	type SharePayload,
+} from '@/lib/share'
 import {
 	areCycleDraftsEquivalent,
 	isPristineFifoTemplateDraft,
@@ -530,6 +549,14 @@ export function ShiftCalendarApp ({
 		useState<BackupDocument | null>(null)
 	const [resetConfirmOpen, setResetConfirmOpen] = useState(false)
 	const [restoreMessage, setRestoreMessage] = useState<string | null>(null)
+	const [exportPeriodKind, setExportPeriodKind] =
+		useState<ExportPeriodKind>('month')
+	const [exportPaperSize, setExportPaperSize] = useState<PaperSize>('a4')
+	const [exportBusy, setExportBusy] = useState(false)
+	const [exportStatus, setExportStatus] = useState<string | null>(null)
+	const [sharePreviewOpen, setSharePreviewOpen] = useState(false)
+	const [pendingSharePayload, setPendingSharePayload] =
+		useState<SharePayload | null>(null)
 	const lastValid = useRef<WorkSchedule | null>(null)
 	const monthGridRef = useRef<HTMLDivElement | null>(null)
 	const discardDialogRef = useRef<HTMLDivElement | null>(null)
@@ -1596,6 +1623,176 @@ export function ShiftCalendarApp ({
 		setView('month')
 	}
 
+	function resolveExportPatternLabel (): string {
+		const key = `shift-work/ui.presets.${config.presetId}`
+		const translated = t(key)
+		if (translated !== key && !translated.startsWith('shift-work/')) {
+			return appliedCustomDraft
+				? `${t('shift-work/ui.calendar.customPatternBadge')} (${translated})`
+				: translated
+		}
+		return appliedCustomDraft
+			? t('shift-work/ui.calendar.customPatternBadge')
+			: config.presetId.replace(/-/g, ' ')
+	}
+
+	function buildCurrentExportModel () {
+		if (!active) {
+			throw new Error('NO_ACTIVE_SCHEDULE')
+		}
+		const period =
+			exportPeriodKind === 'year'
+				? ({ kind: 'year' as const, year: cursor.year })
+				: ({
+						kind: 'month' as const,
+						year: cursor.year,
+						month: cursor.month,
+					})
+		return buildExportModel({
+			schedule: active,
+			overrides,
+			period,
+			sharePath,
+			locale: 'en',
+			paperSize: exportPaperSize,
+			patternLabel: resolveExportPatternLabel(),
+		})
+	}
+
+	async function handleDownloadPdf () {
+		if (!active) return
+		setExportBusy(true)
+		setExportStatus(t('shift-work/ui.export.statusWorking'))
+		try {
+			const model = buildCurrentExportModel()
+			const pdf = await generateShiftWorkPdf(model)
+			await downloadPdfBytes(
+				pdf.bytes,
+				`first-calc-shift-work-${model.bounds.from}.pdf`,
+			)
+			setExportStatus(t('shift-work/ui.export.statusPdfDone'))
+		} catch {
+			setExportStatus(t('shift-work/ui.export.statusFailed'))
+		} finally {
+			setExportBusy(false)
+		}
+	}
+
+	function handleDownloadIcs () {
+		if (!active) return
+		try {
+			const model = buildCurrentExportModel()
+			const ics = serializeIcsCalendar(model)
+			downloadIcsFile(
+				ics,
+				`first-calc-shift-work-${model.bounds.from}.ics`,
+			)
+			setExportStatus(t('shift-work/ui.export.statusIcsDone'))
+		} catch {
+			setExportStatus(t('shift-work/ui.export.statusFailed'))
+		}
+	}
+
+	function handleDownloadCsv () {
+		if (!active) return
+		try {
+			const model = buildCurrentExportModel()
+			const nameById: Record<string, { shortName: string; kind: string }> = {}
+			for (const def of active.shiftDefinitions) {
+				nameById[def.id] = { shortName: def.shortName, kind: def.kind }
+			}
+			const csv = serializeCsv(model, nameById)
+			downloadCsvFile(
+				csv,
+				`first-calc-shift-work-${model.bounds.from}.csv`,
+			)
+			setExportStatus(t('shift-work/ui.export.statusCsvDone'))
+		} catch {
+			setExportStatus(t('shift-work/ui.export.statusFailed'))
+		}
+	}
+
+	function handlePrint () {
+		if (typeof window === 'undefined') return
+		window.print()
+	}
+
+	function handleRequestShareResult () {
+		if (!active) return
+		try {
+			const model = buildCurrentExportModel()
+			const periodLabel =
+				model.bounds.kind === 'year'
+					? String(model.bounds.year)
+					: `${model.bounds.year}-${String(model.bounds.month).padStart(2, '0')}`
+			const payload = buildScheduleSharePayload({
+				toolName: t('shift-work/ui.calendar.title'),
+				patternLabel: model.scheduleName,
+				periodLabel,
+				timezone: model.timezone,
+				occupiedDays: model.statistics.occupiedCivilDates,
+				freeDays: model.statistics.fullyFreeCivilDates,
+				nominalHoursLabel: (model.statistics.nominalWorkMinutes / 60).toFixed(1),
+				elapsedHoursLabel: (model.statistics.elapsedWorkMinutes / 60).toFixed(1),
+				sourceUrl: buildPublicToolSourceUrl('en', sharePath),
+			})
+			setPendingSharePayload(payload)
+			setSharePreviewOpen(true)
+		} catch {
+			setExportStatus(t('shift-work/ui.export.statusFailed'))
+		}
+	}
+
+	async function handleConfirmShareResult () {
+		if (!pendingSharePayload) return
+		const payload = pendingSharePayload
+		const result = await shareViaWebShare(payload)
+		if (result.status === 'shared') {
+			setSharePreviewOpen(false)
+			setPendingSharePayload(null)
+			setExportStatus(t('shift-work/ui.export.statusShared'))
+			return
+		}
+		if (result.status === 'cancelled') {
+			setSharePreviewOpen(false)
+			setPendingSharePayload(null)
+			setExportStatus(t('shift-work/ui.export.statusCancelled'))
+			return
+		}
+		// Unsupported / failed → explicit copy fallback only after user confirmed.
+		const copied = await copyTextToClipboard(
+			`${payload.summaryText}\n\n${payload.attributionLine}`,
+		)
+		setSharePreviewOpen(false)
+		setPendingSharePayload(null)
+		setExportStatus(
+			copied
+				? t('shift-work/ui.export.statusCopied')
+				: t('shift-work/ui.export.statusFailed'),
+		)
+	}
+
+	async function handleCopyShareResult () {
+		if (!pendingSharePayload) return
+		const copied = await copyTextToClipboard(
+			`${pendingSharePayload.summaryText}\n\n${pendingSharePayload.attributionLine}`,
+		)
+		setSharePreviewOpen(false)
+		setPendingSharePayload(null)
+		setExportStatus(
+			copied
+				? t('shift-work/ui.export.statusCopied')
+				: t('shift-work/ui.export.statusFailed'),
+		)
+	}
+
+	function handleCancelShareResult () {
+		// Cancellation must not copy, open messengers, or report success.
+		setSharePreviewOpen(false)
+		setPendingSharePayload(null)
+		setExportStatus(t('shift-work/ui.export.statusCancelled'))
+	}
+
 	function handleDownloadBackup () {
 		const document = createBackupDocument(buildCurrentWorkspace())
 		downloadBackupJson(document)
@@ -1935,23 +2132,68 @@ export function ShiftCalendarApp ({
 				</div>
 			)}
 
-			<PersistenceControls
-				t={t}
-				status={persistenceStatus}
-				hydrationComplete={hydrationComplete}
-				conflict={persistenceConflict}
-				restorePreview={restorePreview}
-				resetConfirmOpen={resetConfirmOpen}
-				onDownloadBackup={handleDownloadBackup}
-				onPickRestoreFile={handlePickRestoreFile}
-				onConfirmRestore={() => void handleConfirmRestore()}
-				onCancelRestore={handleCancelRestore}
-				onRequestReset={handleRequestReset}
-				onConfirmReset={() => void handleConfirmReset()}
-				onCancelReset={handleCancelReset}
-				onLoadConflictSaved={() => void handleLoadConflictSaved()}
-				onKeepEditingConflict={handleKeepEditingConflict}
-			/>
+			<div data-shift-work-no-print className="space-y-2">
+				<ExportControls
+					t={t}
+					periodKind={exportPeriodKind}
+					paperSize={exportPaperSize}
+					busy={exportBusy || !active}
+					statusMessage={exportStatus}
+					sharePreviewOpen={sharePreviewOpen}
+					sharePreviewText={
+						pendingSharePayload
+							? `${pendingSharePayload.summaryText}\n\n${pendingSharePayload.attributionLine}`
+							: ''
+					}
+					onPeriodKindChange={setExportPeriodKind}
+					onPaperSizeChange={setExportPaperSize}
+					onDownloadPdf={() => void handleDownloadPdf()}
+					onDownloadIcs={handleDownloadIcs}
+					onDownloadCsv={handleDownloadCsv}
+					onPrint={handlePrint}
+					onRequestShareResult={handleRequestShareResult}
+					onConfirmShareResult={() => void handleConfirmShareResult()}
+					onCancelShareResult={handleCancelShareResult}
+					onCopyShareResult={() => void handleCopyShareResult()}
+				/>
+
+				<PersistenceControls
+					t={t}
+					status={persistenceStatus}
+					hydrationComplete={hydrationComplete}
+					conflict={persistenceConflict}
+					restorePreview={restorePreview}
+					resetConfirmOpen={resetConfirmOpen}
+					onDownloadBackup={handleDownloadBackup}
+					onPickRestoreFile={handlePickRestoreFile}
+					onConfirmRestore={() => void handleConfirmRestore()}
+					onCancelRestore={handleCancelRestore}
+					onRequestReset={handleRequestReset}
+					onConfirmReset={() => void handleConfirmReset()}
+					onCancelReset={handleCancelReset}
+					onLoadConflictSaved={() => void handleLoadConflictSaved()}
+					onKeepEditingConflict={handleKeepEditingConflict}
+				/>
+			</div>
+
+			{/* Print-only summary surface (visible via @media print). */}
+			<section
+				data-shift-work-print-root
+				className="fixed left-[-9999px] top-0 w-full bg-white text-black"
+				aria-hidden="true"
+			>
+				<h1>First Calc — Shift Work Calendar</h1>
+				<p>
+					{resolveExportPatternLabel()} · {config.timezone} ·{' '}
+					{exportPeriodKind === 'year'
+						? cursor.year
+						: `${cursor.year}-${String(cursor.month).padStart(2, '0')}`}
+				</p>
+				<p>
+					Occupied / free stats appear in the on-screen period summary. Source:{' '}
+					{buildPublicToolSourceUrl('en', sharePath)}
+				</p>
+			</section>
 
 			<section
 				aria-label={t('shift-work/ui.calendar.controls')}

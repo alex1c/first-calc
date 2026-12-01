@@ -173,8 +173,8 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 						</li>
 						<li>
 							Schedules can be saved in the browser and restored from a JSON
-							backup. PDF, calendar export (ICS), and CSV remain planned for a
-							later phase and are not available yet.
+							backup. PDF, print, ICS, and CSV exports are generated locally in
+							the browser — personal schedules are not uploaded.
 						</li>
 					</ul>
 				</section>

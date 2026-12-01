@@ -27,6 +27,31 @@ html {
 		"Segoe UI", sans-serif;
 }
 
+/* Phase 5B — Shift Work print layout (browser Print dialog). */
+@media print {
+	body * {
+		visibility: hidden !important;
+	}
+	[data-shift-work-print-root],
+	[data-shift-work-print-root] * {
+		visibility: visible !important;
+	}
+	[data-shift-work-print-root] {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		color: #111 !important;
+		background: #fff !important;
+	}
+	[data-shift-work-no-print] {
+		display: none !important;
+	}
+	a[href]::after {
+		content: none !important;
+	}
+}
+
 
 
 

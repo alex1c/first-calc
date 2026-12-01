@@ -1,6 +1,7 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #13 — Phase 5A COMPLETE; Phase 5B READY, NOT STARTED   
+**Status:** Phase 5B COMPLETE (Checkpoint #14); Phase 5C READY, NOT STARTED   
+
 
 **Rule:** Preserve deferred work here. Do not silently drop items when closing a phase.  
 **Promote to active work only via ROADMAP + owner approval.**
@@ -92,13 +93,16 @@ Recorded from Phase 4E.3; **Phase 5A implemented** the persistence/restore confi
 2. Stronger multi-tab merge UX beyond fail-closed banner (still no CAS claims).  
 3. Persist selected-date / editor-open chrome only if product asks (currently schedule + view prefs).
 
-### Phase 5B UX requirements (Checkpoint #13 — do not implement here)
+### Phase 5B UX requirements (Checkpoint #13)
+
+Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible saved panel + distinct result share). Preserve going forward:
 
 1. Keep mobile calendar controls compact.  
-2. Consider a collapsible saved-schedule management panel.  
+2. Collapsible saved-schedule management panel.  
 3. Organize export and Share actions without excessive vertical space.  
 4. Preserve clear save, conflict, and error status visibility.  
-5. Preserve Phase 5A persistence, privacy, and data-loss prevention contracts.
+5. Preserve Phase 5A persistence, privacy, and data-loss prevention contracts.  
+6. Keep public-link Share distinct from personal result sharing.
 
 ---
 
@@ -124,8 +128,8 @@ Recorded from Phase 4E.3; **Phase 5A implemented** the persistence/restore confi
 | Profession tools + Australia FIFO | Phase 4 | Verified presets |
 | Persistence + JSON backup | Phase 5A | **COMPLETE** (Checkpoint #13) |
 | Session discard confirmation for schedule replace | 4C.1 / 5A | Shared data-loss prevention — confirm when overrides or customized drafts would be lost |
-| PDF, print, ICS, CSV, share text | Phase 5B | **READY, NOT STARTED** — see Phase 5B UX requirements above |
-| Days Off Together (personal) | Phase 5C | Differentiator; ≠ compare-schedules |
+| PDF, print, ICS, CSV, share text | Phase 5B | **COMPLETE** (Checkpoint #14) |
+| Days Off Together (personal) | Phase 5C | **READY, NOT STARTED** — differentiator; ≠ compare-schedules |
 | EN completeness + national-only hreflang | Phase 6 | |
 | Safe analytics + monetization review | Phase 7 | **Mandatory** |
 | Crawler / AI Search readiness audit | Phase 7/8 | |

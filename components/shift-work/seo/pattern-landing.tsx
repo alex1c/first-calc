@@ -37,8 +37,7 @@ export async function PatternLanding ({ copy }: { copy: PatternLandingCopy }) {
 					<p className="text-sm text-slate-600">
 						Uses the same calendar as the main Shift Work tool. This is a planning
 						aid, not an official department roster. Schedules save in this browser
-						with optional JSON backup. PDF, calendar export (ICS), and CSV are not
-						available yet.
+						with JSON backup, and you can download PDF, ICS, and CSV locally.
 					</p>
 				</header>
 

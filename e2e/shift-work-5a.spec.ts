@@ -20,6 +20,15 @@ const TOOL_URLS = [
 	'/shift-work/fifo/calendar',
 ] as const
 
+/** Phase 5B nests backup actions in a collapsible panel; expand when needed. */
+async function ensureSavedPanelOpen (
+	page: import('@playwright/test').Page,
+) {
+	if (await page.getByTestId('shift-work-backup-download').count()) return
+	await page.getByTestId('shift-work-saved-panel-toggle').click()
+	await expect(page.getByTestId('shift-work-backup-download')).toBeVisible()
+}
+
 test.describe('Phase 5A persistence', () => {
 	test.beforeAll(() => {
 		fs.mkdirSync(QA_DIR, { recursive: true })
@@ -131,6 +140,7 @@ test.describe('Phase 5A persistence', () => {
 			)
 			.not.toBeNull()
 
+		await ensureSavedPanelOpen(page)
 		const downloadPromise = page.waitForEvent('download')
 		await page.getByTestId('shift-work-backup-download').click()
 		const download = await downloadPromise
@@ -210,6 +220,7 @@ test.describe('Phase 5A persistence', () => {
 	test('invalid and oversized imports are rejected', async ({ page }) => {
 		await page.goto('/shift-work/calendar')
 		await expect(page.getByTestId('shift-work-persistence')).toBeVisible()
+		await ensureSavedPanelOpen(page)
 
 		await page.getByTestId('shift-work-backup-file').setInputFiles({
 			name: 'bad.json',
@@ -244,6 +255,7 @@ test.describe('Phase 5A persistence', () => {
 			)
 			.not.toBeNull()
 
+		await ensureSavedPanelOpen(page)
 		await page.getByTestId('shift-work-persistence-reset').click()
 		await expect(page.getByTestId('shift-work-reset-confirm')).toBeVisible()
 		await page.getByTestId('shift-work-reset-confirm-cancel').click()
@@ -252,6 +264,7 @@ test.describe('Phase 5A persistence', () => {
 			await page.evaluate((key) => localStorage.getItem(key), WORKSPACE_STORAGE_KEY),
 		).not.toBeNull()
 
+		await ensureSavedPanelOpen(page)
 		await page.getByTestId('shift-work-persistence-reset').click()
 		await page.getByTestId('shift-work-reset-confirm-continue').click()
 		await expect
