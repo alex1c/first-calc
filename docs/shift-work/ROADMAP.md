@@ -87,6 +87,7 @@
 | **4E.5** | Final F2 keyboard boundary fix (Cursor-verified) | **COMPLETE** |
 | **4E** | Profession quality audit parent | **COMPLETE** |
 | **Checkpoint #12** | Phase 4 completion commit/push | **COMPLETE** — `aa132aa8a3942131e91f65e88a8b6f45b1c6afae` |
+| **Checkpoint #13** | Phase 5A acceptance commit/push | **COMPLETE** — feat `a8a599087bd7efc0bbfb6b75b7ab806b1d8648e0`; docs SHA `7314ce42214abeee009e7fdc2ac4d0e354d477c7` |
 
 **Phase 4E.1 closed remediations:** Advanced draft-backed start/duration; FIFO Home overnight carry-in test; ISO datetime clock validation; ARIA grid + arrow-key navigation (scoped).
 
