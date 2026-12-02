@@ -588,7 +588,7 @@
 - **Authority:** Owner Phase 7E.3 brief  
 - **Summary:** Accepts Cursor remediation verification of the global Consent Manager, analytics event remediations, and EN/de/pt-BR privacy disclosures. Scenario B is prepared for Phase 8 review but still requires explicit owner approval before public release. Scenario A remains blocked. Historical Phase 7E readiness / NO-GO posture is preserved separately from the Cursor verification record.  
 - **Source:** `PHASE_7E3_CONSENT_QUALITY_GATE.md`  
-- **Recorded SHA:** filled after Checkpoint #26 push  
+- **Recorded SHA:** `8cc8fabdc0cc035b6c7c1b7bc2c2cd402b375dab` (Checkpoint #26)  
 
 ---
 

@@ -14,7 +14,7 @@
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
 | **Checkpoint #25** | `6c4d38906f96f6acff4191b1ceac15549c95693d` |
-| **Checkpoint #26** | Recorded after push in DECISIONS / this file |
+| **Checkpoint #26** | `8cc8fabdc0cc035b6c7c1b7bc2c2cd402b375dab` |
 | **Direction** | Product First → Market First → SaaS Later (D-20261202-01) |
 | **Consent** | Global prior opt-in (D-20261202-11); 7E.3 gate passed |
 | **Privacy disclosures** | EN + de + pt-BR behavioural mirrors; other site locales EN fallback |
