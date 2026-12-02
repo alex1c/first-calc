@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-02  
 **Base:** `origin/main` at hotfix branch cut  
+**New deploy candidate SHA:** `5053c782d55fc1c20d01f294af28bbe02d80d21b`  
+**CI:** success — https://github.com/alex1c/first-calc/actions/runs/46928757784  
 **Scope:** Infrastructure binding + deploy workspace safety only (no product features)
 
 ---

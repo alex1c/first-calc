@@ -9,8 +9,10 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 8D.2 PROD CONFIG HOTFIX — AWAITING CI / OWNER DEPLOY APPROVAL** |
-| **Next** | CI green on hotfix merge SHA → owner approves controlled deploy of **that** SHA |
+| **Phase** | **PHASE 8D.2 PROD CONFIG HOTFIX — CI GREEN — AWAITING OWNER DEPLOY APPROVAL** |
+| **Next** | Owner: controlled deploy of new candidate SHA below (do not deploy superseded `66bff5d…`) |
+| **New deploy candidate** | `5053c782d55fc1c20d01f294af28bbe02d80d21b` |
+| **CI (exact SHA)** | success — https://github.com/alex1c/first-calc/actions/runs/46928757784 |
 | **Prior candidate (superseded)** | `66bff5d00c72508068503411394cadbd5df687f8` — lacked localhost port bind + checkout harden |
 | **Hotfix** | [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md) — `127.0.0.1:3003:3000`, deploy checkout `--force --detach`, legacy health=`none` OK |
 | **Deploy workflow** | **active** (manual `workflow_dispatch` only) |
