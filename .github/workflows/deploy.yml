@@ -118,13 +118,26 @@ jobs:
 
           if [ -d .git ]; then
             echo "Fetching and checking out exact SHA ${DEPLOY_SHA}..."
+            if ! git remote get-url origin >/dev/null 2>&1; then
+              git remote add origin https://github.com/alex1c/first-calc.git
+            fi
             git fetch --prune origin
-            # Refuse moving tip; deploy the verified commit only.
-            git checkout --detach "${DEPLOY_SHA}"
+            # Force-detach to the verified SHA only. --force discards local
+            # modifications to tracked paths on a recovered work tree.
+            # Do NOT git clean: preserve unrelated untracked files/backups.
+            if ! git checkout --force --detach "${DEPLOY_SHA}"; then
+              echo "ERROR: Unable to detach ${DEPLOY_SHA}. Resolve tracked/untracked path conflicts without deleting production backups, then retry."
+              exit 1
+            fi
           else
-            echo "Cloning repository..."
+            # Refuse clone-into-non-empty (previous failure mode on recovered hosts).
+            if [ -n "$(ls -A . 2>/dev/null || true)" ]; then
+              echo "ERROR: ${PROJECT_DIR} is not a git work tree and is not empty. Initialize git + fetch (keep backups) before deploy."
+              exit 1
+            fi
+            echo "Cloning repository into empty ${PROJECT_DIR}..."
             git clone https://github.com/alex1c/first-calc.git .
-            git checkout --detach "${DEPLOY_SHA}"
+            git checkout --force --detach "${DEPLOY_SHA}"
           fi
 
           # Confirm HEAD matches the requested SHA before building.

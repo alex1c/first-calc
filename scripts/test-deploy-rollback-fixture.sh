@@ -79,6 +79,10 @@ grep -qi 'Manual rollback healthy' "${TMP}/out2.txt"
 grep -q 'first-calc:rollback' "${ROOT}/scripts/deploy-production.sh"
 grep -q 'SKIP_IMAGE_PRUNE' "${ROOT}/scripts/deploy-production.sh"
 grep -q 'restore_previous_image' "${ROOT}/scripts/deploy-production.sh"
+grep -q '127.0.0.1:3003:3000' "${ROOT}/docker-compose.yml"
+grep -q '127.0.0.1:3003:3000' "${ROOT}/scripts/deploy-production.sh"
+grep -q '127.0.0.1:3003:3000' "${ROOT}/scripts/rollback-production.sh"
+grep -q 'checkout --force --detach' "${ROOT}/.github/workflows/deploy.yml"
 
 # 4) Workflow has dispatch-only triggers (comment lines ignored)
 grep -q 'workflow_dispatch' "${ROOT}/.github/workflows/deploy.yml"

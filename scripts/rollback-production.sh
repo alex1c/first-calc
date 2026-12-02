@@ -7,6 +7,8 @@ set -Eeuo pipefail
 
 readonly CONTAINER_NAME="first-calc"
 readonly ROLLBACK_IMAGE_TAG="first-calc:rollback"
+# Keep publish binding aligned with docker-compose.yml (loopback only).
+readonly PUBLISH_PORT="127.0.0.1:3003:3000"
 readonly STATE_FILE="${DEPLOY_STATE_FILE:-.deploy-state.json}"
 readonly WAIT_TIMEOUT_SECONDS=90
 readonly POLL_INTERVAL_SECONDS=3
@@ -24,10 +26,11 @@ echo "Stopping current container (if any)..."
 docker rm -f "${CONTAINER_NAME}" 2>/dev/null || true
 
 echo "Starting ${ROLLBACK_IMAGE_TAG} as ${CONTAINER_NAME}..."
+# Compatible with legacy images that have no HEALTHCHECK (health=none).
 docker run -d \
 	--name "${CONTAINER_NAME}" \
 	--restart unless-stopped \
-	-p 3003:3000 \
+	-p "${PUBLISH_PORT}" \
 	-e NODE_ENV=production \
 	-e NEXT_TELEMETRY_DISABLED=1 \
 	-e NEXT_PUBLIC_DATA_SOURCE=local \
@@ -40,8 +43,8 @@ while (( SECONDS < deadline )); do
 	state="$(docker inspect --format '{{.State.Status}}' "${CONTAINER_NAME}" 2>/dev/null || echo missing)"
 	health="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "${CONTAINER_NAME}" 2>/dev/null || echo missing)"
 	case "${state}:${health}" in
-		running:healthy)
-			echo "Manual rollback healthy."
+		running:healthy|running:none)
+			echo "Manual rollback healthy (state=${state}, health=${health})."
 			if [[ -f "${STATE_FILE}" ]]; then
 				# Record rollback event without inventing a SHA.
 				tmp="$(mktemp)"

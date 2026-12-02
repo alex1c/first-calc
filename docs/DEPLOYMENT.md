@@ -2,8 +2,9 @@
 
 **Status:** Phase 8C.1 controlled immutable deploy  
 **Server path:** `/var/www/first-calc`  
-**Container:** `first-calc` on host port **3003** → container **3000**  
-**Compose project:** `first-calc`
+**Container:** `first-calc` on host **`127.0.0.1:3003`** → container **3000** (loopback only)  
+**Compose project:** `first-calc`  
+**Note:** Publish binding must stay `127.0.0.1:3003:3000` in compose and rollback `docker run` helpers so Apache (or another host proxy) reaches the app without exposing 3003 on all interfaces.
 
 ---
 

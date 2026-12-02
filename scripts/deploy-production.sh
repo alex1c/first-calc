@@ -14,6 +14,8 @@ set -Eeuo pipefail
 
 readonly CONTAINER_NAME="first-calc"
 readonly ROLLBACK_IMAGE_TAG="first-calc:rollback"
+# Must match docker-compose.yml publish binding (localhost-only on the host).
+readonly PUBLISH_PORT="127.0.0.1:3003:3000"
 readonly WAIT_TIMEOUT_SECONDS=90
 readonly POLL_INTERVAL_SECONDS=3
 readonly STATE_FILE="${DEPLOY_STATE_FILE:-.deploy-state.json}"
@@ -77,10 +79,12 @@ restore_previous_image () {
 		docker rm -f "${CONTAINER_NAME}" || true
 	fi
 	# Run the preserved image with the same published port mapping as compose.
+	# Legacy images (e.g. first-calc:pre-shift-work-backup retagged as rollback)
+	# may lack a HEALTHCHECK; wait_healthy treats running:none as acceptable.
 	docker run -d \
 		--name "${CONTAINER_NAME}" \
 		--restart unless-stopped \
-		-p 3003:3000 \
+		-p "${PUBLISH_PORT}" \
 		-e NODE_ENV=production \
 		-e NEXT_TELEMETRY_DISABLED=1 \
 		-e NEXT_PUBLIC_DATA_SOURCE=local \
@@ -96,8 +100,9 @@ wait_healthy () {
 		state="$(docker inspect --format '{{.State.Status}}' "${CONTAINER_NAME}" 2>/dev/null || echo missing)"
 		health="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "${CONTAINER_NAME}" 2>/dev/null || echo missing)"
 		case "${state}:${health}" in
-			running:healthy)
-				echo "Healthy: ${CONTAINER_NAME}"
+			running:healthy|running:none)
+				# running:none = legacy image without HEALTHCHECK (still acceptable).
+				echo "Healthy: ${CONTAINER_NAME} (state=${state}, health=${health})"
 				return 0
 				;;
 			exited:*|dead:*|removing:*|missing:*)

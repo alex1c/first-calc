@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-02 (Phase 8D.2 blocked — server git workspace missing; production unchanged)  
+**Last updated:** 2026-12-02 (Phase 8D.2 prod config hotfix — awaiting CI / owner deploy approval)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,23 +9,20 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 8D.2 BLOCKED — SERVER GIT WORKSPACE MISSING — PRODUCTION UNCHANGED** |
-| **Next** | Owner: make `/var/www/first-calc` a git clone (or empty dir) → re-dispatch SHA `66bff5d…` → smoke → indexing later |
-| **Approved deploy SHA** | `66bff5d00c72508068503411394cadbd5df687f8` |
-| **CI (exact SHA)** | success — https://github.com/alex1c/first-calc/actions/runs/46918727414 |
-| **Deploy attempt 1** | SSH publickey failure — https://github.com/alex1c/first-calc/actions/runs/46924022295 |
-| **Deploy attempt 2** | SSH OK; clone failed (non-empty dir without `.git`) — https://github.com/alex1c/first-calc/actions/runs/46925940152 |
+| **Phase** | **PHASE 8D.2 PROD CONFIG HOTFIX — AWAITING CI / OWNER DEPLOY APPROVAL** |
+| **Next** | CI green on hotfix merge SHA → owner approves controlled deploy of **that** SHA |
+| **Prior candidate (superseded)** | `66bff5d00c72508068503411394cadbd5df687f8` — lacked localhost port bind + checkout harden |
+| **Hotfix** | [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md) — `127.0.0.1:3003:3000`, deploy checkout `--force --detach`, legacy health=`none` OK |
 | **Deploy workflow** | **active** (manual `workflow_dispatch` only) |
-| **Production** | Unchanged by attempt 2 (deploy script not reached) |
+| **Production** | Still on pre-Shift-Work release until new SHA is explicitly deployed |
 | **Shift Work analytics** | **Disabled** |
 | **Shift Work advertising** | **Disabled** |
+| **Indexability** | Scenario B noindex / sitemap exclusion preserved in code |
 
-**Evidence:** [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md)
-
-SSH credential blocker is cleared. Remaining blocker: production directory layout for detached SHA checkout.
+**Prior deploy attempts:** SSH fixed; git workspace recovered; deploy of `66bff5d…` not completed before this hotfix. See [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md).
 
 ---
 
 ## Agent operating reminder
 
-Do not retry deploy until `/var/www/first-calc` has `.git` or is empty for clone. Do not change deploy workflow code without owner scope. No indexing or vendor activation.
+Do not deploy until the hotfix SHA has successful CI and owner approval. Do not deploy superseded `66bff5d…` after this hotfix lands. No indexing or vendor activation.

@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** PHASE 8D.2 BLOCKED — SERVER GIT WORKSPACE MISSING — PRODUCTION UNCHANGED  
+**Status:** PHASE 8D.2 PROD CONFIG HOTFIX — AWAITING CI / OWNER DEPLOY APPROVAL  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -164,12 +164,14 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Attempt 2 **FAILED** deploy — `git clone` into non-empty `/var/www/first-calc` without `.git` (exit 128) — https://github.com/alex1c/first-calc/actions/runs/46925940152
 - [x] `deploy-production.sh` not reached → production **unchanged**
 - [x] Evidence: [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md)
-- [ ] **OWNER:** Prepare `/var/www/first-calc` as git work tree (or empty clone target)
-- [ ] **OWNER:** Re-dispatch **same** SHA `66bff5d00c72508068503411394cadbd5df687f8`
+- [x] Owner prepared `/var/www/first-calc` git workspace + backups (`first-calc:pre-shift-work-backup`)
+- [x] Prod config hotfix: localhost bind `127.0.0.1:3003:3000` + checkout harden + legacy health compatibility — [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md)
+- [ ] CI green on hotfix merge SHA (new deploy candidate)
+- [ ] **OWNER:** Approve deploy of the **new** CI-verified hotfix SHA (do not deploy superseded `66bff5d…`)
 - [ ] Verify deployed SHA / health / rollback image
 - [ ] Production smoke matrix (59 + Scenario B)
 - [ ] Indexing / vendor activation — **still blocked**
 
 ## STOP
 
-No deploy retry until server git workspace is fixed. No indexing. No vendor activation. Do not deploy a different SHA without approval.
+No deployment until owner approval of the new CI-verified hotfix SHA. No indexing. No vendor activation.
