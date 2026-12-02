@@ -111,9 +111,12 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		await page.getByTestId('consent-toggle-advertising').uncheck()
 		/*
 		 * TrackedVendorGate reloads after withdrawing initialized vendors.
-		 * Assert on the post-reload document (allow time for the hard refresh).
+		 * Wait for that hard refresh before asserting a clean document.
 		 */
-		await page.getByTestId('consent-save-preferences').click()
+		await Promise.all([
+			page.waitForEvent('load'),
+			page.getByTestId('consent-save-preferences').click(),
+		])
 		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {
 			timeout: 15000,
 		})
