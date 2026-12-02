@@ -7,7 +7,7 @@
 
 import * as fs from 'fs/promises'
 import * as path from 'path'
-import { locales, defaultLocale } from '../lib/i18n'
+import { siteLocales, defaultLocale } from '../lib/i18n'
 
 interface ValidationResult {
 	success: boolean
@@ -83,6 +83,7 @@ async function validateNamespaces(): Promise<ValidationResult> {
 	'search.json',
 	'results.json',
 	'footer.json',
+	'consent.json',
 	]
 
 	for (const namespace of namespaceFiles) {
@@ -99,8 +100,9 @@ async function validateNamespaces(): Promise<ValidationResult> {
 			continue
 		}
 
-		// Check other locales
-		for (const locale of locales) {
+		// Check site chrome locales only — Shift Work market locales are
+		// validated by Shift Work completeness helpers, not site-wide parity.
+		for (const locale of siteLocales) {
 			if (locale === defaultLocale) continue
 
 			const localePath = path.join(process.cwd(), 'locales', locale, namespace)

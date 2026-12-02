@@ -1,0 +1,135 @@
+{
+	"homeLabel": "Start",
+	"hub": {
+		"title": "Schichtarbeit-Tools | First Calc",
+		"description": "Planen Sie Ihr Leben um die Schicht herum — private Schichtkalender im Browser mit geprüften rotierenden Mustern.",
+		"breadcrumb": "Schichtarbeit"
+	},
+	"calendar": {
+		"title": "Schichtkalender | First Calc",
+		"description": "Privater Schichtkalender im Browser mit eigenen Mustern, Tagesänderungen und Datumsabfrage.",
+		"breadcrumb": "Schichtkalender"
+	},
+	"calendar2027": {
+		"title": "Schichtkalender 2027 | First Calc",
+		"description": "Rotierende Schichten für das Kalenderjahr 2027 planen — mit geprüften Musterbeispielen und privatem interaktivem Kalender.",
+		"breadcrumb": "Schichtkalender 2027"
+	},
+	"schedulesIndex": {
+		"title": "Schichtpläne | First Calc",
+		"description": "Geprüfte rotierende Schichtmuster mit klaren Zyklusannahmen und Beispielstatistiken.",
+		"breadcrumb": "Schichtpläne"
+	},
+	"firefighterHub": {
+		"title": "Feuerwehr-Schichtkalender | First Calc",
+		"description": "Feuerwehr-Zugrotationen mit privaten Kalendern und geprüften 24/48-Beispielen planen.",
+		"breadcrumb": "Feuerwehr"
+	},
+	"firefighterCalendar": {
+		"title": "Feuerwehr-Zugkalender | First Calc",
+		"description": "Interaktiver Feuerwehr-Zugkalender mit Crew-Versätzen, Tagesänderungen und privater Browser-Speicherung.",
+		"breadcrumb": "Kalender"
+	},
+	"nurseHub": {
+		"title": "Pflege-Schichtkalender | First Calc",
+		"description": "Früh-, Spät- und Nachtschichten in der Pflege mit bearbeitbaren Planungsvorlagen planen.",
+		"breadcrumb": "Pflege"
+	},
+	"nurseCalendar": {
+		"title": "Pflege-Schichtkalender-Tool | First Calc",
+		"description": "Interaktiver Pflege-Schichtkalender mit Planungsvorlagen, Tagesänderungen und privater Browser-Speicherung.",
+		"breadcrumb": "Kalender"
+	},
+	"fifoHub": {
+		"title": "FIFO Roster Calendar | First Calc",
+		"description": "Plan Australian FIFO-style on-site and home swings with private roster calendars and verified even-time patterns.",
+		"breadcrumb": "FIFO"
+	},
+	"fifoCalendar": {
+		"title": "FIFO Roster Calendar Tool | First Calc",
+		"description": "Interactive fly-in fly-out roster calendar with editable on-site swings, home swings, and configurable work hours.",
+		"breadcrumb": "Calendar"
+	},
+	"amIWorking": {
+		"title": "Am I Working? Shift Date Lookup | First Calc",
+		"description": "Look up whether a civil date is occupied by work, including overnight carry-in from an earlier start.",
+		"breadcrumb": "Am I Working"
+	},
+	"methodology": {
+		"title": "Methodik Schichtarbeit | First Calc",
+		"description": "Wie First Calc Roster-Positionen, Schichtbeginne, besetzte Kalenderdaten und vollständig freie Tage modelliert.",
+		"breadcrumb": "Methodik"
+	},
+	"compareSchedules": {
+		"title": "Schichtpläne vergleichen | First Calc",
+		"description": "Geprüfte öffentliche Schichtmuster-Beispiele nebeneinander mit gemeinsamen Annahmen vergleichen.",
+		"breadcrumb": "Schichtpläne vergleichen"
+	},
+	"daysOffTogether": {
+		"title": "Gemeinsame freie Tage | First Calc",
+		"description": "Gemeinsame vollständig freie Tage zwischen zwei persönlichen Schichtplänen finden.",
+		"breadcrumb": "Gemeinsame freie Tage"
+	},
+	"researchHub": {
+		"title": "Shift Work Research | First Calc",
+		"description": "Research notes and evidence boundaries for shift-work planning tools.",
+		"breadcrumb": "Research"
+	},
+	"pattern": {
+		"2-on-2-off": {
+			"title": "Schichtplan 2 an 2 frei | First Calc",
+			"description": "Schichtkalender 2 an / 2 frei mit geprüften Zyklusannahmen und Beispielstatistiken.",
+			"breadcrumb": "2 an 2 frei"
+		},
+		"3-on-3-off": {
+			"title": "Schichtplan 3 an 3 frei | First Calc",
+			"description": "Schichtkalender 3 an / 3 frei mit geprüften Zyklusannahmen und Beispielstatistiken.",
+			"breadcrumb": "3 an 3 frei"
+		},
+		"4-on-4-off": {
+			"title": "Schichtplan 4 an 4 frei | First Calc",
+			"description": "Schichtkalender 4 an / 4 frei mit geprüften Zyklusannahmen und Beispielstatistiken.",
+			"breadcrumb": "4 an 4 frei"
+		},
+		"5-on-2-off": {
+			"title": "Schichtplan 5 an 2 frei | First Calc",
+			"description": "Schichtkalender 5 an / 2 frei mit geprüften Zyklusannahmen und Beispielstatistiken.",
+			"breadcrumb": "5 an 2 frei"
+		},
+		"7-on-7-off": {
+			"title": "Schichtplan 7 an 7 frei | First Calc",
+			"description": "Schichtkalender 7 an / 7 frei für Wechselschicht-Wochenplanung mit geprüften Zyklusannahmen.",
+			"breadcrumb": "7 an 7 frei"
+		},
+		"14-on-14-off": {
+			"title": "14 on 14 off Shift Schedule | First Calc",
+			"description": "14 on 14 off roster cycle calendar for even-time swings used in FIFO-style site and home planning.",
+			"breadcrumb": "14 on 14 off"
+		},
+		"21-on-21-off": {
+			"title": "21 on 21 off Shift Schedule | First Calc",
+			"description": "21 on 21 off roster cycle calendar for longer on-site and home swings with verified cycle assumptions.",
+			"breadcrumb": "21 on 21 off"
+		},
+		"28-on-28-off": {
+			"title": "28 on 28 off Shift Schedule | First Calc",
+			"description": "28 on 28 off roster cycle calendar for extended fly-in fly-out style even-time planning blocks.",
+			"breadcrumb": "28 on 28 off"
+		},
+		"24-48": {
+			"title": "Schichtplan 24/48 | First Calc",
+			"description": "Schichtkalender 24/48 mit geprüften Zyklusannahmen und Beispielstatistiken.",
+			"breadcrumb": "24/48"
+		},
+		"48-96": {
+			"title": "Schichtplan 48/96 | First Calc",
+			"description": "Schichtkalender 48/96 mit geprüften Zyklusannahmen und Beispielstatistiken.",
+			"breadcrumb": "48/96"
+		},
+		"24-72": {
+			"title": "24/72 Shift Schedule | First Calc",
+			"description": "24/72 rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "24/72"
+		}
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"hub": {
+		"title": "[fixture] Ferramentas de turno",
+		"subtitle": "[fixture] Planeje turnos.",
+		"openCalendar": "[fixture] Abrir calendário",
+		"privacyNote": "[fixture] Privacidade."
+	},
+	"a11y": {
+		"calendarGrid": "[fixture] Calendário",
+		"yearOverview": "[fixture] Ano",
+		"openMonth": "[fixture] Abrir mês",
+		"dayCell": "[fixture] {date}, {status}",
+		"shareTool": "[fixture] Compartilhar",
+		"menuOpen": "[fixture] Abrir menu",
+		"menuClose": "[fixture] Fechar menu",
+		"calendarView": "[fixture] Visualização",
+		"comparisonControls": "[fixture] Controles",
+		"comparisonSummary": "[fixture] Resumo",
+		"legend": "[fixture] Legenda"
+	}
+}

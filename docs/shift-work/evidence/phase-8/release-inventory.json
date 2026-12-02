@@ -1,0 +1,418 @@
+{
+  "total": 59,
+  "rows": [
+    {
+      "id": "SW-001",
+      "locale": "en",
+      "path": "/shift-work",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-001",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-001",
+      "locale": "de",
+      "path": "/de/shift-work",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-002",
+      "locale": "en",
+      "path": "/shift-work/calendar",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-002",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/calendario",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-002",
+      "locale": "de",
+      "path": "/de/shift-work/schichtkalender",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-003",
+      "locale": "en",
+      "path": "/shift-work/calendar-2027",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-003",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/calendario-2027",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-003",
+      "locale": "de",
+      "path": "/de/shift-work/schichtkalender-2027",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-INDEX",
+      "locale": "en",
+      "path": "/shift-work/schedules",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-INDEX",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-INDEX",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-2-2",
+      "locale": "en",
+      "path": "/shift-work/schedules/2-on-2-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-2-2",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas/2-on-2-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-2-2",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/2-on-2-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-3-3",
+      "locale": "en",
+      "path": "/shift-work/schedules/3-on-3-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-3-3",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas/3-on-3-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-3-3",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/3-on-3-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-4-4",
+      "locale": "en",
+      "path": "/shift-work/schedules/4-on-4-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-4-4",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas/4-on-4-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-4-4",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/4-on-4-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-5-2",
+      "locale": "en",
+      "path": "/shift-work/schedules/5-on-2-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-5-2",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas/5-on-2-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-5-2",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/5-on-2-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-7-7",
+      "locale": "en",
+      "path": "/shift-work/schedules/7-on-7-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-7-7",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas/7-on-7-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-7-7",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/7-on-7-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-14-14",
+      "locale": "en",
+      "path": "/shift-work/schedules/14-on-14-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-21-21",
+      "locale": "en",
+      "path": "/shift-work/schedules/21-on-21-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-28-28",
+      "locale": "en",
+      "path": "/shift-work/schedules/28-on-28-off",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-24-48",
+      "locale": "en",
+      "path": "/shift-work/schedules/24-48",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-24-48",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/escalas/24-48",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-24-48",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/24-48",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-48-96",
+      "locale": "en",
+      "path": "/shift-work/schedules/48-96",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-48-96",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene/48-96",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-SCH-24-72",
+      "locale": "en",
+      "path": "/shift-work/schedules/24-72",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FF-HUB",
+      "locale": "en",
+      "path": "/shift-work/firefighter",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FF-HUB",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/bombeiros",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FF-HUB",
+      "locale": "de",
+      "path": "/de/shift-work/feuerwehr",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FF-TOOL",
+      "locale": "en",
+      "path": "/shift-work/firefighter/calendar",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FF-TOOL",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/bombeiros/calendario",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FF-TOOL",
+      "locale": "de",
+      "path": "/de/shift-work/feuerwehr/kalender",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-NU-HUB",
+      "locale": "en",
+      "path": "/shift-work/nurse",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-NU-HUB",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/enfermagem",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-NU-HUB",
+      "locale": "de",
+      "path": "/de/shift-work/pflege",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-NU-TOOL",
+      "locale": "en",
+      "path": "/shift-work/nurse/calendar",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-NU-TOOL",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/enfermagem/calendario",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-NU-TOOL",
+      "locale": "de",
+      "path": "/de/shift-work/pflege/kalender",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FIFO-HUB",
+      "locale": "en",
+      "path": "/shift-work/fifo",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-FIFO-TOOL",
+      "locale": "en",
+      "path": "/shift-work/fifo/calendar",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-METHODOLOGY",
+      "locale": "en",
+      "path": "/shift-work/methodology",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-METHODOLOGY",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/metodologia",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-METHODOLOGY",
+      "locale": "de",
+      "path": "/de/shift-work/methodik",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-COMPARE-SCHEDULES",
+      "locale": "en",
+      "path": "/shift-work/compare-schedules",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-COMPARE-SCHEDULES",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/comparar-escalas",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-COMPARE-SCHEDULES",
+      "locale": "de",
+      "path": "/de/shift-work/schichtplaene-vergleichen",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-DAYS-OFF-TOGETHER",
+      "locale": "en",
+      "path": "/shift-work/tools/days-off-together",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-DAYS-OFF-TOGETHER",
+      "locale": "pt-BR",
+      "path": "/pt-BR/shift-work/ferramentas/folgas-em-comum",
+      "indexable": false,
+      "sitemap": false
+    },
+    {
+      "id": "SW-DAYS-OFF-TOGETHER",
+      "locale": "de",
+      "path": "/de/shift-work/werkzeuge/gemeinsame-freie-tage",
+      "indexable": false,
+      "sitemap": false
+    }
+  ]
+}

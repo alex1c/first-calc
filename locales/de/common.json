@@ -1,0 +1,29 @@
+{
+	"button": {
+		"calculate": "Berechnen",
+		"search": "Suchen",
+		"submit": "Absenden",
+		"cancel": "Abbrechen",
+		"close": "Schließen",
+		"save": "Speichern",
+		"edit": "Bearbeiten",
+		"delete": "Löschen"
+	},
+	"label": {
+		"results": "Ergebnisse",
+		"examples": "Beispiele",
+		"faq": "Häufige Fragen",
+		"howTo": "So berechnen Sie",
+		"related": "Verwandte Rechner",
+		"loading": "Wird geladen...",
+		"noResults": "Keine Ergebnisse",
+		"search": "Suche",
+		"contentInEnglish": "Inhalt auf Englisch"
+	},
+	"message": {
+		"required": "Dieses Feld ist erforderlich",
+		"invalid": "Ungültiger Wert",
+		"success": "Erfolg",
+		"error": "Ein Fehler ist aufgetreten"
+	}
+}

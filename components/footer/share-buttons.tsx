@@ -96,9 +96,9 @@ export function ShareButtons({ className, locale }: ShareButtonsProps) {
 				<button
 					type="button"
 					onClick={supportsWebShare ? handleWebShare : handleCopy}
-					className="flex items-center gap-2 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:border-blue-400 hover:text-blue-700 transition-colors"
+					className="flex items-center gap-2 rounded-full border border-slate-400 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 hover:border-sky-300 hover:text-white transition-colors"
 				>
-					<svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+					<svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
 						<path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.22.09-.45.09-.69s-.04-.47-.09-.69l7.02-4.11A2.99 2.99 0 0 0 18 7.91a3 3 0 1 0-2.83-4A3 3 0 0 0 15 7.91c0 .24.04.47.09.69l-7.02 4.11a3 3 0 1 0 0 2.57l7.02 4.11c-.05.22-.09.45-.09.69a3 3 0 1 0 3-3Z" />
 					</svg>
 					{supportsWebShare ? t('footer.share') : copied ? t('footer.copied') : t('footer.copyLink')}
@@ -107,7 +107,7 @@ export function ShareButtons({ className, locale }: ShareButtonsProps) {
 				{socialTargets.map((target) => (
 					<a
 						key={target.name}
-						className="flex items-center justify-center rounded-full border border-slate-300 p-2 text-slate-600 hover:border-blue-400 hover:text-blue-700 transition-colors"
+						className="flex items-center justify-center rounded-full border border-slate-400 bg-slate-900 p-2 text-slate-100 hover:border-sky-300 hover:text-white transition-colors"
 						href={target.buildUrl(encodedUrl)}
 						aria-label={target.name}
 						target="_blank"

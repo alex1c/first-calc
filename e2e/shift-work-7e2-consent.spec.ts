@@ -1,0 +1,166 @@
+/**
+ * Phase 7E.2 — global Consent Manager behaviour.
+ *
+ * Vendor hosts are intercepted/mocked so synthetic traffic never hits
+ * production Metrika or Yandex Advertising Network endpoints.
+ */
+
+import { test, expect, type Page, type Route } from '@playwright/test'
+
+const VENDOR_HOST_RE =
+	/mc\.yandex\.(ru|com)|yandex\.ru\/ads|webvisor|an\.yandex\.ru/
+
+async function mockVendors (page: Page) {
+	await page.route(VENDOR_HOST_RE, async (route: Route) => {
+		await route.fulfill({
+			status: 204,
+			contentType: 'text/plain',
+			body: '',
+		})
+	})
+}
+
+function collectVendorRequests (page: Page): string[] {
+	const hits: string[] = []
+	page.on('request', (request) => {
+		const url = request.url()
+		if (VENDOR_HOST_RE.test(url)) {
+			hits.push(url)
+		}
+	})
+	return hits
+}
+
+test.describe('Phase 7E.2 Consent Manager', () => {
+	test('fresh tracked page shows banner and makes zero vendor requests', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		const hits = collectVendorRequests(page)
+		await page.goto('/')
+		await expect(page.getByTestId('consent-banner')).toBeVisible()
+		await expect(page.getByTestId('consent-reject-all')).toBeVisible()
+		await expect(page.getByTestId('consent-accept-all')).toBeVisible()
+		await expect(page.locator('script[src*="mc.yandex"]')).toHaveCount(0)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		expect(hits).toEqual([])
+	})
+
+	test('reject all keeps tracked vendors quiet after reload', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		const hits = collectVendorRequests(page)
+		await page.goto('/')
+		await page.getByTestId('consent-reject-all').click()
+		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
+		await page.reload()
+		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
+		await expect(page.locator('script[src*="mc.yandex"]')).toHaveCount(0)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		expect(hits).toEqual([])
+	})
+
+	test('analytics-only consent mounts Metrika script but not ads', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		await page.goto('/')
+		await page.getByTestId('consent-customize').click()
+		await page.getByTestId('consent-toggle-analytics').check()
+		await expect(page.getByTestId('consent-toggle-advertising')).not.toBeChecked()
+		await page.getByTestId('consent-save-preferences').click()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+	})
+
+	test('advertising-only consent mounts ads scripts but not Metrika', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		await page.goto('/')
+		await page.getByTestId('consent-customize').click()
+		await page.getByTestId('consent-toggle-advertising').check()
+		await expect(page.getByTestId('consent-toggle-analytics')).not.toBeChecked()
+		await page.getByTestId('consent-save-preferences').click()
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(2)
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+	})
+
+	test('accept all mounts both tracked vendors and persists', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		await page.goto('/')
+		await page.getByTestId('consent-accept-all').click()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(2)
+		await page.reload()
+		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
+		await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(2)
+	})
+
+	test('footer preferences can withdraw consent', async ({ page }) => {
+		await mockVendors(page)
+		await page.goto('/')
+		await page.getByTestId('consent-accept-all').click()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+		await page.getByTestId('consent-footer-preferences').click()
+		await page.getByTestId('consent-toggle-analytics').uncheck()
+		await page.getByTestId('consent-toggle-advertising').uncheck()
+		/*
+		 * TrackedVendorGate reloads after withdrawing initialized vendors.
+		 * Assert on the post-reload document (allow time for the hard refresh).
+		 */
+		await page.getByTestId('consent-save-preferences').click()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {
+			timeout: 15000,
+		})
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+	})
+
+	test('invalid consent record fails closed and re-prompts', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		await page.addInitScript(() => {
+			window.localStorage.setItem(
+				'first-calc-consent',
+				JSON.stringify({ version: 0, analytics: true, advertising: true }),
+			)
+		})
+		const hits = collectVendorRequests(page)
+		await page.goto('/')
+		await expect(page.getByTestId('consent-banner')).toBeVisible()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+		expect(hits).toEqual([])
+	})
+
+	test('Shift Work stays vendor-free after accept all on tracked', async ({
+		page,
+	}) => {
+		await mockVendors(page)
+		await page.goto('/')
+		await page.getByTestId('consent-accept-all').click()
+		const hits = collectVendorRequests(page)
+		await page.goto('/shift-work/calendar')
+		await expect(page.locator('html')).toHaveAttribute(
+			'data-privacy-surface',
+			'shift-work',
+		)
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		await expect(page.getByTestId('consent-footer-preferences')).toBeVisible()
+		expect(hits).toEqual([])
+	})
+
+	test('calculators remain usable without consent choice', async ({ page }) => {
+		await mockVendors(page)
+		await page.goto('/')
+		await expect(page.getByTestId('consent-banner')).toBeVisible()
+		const main = page.locator('main')
+		await expect(main).toBeVisible()
+		await expect(page.getByRole('link').first()).toBeVisible()
+	})
+})

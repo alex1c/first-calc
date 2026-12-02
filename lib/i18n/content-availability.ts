@@ -1,10 +1,14 @@
 import { existsSync } from 'fs'
 import path from 'path'
-import { locales, type Locale } from '@/lib/i18n'
+import { siteLocales, type Locale } from '@/lib/i18n'
 import type { CalculatorDefinition } from '@/lib/calculators/types'
 
+/**
+ * Calculator content locales stay on `siteLocales` only.
+ * Shift Work market locales (pt-BR, de) must not auto-expose calculators.
+ */
 export function calculatorContentLocales(slug: string): Locale[] {
-	return locales.filter(
+	return siteLocales.filter(
 		(locale) =>
 			locale === 'en' ||
 			existsSync(

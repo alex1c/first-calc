@@ -33,6 +33,15 @@ export default defineConfig({
 			name: 'chromium',
 			use: { ...devices['Desktop Chrome'] },
 		},
+		/**
+		 * Mobile project used by Phase 3E.3 quality gate (and any future
+		 * mobile-tagged Shift Work suites). Other e2e files stay desktop-only.
+		 */
+		{
+			name: 'mobile-chrome',
+			testMatch: /shift-work-3e3\.spec\.ts/,
+			use: { ...devices['Pixel 5'] },
+		},
 	],
 
 	/* Run your local dev server before starting the tests */

@@ -1,0 +1,21 @@
+{
+    "bannerTitle":  "Datenschutz-Einstellungen",
+    "bannerBody":  "Optionale Analyse und Werbung auf allgemeinen First-Calc-Seiten laden wir erst nach Ihrer Wahl. Rechner funktionieren immer. Sie können Ihre Wahl jederzeit ändern.",
+    "acceptAll":  "Alle akzeptieren",
+    "rejectAll":  "Alle ablehnen",
+    "customize":  "Anpassen",
+    "preferencesTitle":  "Cookie- und Datenschutz-Einstellungen",
+    "preferencesBody":  "Essentieller Speicher hält die Website funktionsfähig. Optionale Analyse und Werbung bleiben aus, bis Sie sie aktivieren. Dieselbe Wahl gilt in jedem Land.",
+    "essentialTitle":  "Essenziell",
+    "essentialBody":  "Erforderlich für den Basisbetrieb und lokale Speicherung von Rechnern oder Schichtplänen. Immer aktiv.",
+    "analyticsTitle":  "Analyse",
+    "analyticsBody":  "Hilft, die aggregierte Nutzung über Yandex Metrika auf allgemeinen Seiten zu verstehen, wenn aktiviert.",
+    "advertisingTitle":  "Werbung",
+    "advertisingBody":  "Erlaubt Werbung des Yandex Advertising Network auf allgemeinen Seiten, wenn aktiviert.",
+    "save":  "Einstellungen speichern",
+    "close":  "Schließen",
+    "footerLink":  "Cookie-Einstellungen",
+    "dialogLabel":  "Dialog für Datenschutzeinstellungen",
+    "essentialAlwaysOn":  "Always on"
+}
+

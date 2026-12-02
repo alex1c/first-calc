@@ -1,0 +1,71 @@
+[
+  {
+    "date": "2026-03-08",
+    "tz": "America/New_York",
+    "interval": {
+      "scheduleId": "qa_1",
+      "assignmentId": "qa_1__2026-03-08",
+      "shiftDefinitionId": "w",
+      "assignmentDate": "2026-03-08",
+      "startInstant": "2026-03-08T06:30:00.000Z",
+      "endInstant": "2026-03-08T07:30:00.000Z",
+      "startLocal": {
+        "date": "2026-03-08",
+        "time": "01:30"
+      },
+      "endLocal": {
+        "date": "2026-03-08",
+        "time": "03:30"
+      },
+      "nominalDurationMinutes": 120,
+      "elapsedDurationMinutes": 60,
+      "breakMinutes": 0
+    }
+  },
+  {
+    "date": "2026-11-01",
+    "tz": "America/New_York",
+    "interval": {
+      "scheduleId": "qa_1",
+      "assignmentId": "qa_1__2026-11-01",
+      "shiftDefinitionId": "w",
+      "assignmentDate": "2026-11-01",
+      "startInstant": "2026-11-01T05:30:00.000Z",
+      "endInstant": "2026-11-01T08:30:00.000Z",
+      "startLocal": {
+        "date": "2026-11-01",
+        "time": "01:30"
+      },
+      "endLocal": {
+        "date": "2026-11-01",
+        "time": "03:30"
+      },
+      "nominalDurationMinutes": 120,
+      "elapsedDurationMinutes": 180,
+      "breakMinutes": 0
+    }
+  },
+  {
+    "date": "2027-01-31",
+    "tz": "UTC",
+    "interval": {
+      "scheduleId": "qa_1",
+      "assignmentId": "qa_1__2027-01-31",
+      "shiftDefinitionId": "w",
+      "assignmentDate": "2027-01-31",
+      "startInstant": "2027-01-31T20:00:00.000Z",
+      "endInstant": "2027-02-01T08:00:00.000Z",
+      "startLocal": {
+        "date": "2027-01-31",
+        "time": "20:00"
+      },
+      "endLocal": {
+        "date": "2027-02-01",
+        "time": "08:00"
+      },
+      "nominalDurationMinutes": 720,
+      "elapsedDurationMinutes": 720,
+      "breakMinutes": 0
+    }
+  }
+]

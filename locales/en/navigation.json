@@ -3,6 +3,7 @@
 		"calculators": "Calculators",
 		"standards": "Standards",
 		"tools": "Tools",
+		"shiftWork": "Shift Work",
 		"learn": "Learn",
 		"api": "API",
 		"about": "About",
@@ -40,6 +41,9 @@
 		"compatibility": "Fun and self-reflection tools based on dates and simple patterns."
 	},
 	"previous": "Previous",
-	"next": "Next"
+	"next": "Next",
+	"menuToggle": "Menu",
+	"menuOpen": "Open menu",
+	"menuClose": "Close menu"
 }
 

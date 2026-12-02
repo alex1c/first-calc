@@ -1,89 +1,140 @@
 name: Deploy to Server
 
+# Phase 8C.1 — controlled immutable production deploy.
+# Merging to main must NOT deploy. Only an explicit workflow_dispatch with a
+# full commit SHA may deploy, and only after SHA + CI verification succeeds.
+#
+# Intentionally omitted: automatic CI-completion and push triggers (auto-deploy removed).
+
 on:
-    workflow_run:
-        workflows: ['CI']
-        types:
-            - completed
-        branches:
-            - main
-    workflow_dispatch:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full 40-character commit SHA from main history to deploy
+        required: true
+        type: string
 
 permissions:
-    contents: read
+  contents: read
+  actions: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
-        concurrency:
-            group: deploy
-            cancel-in-progress: false
-        if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Normalize and validate SHA input
+        id: sha
+        env:
+          RAW_SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          sha="$(printf '%s' "${RAW_SHA}" | tr 'A-F' 'a-f' | tr -d '[:space:]')"
+          if ! [[ "${sha}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: sha must be a full 40-character hex commit id."
+            exit 1
+          fi
+          echo "sha=${sha}" >> "${GITHUB_OUTPUT}"
+          echo "Deploy candidate: ${sha}"
 
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v4
-              with:
-                  ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+      - name: Checkout repository (full history for ancestry checks)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-            - name: Setup SSH
-              env:
-                  SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-                  SERVER_HOST: ${{ secrets.SERVER_HOST }}
-              run: |
-                  set -euo pipefail
-                  if [ -z "${SSH_PRIVATE_KEY}" ] || [ -z "${SERVER_HOST}" ]; then
-                      echo "ERROR: Required deployment secrets are not configured."
-                      exit 1
-                  fi
+      - name: Verify SHA is on main and CI succeeded
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          chmod +x scripts/verify-deploy-candidate.sh
+          scripts/verify-deploy-candidate.sh "${{ steps.sha.outputs.sha }}"
 
-                  install -d -m 700 ~/.ssh
-                  printf '%s\n' "${SSH_PRIVATE_KEY}" > ~/.ssh/deploy_key
-                  chmod 600 ~/.ssh/deploy_key
-                  ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SSH_PRIVATE_KEY}" ] || [ -z "${SERVER_HOST}" ]; then
+            echo "ERROR: Required deployment secrets are not configured."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "${SSH_PRIVATE_KEY}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null
+          touch ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          if ! ssh-keyscan -H "${SERVER_HOST}" >> ~/.ssh/known_hosts 2>/dev/null; then
+            echo "ERROR: Could not obtain the deployment server host key."
+            exit 1
+          fi
 
-                  touch ~/.ssh/known_hosts
-                  chmod 600 ~/.ssh/known_hosts
-                  if ! ssh-keyscan -H "${SERVER_HOST}" >> ~/.ssh/known_hosts 2>/dev/null; then
-                      echo "ERROR: Could not obtain the deployment server host key."
-                      exit 1
-                  fi
+      - name: Test SSH connection
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o PreferredAuthentications=publickey \
+            -o ConnectTimeout=10 \
+            "root@${SERVER_HOST}" true
 
-            - name: Test SSH connection
-              env:
-                  SERVER_HOST: ${{ secrets.SERVER_HOST }}
-              run: |
-                  set -euo pipefail
-                  ssh -i ~/.ssh/deploy_key \
-                      -o BatchMode=yes \
-                      -o IdentitiesOnly=yes \
-                      -o PreferredAuthentications=publickey \
-                      -o ConnectTimeout=10 \
-                      "root@${SERVER_HOST}" true
+      - name: Deploy exact verified SHA
+        timeout-minutes: 20
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          DEPLOY_SHA: ${{ steps.sha.outputs.sha }}
+        run: |
+          set -euo pipefail
+          # Pass only validated hex SHA into the remote shell (no interpolation of free text).
+          ssh -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o PreferredAuthentications=publickey \
+            "root@${SERVER_HOST}" \
+            "DEPLOY_SHA='${DEPLOY_SHA}' bash -se" <<'REMOTE'
+          set -euo pipefail
+          PROJECT_DIR="/var/www/first-calc"
+          mkdir -p "${PROJECT_DIR}"
+          cd "${PROJECT_DIR}"
 
-            - name: Deploy to server
-              timeout-minutes: 15
-              env:
-                  SERVER_HOST: ${{ secrets.SERVER_HOST }}
-              run: |
-                  set -euo pipefail
-                  ssh -i ~/.ssh/deploy_key \
-                      -o BatchMode=yes \
-                      -o IdentitiesOnly=yes \
-                      -o PreferredAuthentications=publickey \
-                      "root@${SERVER_HOST}" 'bash -se' <<'REMOTE'
-                  PROJECT_DIR="/var/www/first-calc"
-                  mkdir -p "${PROJECT_DIR}"
-                  cd "${PROJECT_DIR}"
+          if [ -z "${DEPLOY_SHA:-}" ]; then
+            echo "ERROR: DEPLOY_SHA missing on remote"
+            exit 1
+          fi
+          if ! [[ "${DEPLOY_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: invalid DEPLOY_SHA on remote"
+            exit 1
+          fi
 
-                  if [ -d .git ]; then
-                      echo "Updating repository..."
-                      git fetch origin
-                      git reset --hard origin/main
-                  else
-                      echo "Cloning repository..."
-                      git clone https://github.com/alex1c/first-calc.git .
-                  fi
+          if [ -d .git ]; then
+            echo "Fetching and checking out exact SHA ${DEPLOY_SHA}..."
+            git fetch --prune origin
+            # Refuse moving tip; deploy the verified commit only.
+            git checkout --detach "${DEPLOY_SHA}"
+          else
+            echo "Cloning repository..."
+            git clone https://github.com/alex1c/first-calc.git .
+            git checkout --detach "${DEPLOY_SHA}"
+          fi
 
-                  bash scripts/deploy-production.sh
-                  REMOTE
+          # Confirm HEAD matches the requested SHA before building.
+          HEAD_SHA="$(git rev-parse HEAD)"
+          if [ "${HEAD_SHA}" != "${DEPLOY_SHA}" ]; then
+            echo "ERROR: HEAD ${HEAD_SHA} != requested ${DEPLOY_SHA}"
+            exit 1
+          fi
+
+          export DEPLOY_SHA
+          export SKIP_IMAGE_PRUNE=1
+          bash scripts/deploy-production.sh
+          REMOTE

@@ -3,12 +3,15 @@
  * Search). Pure and header-free so client navigations stay in sync with SSR.
  *
  * Rules:
- * - Prefixed `/ru|/es|/tr|/hi/...` → that locale
+ * - Prefixed `/ru|/es|/tr|/hi|/pt-BR|/de/...` → that routing locale
  * - Unprefixed historical chislo money/hub → `ru` (SEO family)
  * - Everything else unprefixed → `en` (default shell)
+ *
+ * Note: market locales may appear as routing/html lang on Shift Work paths.
+ * The global language switcher still lists `siteLocales` only.
  */
 
-import { locales, type Locale } from '@/lib/i18n'
+import { isRoutingLocale, type RoutingLocale } from '@/lib/i18n'
 import { shouldForceHtmlLangRuForUnprefixedPropisyu } from '@/lib/propisyu/seo-policy'
 
 /**
@@ -16,13 +19,13 @@ import { shouldForceHtmlLangRuForUnprefixedPropisyu } from '@/lib/propisyu/seo-p
  */
 export function resolveUiLocaleFromPathname(
 	pathname: string | null | undefined,
-): Locale {
+): RoutingLocale {
 	if (!pathname) return 'en'
 
 	const segments = pathname.split('/').filter(Boolean)
 	const first = segments[0]
-	if (first && locales.includes(first as Locale)) {
-		return first as Locale
+	if (first && isRoutingLocale(first)) {
+		return first
 	}
 
 	// Unprefixed historical «число прописью» money / decade hubs.

@@ -1,0 +1,20 @@
+{
+	"bannerTitle": "Privacy preferences",
+	"bannerBody": "We use optional analytics and advertising technologies on general First Calc pages only after you choose. Essential calculator features always work. You can change your mind anytime.",
+	"acceptAll": "Accept all",
+	"rejectAll": "Reject all",
+	"customize": "Customize",
+	"preferencesTitle": "Cookie and privacy preferences",
+	"preferencesBody": "Essential storage keeps the site working. Optional analytics and advertising are off until you enable them. The same choice applies in every country.",
+	"essentialTitle": "Essential",
+	"essentialBody": "Required for basic site operation and local calculator or schedule storage. Always on.",
+	"essentialAlwaysOn": "Always on",
+	"analyticsTitle": "Analytics",
+	"analyticsBody": "Helps us understand aggregate usage via Yandex Metrika on general pages when enabled.",
+	"advertisingTitle": "Advertising",
+	"advertisingBody": "Allows Yandex Advertising Network ads on general pages when enabled.",
+	"save": "Save preferences",
+	"close": "Close",
+	"footerLink": "Cookie preferences",
+	"dialogLabel": "Privacy preference dialog"
+}

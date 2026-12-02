@@ -1,0 +1,48 @@
+{
+	"menu": {
+		"calculators": "Calculadoras",
+		"standards": "Normas",
+		"tools": "Ferramentas",
+		"shiftWork": "Escala de Trabalho",
+		"learn": "Aprender",
+		"api": "API",
+		"about": "Sobre",
+		"contact": "Contato"
+	},
+	"breadcrumb": {
+		"home": "Início",
+		"calculators": "Calculadoras",
+		"standards": "Normas",
+		"learn": "Aprender",
+		"tools": "Ferramentas"
+	},
+	"categories": {
+		"math": "Matemática",
+		"finance": "Finanças",
+		"auto": "Automóvel",
+		"health": "Saúde",
+		"geometry": "Geometria",
+		"everyday": "Dia a dia",
+		"engineering": "Engenharia",
+		"business": "Negócios",
+		"construction": "Construção",
+		"compatibility": "Compatibilidade"
+	},
+	"categoryDescriptions": {
+		"math": "Calculadoras matemáticas para álgebra, cálculo e operações numéricas",
+		"finance": "Calculadoras financeiras para empréstimos, investimentos e dinheiro",
+		"auto": "Calculadoras de carro para custos de propriedade, combustível e manutenção",
+		"health": "Calculadoras de saúde para IMC, métricas corporais e bem-estar",
+		"geometry": "Calculadoras geométricas para área, volume e formas",
+		"everyday": "Calculadoras do dia a dia para conversões e cálculos comuns",
+		"engineering": "Calculadoras de engenharia para cálculos técnicos e científicos",
+		"business": "Calculadoras de negócios para lucro, ROI e métricas",
+		"construction": "Calculadoras de construção para materiais e obras",
+		"compatibility": "Ferramentas divertidas de reflexão baseadas em datas e padrões simples."
+	},
+	"previous": "Anterior",
+	"next": "Próximo",
+	"menuToggle": "Menu",
+	"menuOpen": "Abrir menu",
+	"menuClose": "Fechar menu"
+}

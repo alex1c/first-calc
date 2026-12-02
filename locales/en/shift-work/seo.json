@@ -1,0 +1,135 @@
+{
+	"homeLabel": "Home",
+	"hub": {
+		"title": "Shift Work Tools | First Calc",
+		"description": "Plan your life around your shifts with private, browser-first shift calendars and verified rotating patterns.",
+		"breadcrumb": "Shift Work"
+	},
+	"calendar": {
+		"title": "Shift Schedule Calendar | First Calc",
+		"description": "Private browser-first shift schedule calendar with custom patterns, overrides, and date lookup.",
+		"breadcrumb": "Calendar"
+	},
+	"calendar2027": {
+		"title": "Shift Work Calendar 2027 | First Calc",
+		"description": "Plan rotating shifts for calendar year 2027 with verified pattern examples and a private interactive calendar.",
+		"breadcrumb": "Calendar 2027"
+	},
+	"schedulesIndex": {
+		"title": "Shift Schedules | First Calc",
+		"description": "Browse verified rotating shift patterns with clear cycle assumptions and example statistics.",
+		"breadcrumb": "Schedules"
+	},
+	"firefighterHub": {
+		"title": "Firefighter Shift Calendar | First Calc",
+		"description": "Plan firefighter platoon rotations with private calendars and verified 24/48-style examples.",
+		"breadcrumb": "Firefighter"
+	},
+	"firefighterCalendar": {
+		"title": "Firefighter Platoon Calendar Tool | First Calc",
+		"description": "Interactive firefighter platoon calendar with crew offsets, overrides, and private browser storage.",
+		"breadcrumb": "Calendar"
+	},
+	"nurseHub": {
+		"title": "Nurse Shift Calendar | First Calc",
+		"description": "Plan nurse day, evening, and night rotations with editable planning templates.",
+		"breadcrumb": "Nurse"
+	},
+	"nurseCalendar": {
+		"title": "Nurse Shift Calendar Tool | First Calc",
+		"description": "Interactive nurse shift calendar with planning templates, overrides, and private browser storage.",
+		"breadcrumb": "Calendar"
+	},
+	"fifoHub": {
+		"title": "FIFO Roster Calendar | First Calc",
+		"description": "Plan Australian FIFO-style on-site and home swings with private roster calendars and verified even-time patterns.",
+		"breadcrumb": "FIFO"
+	},
+	"fifoCalendar": {
+		"title": "FIFO Roster Calendar Tool | First Calc",
+		"description": "Interactive fly-in fly-out roster calendar with editable on-site swings, home swings, and configurable work hours.",
+		"breadcrumb": "Calendar"
+	},
+	"amIWorking": {
+		"title": "Am I Working? Shift Date Lookup | First Calc",
+		"description": "Look up whether a civil date is occupied by work, including overnight carry-in from an earlier start.",
+		"breadcrumb": "Am I Working"
+	},
+	"methodology": {
+		"title": "Shift Work Methodology | First Calc",
+		"description": "How First Calc models roster positions, assignment starts, occupied civil dates, and fully free days.",
+		"breadcrumb": "Methodology"
+	},
+	"compareSchedules": {
+		"title": "Compare Shift Schedules | First Calc",
+		"description": "Compare verified public shift pattern examples side by side with shared assumptions.",
+		"breadcrumb": "Compare Schedules"
+	},
+	"daysOffTogether": {
+		"title": "Days Off Together | First Calc",
+		"description": "Find common fully free days between two personal shift schedules, including FIFO roster partners.",
+		"breadcrumb": "Days Off Together"
+	},
+	"researchHub": {
+		"title": "Shift Work Research | First Calc",
+		"description": "Research notes and evidence boundaries for shift-work planning tools.",
+		"breadcrumb": "Research"
+	},
+	"pattern": {
+		"2-on-2-off": {
+			"title": "2 on 2 off Shift Schedule | First Calc",
+			"description": "2 on 2 off rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "2 on 2 off"
+		},
+		"3-on-3-off": {
+			"title": "3 on 3 off Shift Schedule | First Calc",
+			"description": "3 on 3 off rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "3 on 3 off"
+		},
+		"4-on-4-off": {
+			"title": "4 on 4 off Shift Schedule | First Calc",
+			"description": "4 on 4 off rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "4 on 4 off"
+		},
+		"5-on-2-off": {
+			"title": "5 on 2 off Shift Schedule | First Calc",
+			"description": "5 on 2 off rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "5 on 2 off"
+		},
+		"7-on-7-off": {
+			"title": "7 on 7 off Shift Schedule | First Calc",
+			"description": "7 on 7 off roster cycle calendar for even-time planning, including Australian FIFO-style weeks on / weeks off examples.",
+			"breadcrumb": "7 on 7 off"
+		},
+		"14-on-14-off": {
+			"title": "14 on 14 off Shift Schedule | First Calc",
+			"description": "14 on 14 off roster cycle calendar for even-time swings used in FIFO-style site and home planning.",
+			"breadcrumb": "14 on 14 off"
+		},
+		"21-on-21-off": {
+			"title": "21 on 21 off Shift Schedule | First Calc",
+			"description": "21 on 21 off roster cycle calendar for longer on-site and home swings with verified cycle assumptions.",
+			"breadcrumb": "21 on 21 off"
+		},
+		"28-on-28-off": {
+			"title": "28 on 28 off Shift Schedule | First Calc",
+			"description": "28 on 28 off roster cycle calendar for extended fly-in fly-out style even-time planning blocks.",
+			"breadcrumb": "28 on 28 off"
+		},
+		"24-48": {
+			"title": "24/48 Shift Schedule | First Calc",
+			"description": "24/48 rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "24/48"
+		},
+		"48-96": {
+			"title": "48/96 Shift Schedule | First Calc",
+			"description": "48/96 rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "48/96"
+		},
+		"24-72": {
+			"title": "24/72 Shift Schedule | First Calc",
+			"description": "24/72 rotating shift calendar with verified cycle assumptions and example schedule statistics.",
+			"breadcrumb": "24/72"
+		}
+	}
+}

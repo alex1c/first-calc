@@ -3,6 +3,7 @@
 		"calculators": "Calculadoras",
 		"standards": "Estándares",
 		"tools": "Herramientas",
+		"shiftWork": "Shift Work",
 		"learn": "Aprender",
 		"api": "API",
 		"about": "Acerca de",
@@ -40,6 +41,9 @@
 		"business": "Calculadoras de negocios para ganancias, ROI y métricas empresariales"
 	},
 	"previous": "Anterior",
-	"next": "Siguiente"
+	"next": "Siguiente",
+	"menuToggle": "Menú",
+	"menuOpen": "Abrir menú",
+	"menuClose": "Cerrar menú"
 }
 

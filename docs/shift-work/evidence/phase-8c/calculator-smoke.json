@@ -1,0 +1,48 @@
+[
+  {
+    "locale": "en",
+    "decimals": {
+      "type": "number",
+      "value": "12.5",
+      "step": "1",
+      "valid": false,
+      "stepMismatch": true
+    },
+    "status": 200,
+    "body": {
+      "results": {
+        "result": 40
+      },
+      "formattedResults": {
+        "result": "40"
+      },
+      "calculator": {
+        "id": "percentage-of-a-number",
+        "title": "Percentage of a Number"
+      }
+    }
+  },
+  {
+    "locale": "ru",
+    "decimals": {
+      "type": "number",
+      "value": "12.5",
+      "step": "1",
+      "valid": false,
+      "stepMismatch": true
+    },
+    "status": 200,
+    "body": {
+      "results": {
+        "result": 40
+      },
+      "formattedResults": {
+        "result": "40"
+      },
+      "calculator": {
+        "id": "percentage-of-a-number",
+        "title": "Percentage of a Number"
+      }
+    }
+  }
+]

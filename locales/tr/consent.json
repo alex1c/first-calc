@@ -1,0 +1,21 @@
+{
+    "bannerTitle":  "Gizlilik tercihleri",
+    "bannerBody":  "İsteğe bağlı analitik ve reklamları yalnızca seçiminizden sonra genel First Calc sayfalarında kullanırız. Hesap makineleri her zaman çalışır. İstediğiniz zaman fikrinizi değiştirebilirsiniz.",
+    "acceptAll":  "Tümünü kabul et",
+    "rejectAll":  "Tümünü reddet",
+    "customize":  "Özelleştir",
+    "preferencesTitle":  "Çerez ve gizlilik tercihleri",
+    "preferencesBody":  "Zorunlu depolama sitenin çalışmasını sağlar. İsteğe bağlı analitik ve reklam siz açana kadar kapalıdır. Aynı seçim her ülkede geçerlidir.",
+    "essentialTitle":  "Zorunlu",
+    "essentialBody":  "Temel site işleyişi ve yerel hesap makinesi veya vardiya saklama için gerekir. Her zaman açık.",
+    "analyticsTitle":  "Analitik",
+    "analyticsBody":  "Etkinleştirildiğinde genel sayfalarda Yandex Metrika ile toplu kullanımı anlamaya yardımcı olur.",
+    "advertisingTitle":  "Reklam",
+    "advertisingBody":  "Etkinleştirildiğinde genel sayfalarda Yandex Reklam Ağı reklamlarına izin verir.",
+    "save":  "Tercihleri kaydet",
+    "close":  "Kapat",
+    "footerLink":  "Çerez tercihleri",
+    "dialogLabel":  "Gizlilik tercihi iletişim kutusu",
+    "essentialAlwaysOn":  "Always on"
+}
+

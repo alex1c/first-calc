@@ -10,7 +10,7 @@
  */
 
 import { useEffect, useState, useMemo, useRef } from 'react'
-import type { Locale, Dictionary } from './types'
+import type { Dictionary, RoutingLocale } from './types'
 
 export type { Dictionary }
 import { createT } from './t'
@@ -19,11 +19,11 @@ import { createT } from './t'
 const dictCache = new Map<string, Dictionary>()
 
 type NamespaceLoader = (
-	locale: Locale,
+	locale: RoutingLocale,
 	namespaceList: string[],
 ) => Promise<Dictionary>
 
-function cacheKey(locale: Locale, namespacesKey: string): string {
+function cacheKey(locale: RoutingLocale, namespacesKey: string): string {
 	return `${locale}::${namespacesKey}`
 }
 
@@ -50,7 +50,7 @@ function mergeNamespaceResults(
 }
 
 async function defaultLoadNamespacesClient(
-	locale: Locale,
+	locale: RoutingLocale,
 	namespaceList: string[],
 ): Promise<Dictionary> {
 	const results = await Promise.all(
@@ -60,14 +60,21 @@ async function defaultLoadNamespacesClient(
 					namespace: ns,
 					data: (module.default || module) as Dictionary,
 				}))
-				.catch(() =>
-					import(`@/locales/en/${ns}.json`)
+				.catch(() => {
+					// Market Shift Work locales must not silently masquerade as EN
+					// when a namespace was supposed to ship with the page.
+					const isMarketLocale = locale === 'pt-BR' || locale === 'de'
+					const isShiftWorkNs = ns.startsWith('shift-work/')
+					if (isMarketLocale && isShiftWorkNs) {
+						return { namespace: ns, data: {} as Dictionary }
+					}
+					return import(`@/locales/en/${ns}.json`)
 						.then((module) => ({
 							namespace: ns,
 							data: (module.default || module) as Dictionary,
 						}))
-						.catch(() => ({ namespace: ns, data: {} as Dictionary })),
-				),
+						.catch(() => ({ namespace: ns, data: {} as Dictionary }))
+				}),
 		),
 	)
 	return mergeNamespaceResults(results)
@@ -81,17 +88,17 @@ let loadNamespacesClient: NamespaceLoader = defaultLoadNamespacesClient
  *   Prevents SSR/first-paint from flashing raw i18n keys like `legacy/ui.form…`.
  */
 export function useClientT(
-	locale: Locale,
+	locale: RoutingLocale,
 	namespaces: readonly string[],
 	initialDict: Dictionary = {},
 ): (key: string, params?: Record<string, string | number>) => string {
 	const namespacesKey = useMemo(() => namespaces.join(','), [namespaces])
-	const initialLocaleRef = useRef<Locale | null>(null)
+	const initialLocaleRef = useRef<RoutingLocale | null>(null)
 	if (initialLocaleRef.current === null) {
 		initialLocaleRef.current = locale
 	}
 
-	const [dictLocale, setDictLocale] = useState<Locale>(locale)
+	const [dictLocale, setDictLocale] = useState<RoutingLocale>(locale)
 	const [dict, setDict] = useState<Dictionary>(() => {
 		const cached = dictCache.get(cacheKey(locale, namespacesKey))
 		if (cached) return cached

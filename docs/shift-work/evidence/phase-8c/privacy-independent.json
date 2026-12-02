@@ -1,0 +1,25 @@
+{
+  "requests": [
+    {
+      "url": "https://yandex.ru/ads/system/context.js",
+      "body": null,
+      "referer": "http://localhost:3480/"
+    },
+    {
+      "url": "https://yandex.ru/ads/system/ap-loader.js",
+      "body": null,
+      "referer": "http://localhost:3480/"
+    },
+    {
+      "url": "https://mc.yandex.ru/metrika/tag.js",
+      "body": null,
+      "referer": "http://localhost:3480/"
+    }
+  ],
+  "errors": [],
+  "saved": true,
+  "sensitiveRequests": [],
+  "ym": "undefined",
+  "url": "http://localhost:3480/shift-work/calendar",
+  "markerSent": false
+}
