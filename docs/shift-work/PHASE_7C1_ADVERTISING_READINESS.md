@@ -3,7 +3,7 @@
 **Status:** COMPLETE / ACCEPTED (Checkpoint #25) — **not activated**  
 **Date:** 2026-12-02  
 **Checkpoint #24:** `1a2ea0fe1717bb27a86fe0339c83e8a38cf0acfb`  
-**Checkpoint #25:** recorded after push  
+**Checkpoint #25:** `6c4d38906f96f6acff4191b1ceac15549c95693d`  
 **Authority:** D-20261202-02; D-20261202-09; Phase 7A threat model; Phase 7B policy  
 
 Yandex Advertising Network support response remains **pending**.  

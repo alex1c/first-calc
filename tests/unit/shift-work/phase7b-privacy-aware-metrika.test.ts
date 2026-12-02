@@ -1,6 +1,7 @@
 /**
  * Phase 7B — privacy-aware Metrika policy and allowlisted events.
  * Vendor calls are mocked. Nothing here contacts production Metrika.
+ * Phase 7E.2: tracked surfaces require explicit consent (fail closed).
  */
 
 import { describe, expect, it } from 'vitest'
@@ -16,6 +17,7 @@ import {
 import {
 	emitProductEvent,
 	emitShareReferralFromSearch,
+	normalizePresetIdForAnalytics,
 	resetProductEventDedupeForTests,
 	sanitizeProductEvent,
 	setProductEventTransportForTests,
@@ -34,19 +36,63 @@ describe('Phase 7B collection policy', () => {
 				consentGranted: true,
 			}),
 		).toEqual({
+			loadMetrika: false,
+			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
 		})
 	})
 
-	it('preserves tracked-page loading and can turn ads off for a future subscriber', () => {
+	it('fails closed on tracked pages without consent', () => {
+		expect(resolveCollectionPolicy({ surface: 'tracked' })).toEqual({
+			loadMetrika: false,
+			loadAdvertising: false,
+			loadVendorScript: false,
+			profile: 'none',
+			advertising: 'none',
+		})
+	})
+
+	it('loads Metrika only after analytics consent on tracked pages', () => {
 		expect(
-			resolveCollectionPolicy({ surface: 'tracked' }).advertising,
-		).toBe('existing-autoplacement')
-		expect(
-			resolveCollectionPolicy({ surface: 'tracked', adFree: true }),
+			resolveCollectionPolicy({
+				surface: 'tracked',
+				analyticsConsentGranted: true,
+			}),
 		).toMatchObject({
+			loadMetrika: true,
+			loadAdvertising: false,
+			loadVendorScript: true,
+			profile: 'tracked-default',
+			advertising: 'none',
+		})
+	})
+
+	it('loads advertising only after advertising consent on tracked pages', () => {
+		expect(
+			resolveCollectionPolicy({
+				surface: 'tracked',
+				advertisingConsentGranted: true,
+			}),
+		).toMatchObject({
+			loadMetrika: false,
+			loadAdvertising: true,
+			advertising: 'existing-autoplacement',
+		})
+	})
+
+	it('can turn ads off for a future subscriber while keeping analytics', () => {
+		expect(
+			resolveCollectionPolicy({
+				surface: 'tracked',
+				analyticsConsentGranted: true,
+				advertisingConsentGranted: true,
+				adFree: true,
+			}),
+		).toMatchObject({
+			loadMetrika: true,
+			loadAdvertising: false,
 			loadVendorScript: true,
 			advertising: 'none',
 		})
@@ -54,6 +100,8 @@ describe('Phase 7B collection policy', () => {
 
 	it('disabled mode loads nothing', () => {
 		expect(resolveCollectionPolicy({ surface: 'disabled' })).toEqual({
+			loadMetrika: false,
+			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
@@ -110,6 +158,21 @@ describe('Phase 7B product events', () => {
 				},
 			}).ok,
 		).toBe(false)
+	})
+
+	it('normalizes 24-on-48-off to catalog preset 24-48', () => {
+		expect(normalizePresetIdForAnalytics('24-on-48-off')).toBe('24-48')
+		expect(normalizePresetIdForAnalytics('24-48')).toBe('24-48')
+		expect(normalizePresetIdForAnalytics('unknown-preset')).toBeNull()
+	})
+
+	it('accepts export_handoff for unverified print completion', () => {
+		expect(
+			sanitizeProductEvent({
+				name: 'export_handoff',
+				params: { tool_id: 'calendar', export_format: 'print' },
+			}).ok,
+		).toBe(true)
 	})
 
 	it('does not call the vendor transport while collection is disabled', () => {

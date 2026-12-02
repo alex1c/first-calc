@@ -9,6 +9,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ShareButtons } from './footer/share-buttons'
 import { HardNavLink } from '@/components/hard-nav-link'
+import { useConsentOptional } from '@/components/consent/consent-provider'
+import { resolveConsentCopy } from '@/lib/consent/copy'
 import { getTelegramContactLink, hasTelegramBot } from '@/lib/contact'
 import { isSiteLocale, type Locale, type RoutingLocale } from '@/lib/i18n'
 import { localePath } from '@/lib/site-url'
@@ -118,6 +120,8 @@ export function Footer({
 	const tLocale: RoutingLocale = isMarketChrome ? routingLocale : locale
 	const year = new Date().getFullYear()
 	const telegramLink = getTelegramContactLink()
+	const consent = useConsentOptional()
+	const consentCopy = resolveConsentCopy(String(tLocale), initialDict)
 	const t = useClientT(
 		tLocale,
 		['footer', 'navigation'],
@@ -245,16 +249,37 @@ export function Footer({
 				<div className="mt-10 border-t border-slate-800 pt-6 flex flex-col gap-4 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
 					<p>© {year} First Calc</p>
 					<div className="flex flex-wrap gap-4">
-						{legalHrefs.map((link) => (
-							<FooterLink
-								key={link.href}
-								hard={hard}
-								href={localePath(locale, link.href)}
-								className="hover:text-white transition-colors"
+						{legalHrefs.map((link) => {
+							/*
+							 * Privacy disclosures exist for de / pt-BR (Phase 7E.3).
+							 * Other legal pages stay on site locales to avoid expanding
+							 * localization scope.
+							 */
+							const legalLocale: RoutingLocale =
+								link.key === 'privacy' && isMarketChrome
+									? routingLocale
+									: locale
+							return (
+								<FooterLink
+									key={link.href}
+									hard={hard}
+									href={localePath(legalLocale, link.href)}
+									className="hover:text-white transition-colors"
+								>
+									{t(`footer.${link.key}`)}
+								</FooterLink>
+							)
+						})}
+						{consent ? (
+							<button
+								type="button"
+								data-testid="consent-footer-preferences"
+								onClick={consent.openPreferences}
+								className="hover:text-white transition-colors text-left"
 							>
-								{t(`footer.${link.key}`)}
-							</FooterLink>
-						))}
+								{consentCopy.footerLink}
+							</button>
+						) : null}
 					</div>
 				</div>
 			</div>

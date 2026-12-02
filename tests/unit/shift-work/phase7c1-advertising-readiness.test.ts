@@ -1,5 +1,6 @@
 /**
  * Phase 7C.1 — advertising readiness policy (not activated).
+ * Phase 7E.2: tracked Autoplacement requires advertising consent.
  */
 
 import { describe, expect, it } from 'vitest'
@@ -22,23 +23,35 @@ describe('Phase 7C.1 advertising readiness', () => {
 				consentGranted: true,
 			}),
 		).toEqual({
+			loadMetrika: false,
+			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
 		})
 	})
 
-	it('preserves tracked Autoplacement and honors future adFree', () => {
+	it('preserves tracked Autoplacement only after advertising consent', () => {
 		expect(
-			resolveCollectionPolicy({ surface: 'tracked' }),
+			resolveCollectionPolicy({
+				surface: 'tracked',
+				advertisingConsentGranted: true,
+			}),
 		).toMatchObject({
+			loadAdvertising: true,
 			loadVendorScript: true,
-			profile: 'tracked-default',
 			advertising: 'existing-autoplacement',
 		})
 		expect(
-			resolveCollectionPolicy({ surface: 'tracked', adFree: true }),
+			resolveCollectionPolicy({
+				surface: 'tracked',
+				analyticsConsentGranted: true,
+				advertisingConsentGranted: true,
+				adFree: true,
+			}),
 		).toMatchObject({
+			loadMetrika: true,
+			loadAdvertising: false,
 			loadVendorScript: true,
 			advertising: 'none',
 		})
@@ -46,6 +59,8 @@ describe('Phase 7C.1 advertising readiness', () => {
 
 	it('keeps disabled surfaces fully quiet', () => {
 		expect(resolveCollectionPolicy({ surface: 'disabled' })).toEqual({
+			loadMetrika: false,
+			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',

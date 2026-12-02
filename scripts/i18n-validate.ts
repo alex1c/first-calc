@@ -83,6 +83,7 @@ async function validateNamespaces(): Promise<ValidationResult> {
 	'search.json',
 	'results.json',
 	'footer.json',
+	'consent.json',
 	]
 
 	for (const namespace of namespaceFiles) {

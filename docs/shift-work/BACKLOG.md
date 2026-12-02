@@ -153,13 +153,17 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | App promotion | Phase 7D | **COMPLETE / ACCEPTED** (Checkpoint #24) — infrastructure preserved; RuStore disabled on EN/pt-BR/de; prepared for future `ru`; Google Play off until verified listing |
 | Advertising readiness | Phase 7C.1 | **COMPLETE / ACCEPTED** (Checkpoint #25) — policy flags, consent research, privacy-policy update, activation checklist. Not activated |
 | Advertising activation | Phase 7C | Blocked on Yandex support (Autoplacement / disableGrab / inputs / localStorage). Controlled blocks = fallback |
-| Privacy/security quality gate | Phase 7E | NEXT — consolidated audit readiness; one Codex privacy checkpoint after implementation (not invoked yet) |
+| Privacy/security quality gate | Phase 7E | **7E.3 VERIFIED** — Cursor gate passed; historical Codex/readiness NO-GO preserved separately |
+| Localized privacy policy pages (pt-BR / de) | Phase 7E.3 | **Done** behavioural mirrors |
+| Localized privacy policy pages (ru / es / tr / hi) | Post-7E | EN fallback intentional; expand only with owner scope |
+| Regional / certified CMP (TCF, AdSense) | Deferred | Global prior opt-in shipped (D-20261202-11); regional optimization deferred |
+| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8 | Prepared — **explicit owner approval still required** |
 | First Calc Mobile Web (PWA / TWA) | Phase 9 research | **Approved direction** (D-20261202-07) — feasibility only; no implementation now; must not delay release |
 | Safe analytics + monetization review (parent) | Phase 7 | **Mandatory / in progress** |
 | Cross-origin storage isolation | — | **Not started** — deferred; not a Phase 7 milestone |
 | Accounts, billing, cloud sync, paid ad-free | Post-release | **Deferred** — `docs/FREEMIUM_STRATEGY.md`. No prices yet |
 | Repository CSP / security headers plan | Phase 7C–7E | Currently absent in `next.config.js` |
-| Privacy policy rewrite (match actual Metrika/Webvisor/ads) | Phase 7C | Generic policy today; required before activation |
+| Privacy policy rewrite (match actual Metrika/Webvisor/ads) | Phase 7E.2 | **EN updated** (consent-gated tracked vendors; Shift Work flags off). Localized pages still backlog |
 | Bing Webmaster verification meta | Phase 7 | Not in app layouts today |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
 | Final QA + release | Phase 8A/8B | |

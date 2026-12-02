@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-02 (Checkpoint #25 — Phase 7C.1 accepted and committed; Phase 7E audit readiness next)  
+**Last updated:** 2026-12-02 (Phase 7E.3 consent quality gate + Checkpoint #26)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,25 +9,27 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **GIT CHECKPOINT #25 COMPLETE** — Phase 7C.1 accepted; Phase 7E audit readiness next |
-| **Next** | Phase 7E consolidated audit package (no new functionality; no activation) |
+| **Phase** | **PHASE 7E REMEDIATION VERIFIED — GIT CHECKPOINT #26 COMPLETE — READY FOR PHASE 8 REVIEW** |
+| **Next** | Owner Phase 8 review under Scenario B. No activation, merge, deploy, or indexing. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #25** | Recorded after push — local HEAD must equal `origin/feature/shift-work-tools` |
+| **Checkpoint #25** | `6c4d38906f96f6acff4191b1ceac15549c95693d` |
+| **Checkpoint #26** | Recorded after push in DECISIONS / this file |
 | **Direction** | Product First → Market First → SaaS Later (D-20261202-01) |
-| **App promotion** | Infrastructure preserved. RuStore verified but disabled on EN / pt-BR / de. Google Play disabled (404) |
-| **PWA / TWA** | Phase 9 research direction (D-20261202-07). Not implemented |
-| **Shift Work analytics** | **Disabled** (`SHIFT_WORK_ANALYTICS_ENABLED = false`) |
-| **Shift Work advertising** | **Disabled** (`SHIFT_WORK_ADVERTISING_ENABLED = false`) |
-| **Privacy root** | `(privacy)`; no Metrika / ads scripts |
+| **Consent** | Global prior opt-in (D-20261202-11); 7E.3 gate passed |
+| **Privacy disclosures** | EN + de + pt-BR behavioural mirrors; other site locales EN fallback |
+| **Shift Work analytics** | **Disabled** |
+| **Shift Work advertising** | **Disabled** |
+| **Tracked vendors** | Consent-gated |
 | **Indexability** | noindex; sitemap excludes Shift Work; 59 combinations unchanged |
+| **PWA / TWA** | Phase 9 research only (D-20261202-07) |
 
-**Preserved limitations:** Yandex support pending; Autoplacement-on-tools = hypothesis; account-level Metrika goals/forms unresolved; same-origin localStorage residual risk; automated vendor tests use mocks / absence checks; no CMP.
+**Scenario B:** prepared for Phase 8 — **not** an approved public release until explicit owner approval.
 
-**Report:** [`PHASE_7C1_ADVERTISING_READINESS.md`](./PHASE_7C1_ADVERTISING_READINESS.md)
+**Reports:** [`PHASE_7E3_CONSENT_QUALITY_GATE.md`](./PHASE_7E3_CONSENT_QUALITY_GATE.md) · [`PHASE_7E_INDEPENDENT_AUDIT.md`](./PHASE_7E_INDEPENDENT_AUDIT.md) · [`../PHASE_7E1_CONSENT_ARCHITECTURE.md`](../PHASE_7E1_CONSENT_ARCHITECTURE.md) · [`../PHASE_7E2_CONSENT_IMPLEMENTATION.md`](../PHASE_7E2_CONSENT_IMPLEMENTATION.md)
 
 ---
 
 ## Agent operating reminder
 
-Do not enable Shift Work Metrika or advertising without owner GO. No CMP, SaaS, PWA/TWA, merge, deploy, or indexing without owner command.
+Do not enable Shift Work Metrika or advertising. No SaaS, PWA/TWA, merge, deploy, or indexing without owner command. Consent does not eliminate same-origin localStorage exposure after optional tracked vendors are granted.

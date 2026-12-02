@@ -565,15 +565,30 @@
 - **Authority:** Owner Checkpoint #25 brief  
 - **Summary:** Accepts the shared collection policy extension with `SHIFT_WORK_ADVERTISING_ENABLED = false` and prepared `controlled-manual-blocks` mode. Consent/provider/legal distinctions, English privacy-policy updates matching current runtime, and the Yandex activation checklist are preserved. No Shift Work ads or Metrika activation. Autoplacement-on-tools remains a hypothesis. Same-origin localStorage residual risk remains open.  
 - **Source:** `PHASE_7C1_ADVERTISING_READINESS.md`  
-- **Recorded SHA:** recorded after Checkpoint #25 push (local must equal remote)  
+- **Recorded SHA:** `6c4d38906f96f6acff4191b1ceac15549c95693d` (Checkpoint #25)  
 
 ### D-20261202-10 — Checkpoint #25: advertising controls and privacy disclosures
 
 - **Status:** **Accepted**  
 - **Authority:** Owner Checkpoint #25 brief  
 - **Summary:** Commits accepted Phase 7C.1 implementation and documentation. Preserves all documented limitations and pending activation requirements. Phase 7E audit readiness follows without new functionality, activation, CMP, SaaS, or PWA implementation.  
-- **Source:** this commit  
-- **Recorded SHA:** recorded after push (local must equal remote)  
+- **Source:** Checkpoint #25 commit  
+- **Recorded SHA:** `6c4d38906f96f6acff4191b1ceac15549c95693d` (local = remote at Checkpoint #25)  
+
+### D-20261202-11 — Global prior opt-in Consent Manager (no geolocation)
+
+- **Status:** **Approved**  
+- **Authority:** Owner Phase 7E.1–7E.2 brief  
+- **Summary:** Implement a minimal site-wide first-party Consent Manager with the **same prior opt-in rules in every country**. No geolocation or regional detection. Optional analytics and advertising are separate categories, denied by default. Timely public release is prioritized over regional advertising revenue optimization. Regional/certified CMP optimization (including future AdSense requirements) is deferred. Shift Work analytics/advertising activation flags remain false and cannot be overridden by user consent. Scenario B remains the preferred proposed interim release posture; Scenario A stays blocked pending provider confirmation and separate owner approval. Codex Phase 7E checkpoint was not invoked for this remediation cycle; readiness-package historical conclusions are preserved.  
+- **Source:** `docs/PHASE_7E1_CONSENT_ARCHITECTURE.md`; `docs/PHASE_7E2_CONSENT_IMPLEMENTATION.md`; `docs/shift-work/PHASE_7E_INDEPENDENT_AUDIT.md`  
+
+### D-20261202-12 — Phase 7E.3 final consent gate + Checkpoint #26
+
+- **Status:** **Accepted** (implementation verified; public release not authorized)  
+- **Authority:** Owner Phase 7E.3 brief  
+- **Summary:** Accepts Cursor remediation verification of the global Consent Manager, analytics event remediations, and EN/de/pt-BR privacy disclosures. Scenario B is prepared for Phase 8 review but still requires explicit owner approval before public release. Scenario A remains blocked. Historical Phase 7E readiness / NO-GO posture is preserved separately from the Cursor verification record.  
+- **Source:** `PHASE_7E3_CONSENT_QUALITY_GATE.md`  
+- **Recorded SHA:** filled after Checkpoint #26 push  
 
 ---
 

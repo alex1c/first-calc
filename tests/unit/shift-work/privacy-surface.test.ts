@@ -30,13 +30,22 @@ describe('Shift Work privacy surface', () => {
 		expect(layout).toContain('Indexability is owned by per-page registry metadata')
 	})
 
-	it('tracked root layout still loads Metrika and Ads', () => {
+	it('tracked root layout gates Metrika and Ads behind Consent Manager', () => {
 		const layout = readFileSync(
 			join(process.cwd(), 'app/(tracked)/layout.tsx'),
 			'utf8',
 		)
-		expect(layout).toContain('YandexMetrika')
-		expect(layout).toContain('yandex.ru/ads')
+		// Phase 7E.2: no SSR vendor tags — client gate mounts after consent.
+		expect(layout).toContain('TrackedVendorGate')
+		expect(layout).toContain('ConsentManager')
+		expect(layout).not.toContain('mc.yandex.ru')
+		expect(layout).not.toContain('yandex.ru/ads')
+		const gate = readFileSync(
+			join(process.cwd(), 'components/consent/tracked-vendor-gate.tsx'),
+			'utf8',
+		)
+		expect(gate).toContain('getYandexMetrikaBootstrap')
+		expect(gate).toContain('yandex.ru/ads')
 	})
 
 	it('public Shift Work copy no longer claims schedule saving is unavailable', () => {

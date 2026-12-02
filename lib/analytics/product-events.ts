@@ -16,6 +16,8 @@ export const PRODUCT_EVENT_NAMES = [
 	'preset_selected',
 	'export_completed',
 	'export_failed',
+	/** Browser print handoff — completion cannot be verified. */
+	'export_handoff',
 	'share_clicked',
 	'share_completed',
 	'result_copied',
@@ -45,7 +47,10 @@ const TOOL_IDS = [
 	'other',
 ] as const
 
-/** Known catalog preset ids. Anything else is rejected, not forwarded. */
+/**
+ * Allowlisted analytics preset ids (catalog form).
+ * Engine ids such as 24-on-48-off are normalized before emit.
+ */
 const PRESET_IDS = [
 	'2-on-2-off',
 	'3-on-3-off',
@@ -59,6 +64,30 @@ const PRESET_IDS = [
 	'48-96',
 	'24-72',
 ] as const
+
+/** Map engine / profession preset ids onto catalog analytics enums. */
+const PRESET_ID_ALIASES: Record<string, (typeof PRESET_IDS)[number]> = {
+	'24-on-48-off': '24-48',
+	'48-on-96-off': '48-96',
+	'24-on-72-off': '24-72',
+}
+
+/**
+ * Normalize a UI/engine preset id to an allowlisted analytics preset_id.
+ * Returns null when the value is not in the contract.
+ */
+export function normalizePresetIdForAnalytics (
+	presetId: string,
+): string | null {
+	const aliased = PRESET_ID_ALIASES[presetId]
+	if (aliased) {
+		return aliased
+	}
+	if ((PRESET_IDS as readonly string[]).includes(presetId)) {
+		return presetId
+	}
+	return null
+}
 
 /**
  * Referral tokens we are willing to count. Empty until a campaign exists,
@@ -88,6 +117,7 @@ const EVENT_PARAMS: Record<ProductEventName, readonly string[]> = {
 	preset_selected: ['tool_id', 'preset_id'],
 	export_completed: ['tool_id', 'export_format', 'ok'],
 	export_failed: ['tool_id', 'export_format', 'error_class'],
+	export_handoff: ['tool_id', 'export_format'],
 	share_clicked: ['tool_id', 'share_kind'],
 	share_completed: ['tool_id', 'share_kind', 'channel'],
 	result_copied: ['tool_id'],

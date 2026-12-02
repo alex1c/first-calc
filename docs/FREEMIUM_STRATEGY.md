@@ -29,7 +29,7 @@ Existing free functionality is preserved. Authentication, billing, and cloud sto
 1. Deliver a useful free calculator / planner product (Shift Work first).  
 2. Launch internationally (EN, pt-BR, de already in Phase 6 for Shift Work).  
 3. Maximize organic growth (SEO / AEO / GEO, sharing) under release-controlled indexing.  
-4. Monetize through advertising once provider capabilities and privacy requirements are **verified** — not before.  
+4. Monetize through advertising once provider capabilities and privacy requirements are **verified** — not before. Tracked Metrika/ads are gated by the global prior-opt-in Consent Manager (D-20261202-11); Shift Work activation flags remain off until a separate owner GO.  
 5. Promote mobile applications only via **verified** public listings.  
 6. Learn from real market demand after launch (Phase 9).  
 7. After release, research **First Calc Mobile Web** (installable PWA / possible TWA store distribution) without delaying Phase 8.

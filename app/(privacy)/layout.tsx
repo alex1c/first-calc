@@ -17,6 +17,8 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { HtmlLangSync } from '@/components/html-lang-sync'
 import { SearchProvider } from '@/components/search/search-provider'
+import { ConsentProvider } from '@/components/consent/consent-provider'
+import { ConsentManager } from '@/components/consent/consent-manager'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
 import {
 	isSiteLocale,
@@ -99,6 +101,7 @@ export default async function ShiftWorkPrivacyLayout ({
 	const chromeDict = await loadNamespaces(chromeLocale, [
 		'navigation',
 		'footer',
+		'consent',
 	])
 
 	// Footer still types initialLocale as site Locale; pass EN when market.
@@ -121,25 +124,35 @@ export default async function ShiftWorkPrivacyLayout ({
 				<meta name="first-calc-tracking" content="disabled" />
 			</head>
 			<body>
-				<SearchProvider>
-					<HtmlLangSync />
-					<Header
-						initialLocale={chromeLocale}
-						initialNav={
-							(chromeDict.navigation as Record<string, unknown>) || {}
-						}
-						hardNavigateExternal
-					/>
-					<main className="min-h-screen bg-slate-50 text-slate-900">
-						{children}
-					</main>
-					<Footer
-						initialLocale={footerLocale}
-						initialDict={chromeDict}
-						hardNavigateExternal
-						routingLocaleOverride={marketOverride}
-					/>
-				</SearchProvider>
+				{/*
+				 * Consent UI is site-wide, but Shift Work activation flags stay
+				 * false — user consent never mounts Metrika/ads on this root.
+				 */}
+				<ConsentProvider>
+					<SearchProvider>
+						<HtmlLangSync />
+						<Header
+							initialLocale={chromeLocale}
+							initialNav={
+								(chromeDict.navigation as Record<string, unknown>) || {}
+							}
+							hardNavigateExternal
+						/>
+						<main className="min-h-screen bg-slate-50 text-slate-900">
+							{children}
+						</main>
+						<Footer
+							initialLocale={footerLocale}
+							initialDict={chromeDict}
+							hardNavigateExternal
+							routingLocaleOverride={marketOverride}
+						/>
+						<ConsentManager
+							initialLocale={String(chromeLocale)}
+							dict={chromeDict}
+						/>
+					</SearchProvider>
+				</ConsentProvider>
 			</body>
 		</html>
 	)

@@ -45,10 +45,11 @@ All events are **enums + safe dims**. Unknown params must be dropped by the clie
 | Event name | When | Allowed parameters | Prohibited |
 |---|---|---|---|
 | `tool_opened` | Interactive tool island ready | `tool_id` (registry page id or stable slug enum), `locale` | schedule JSON, labels |
-| `calculation_completed` | Engine projection succeeds for current view | `tool_id`, `result_kind` (`month`\|`year`\|`date_lookup`\|`compare`\|`days_off`), `ok=true` | inputs, dates, hours values |
+| `calculation_completed` | Engine projection succeeds for current view (`schedule.ok`); never on failed builds | `tool_id`, `result_kind` (`month`\|`year`\|`date_lookup`\|`compare`\|`days_off`), `ok=true` | inputs, dates, hours values |
 | `calculation_failed` | Validation/engine failure shown | `tool_id`, `error_class` (enum: `validation`\|`overflow`\|`unsupported`\|`unknown`) | raw messages with user text |
-| `preset_selected` | User picks catalog preset / template | `preset_id` (catalog id), `tool_id` | custom cycle bodies |
-| `export_completed` | PDF/ICS/CSV/print finished | `tool_id`, `export_format` (`pdf`\|`ics`\|`csv`\|`print`), `ok` | file bytes, filenames with PII |
+| `preset_selected` | User picks catalog preset / template | `preset_id` (catalog id; engine aliases normalized e.g. `24-on-48-off`→`24-48`), `tool_id` | custom cycle bodies |
+| `export_completed` | PDF/ICS/CSV finished with verified completion | `tool_id`, `export_format` (`pdf`\|`ics`\|`csv`\|`print`), `ok` | file bytes, filenames with PII |
+| `export_handoff` | Browser print (or similar) handoff where completion cannot be verified | `tool_id`, `export_format` (`print`) | treat cancelled print as completed |
 | `export_failed` | Export error | `tool_id`, `export_format`, `error_class` | stack traces with schedule |
 | `share_clicked` | User opens share UI | `tool_id`, `share_kind` (`public_tool`\|`personal_result`) | — |
 | `share_completed` | Confirmed share/copy success | `tool_id`, `share_kind`, `channel` (`web_share`\|`clipboard`\|`unknown`) | shared text |

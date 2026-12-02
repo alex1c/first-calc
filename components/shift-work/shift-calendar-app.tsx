@@ -15,6 +15,7 @@ import {
 import {
 	emitProductEvent,
 	emitShareReferralFromSearch,
+	normalizePresetIdForAnalytics,
 	toolIdFromSharePath,
 } from '@/lib/analytics/product-events'
 import {
@@ -726,8 +727,17 @@ export function ShiftCalendarApp ({
 		}
 	}, [analyticsToolId, locale])
 
+	/*
+	 * Emit calculation_completed only after a successful schedule resolution
+	 * for the current interactive view — never while buildSchedule fails
+	 * (Phase 7E audit remediation).
+	 */
 	useEffect(() => {
-		if (!active) return
+		if (!schedule.ok) return
+		const patternKey =
+			normalizePresetIdForAnalytics(config.presetId) ||
+			config.presetId ||
+			'custom'
 		emitProductEvent({
 			name: 'calculation_completed',
 			params: {
@@ -735,9 +745,9 @@ export function ShiftCalendarApp ({
 				result_kind: view === 'year' ? 'year' : 'month',
 				ok: 'true',
 			},
-			dedupeKey: `calc:${analyticsToolId}:${view}`,
+			dedupeKey: `calc:${analyticsToolId}:${view}:${patternKey}`,
 		})
-	}, [active, analyticsToolId, view])
+	}, [schedule.ok, analyticsToolId, view, config.presetId])
 
 	// Keep revision ref aligned for async save / conflict handlers.
 	useEffect(() => {
@@ -1413,10 +1423,16 @@ export function ShiftCalendarApp ({
 			durationHours: presetDefaultDurationHours(presetId),
 			startTime: initialStartTime,
 		}))
-		emitProductEvent({
-			name: 'preset_selected',
-			params: { tool_id: analyticsToolId, preset_id: presetId },
-		})
+		const analyticsPresetId = normalizePresetIdForAnalytics(presetId)
+		if (analyticsPresetId) {
+			emitProductEvent({
+				name: 'preset_selected',
+				params: {
+					tool_id: analyticsToolId,
+					preset_id: analyticsPresetId,
+				},
+			})
+		}
 	}
 
 	function rememberReplaceInvoker () {
@@ -1887,9 +1903,13 @@ export function ShiftCalendarApp ({
 
 	function handlePrint () {
 		if (typeof window === 'undefined') return
+		/*
+		 * Browser print completion cannot be verified (cancel vs print).
+		 * Emit an explicit handoff event instead of export_completed.
+		 */
 		emitProductEvent({
-			name: 'export_completed',
-			params: { tool_id: analyticsToolId, export_format: 'print', ok: 'true' },
+			name: 'export_handoff',
+			params: { tool_id: analyticsToolId, export_format: 'print' },
 		})
 		window.print()
 	}

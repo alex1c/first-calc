@@ -21,6 +21,7 @@ export type Namespace =
 	| 'errors'
 	| 'home'
 	| 'footer'
+	| 'consent'
 	| 'results'
 	| 'calculators/ui'
 	| 'tools/ui'

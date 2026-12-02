@@ -5,7 +5,9 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { HtmlLangSync } from '@/components/html-lang-sync'
 import { SearchProvider } from '@/components/search/search-provider'
-import { YandexMetrika } from '@/components/analytics/yandex-metrika'
+import { ConsentProvider } from '@/components/consent/consent-provider'
+import { ConsentManager } from '@/components/consent/consent-manager'
+import { TrackedVendorGate } from '@/components/consent/tracked-vendor-gate'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
 import type { Locale } from '@/lib/i18n'
 import { loadNamespaces } from '@/lib/i18n'
@@ -61,45 +63,47 @@ export default async function RootLayout({
 		htmlLangOverride === 'ru' || htmlLangOverride === 'en'
 			? htmlLangOverride
 			: routingLocale
-	const chromeDict = await loadNamespaces(uiLocale, ['navigation', 'footer'])
+	const chromeDict = await loadNamespaces(uiLocale, [
+		'navigation',
+		'footer',
+		'consent',
+	])
 
 	return (
 		<html lang={htmlLang}>
 			<head>
-				{/* Yandex Autoplacement 19853636 */}
-				<script src="https://yandex.ru/ads/system/context.js" async />
-				<script
-					data-page-id="19853636"
-					src="https://yandex.ru/ads/system/ap-loader.js"
-					async
-				/>
+				{/*
+				 * Phase 7E.2: optional Yandex Metrika / Autoplacement scripts are
+				 * mounted client-side only after Consent Manager grants.
+				 * No vendor tags in SSR head — fail closed before choice.
+				 */}
 			</head>
 			<body>
-				<YandexMetrika />
-				<noscript>
-					<div>
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img
-							src="https://mc.yandex.ru/watch/48325316"
-							style={{ position: 'absolute', left: '-9999px' }}
-							alt=""
+				{/*
+				 * Noscript Metrika pixel removed: without JS the visitor cannot
+				 * grant consent, so optional vendors must not fire.
+				 */}
+				<ConsentProvider>
+					<TrackedVendorGate />
+					<SearchProvider>
+						<HtmlLangSync />
+						<Header
+							initialLocale={uiLocale}
+							initialNav={
+								(chromeDict.navigation as Record<string, unknown>) || {}
+							}
 						/>
-					</div>
-				</noscript>
-				<SearchProvider>
-					<HtmlLangSync />
-					<Header
-						initialLocale={uiLocale}
-						initialNav={
-							(chromeDict.navigation as Record<string, unknown>) || {}
-						}
-					/>
-					<main className="min-h-screen">{children}</main>
-					<Footer
-						initialLocale={uiLocale}
-						initialDict={chromeDict}
-					/>
-				</SearchProvider>
+						<main className="min-h-screen">{children}</main>
+						<Footer
+							initialLocale={uiLocale}
+							initialDict={chromeDict}
+						/>
+						<ConsentManager
+							initialLocale={uiLocale}
+							dict={chromeDict}
+						/>
+					</SearchProvider>
+				</ConsentProvider>
 			</body>
 		</html>
 	)
