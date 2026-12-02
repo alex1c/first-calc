@@ -166,8 +166,8 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Evidence: [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md)
 - [x] Owner prepared `/var/www/first-calc` git workspace + backups (`first-calc:pre-shift-work-backup`)
 - [x] Prod config hotfix: localhost bind `127.0.0.1:3003:3000` + checkout harden + legacy health compatibility — [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md)
-- [ ] CI green on hotfix merge SHA (new deploy candidate)
-- [ ] **OWNER:** Approve deploy of the **new** CI-verified hotfix SHA (do not deploy superseded `66bff5d…`)
+- [x] CI green on hotfix tip `5053c782d55fc1c20d01f294af28bbe02d80d21b` (run 46928757784)
+- [ ] **OWNER:** Approve deploy of `5053c782d55fc1c20d01f294af28bbe02d80d21b` (do not deploy superseded `66bff5d…`)
 - [ ] Verify deployed SHA / health / rollback image
 - [ ] Production smoke matrix (59 + Scenario B)
 - [ ] Indexing / vendor activation — **still blocked**
