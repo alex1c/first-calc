@@ -55,7 +55,8 @@ describe('Phase 8C.1 controlled deploy guards', () => {
 		expect(deployYml).toMatch(/production-deploy/)
 		expect(deployYml).toMatch(/inputs:\s*\n\s*sha:/)
 		expect(deployYml).toMatch(/verify-deploy-candidate\.sh/)
-		expect(deployYml).toMatch(/checkout --detach/)
+		expect(deployYml).toMatch(/checkout --force --detach/)
+		expect(deployYml).toMatch(/is not a git work tree and is not empty/)
 	})
 
 	it('rejects non-full SHA inputs (fail closed)', () => {
@@ -101,5 +102,27 @@ describe('Phase 8C.1 controlled deploy guards', () => {
 		expect(deploy).toContain('restore_previous_image')
 		expect(rollback).toContain('first-calc:rollback')
 		expect(rollback).toMatch(/cannot be identified/i)
+	})
+
+	it('compose and rollback publish localhost-only host port 3003', () => {
+		const compose = fs.readFileSync(
+			path.join(root, 'docker-compose.yml'),
+			'utf8',
+		)
+		const deploy = fs.readFileSync(
+			path.join(root, 'scripts', 'deploy-production.sh'),
+			'utf8',
+		)
+		const rollback = fs.readFileSync(
+			path.join(root, 'scripts', 'rollback-production.sh'),
+			'utf8',
+		)
+		expect(compose).toMatch(/['"]127\.0\.0\.1:3003:3000['"]/)
+		expect(compose).not.toMatch(/^\s*-\s*['"]3003:3000['"]/m)
+		expect(deploy).toContain('127.0.0.1:3003:3000')
+		expect(rollback).toContain('127.0.0.1:3003:3000')
+		// Legacy images without HEALTHCHECK remain acceptable on rollback.
+		expect(deploy).toMatch(/running:healthy\|running:none/)
+		expect(rollback).toMatch(/running:healthy\|running:none/)
 	})
 })

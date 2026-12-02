@@ -5,8 +5,10 @@ services:
       dockerfile: Dockerfile
     container_name: first-calc
     restart: unless-stopped
+    # Bind to loopback only — Apache (or another host reverse proxy) reaches
+    # the app on 127.0.0.1:3003. Do not publish 0.0.0.0:3003 on production.
     ports:
-      - '3003:3000'
+      - '127.0.0.1:3003:3000'
     environment:
       - NODE_ENV=production
       - NEXT_TELEMETRY_DISABLED=1

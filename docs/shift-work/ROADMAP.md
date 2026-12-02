@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 8D.2 BLOCKED — SERVER GIT WORKSPACE MISSING — PRODUCTION UNCHANGED  
+**Status:** PHASE 8D.2 PROD CONFIG HOTFIX — AWAITING CI / OWNER DEPLOY APPROVAL  
 
 
 
@@ -59,7 +59,7 @@
 | **8C.1** | Final release blocker remediation | **COMPLETE / ACCEPTED** | Controlled SHA deploy + rollback + DE/pt-BR crumbs; Checkpoint #28. |
 | **Checkpoint #28** | Final RC freeze (8C.1) | **COMPLETE** | Final RC `ce74a4f564678b45d84e34fa8700da994f136773`; manual SHA deploy; merge does not auto-deploy. |
 | **8D.1** | Controlled release integration | **COMPLETE** | PR #8 → `21e69d5…`; deploy SHA with green CI `66bff5d…`. |
-| **8D.2** | Controlled production deployment | **BLOCKED** | SSH fixed; attempt `46925940152` failed clone into non-empty `/var/www/first-calc` without `.git`. See `PHASE_8D2_PRODUCTION_DEPLOYMENT.md`. |
+| **8D.2** | Controlled production deployment | **IN PROGRESS** | Server recovered; prod config hotfix (`127.0.0.1:3003:3000`) pending CI/deploy approval. See `PHASE_8D2_PROD_CONFIG_HOTFIX.md`. |
 | **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---
