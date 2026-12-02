@@ -1,8 +1,9 @@
 # First Calc — Project Strategy (Canonical)
 
-**Status:** Phase 3D.1 governance  
+**Status:** Updated 2026-12-02 — freemium direction recorded (D-20261202-01)  
 **Authority:** Owner-approved strategic principles  
-**Scope:** Site-wide orientation for First Calc, with Shift Work as the active product program
+**Scope:** Site-wide orientation for First Calc, with Shift Work as the active product program  
+**Freemium:** [`FREEMIUM_STRATEGY.md`](./FREEMIUM_STRATEGY.md)
 
 ---
 
@@ -18,17 +19,17 @@ Do **not** invent market volumes, competitive rankings, or revenue claims here. 
 
 | Principle | Meaning |
 |---|---|
-| **Product First** | Ship a useful, reliable tool before marketing surface area. Calendar correctness and usability beat thin landing pages. |
+| **Product First → Market First → SaaS Later** | Ship a high-quality free product and learn from international organic demand before accounts, billing, or cloud sync. See [`FREEMIUM_STRATEGY.md`](./FREEMIUM_STRATEGY.md). |
 | **SEO First** | Every indexable route needs distinct intent, unique copy, correct metadata, and internal links — never mass-generated thin pages. |
 | **AI Search readiness (AEO / GEO)** | Structure content for answer engines and generative engines: clear H1s, verifiable claims, original reproducible data, stable URLs, crawlable HTML. |
 | **International First** | Design for locales and national-only pages from the start; English-first launch does not mean English-only architecture. |
-| **Privacy First** | Personal schedules must not leak to analytics, ads, Webvisor, or public URLs. Dual-document isolation for Shift Work is mandatory until Phase 7 review. |
+| **Privacy First** | Personal schedules and user-entered calculation content must not be collected for advertising or analytics. Dual-document isolation stays until a verified, owner-approved ad configuration. Webvisor stays off sensitive tools. |
 | **Share First** | Sharing grows the product; share the **tool URL** or approved result formats — never encode private schedules in URLs. |
 | **Original Data** | Prefer engine-generated, reproducible calendars/stats over scraped competitor copy. |
 | **Verified Calculations** | Domain engine and releasable presets are source of truth; do not invent named rotations (Panama/Pitman/etc.) without verification. |
-| **App Ecosystem** | Web first; optional auth / Android sync later — never block core calendar on accounts. |
+| **App Ecosystem** | Promote verified mobile listings from the free web product. Unified accounts and sync are post-release, not a launch dependency. |
 | **Sustainable Growth** | Prefer compounding SEO, share, and localization over paid acquisition spikes that fight privacy. |
-| **Safe Monetization** | Ads and analytics on sensitive routes require Phase 7 review; never cover the calendar or capture PII. |
+| **Safe Monetization** | Advertising is the near-term revenue path (free, ad-supported). Interactive tools are **not** permanently excluded, but ads stay off until provider capabilities (including Yandex Autoplacement / input handling) are verified. Paid ad-free access is a later freemium direction — no prices or tiers yet. |
 | **Quality Gates** | STOP gates (G0–G5, G-privacy, Codex checkpoints) block progression; do not skip for convenience. |
 
 ---
@@ -38,7 +39,7 @@ Do **not** invent market volumes, competitive rankings, or revenue claims here. 
 1. **Owner explicit commands** in the current session (phase briefs, STOP/GO).  
 2. **`docs/shift-work/DECISIONS.md`** — approved decisions and deviations (strategic changes require a recorded decision).  
 3. **Phase 0C / Architecture contracts** (`SHIFT_WORK_PHASE0C_*.md`, especially Architecture, Product Spec, SEO Map) — **normative** for privacy, calculation, safety, and technical contracts.  
-4. **`docs/shift-work/STRATEGY.md` + this file** — permanent principles and accepted product positioning.  
+4. **`docs/FREEMIUM_STRATEGY.md` + `docs/shift-work/STRATEGY.md` + this file** — permanent principles, freemium direction, and product positioning.  
 5. **`docs/shift-work/STATUS.md` + `docs/shift-work/ROADMAP.md`** — current phase and ordered progress.  
    - STATUS/ROADMAP **must not silently override** Architecture, privacy, calculation, or safety contracts.  
 6. **`docs/shift-work/RESEARCH.md` + deposited research** — findings, hypotheses, and proposed opportunities (not automatic implementation scope).  
@@ -57,7 +58,7 @@ Conflicts → stop and request owner approval. Do not “pick a favorite” sile
 
 | Program | Location | Current gate |
 |---|---|---|
-| Shift Work Tools | `docs/shift-work/*`, `SHIFT_WORK_PHASE0C_*.md` | Post–Checkpoint #3; Phase 3E prep |
+| Shift Work Tools | `docs/shift-work/*`, `SHIFT_WORK_PHASE0C_*.md` | Phase 6 complete (Checkpoint #21); Phase 7 planning (freemium / ads) — see STATUS |
 | Site calculators / i18n / SEO | `docs/ARCHITECTURE.md`, `docs/SEO.md`, `docs/I18N.md`, `docs/ROADMAP.md` | Ongoing site maintenance |
 
 ---

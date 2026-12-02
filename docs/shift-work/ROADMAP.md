@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #21 COMPLETE — Phase 6 COMPLETE; Phase 7A next  
+**Status:** GIT CHECKPOINT #22 — freemium strategy accepted; Phase 7B next  
 
 
 
@@ -52,10 +52,10 @@
 | **5E** | Audit remediation | **COMPLETE** | Checkpoint #16; see `PHASE_5E_AUDIT_REMEDIATION.md` |
 | **5** | Persistence + export + comparison (parent) | **COMPLETE** | Checkpoints #13–#16; 5D NO-GO → 5E fix |
 | **6** | Localization (parent; Option B) | **COMPLETE** | Checkpoint #21; EN 24 + pt-BR 17 + de 18 = 59 combinations |
-| **7** | SEO, analytics, monetization | **NOT STARTED** (7A next) | **Mandatory** safe analytics/monetization review; architecture first |
+| **7** | SEO, analytics, monetization, app promotion | **IN PROGRESS** | 7A/7A.1 planning revised 2026-12-02 (D-20261202-02). No Shift Work ad activation until Yandex capabilities verified. No SaaS. |
 | **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4 |
-| **8B** | Release | **NOT STARTED** | G5 owner command only |
-| **9** | Post-launch expansion | **NOT STARTED** | Additional markets, vacation, pay, auth/sync; **no early B2B** (pt-BR/de moved into Phase 6 per D-20261201-26) |
+| **8B** | Initial public release | **NOT STARTED** | G5 owner command only. Free product; no mandatory SaaS. |
+| **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---
 
@@ -125,21 +125,27 @@
 | **Checkpoint #20** | Commit/push Phase 6E | **COMPLETE** — `6a4523014f912dd4fb8ef790da624c519e0bfba7` (local = remote) |
 | **6F** | Consolidated localization quality gate | **COMPLETE** — `PHASE_6F_LOCALIZATION_QUALITY_GATE.md` |
 | **6F.1** | Final localization closure | **COMPLETE** |
-| **Checkpoint #21** | Commit/push Phase 6F/6F.1; close Phase 6 | **COMPLETE** (SHA recorded in STATUS after push) |
+| **Checkpoint #21** | Commit/push Phase 6F/6F.1; close Phase 6 | **COMPLETE** — `b4b90a8fd8b416deea31affd71ad1846a46a907f` (local = remote) |
 
 **Phase 6 national outcomes (preserved for Phase 9):** BR 12×36 **DEFER**; BR 6×1 **DEFER**; BR 5×2 national pack **REJECT**; DE Kontischicht **DEFER**. Full-suite perf smoke load-sensitivity documented — not claimed entirely green.
 
-### Phase 7 subdivision (planning)
+### Phase 7 subdivision (revised 2026-12-02 — D-20261202-02)
+
+Historical 7A/7A.1 option analysis remains on record. The **current** direction supersedes the recommendation to keep interactive tools permanently free of third-party ads.
 
 | Subphase | Intent | Status |
 |---|---|---|
-| **7A** | Analytics / monetization / app ecosystem architecture | **NEXT** |
-| **7B** | Privacy-safe analytics | NOT STARTED |
-| **7C** | Advertising and consent | NOT STARTED |
-| **7D** | App ecosystem integration | NOT STARTED |
-| **7E** | Consolidated privacy/security quality gate | NOT STARTED |
+| **7A / 7A.1** | Architecture + origin-isolation options | **COMPLETE as research** — Stage-1 “no vendor ads on tools” is **superseded** as a permanent rule |
+| **7B** | Analytics with privacy restrictions | NOT STARTED — prefer existing Yandex Metrika + allowlisted goals; custom backend only if Metrika cannot meet the privacy bar |
+| **7C** | Advertising, consent, disclosures | NOT STARTED — investigate safe Autoplacement on interactive tools (**hypothesis** pending Yandex support). Controlled blocks = fallback. No activation until verified |
+| **7D** | App promotion | NOT STARTED — verified listings only; Google Play off until a public listing exists |
+| **7E** | Privacy/security quality gate (+ one Codex checkpoint after implementation) | NOT STARTED |
 
-No merge, deploy, indexing, or analytics/ads activation without owner command.
+No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release. No commit of 7A docs until an owner commit brief.
+
+### Architectural constraints to preserve (not new infrastructure)
+
+Calculation engines stay independent of auth and billing. Local-first behavior stays. Persistence should remain replaceable behind an asynchronous storage adapter and versioned backup contracts so a later platform account can attach. A single advertising policy must be able to turn ads off for a future subscriber without rewriting tools.
 
 ### Phase 5B UX requirements (recorded at Checkpoint #13)
 
@@ -170,12 +176,13 @@ Any acceleration or reordering of Phase 0–9 requires explicit owner approval +
 | Days Off Together (personal two-schedule) | Phase 5C | **Approved Extended MVP** |
 | Professional calendars | Phase 4 | **Approved when verified** |
 | Australia FIFO | Phase 4 | **Approved when verified** |
-| Brazil (pt-BR) and Germany (de) | Phase 9 | **Approved post-English** |
+| Brazil (pt-BR) and Germany (de) | Phase 6 (shipped) | **Approved** — moved from Phase 9 by D-20261201-26 |
 | Vacation optimization | Phase 9 / Post-MVP | **Approved deferred** |
 | Country-specific pay calculators | Phase 9 / Post-MVP | **Approved deferred** |
-| Optional sitewide auth + Android sync | Later | **Approved deferred** |
-| Safe analytics & monetization review | Phase 7 | **Approved mandatory** |
+| Optional sitewide auth + cloud sync + paid ad-free | Post-release (separate approval) | **Deferred** — see `docs/FREEMIUM_STRATEGY.md`. Not a pre-release milestone |
+| Safe analytics, advertising, app promotion | Phase 7 | **Approved mandatory** — D-20261202-02 |
 | Early B2B workforce management | — | **Excluded** |
+| SaaS before initial public release | — | **Excluded** (D-20261202-01) |
 
 ---
 

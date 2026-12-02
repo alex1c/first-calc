@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-01 (Checkpoint #21 — Phase 6 complete; Phase 7A next)  
+**Last updated:** 2026-12-02 (strategic freemium update — ready for owner review; not committed)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,44 +9,31 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **GIT CHECKPOINT #21 COMPLETE** — Phase **6 COMPLETE**; Phase **7A** analytics/monetization architecture next |
-| **Next** | Phase 7A architecture and planning (no activation). No merge, deploy, or indexing without owner command. |
+| **Phase** | **GIT CHECKPOINT #22** — freemium strategy and Phase 7 architecture accepted; Phase 7B next |
+| **Next** | Phase 7B privacy-aware Metrika (disabled by default). Shift Work ads stay **off** until the Yandex support reply verifies capabilities. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **Checkpoint #20** | `6a4523014f912dd4fb8ef790da624c519e0bfba7` |
-| **Checkpoint #21** | *(recorded after push — local must equal origin)* |
-| **Owner decision** | Option B — pt-BR + de in Phase 6 (D-20261201-26) |
-| **Privacy root** | All Shift Work routes under `(privacy)` |
+| **HEAD** | `b4b90a8fd8b416deea31affd71ad1846a46a907f` (Checkpoint #21; local = origin). Strategy and Phase 7 docs are **uncommitted**. |
+| **Direction** | Product First → Market First → SaaS Later (`docs/FREEMIUM_STRATEGY.md`, D-20261202-01) |
+| **Phase 7 ads** | Interactive tools are **not** permanently excluded. Safe Autoplacement is a **hypothesis** pending Yandex (D-20261202-02). No cross-origin migration. |
+| **Privacy root** | All Shift Work routes under `(privacy)` until a verified ad configuration is approved |
 | **Indexability** | All EN + pt-BR + de Shift Work pages **noindex**; sitemap excludes Shift Work |
 
-**Phase 6 closed inventory**
+**Phase 6 closed inventory:** EN **24** + pt-BR **17** + de **18** = **59** combinations.
 
-| Locale | Implemented pages |
-|---|---|
-| EN | **24** |
-| pt-BR | **17** |
-| de | **18** |
-| **Page×locale combinations** | **59** |
+**National recommendations preserved:** BR 12×36 **DEFER** (Phase 9); BR 6×1 **DEFER** (Phase 9); BR 5×2 national pack **REJECT**; DE Kontischicht **DEFER**.
 
-**National pattern recommendations (preserved)**
+**Phase 6 verification note:** full unit suite was **not** entirely green (NY perf smoke failed under full-suite load, passed in isolation); threshold not weakened.
 
-| Pattern | Recommendation |
-|---|---|
-| BR 12×36 | **DEFER** — Phase 9 priority candidate |
-| BR 6×1 | **DEFER** — Phase 9 priority candidate |
-| BR 5×2 national pack | **REJECT** duplicate pack; retain localized international `5-on-2-off` / “escala 5x2” |
-| DE Kontischicht | **DEFER** |
-
-**Reports:**  
-[`PHASE_6F_LOCALIZATION_QUALITY_GATE.md`](./PHASE_6F_LOCALIZATION_QUALITY_GATE.md)  
-[`PHASE_6F_NATIONAL_PATTERN_PROPOSALS.md`](./PHASE_6F_NATIONAL_PATTERN_PROPOSALS.md)
-
-### Verification note (Phase 6F / 6F.1)
-
-Full unit suite was **not** entirely green: NY year performance smoke failed once under full-suite load (~2816 ms vs 2500 ms gate) and **passed in isolation** (~780 ms). Documented as machine-load sensitivity; threshold **not** weakened. Phase 6F unit gate **13** passed; Playwright 6F **8** passed; lint / i18n / build / tsc passed (pre-existing unrelated warnings).
+**Planning docs (uncommitted):**  
+[`../FREEMIUM_STRATEGY.md`](../FREEMIUM_STRATEGY.md)  
+[`PHASE_7A1_MONETIZATION_DECISION.md`](./PHASE_7A1_MONETIZATION_DECISION.md)  
+[`PHASE_7A_MONETIZATION_ARCHITECTURE.md`](./PHASE_7A_MONETIZATION_ARCHITECTURE.md)  
+[`PHASE_7A_PRIVACY_THREAT_MODEL.md`](./PHASE_7A_PRIVACY_THREAT_MODEL.md)  
+[`PHASE_7A_ANALYTICS_EVENT_CONTRACT.md`](./PHASE_7A_ANALYTICS_EVENT_CONTRACT.md)
 
 ---
 
 ## Agent operating reminder
 
-**Checkpoint #21** closes Phase 6. Proceed to Phase **7A** architecture/planning only. Preserve privacy isolation and noindex. Do not activate analytics/ads, merge, deploy, or index without owner command.
+No production code, auth, billing, cloud storage, ad activation, commit, or push in this update. SaaS is post-release. Preserve free functionality and noindex.

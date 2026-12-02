@@ -1,7 +1,8 @@
 # Shift Work Tools — Strategy (Canonical)
 
-**Status:** Phase 3D.2 — research deposited; long-term direction accepted  
+**Status:** Updated 2026-12-02 — freemium direction (D-20261202-01); Phase 6 complete  
 **Parent:** [`docs/PROJECT_STRATEGY.md`](../PROJECT_STRATEGY.md)  
+**Freemium:** [`docs/FREEMIUM_STRATEGY.md`](../FREEMIUM_STRATEGY.md)  
 **Normative specs:** `SHIFT_WORK_PHASE0C_{PRODUCT_SPEC,ARCHITECTURE,SEO_MAP,IMPLEMENTATION_PLAN}.md`  
 **Decisions log:** [`DECISIONS.md`](./DECISIONS.md)  
 **Research:** [`RESEARCH.md`](./RESEARCH.md)
@@ -26,17 +27,18 @@ Build a privacy-first, verified, shareable shift-work calendar and related tools
 
 | Principle | Shift Work implication |
 |---|---|
-| **Product First** | Calendar + domain engine before indexable pattern landings. Tool above the fold on every tool route. |
+| **Product First** | Calendar + domain engine before indexable pattern landings. Tool above the fold on every tool route. Free product quality comes before SaaS. |
+| **Market First** | International organic launch (EN, pt-BR, de) and real demand before paid tiers. |
 | **SEO First** | Ship only pages with distinct intent, verified presets, and unique copy. No thin Panama/Pitman clones. |
 | **AEO / GEO** | Answer-shaped pages: clear H1, reproducible engine-backed claims, crawlable HTML, stable URLs — from the beginning of public content work. |
 | **International First** | English-first launch; national markets **pt-BR** and **de** ship in Phase 6 (Option B / D-20261201-26) without fake EN URLs; other Shift Work locales deferred. |
-| **Privacy First** | Dual-document isolation for personal schedules; noindex on schedule UI until an approved release/indexing gate. |
+| **Privacy First** | Personal schedule content stays out of ads, analytics, and Webvisor. Dual-document isolation remains until a verified ad configuration. noindex until the release/indexing gate. |
 | **Share First** | Share tool URL / approved summaries; never encode personal schedules in URLs; preview before personal share. |
 | **Original Data** | Prefer engine-generated calendars and stats over scraped competitor content. |
-| **Verified Calculations** | Domain engine + releasable presets only; unverified named rotations stay deferred. |
-| **App Ecosystem** | Web MVP without accounts; Android/web ecosystem later; optional auth/sync later. |
-| **Sustainable Growth** | SEO + share + localization compound; avoid paid tactics that fight privacy isolation. |
-| **Safe Monetization** | Mandatory Phase 7 review; ads must not cover calendar or capture schedule PII. |
+| **Verified Calculations** | Domain engine + releasable presets only; unverified named rotations stay deferred. Engines stay independent of auth and billing. |
+| **App Ecosystem** | Promote verified mobile listings. Accounts and cloud sync are post-release. |
+| **Sustainable Growth** | SEO + share + localization compound. Advertising supports the free product without capturing schedule content. |
+| **Safe Monetization** | Phase 7 advertising is strategic. Tools are not permanently excluded from ads. Activation waits on verified Yandex capabilities, consent, and matching privacy disclosures. Webvisor off sensitive tools. Controlled ad blocks are the fallback. |
 | **Quality Gates** | G0–G5, G-privacy, Codex checkpoints; STOP blocks progression. |
 
 ---
@@ -59,9 +61,10 @@ Preserve (do not silently drop or reorder against Phase 0–9):
 | Brazil and Germany as priority localization markets | **Approved in Phase 6** (Option B / D-20261201-26; was Phase 9 under D-20261127-03) |
 | Vacation optimization | **Approved deferred** (Post-MVP / Phase 9) |
 | Android/web ecosystem | **Approved deferred** |
-| Safe analytics and monetization in Phase 7 | **Approved mandatory** |
-| Optional sitewide authentication and synchronization later | **Approved deferred** |
-| **No early B2B workforce-management expansion** | **Approved exclusion** |
+| Safe analytics and monetization in Phase 7 | **Approved mandatory** — revised 2026-12-02 (D-20261202-02): ads on tools are a working hypothesis pending Yandex, not a permanent exclusion |
+| Optional sitewide authentication, cloud sync, and paid ad-free access | **Approved deferred — post-release** (see `docs/FREEMIUM_STRATEGY.md`). Not a Phase 7–8 implementation milestone. No prices or tiers yet. |
+| **No early B2B workforce-management expansion** | **Approved exclusion** (unchanged) |
+| **No SaaS before initial public release** | **Approved** (D-20261202-01) |
 
 Any acceleration or reordering of Phase 0–9 requires **explicit owner approval** and a recorded decision.
 
@@ -73,7 +76,11 @@ Any acceleration or reordering of Phase 0–9 requires **explicit owner approval
 - Treating research **proposals** as unconditional publication quotas.  
 - Shipping unverified named-pattern landings.  
 - Early B2B workforce-management SaaS expansion.  
-- Weakening privacy isolation for growth experiments.  
+- Implementing accounts, billing, or cloud sync before the initial public release.  
+- Defining prices, subscription tiers, or payment providers before a separate owner decision.  
+- Activating Shift Work advertising before Yandex capabilities and privacy requirements are verified.  
+- Treating Yandex Autoplacement-on-tools as a verified fact (it is a working hypothesis).  
+- Weakening calculation correctness for growth experiments.  
 - Merge/deploy without G5 owner command.  
 - STATUS/ROADMAP silently overriding Architecture, privacy, calculation, or safety contracts.
 
@@ -83,7 +90,8 @@ Any acceleration or reordering of Phase 0–9 requires **explicit owner approval
 
 | Doc | Role |
 |---|---|
-| [`ROADMAP.md`](./ROADMAP.md) | Ordered Phase 0–9 + 3A–3F status |
+| [`docs/FREEMIUM_STRATEGY.md`](../FREEMIUM_STRATEGY.md) | Platform freemium direction |
+| [`ROADMAP.md`](./ROADMAP.md) | Ordered Phase 0–9 progress |
 | [`SEO_AEO_GEO.md`](./SEO_AEO_GEO.md) | SEO / AEO / GEO posture + first cluster candidates |
 | [`RESEARCH.md`](./RESEARCH.md) | Research package index |
 | [`DECISIONS.md`](./DECISIONS.md) | Approved decisions |

@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #21 — Phase 6 COMPLETE (59 combinations); Phase 7A next; national patterns DEFER/REJECT preserved for Phase 9; durable comparison storage decision still open; Phase 5D historical NO-GO preserved  
+**Status:** Checkpoint #21 `b4b90a8…` — Phase 6 COMPLETE; freemium direction recorded 2026-12-02 (uncommitted); Phase 7 revised — ads on tools are a hypothesis pending Yandex; national DEFER/REJECT preserved; SaaS post-release only  
 
 
 
@@ -148,12 +148,17 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | BR national presets 12×36 / 6×1 | Phase 9 candidate | **DEFER** — validation requirements preserved; still blocked |
 | BR 5×2 national pack (separate from international) | — | **REJECT** — keep localized international `5-on-2-off` |
 | DE Kontischicht / complex continuous patterns | Phase 9 candidate | **DEFER** — blocked; no automatic preset approval |
-| Safe analytics + monetization architecture | Phase 7A | **Next** (planning only) |
-| Privacy-safe analytics implementation | Phase 7B | After 7A acceptance |
-| Advertising + consent | Phase 7C | After 7A/7B gates |
-| App ecosystem integration | Phase 7D | After architecture |
-| Privacy/security quality gate | Phase 7E | End of Phase 7 |
-| Safe analytics + monetization review (parent) | Phase 7 | **Mandatory** |
+| Safe analytics + monetization architecture | Phase 7A / 7A.1 | **Research complete** — permanent “no ads on tools” recommendation **superseded** by D-20261202-02 |
+| Privacy-restricted analytics (prefer Metrika + allowlisted goals) | Phase 7B | Next after owner review of strategic update. Custom backend only if Metrika cannot comply |
+| Advertising, consent, disclosures | Phase 7C | After Yandex support verifies Autoplacement / disableGrab / inputs / localStorage. Controlled blocks = fallback. No activation yet |
+| App promotion | Phase 7D | Verified listings only. Google Play off until a public listing exists |
+| Privacy/security quality gate | Phase 7E | End of Phase 7; one Codex privacy checkpoint after implementation |
+| Safe analytics + monetization review (parent) | Phase 7 | **Mandatory / in progress** |
+| Cross-origin storage isolation | — | **Not started** — deferred; not a Phase 7 milestone |
+| Accounts, billing, cloud sync, paid ad-free | Post-release | **Deferred** — `docs/FREEMIUM_STRATEGY.md`. No prices yet |
+| Repository CSP / security headers plan | Phase 7C–7E | Currently absent in `next.config.js` |
+| Privacy policy rewrite (match actual Metrika/Webvisor/ads) | Phase 7C | Generic policy today; required before activation |
+| Bing Webmaster verification meta | Phase 7 | Not in app layouts today |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
 | Final QA + release | Phase 8A/8B | |
 | Additional Shift Work locales (fr/es/pl/it/…) | Phase 9 | After pt-BR/de |

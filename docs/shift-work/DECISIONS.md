@@ -487,7 +487,38 @@
 - **Authority:** Owner Checkpoint #21 + Phase 7A brief  
 - **Summary:** Closes Phase 6 localization (Option B) at **59** page×locale combinations (EN 24 + pt-BR 17 + de 18). Preserves national recommendations: BR 12×36 **DEFER** (Phase 9 candidate), BR 6×1 **DEFER** (Phase 9 candidate), BR 5×2 national pack **REJECT**, DE Kontischicht **DEFER**. Preserves historical validation requirements and the documented full-suite performance smoke limitation (not claimed entirely green). Phase **7A** architecture/planning follows; no analytics/ads activation, merge, deploy, or indexing in this checkpoint.  
 - **Source:** Checkpoint #21 commit `feat(shift-work): complete international localization quality gate`  
-- **Recorded SHA:** filled in STATUS after push (local = remote)  
+- **Recorded SHA:** `b4b90a8fd8b416deea31affd71ad1846a46a907f` (Checkpoint #21; local = remote)  
+
+### D-20261201-35 — Phase 7A monetization architecture
+
+- **Status:** **Findings accepted**; monetization posture **superseded in part by D-20261202-02** (documents remain; not committed)  
+- **Authority:** Owner Checkpoint #21 + Phase 7A brief; D-20261128-05  
+- **Summary:** Inventories confirmed tracked Metrika (Webvisor on) + Yandex Autoplacement vs privacy dual-root isolation; documents same-origin localStorage residual risk; compared YAN vs future AdSense; consent notes without legal advice; app promo without unverified store links. The recommendation to keep vendor ads permanently off interactive tools is **not** the current owner direction.  
+- **Source:** `PHASE_7A_MONETIZATION_ARCHITECTURE.md`; `PHASE_7A_PRIVACY_THREAT_MODEL.md`; `PHASE_7A_ANALYTICS_EVENT_CONTRACT.md`  
+
+### D-20261202-01 — Freemium direction: Product First → Market First → SaaS Later
+
+- **Status:** **Approved** (documentation only; no implementation)  
+- **Authority:** Owner strategic update 2026-12-02  
+- **Summary:** First Calc evolves toward an international freemium ecosystem of calculators, planners, and personal productivity tools. Near term: high-quality free product, international launch, organic growth, advertising, verified app promotion, learning from demand. Long term (after public release, separate approval): free ad-supported access, paid ad-free access with advanced functionality, possible platform-wide subscription, unified account, cloud sync, web and mobile integration. **No SaaS before the initial public release.** No prices, tiers, payment providers, or premium boundaries yet. Existing free functionality is preserved. Engines stay independent of auth and billing; local-first stays; storage adapters and versioned contracts should remain replaceable; advertising policy must later be able to support ad-free subscribers. Avoid speculative SaaS infrastructure.  
+- **Source:** `docs/FREEMIUM_STRATEGY.md`  
+- **Preserved exclusions:** no early B2B workforce management; privacy contracts still forbid sending schedule content to ads or analytics.  
+
+### D-20261202-02 — Phase 7 revision: advertising on tools is a hypothesis, not a ban
+
+- **Status:** **Approved as planning direction** (no activation, no commit)  
+- **Authority:** Owner strategic update 2026-12-02; supersedes the *permanent* tool-ad exclusion in Phase 7A.1 Stage 1  
+- **Summary:** Owner does not approve permanently excluding interactive tools from advertising. Preferred path: keep Yandex Autoplacement where technically and legally appropriate; investigate safe ads on interactive calculator pages; disable collection of user-entered calculation content for advertising where the provider supports it; disable Webvisor on sensitive tools; keep local calculation and storage; apply consent; update privacy disclosures to match actual behavior. Owner has submitted a Yandex Advertising Network support request on disableGrab, Autoplacement, input fields, and localStorage. **Safe Autoplacement on tools is a working hypothesis, not a verified fact.** Do not activate Shift Work advertising until provider capabilities and privacy requirements are verified. Controlled advertising blocks remain the fallback. Same-origin script access to localStorage remains a residual risk. **Do not start cross-origin migration now.** Analytics: prefer existing Metrika with privacy restrictions and allowlisted product events; build a custom first-party backend only if Metrika cannot meet the privacy bar. No session replay on sensitive tools. No personal schedule data in analytics events.  
+- **Historical record retained:** 7A.1 options A–D and the Stage 1 A+D recommendation stay in `PHASE_7A1_MONETIZATION_DECISION.md` as the prior recommendation, explicitly marked superseded where they conflict with this decision.  
+- **Still open:** Yandex support reply; consent scope; privacy-policy rewrite; verified store URLs.  
+
+### D-20261202-03 — Checkpoint #22: freemium strategy and Phase 7 architecture accepted
+
+- **Status:** **Accepted**  
+- **Authority:** Owner Checkpoint #22 brief  
+- **Summary:** Commits the accepted freemium strategy (D-20261202-01), Phase 7 revision (D-20261202-02), `docs/FREEMIUM_STRATEGY.md`, and Phase 7A / 7A.1 architecture documents. Preserves historical decisions, explicit supersession, the open Yandex support questions, and the same-origin storage risk. No SaaS implementation before the initial public release. Phase 7B follows; no advertising or Shift Work analytics activation in this checkpoint.  
+- **Source:** this commit  
+- **Recorded SHA:** recorded in Phase 7B status after push (local must equal remote)  
 
 ---
 
@@ -498,6 +529,7 @@
 3. When to apply site-wide GPTBot / Google-Extended opt-out in `robots.txt` / CDN?  
 4. When standalone Am I Working gains enough distinct intent to ship?  
 5. 2028 year page creation timing (after 2027 utility window)?  
-6. Whether to add FAQPage JSON-LD later for pattern Q&A blocks?
+7. Whether Yandex can disable input/localStorage capture (`disableGrab` or equivalent) for Autoplacement on calculator pages? **Open — support request submitted; not verified.**  
+8. Whether Metrika allowlisted goals can be used without a custom analytics backend? **Open until a privacy-restricted configuration is proven.**
 
 Record answers here when decided.
