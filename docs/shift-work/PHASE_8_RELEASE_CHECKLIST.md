@@ -1,9 +1,9 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** GIT CHECKPOINT #27 — RELEASE CANDIDATE FROZEN (pending SHA after commit)  
+**Status:** GIT CHECKPOINT #27 — RELEASE CANDIDATE FROZEN  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **Phase 8 baseline HEAD:** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
-**Checkpoint #27:** Phase 8 docs + e2e maintenance committed/pushed; immutable RC SHA recorded in STATUS after push
+**Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`
 
 Use this checklist for owner go/no-go. Items marked **DONE** were verified in Phase 8. Items marked **OWNER** require explicit approval before action.
 

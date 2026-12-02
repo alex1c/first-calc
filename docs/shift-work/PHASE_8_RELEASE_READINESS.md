@@ -5,7 +5,7 @@
 **Branch:** `feature/shift-work-tools`  
 **Worktree:** `D:\petProject\first-calc-shift-work`  
 **Baseline HEAD (Checkpoint #26 tip):** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
-**Checkpoint #27:** Phase 8 docs + e2e maintenance (immutable SHA after push; see STATUS)  
+**Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`  
 **merge-base with `origin/main`:** `73ce02abf450de27af78592f00cac61cc687c656` (= `origin/main`; feature contains main)
 
 **Verdict:** Scenario B release candidate is **frozen** for owner go-live decisions. No release-blocking product defects. Indexing, merge, deploy, Shift Work analytics/ads, and Scenario B public go-live remain **owner-gated**.
