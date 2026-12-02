@@ -556,6 +556,22 @@
 - **Status:** **Accepted**  
 - **Authority:** Owner Checkpoint #24 brief  
 - **Summary:** Commits accepted Phase 7D infrastructure (with international RuStore promotion disabled) and PWA/TWA strategic documentation. Phase 7C.1 advertising readiness follows without activation.  
+- **Source:** Checkpoint #24 commit  
+- **Recorded SHA:** `1a2ea0fe1717bb27a86fe0339c83e8a38cf0acfb` (local = remote at Checkpoint #24)  
+
+### D-20261202-09 — Phase 7C.1 advertising readiness accepted
+
+- **Status:** **Accepted** (Shift Work advertising remains disabled; not production-activated)  
+- **Authority:** Owner Checkpoint #25 brief  
+- **Summary:** Accepts the shared collection policy extension with `SHIFT_WORK_ADVERTISING_ENABLED = false` and prepared `controlled-manual-blocks` mode. Consent/provider/legal distinctions, English privacy-policy updates matching current runtime, and the Yandex activation checklist are preserved. No Shift Work ads or Metrika activation. Autoplacement-on-tools remains a hypothesis. Same-origin localStorage residual risk remains open.  
+- **Source:** `PHASE_7C1_ADVERTISING_READINESS.md`  
+- **Recorded SHA:** recorded after Checkpoint #25 push (local must equal remote)  
+
+### D-20261202-10 — Checkpoint #25: advertising controls and privacy disclosures
+
+- **Status:** **Accepted**  
+- **Authority:** Owner Checkpoint #25 brief  
+- **Summary:** Commits accepted Phase 7C.1 implementation and documentation. Preserves all documented limitations and pending activation requirements. Phase 7E audit readiness follows without new functionality, activation, CMP, SaaS, or PWA implementation.  
 - **Source:** this commit  
 - **Recorded SHA:** recorded after push (local must equal remote)  
 

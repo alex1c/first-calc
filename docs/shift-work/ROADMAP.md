@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #24 COMPLETE — Phase 7D accepted; PWA/TWA Phase 9 research recorded; temporary order 7B → 7D → 7C → 7E  
+**Status:** GIT CHECKPOINT #25 COMPLETE — Phase 7C.1 accepted; Phase 7E audit readiness next  
 
 
 
@@ -139,11 +139,13 @@ Historical 7A/7A.1 option analysis remains on record. The **current** direction 
 | **7B** | Privacy-aware Yandex Metrika (disabled) | **COMPLETE / ACCEPTED** — `PHASE_7B_PRIVACY_AWARE_METRIKA.md` |
 | **Checkpoint #23** | Commit Phase 7B | **COMPLETE** — `f377620f026a64ee3c9abe8d76add4c536417787` |
 | **7D** | App promotion | **COMPLETE / ACCEPTED** — infrastructure preserved; RuStore off EN/pt-BR/de; Google Play off — `PHASE_7D_APP_ECOSYSTEM.md` |
-| **Checkpoint #24** | Commit Phase 7D + PWA/TWA strategy docs | **COMPLETE** — SHA recorded after push |
-| **7C / 7C.1** | Advertising readiness (then activation later) | NEXT — prepare only while Yandex support is pending |
-| **7E** | Privacy/security quality gate (+ one Codex checkpoint after implementation) | NOT STARTED |
+| **Checkpoint #24** | Commit Phase 7D + PWA/TWA strategy docs | **COMPLETE** — `1a2ea0fe1717bb27a86fe0339c83e8a38cf0acfb` |
+| **7C.1** | Advertising readiness | **COMPLETE / ACCEPTED** — `PHASE_7C1_ADVERTISING_READINESS.md` (not activated) |
+| **Checkpoint #25** | Commit Phase 7C.1 | **COMPLETE** — SHA recorded after push |
+| **7C** | Advertising activation | NOT STARTED — blocked on Yandex support + owner GO |
+| **7E** | Privacy/security quality gate (+ one Codex checkpoint after implementation) | NEXT — audit readiness package; no new functionality |
 
-Temporary execution order while Yandex advertising support is pending: **7B → 7D → 7C → 7E**. Phase numbering and original scope are preserved. No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release. PWA/TWA is Phase 9 research only (D-20261202-07).
+Temporary execution order while Yandex advertising support is pending: **7B → 7D → 7C → 7E**. No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release. PWA/TWA is Phase 9 research only (D-20261202-07).
 
 ### Architectural constraints to preserve (not new infrastructure)
 

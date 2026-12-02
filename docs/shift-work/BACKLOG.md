@@ -151,9 +151,9 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Safe analytics + monetization architecture | Phase 7A / 7A.1 | **Research complete** — permanent “no ads on tools” recommendation **superseded** by D-20261202-02 |
 | Privacy-restricted analytics (prefer Metrika + allowlisted goals) | Phase 7B | **COMPLETE / ACCEPTED** (Checkpoint #23) — disabled; restricted profile prepared; mocks for automated vendor tests; account-level goals/forms unresolved |
 | App promotion | Phase 7D | **COMPLETE / ACCEPTED** (Checkpoint #24) — infrastructure preserved; RuStore disabled on EN/pt-BR/de; prepared for future `ru`; Google Play off until verified listing |
-| Advertising readiness | Phase 7C.1 | NEXT — prepare controls, consent research, privacy disclosures; no activation while Yandex support pending |
+| Advertising readiness | Phase 7C.1 | **COMPLETE / ACCEPTED** (Checkpoint #25) — policy flags, consent research, privacy-policy update, activation checklist. Not activated |
 | Advertising activation | Phase 7C | Blocked on Yandex support (Autoplacement / disableGrab / inputs / localStorage). Controlled blocks = fallback |
-| Privacy/security quality gate | Phase 7E | End of Phase 7; one Codex privacy checkpoint after implementation |
+| Privacy/security quality gate | Phase 7E | NEXT — consolidated audit readiness; one Codex privacy checkpoint after implementation (not invoked yet) |
 | First Calc Mobile Web (PWA / TWA) | Phase 9 research | **Approved direction** (D-20261202-07) — feasibility only; no implementation now; must not delay release |
 | Safe analytics + monetization review (parent) | Phase 7 | **Mandatory / in progress** |
 | Cross-origin storage isolation | — | **Not started** — deferred; not a Phase 7 milestone |

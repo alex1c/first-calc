@@ -3,7 +3,7 @@
 **Status:** COMPLETE / ACCEPTED (Checkpoint #24) — international RuStore promotion temporarily disabled  
 **Date:** 2026-12-02  
 **Checkpoint #23:** `f377620f026a64ee3c9abe8d76add4c536417787`  
-**Checkpoint #24:** pending push SHA  
+**Checkpoint #24:** `1a2ea0fe1717bb27a86fe0339c83e8a38cf0acfb`  
 **Authority:** D-20261202-01, FREEMIUM_STRATEGY, Phase 7A app plan, Phase 7B event contract  
 
 Temporary Phase 7 execution order while Yandex advertising support is pending: **7B → 7D → 7C → 7E**.
