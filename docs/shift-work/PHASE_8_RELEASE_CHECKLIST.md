@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** GIT CHECKPOINT #28 COMPLETE — FINAL RC READY FOR CONTROLLED RELEASE  
+**Status:** PHASE 8D.1 COMPLETE — MAIN CI GREEN — READY FOR MANUAL PRODUCTION DEPLOYMENT  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -104,9 +104,9 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Rollback tag / state / auto-restore + manual `rollback-production.sh`
 - [x] Safe transition from old `workflow_run` documented (`docs/DEPLOYMENT.md`)
 - [x] Local fixture + unit deploy guards (not production)
-- [ ] **OWNER:** Authorize merge to main
+- [x] **OWNER:** Authorize merge to main — done (PR #8)
 - [ ] **OWNER:** Authorize first controlled SHA production deploy
-- [x] Phase 8 / 8C.1 itself: no merge / no production deploy
+- [x] Phase 8 / 8C.1 itself: no production deploy
 
 ## K. Final independent audit
 
@@ -142,11 +142,20 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Commit remediation + evidence; push `feature/shift-work-tools`
 - [x] Confirm 519 unit tests; 59 noindex; SW analytics/ads off
 - [x] Read-only Actions inspection: no queued/running deploys; remote workflow currently `disabled_manually`
-- [ ] **OWNER:** Re-enable Actions workflow “Deploy to Server” before first controlled dispatch (repo setting)
-- [ ] **OWNER:** Authorize merge to main
-- [ ] **OWNER:** Authorize first controlled SHA production deploy
+- [x] Owner authorized Scenario B + merge
+
+## Phase 8D.1 — Controlled release integration
+
+- [x] Pre-merge gate (RC/main ancestry; deploy disabled; no queued deploys; Scenario B posture)
+- [x] Merge PR #8 → main `21e69d50662fa4768ee06cd7ca75e3fa2419820a`
+- [x] Follow-up CI unblockers on main: Ubuntu 24.04 pin (PR #9); consent-aligned legacy e2e (PR #10)
+- [x] CI **success** for exact deploy SHA `66bff5d00c72508068503411394cadbd5df687f8` (run 46918727414)
+- [x] `deploy.yml` on main: `workflow_dispatch` only; verify-deploy + detached SHA; concurrency `production-deploy`; rollback preserve
+- [x] Deploy workflow remains **`disabled_manually`**; no production deployment started
+- [ ] **OWNER:** Re-enable Actions workflow “Deploy to Server”
+- [ ] **OWNER:** `workflow_dispatch` with SHA `66bff5d00c72508068503411394cadbd5df687f8`
 - [ ] Indexing / vendor activation — **still blocked**
 
 ## STOP
 
-No merge, deploy, indexing, or vendor activation without further owner command.
+No deploy, indexing, or vendor activation without further owner command. Deploy workflow must stay disabled until the owner enables it for the manual dispatch.

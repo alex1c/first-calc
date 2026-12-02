@@ -1,6 +1,7 @@
 # Phase 8A–8B — Release Readiness Report
 
-**Status:** GIT CHECKPOINT #28 COMPLETE — FINAL RC READY FOR CONTROLLED RELEASE  
+**Status:** PHASE 8D.1 COMPLETE — MAIN CI GREEN — READY FOR MANUAL PRODUCTION DEPLOYMENT  
+**Manual deploy SHA:** `66bff5d00c72508068503411394cadbd5df687f8`  
 **Date:** 2026-12-02  
 **Branch:** `feature/shift-work-tools`  
 **Worktree:** `D:\petProject\first-calc-shift-work`  
