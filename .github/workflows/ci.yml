@@ -9,7 +9,9 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pin Ubuntu 24.04: ubuntu-latest moved to 26.04 where Playwright 1.57
+    # cannot install chromium (--with-deps). Keeps CI releasable for deploy SHA gates.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
