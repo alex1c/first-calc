@@ -1,14 +1,15 @@
 # Phase 8A–8B — Release Readiness Report
 
-**Status:** GIT CHECKPOINT #27 — RELEASE CANDIDATE FROZEN  
+**Status:** GIT CHECKPOINT #28 COMPLETE — FINAL RC READY FOR CONTROLLED RELEASE  
 **Date:** 2026-12-02  
 **Branch:** `feature/shift-work-tools`  
 **Worktree:** `D:\petProject\first-calc-shift-work`  
 **Baseline HEAD (Checkpoint #26 tip):** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
 **Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`  
+**Tip at 8C.1 start:** `8924d454da5c69c57c8685a1ff16198bdf410021`  
 **merge-base with `origin/main`:** `73ce02abf450de27af78592f00cac61cc687c656` (= `origin/main`; feature contains main)
 
-**Verdict:** Scenario B release candidate is **frozen** for owner go-live decisions. No release-blocking product defects. Indexing, merge, deploy, Shift Work analytics/ads, and Scenario B public go-live remain **owner-gated**.
+**Verdict:** Scenario B product/privacy remains release-ready under noindex. Independent Phase 8C audit recorded a **deploy NO-GO** ([`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)); Phase 8C.1 remediates controlled SHA deploy, rollback, and DE/pt-BR Home breadcrumbs ([`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)). Indexing, merge, controlled deploy, Shift Work analytics/ads, and Scenario B public go-live remain **owner-gated**.
 
 Companion checklist: [`PHASE_8_RELEASE_CHECKLIST.md`](./PHASE_8_RELEASE_CHECKLIST.md)
 
@@ -240,9 +241,11 @@ Privacy/consent/SEO assertions were **aligned or strengthened** (multi-locale hr
 | Topic | Notes |
 |---|---|
 | Integration risk | `origin/main` is ancestor of feature → integrating feature into main should not pull conflicting main-only commits; still require CI on merge PR |
-| Deploy path | `.github/workflows/deploy.yml` runs after successful CI on **`main`** (or workflow_dispatch) |
-| Rollback | Redeploy previous `main` artifact / prior git SHA via existing deploy workflow; keep SW noindex until intentional flip |
-| This phase | **No merge, no deploy, no indexing activation** |
+| Deploy path (8C.1) | `.github/workflows/deploy.yml` is **workflow_dispatch + full SHA only** — merge/CI on main does **not** auto-deploy |
+| SHA gates | `scripts/verify-deploy-candidate.sh` — main ancestry + successful workflow named `CI` for that exact SHA; fail closed |
+| Rollback | Local `first-calc:rollback` tag + `.deploy-state.json`; auto-restore on health fail; `scripts/rollback-production.sh` |
+| Docs | [`docs/DEPLOYMENT.md`](../DEPLOYMENT.md) |
+| This phase | **No merge, no production deploy, no indexing activation** (local fixture/unit only) |
 
 ### Exact registry change for future indexing (owner-only)
 

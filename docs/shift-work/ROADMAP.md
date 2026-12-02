@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #27 COMPLETE — RELEASE CANDIDATE FROZEN  
+**Status:** GIT CHECKPOINT #28 COMPLETE — FINAL RC READY FOR CONTROLLED RELEASE  
 
 
 
@@ -55,6 +55,9 @@
 | **7** | SEO, analytics, monetization, app promotion | **COMPLETE (implementation)** | 7A–7D + 7C.1 + 7E.1–7E.3 done (D-20261202-11/12). Shift Work vendors still off. Monetization activation deferred. No SaaS. |
 | **8A** | Final QA & release readiness | **COMPLETE (Cursor)** | See `PHASE_8_RELEASE_READINESS.md` + checklist. Independent Codex audit still owner-invoked. |
 | **8B** | Initial public release | **READY FOR OWNER COMMAND** | Scenario B RC prepared; merge/deploy/indexing/go-live each need explicit approval. Free product; no mandatory SaaS. |
+| **8C** | Independent release audit | **COMPLETE — NO-GO (deploy)** | Historical: `PHASE_8C_INDEPENDENT_AUDIT.md`. Product/privacy PASS; deploy ops NO-GO. |
+| **8C.1** | Final release blocker remediation | **COMPLETE / ACCEPTED** | Controlled SHA deploy + rollback + DE/pt-BR crumbs; Checkpoint #28. |
+| **Checkpoint #28** | Final RC freeze (8C.1) | **COMPLETE** | Manual SHA deploy; merge does not auto-deploy. |
 | **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---

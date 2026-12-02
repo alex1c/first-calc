@@ -1,5 +1,8 @@
 # Deployment Guide for first-calc
 
+> **Phase 8C.1 controlled production deploy** is documented in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).  
+> Merging to `main` does **not** deploy. Production requires an explicit Actions `workflow_dispatch` with a full commit SHA that is on `main` and has successful CI. Prefer that procedure over the legacy tip-chase steps below.
+
 This guide explains how to deploy the first-calc application to a server using Docker and Apache.
 
 ## Prerequisites

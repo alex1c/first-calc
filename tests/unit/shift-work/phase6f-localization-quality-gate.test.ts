@@ -172,9 +172,12 @@ describe('Phase 6F SEO / AEO / GEO across 59 combinations', () => {
 	it('breadcrumbs are locale-aware and self-consistent', () => {
 		const en = getShiftWorkBreadcrumbs('en', 'SW-002')
 		expect(en[0]?.label).toBe('Home')
+		expect(en[0]?.href).toBe('/')
 		expect(en.map((c) => c.label)).toEqual(['Home', 'Shift Work', 'Calendar'])
 		const pt = getShiftWorkBreadcrumbs('pt-BR', 'SW-002')
 		expect(pt[0]?.label).toBe('Início')
+		// Market locales have no site homepage — Home points at English `/`.
+		expect(pt[0]?.href).toBe('/')
 		expect(pt.map((c) => c.label)).toEqual([
 			'Início',
 			'Escala de Trabalho',
@@ -183,6 +186,7 @@ describe('Phase 6F SEO / AEO / GEO across 59 combinations', () => {
 		expect(pt.at(-1)?.href).toBe('/pt-BR/shift-work/calendario')
 		const de = getShiftWorkBreadcrumbs('de', 'SW-002')
 		expect(de[0]?.label).toBe('Start')
+		expect(de[0]?.href).toBe('/')
 		expect(de.map((c) => c.label)).toEqual([
 			'Start',
 			'Schichtarbeit',

@@ -1,0 +1,43 @@
+{
+  "breadcrumb": {
+    "href": "/de",
+    "destination": "http://localhost:3480/de",
+    "content": "100+\n7\n8\n9\n÷\n4\n5\n6\n×\n1\n2\n3\n=\n+\nFirst Calc\nCalculators\nStandards\nTools\nShift Work\nLearn\nAbout\nContact\nSearch\nCtrl / Cmd + K\nEN\nRU\nES\nTR\nHI\n404\n\nPage not found\n\nFIRST CALC\n\nKostenlose Rechner für bessere Planung.\n\nKostenlose Rechner und Tools für Schätzung, Planung und Selbstreflexion.\n\nDIESE SEITE TEILEN\n\nCopy link\n\nRECHNER\n\nMathematik\nFinanzen\nBau\nGesundheit\nAlltag\nKompatibilität\n\nLERNEN\n\nLernen\nNormen\nÜber uns\n\nTOOLS\n\nRechner\nTools\nSchichtarbeit\n\nKONTAKT\n\nHaben Sie Vorschläge oder einen Fehler gefunden? Kontaktieren Sie uns.\n\nKontaktformular folgt in Kürze.\n\n© 2026 First Calc\n\nDatenschutz\nNutzungsbedingungen\nHaftungsausschluss\nCookie preferences"
+  },
+  "calculatorLinks": [
+    "/calculators/math/percentage-of-a-number",
+    "/calculators/math/percentage-of-a-number"
+  ],
+  "en": {
+    "path": "http://localhost:3480/calculators/math/percentage-of-a-number",
+    "status": 200,
+    "heading": [
+      "Percentage of a Number"
+    ]
+  },
+  "/ru": {
+    "path": "http://localhost:3480/ru/calculators/math/percentage-of-a-number",
+    "status": 200,
+    "heading": [
+      "Процент от числа"
+    ]
+  },
+  "dot": {
+    "stats": "Common free days: 7\n\nBoth working: 8\n\nFull weekends together: 1\n\nLongest shared break: 2 days (2027-01-11–2027-01-12)",
+    "free": "Common free dates\n2027-01-04\n2027-01-11\n2027-01-12\n2027-01-16\n2027-01-23\n2027-01-24\n2027-01-28",
+    "expected": {
+      "free": [
+        "2027-01-04",
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-24",
+        "2027-01-28"
+      ],
+      "bothCount": 8
+    }
+  },
+  "errors": [],
+  "externalAttempts": []
+}

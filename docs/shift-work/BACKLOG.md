@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 8A–8B RC ready for review (HEAD baseline `9e1410d…`); Scenario B / merge / deploy / indexing still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
+**Status:** Phase 8C.1 remediation ready for owner review; Scenario B / merge / controlled SHA deploy / indexing still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
 
 
 
@@ -19,6 +19,14 @@
 | **Research proposal** | From Deep Research; not automatic scope |
 | **Post-MVP** | Explicitly out of first release |
 | **Excluded** | Must not pursue without reversing a decision |
+
+---
+
+## Platform defect backlog (Phase 8C audit — out of Shift Work remediation)
+
+| ID | Severity | Item | Notes |
+|---|---|---|---|
+| **PLT-PCT-STEP-01** | Non-blocking (platform) | Percentage calculator rejects fractional HTML input | **Do not fix in Shift Work 8C.1.** Route: `/calculators/math/percentage-of-a-number`. Repro: enter `12.5` in the percentage field → browser `ValidityState.stepMismatch` because the control uses `step=1`; API still computes the correct result when values are submitted programmatically. Evidence: `docs/shift-work/evidence/phase-8c/calculator-smoke.json` (`valid:false`, `stepMismatch:true`). Fix later by aligning `step` / inputmode with allowed fractional percentages without changing formula semantics. |
 
 ---
 
@@ -158,6 +166,8 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Localized privacy policy pages (ru / es / tr / hi) | Post-7E | EN fallback intentional; expand only with owner scope |
 | Regional / certified CMP (TCF, AdSense) | Deferred | Global prior opt-in shipped (D-20261202-11); regional optimization deferred |
 | Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8B | **RC ready** — explicit owner approval still required before public go-live |
+| Controlled immutable production deploy + rollback | Phase 8C.1 | **Remediated in tree** — merge alone must not deploy; owner SHA dispatch |
+| Percentage calculator fractional `step=1` UI defect | Platform | **PLT-PCT-STEP-01** — backlog only; not Shift Work scope |
 | Clarify Share vs Share results control naming | Non-blocking UX | Phase 8 e2e targets aria-label; optional UI copy polish |
 | Formal WCAG-oriented calendar pass | Pre-release / post-RC | Still deferred; scoped e2e gates are not a WCAG claim |
 | First Calc Mobile Web (PWA / TWA) | Phase 9 research | **Approved direction** (D-20261202-07) — feasibility only; no implementation now; must not delay release |

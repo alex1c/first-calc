@@ -5,7 +5,11 @@
  * so intermediate trail segments stay localized for pt-BR and de.
  */
 
-import type { RoutingLocale } from '@/lib/i18n'
+import {
+	defaultLocale,
+	isShiftWorkMarketLocale,
+	type RoutingLocale,
+} from '@/lib/i18n'
 import type { BreadcrumbItem } from '@/lib/navigation/breadcrumbs'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { localePath } from '@/lib/site-url'
@@ -84,6 +88,23 @@ function resolveHomeBreadcrumbLabel (locale: RoutingLocale): string {
 }
 
 /**
+ * Home crumb href for Shift Work trails.
+ *
+ * Site homepages exist only for `siteLocales` (`en`/`ru`/`es`/`tr`/`hi`).
+ * Market locales (`pt-BR`, `de`) 404 on `/pt-BR` and `/de` — Phase 8C P2.
+ * Point those Home crumbs at the English site root (`/`) while keeping the
+ * localized Home label. Do not invent empty localized homepage routes.
+ */
+export function resolveShiftWorkHomeBreadcrumbHref (
+	locale: RoutingLocale,
+): string {
+	if (isShiftWorkMarketLocale(locale)) {
+		return localePath(defaultLocale, '/')
+	}
+	return localePath(locale, '/')
+}
+
+/**
  * Build breadcrumb trail Home → … → page using registry parent links.
  * Hrefs remain locale-aware; labels resolve from SEO dictionaries so
  * visible UI and BreadcrumbList structured data stay consistent.
@@ -108,7 +129,7 @@ export function getShiftWorkBreadcrumbs (
 
 	const home: BreadcrumbItem = {
 		label: resolveHomeBreadcrumbLabel(locale),
-		href: localePath(locale, '/'),
+		href: resolveShiftWorkHomeBreadcrumbHref(locale),
 	}
 
 	const items = chain.map((id) => {

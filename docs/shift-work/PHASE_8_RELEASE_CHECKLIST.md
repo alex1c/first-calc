@@ -1,9 +1,12 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** GIT CHECKPOINT #27 — RELEASE CANDIDATE FROZEN  
+**Status:** GIT CHECKPOINT #28 COMPLETE — FINAL RC READY FOR CONTROLLED RELEASE  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
+**8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
+**8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
 **Phase 8 baseline HEAD:** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
-**Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`
+**Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`  
+**Tip at 8C.1 start:** `8924d454da5c69c57c8685a1ff16198bdf410021`
 
 Use this checklist for owner go/no-go. Items marked **DONE** were verified in Phase 8. Items marked **OWNER** require explicit approval before action.
 
@@ -95,11 +98,14 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 ## J. Integration / deploy
 
 - [x] Document merge readiness (feature contains main)
-- [x] Document deploy workflow (CI on main)
-- [x] Document rollback (prior main SHA / redeploy)
+- [x] Controlled deploy: `workflow_dispatch` + full SHA only (no auto-deploy on merge)
+- [x] Verify SHA on main + successful CI; fail closed (`verify-deploy-candidate.sh`)
+- [x] Rollback tag / state / auto-restore + manual `rollback-production.sh`
+- [x] Safe transition from old `workflow_run` documented (`docs/DEPLOYMENT.md`)
+- [x] Local fixture + unit deploy guards (not production)
 - [ ] **OWNER:** Authorize merge to main
-- [ ] **OWNER:** Authorize production deploy
-- [x] Phase 8 itself: no merge / no deploy
+- [ ] **OWNER:** Authorize first controlled SHA production deploy
+- [x] Phase 8 / 8C.1 itself: no merge / no production deploy
 
 ## K. Final independent audit
 
@@ -120,6 +126,25 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Commit Phase 8 docs + e2e maintenance (+ reproducible lab scripts/evidence)
 - [x] Push `feature/shift-work-tools`; local HEAD equals origin
 - [ ] Merge / deploy / indexing / vendor activation — **still blocked**
+
+## Phase 8C / 8C.1
+
+- [x] Preserve independent audit NO-GO + evidence (`PHASE_8C_INDEPENDENT_AUDIT.md`)
+- [x] P1 controlled immutable deploy
+- [x] P2 rollback + local fixture
+- [x] P2 DE/pt-BR Home breadcrumbs → `/`
+- [x] Percentage fractional defect recorded in BACKLOG only
+- [x] Owner accepted 8C.1 → Checkpoint #28 freeze
+
+## Checkpoint #28
+
+- [x] Commit remediation + evidence; push `feature/shift-work-tools`
+- [x] Confirm 519 unit tests; 59 noindex; SW analytics/ads off
+- [x] Read-only Actions inspection: no queued/running deploys; remote workflow currently `disabled_manually`
+- [ ] **OWNER:** Re-enable Actions workflow “Deploy to Server” before first controlled dispatch (repo setting)
+- [ ] **OWNER:** Authorize merge to main
+- [ ] **OWNER:** Authorize first controlled SHA production deploy
+- [ ] Indexing / vendor activation — **still blocked**
 
 ## STOP
 
