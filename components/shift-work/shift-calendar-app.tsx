@@ -13,6 +13,11 @@ import {
 	type KeyboardEvent as ReactKeyboardEvent,
 } from 'react'
 import {
+	emitProductEvent,
+	emitShareReferralFromSearch,
+	toolIdFromSharePath,
+} from '@/lib/analytics/product-events'
+import {
 	listReleasablePresets,
 	applyValidatedOverride,
 	removeValidatedOverride,
@@ -704,6 +709,35 @@ export function ShiftCalendarApp ({
 		: null
 
 	const active = schedule.value
+	const analyticsToolId = toolIdFromSharePath(sharePath)
+
+	useEffect(() => {
+		emitProductEvent({
+			name: 'tool_opened',
+			params: { tool_id: analyticsToolId, locale },
+			dedupeKey: `open:${analyticsToolId}:${locale}`,
+		})
+		if (typeof window !== 'undefined') {
+			emitShareReferralFromSearch(
+				window.location.search,
+				locale,
+				analyticsToolId,
+			)
+		}
+	}, [analyticsToolId, locale])
+
+	useEffect(() => {
+		if (!active) return
+		emitProductEvent({
+			name: 'calculation_completed',
+			params: {
+				tool_id: analyticsToolId,
+				result_kind: view === 'year' ? 'year' : 'month',
+				ok: 'true',
+			},
+			dedupeKey: `calc:${analyticsToolId}:${view}`,
+		})
+	}, [active, analyticsToolId, view])
 
 	// Keep revision ref aligned for async save / conflict handlers.
 	useEffect(() => {
@@ -1379,6 +1413,10 @@ export function ShiftCalendarApp ({
 			durationHours: presetDefaultDurationHours(presetId),
 			startTime: initialStartTime,
 		}))
+		emitProductEvent({
+			name: 'preset_selected',
+			params: { tool_id: analyticsToolId, preset_id: presetId },
+		})
 	}
 
 	function rememberReplaceInvoker () {
@@ -1659,7 +1697,10 @@ export function ShiftCalendarApp ({
 
 	async function handleShare () {
 		// Share only the canonical public tool URL — never personal configuration.
-		// Locale-aware builder keeps /pt-BR/… prefixes on market pages.
+		emitProductEvent({
+			name: 'share_clicked',
+			params: { tool_id: analyticsToolId, share_kind: 'public_tool' },
+		})
 		const url = buildPublicToolSourceUrl(locale, sharePath)
 		try {
 			if (typeof navigator.share === 'function') {
@@ -1668,15 +1709,39 @@ export function ShiftCalendarApp ({
 					text: t('shift-work/ui.calendar.intro'),
 					url,
 				})
+				emitProductEvent({
+					name: 'share_completed',
+					params: {
+						tool_id: analyticsToolId,
+						share_kind: 'public_tool',
+						channel: 'web_share',
+					},
+				})
 				return
 			}
 			await navigator.clipboard.writeText(url)
+			emitProductEvent({
+				name: 'share_completed',
+				params: {
+					tool_id: analyticsToolId,
+					share_kind: 'public_tool',
+					channel: 'clipboard',
+				},
+			})
 			setShareStatus(t('shift-work/ui.calendar.shareCopied'))
 			window.setTimeout(() => setShareStatus(null), 2000)
 		} catch (err) {
 			if (err instanceof DOMException && err.name === 'AbortError') return
 			try {
 				await navigator.clipboard.writeText(url)
+				emitProductEvent({
+					name: 'share_completed',
+					params: {
+						tool_id: analyticsToolId,
+						share_kind: 'public_tool',
+						channel: 'clipboard',
+					},
+				})
 				setShareStatus(t('shift-work/ui.calendar.shareCopied'))
 				window.setTimeout(() => setShareStatus(null), 2000)
 			} catch {
@@ -1742,8 +1807,20 @@ export function ShiftCalendarApp ({
 				pdf.bytes,
 				`first-calc-shift-work-${model.bounds.from}.pdf`,
 			)
+			emitProductEvent({
+				name: 'export_completed',
+				params: { tool_id: analyticsToolId, export_format: 'pdf', ok: 'true' },
+			})
 			setExportStatus(t('shift-work/ui.export.statusPdfDone'))
 		} catch {
+			emitProductEvent({
+				name: 'export_failed',
+				params: {
+					tool_id: analyticsToolId,
+					export_format: 'pdf',
+					error_class: 'unknown',
+				},
+			})
 			setExportStatus(t('shift-work/ui.export.statusFailed'))
 		} finally {
 			setExportBusy(false)
@@ -1759,8 +1836,20 @@ export function ShiftCalendarApp ({
 				ics,
 				`first-calc-shift-work-${model.bounds.from}.ics`,
 			)
+			emitProductEvent({
+				name: 'export_completed',
+				params: { tool_id: analyticsToolId, export_format: 'ics', ok: 'true' },
+			})
 			setExportStatus(t('shift-work/ui.export.statusIcsDone'))
 		} catch {
+			emitProductEvent({
+				name: 'export_failed',
+				params: {
+					tool_id: analyticsToolId,
+					export_format: 'ics',
+					error_class: 'unknown',
+				},
+			})
 			setExportStatus(t('shift-work/ui.export.statusFailed'))
 		}
 	}
@@ -1778,14 +1867,30 @@ export function ShiftCalendarApp ({
 				csv,
 				`first-calc-shift-work-${model.bounds.from}.csv`,
 			)
+			emitProductEvent({
+				name: 'export_completed',
+				params: { tool_id: analyticsToolId, export_format: 'csv', ok: 'true' },
+			})
 			setExportStatus(t('shift-work/ui.export.statusCsvDone'))
 		} catch {
+			emitProductEvent({
+				name: 'export_failed',
+				params: {
+					tool_id: analyticsToolId,
+					export_format: 'csv',
+					error_class: 'unknown',
+				},
+			})
 			setExportStatus(t('shift-work/ui.export.statusFailed'))
 		}
 	}
 
 	function handlePrint () {
 		if (typeof window === 'undefined') return
+		emitProductEvent({
+			name: 'export_completed',
+			params: { tool_id: analyticsToolId, export_format: 'print', ok: 'true' },
+		})
 		window.print()
 	}
 
@@ -1816,6 +1921,10 @@ export function ShiftCalendarApp ({
 			})
 			setPendingSharePayload(payload)
 			setSharePreviewOpen(true)
+			emitProductEvent({
+				name: 'share_clicked',
+				params: { tool_id: analyticsToolId, share_kind: 'personal_result' },
+			})
 		} catch {
 			setExportStatus(t('shift-work/ui.export.statusFailed'))
 		}
@@ -1826,6 +1935,14 @@ export function ShiftCalendarApp ({
 		const payload = pendingSharePayload
 		const result = await shareViaWebShare(payload)
 		if (result.status === 'shared') {
+			emitProductEvent({
+				name: 'share_completed',
+				params: {
+					tool_id: analyticsToolId,
+					share_kind: 'personal_result',
+					channel: 'web_share',
+				},
+			})
 			setSharePreviewOpen(false)
 			setPendingSharePayload(null)
 			setExportStatus(t('shift-work/ui.export.statusShared'))
@@ -1837,10 +1954,23 @@ export function ShiftCalendarApp ({
 			setExportStatus(t('shift-work/ui.export.statusCancelled'))
 			return
 		}
-		// Unsupported / failed → explicit copy fallback only after user confirmed.
 		const copied = await copyTextToClipboard(
 			`${payload.summaryText}\n\n${payload.attributionLine}`,
 		)
+		if (copied) {
+			emitProductEvent({
+				name: 'share_completed',
+				params: {
+					tool_id: analyticsToolId,
+					share_kind: 'personal_result',
+					channel: 'clipboard',
+				},
+			})
+			emitProductEvent({
+				name: 'result_copied',
+				params: { tool_id: analyticsToolId },
+			})
+		}
 		setSharePreviewOpen(false)
 		setPendingSharePayload(null)
 		setExportStatus(
@@ -1855,6 +1985,12 @@ export function ShiftCalendarApp ({
 		const copied = await copyTextToClipboard(
 			`${pendingSharePayload.summaryText}\n\n${pendingSharePayload.attributionLine}`,
 		)
+		if (copied) {
+			emitProductEvent({
+				name: 'result_copied',
+				params: { tool_id: analyticsToolId },
+			})
+		}
 		setSharePreviewOpen(false)
 		setPendingSharePayload(null)
 		setExportStatus(

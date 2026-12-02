@@ -9,6 +9,10 @@
  */
 
 import {
+	emitProductEvent,
+	toolIdFromSharePath,
+} from '@/lib/analytics/product-events'
+import {
 	useEffect,
 	useMemo,
 	useState,
@@ -259,6 +263,23 @@ export function DaysOffTogetherApp ({
 		}
 	}, [comparison, selectedDate])
 
+	useEffect(() => {
+		emitProductEvent({
+			name: 'tool_opened',
+			params: { tool_id: 'days-off-together', locale },
+			dedupeKey: `open:days-off:${locale}`,
+		})
+	}, [locale])
+
+	useEffect(() => {
+		if (!comparison.ok) return
+		emitProductEvent({
+			name: 'comparison_completed',
+			params: { tool_id: 'days-off-together', ok: 'true' },
+			dedupeKey: 'days-off-comparison',
+		})
+	}, [comparison.ok])
+
 	async function handleImport (slotId: SlotId) {
 		setImportBusy(true)
 		setImportMessage(null)
@@ -311,6 +332,10 @@ export function DaysOffTogetherApp ({
 		setShareText(`${payload.summaryText}\n\n${payload.attributionLine}`)
 		setSharePreviewOpen(true)
 		setShareStatus(null)
+		emitProductEvent({
+			name: 'share_clicked',
+			params: { tool_id: 'days-off-together', share_kind: 'personal_result' },
+		})
 	}
 
 	async function confirmShare () {
@@ -323,6 +348,14 @@ export function DaysOffTogetherApp ({
 		}
 		const outcome = await shareViaWebShare(payload)
 		if (outcome.status === 'shared') {
+			emitProductEvent({
+				name: 'share_completed',
+				params: {
+					tool_id: 'days-off-together',
+					share_kind: 'personal_result',
+					channel: 'web_share',
+				},
+			})
 			setShareStatus(t('shift-work/ui.export.statusShared'))
 			setSharePreviewOpen(false)
 			return
@@ -333,6 +366,12 @@ export function DaysOffTogetherApp ({
 			return
 		}
 		const copied = await copyTextToClipboard(shareText)
+		if (copied) {
+			emitProductEvent({
+				name: 'result_copied',
+				params: { tool_id: 'days-off-together' },
+			})
+		}
 		setShareStatus(
 			copied
 				? t('shift-work/ui.daysOffTogether.shareCopied')
@@ -343,6 +382,12 @@ export function DaysOffTogetherApp ({
 
 	async function copyShare () {
 		const copied = await copyTextToClipboard(shareText)
+		if (copied) {
+			emitProductEvent({
+				name: 'result_copied',
+				params: { tool_id: 'days-off-together' },
+			})
+		}
 		setShareStatus(
 			copied
 				? t('shift-work/ui.daysOffTogether.shareCopied')

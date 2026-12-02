@@ -518,7 +518,24 @@
 - **Authority:** Owner Checkpoint #22 brief  
 - **Summary:** Commits the accepted freemium strategy (D-20261202-01), Phase 7 revision (D-20261202-02), `docs/FREEMIUM_STRATEGY.md`, and Phase 7A / 7A.1 architecture documents. Preserves historical decisions, explicit supersession, the open Yandex support questions, and the same-origin storage risk. No SaaS implementation before the initial public release. Phase 7B follows; no advertising or Shift Work analytics activation in this checkpoint.  
 - **Source:** this commit  
-- **Recorded SHA:** recorded in Phase 7B status after push (local must equal remote)  
+- **Recorded SHA:** `970f40cc7f40034a7a08d016b43620fe2563d282` (local = remote at Checkpoint #22)  
+
+### D-20261202-04 — Phase 7B privacy-aware Metrika accepted
+
+- **Status:** **Accepted** (collection remains disabled; not production-activated)  
+- **Authority:** Owner Checkpoint #23 brief  
+- **Summary:** Accepts the shared collection policy, restricted Metrika init profile for counter 48325316, and typed allowlisted product events. Shift Work collection stays **off**, so sensitive routes still do not load Metrika. Tracked pages are unchanged. No separate counter was created. No custom backend. Restricted flags are not claimed to be complete same-origin isolation.  
+- **Preserved limitations:** automated vendor tests use mocks; account-level automatic goals and form collection remain unresolved; same-origin localStorage exposure remains open; Yandex advertising support response pending.  
+- **Source:** `PHASE_7B_PRIVACY_AWARE_METRIKA.md`  
+- **Recorded SHA:** recorded after Checkpoint #23 push (local must equal remote)  
+
+### D-20261202-05 — Checkpoint #23: privacy-aware Metrika and product events
+
+- **Status:** **Accepted**  
+- **Authority:** Owner Checkpoint #23 brief  
+- **Summary:** Commits accepted Phase 7B implementation and documentation. Temporary Phase 7 execution order while Yandex support is pending: **7B → 7D → 7C → 7E**. Phase numbering and scope preserved. No advertising activation. No Shift Work Metrika activation. Phase 7D follows without implementing 7C.  
+- **Source:** this commit  
+- **Recorded SHA:** recorded after push (local must equal remote)  
 
 ---
 

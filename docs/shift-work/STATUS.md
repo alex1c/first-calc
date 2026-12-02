@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-02 (strategic freemium update — ready for owner review; not committed)  
+**Last updated:** 2026-12-02 (Checkpoint #23 — Phase 7B accepted and committed)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,31 +9,24 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **GIT CHECKPOINT #22** — freemium strategy and Phase 7 architecture accepted; Phase 7B next |
-| **Next** | Phase 7B privacy-aware Metrika (disabled by default). Shift Work ads stay **off** until the Yandex support reply verifies capabilities. |
+| **Phase** | **GIT CHECKPOINT #23 COMPLETE** — Phase 7B accepted; Phase 7D next (7C deferred while Yandex support is pending) |
+| **Next** | Phase 7D App Ecosystem Integration. Preserve phase numbering: temporary order **7B → 7D → 7C → 7E**. |
 | **Branch** | `feature/shift-work-tools` |
 | **Worktree** | `D:\petProject\first-calc-shift-work` |
-| **HEAD** | `b4b90a8fd8b416deea31affd71ad1846a46a907f` (Checkpoint #21; local = origin). Strategy and Phase 7 docs are **uncommitted**. |
-| **Direction** | Product First → Market First → SaaS Later (`docs/FREEMIUM_STRATEGY.md`, D-20261202-01) |
-| **Phase 7 ads** | Interactive tools are **not** permanently excluded. Safe Autoplacement is a **hypothesis** pending Yandex (D-20261202-02). No cross-origin migration. |
-| **Privacy root** | All Shift Work routes under `(privacy)` until a verified ad configuration is approved |
-| **Indexability** | All EN + pt-BR + de Shift Work pages **noindex**; sitemap excludes Shift Work |
+| **Checkpoint #23** | Recorded after push — local HEAD must equal `origin/feature/shift-work-tools` |
+| **Direction** | Product First → Market First → SaaS Later (D-20261202-01) |
+| **Phase 7 ads** | Interactive-tool monetization remains a strategic objective (D-20261202-02). Not activated. Autoplacement on tools is still an unverified hypothesis. |
+| **Shift Work analytics** | Implemented and **disabled** (`SHIFT_WORK_ANALYTICS_ENABLED = false`) |
+| **Restricted Metrika** | Profile prepared; **not activated** |
+| **Privacy root** | All Shift Work routes under `(privacy)`; no Metrika script mounted |
+| **Indexability** | noindex; sitemap excludes Shift Work. 59 page-locale combinations unchanged |
 
-**Phase 6 closed inventory:** EN **24** + pt-BR **17** + de **18** = **59** combinations.
+**Preserved Phase 7B limitations:** automated vendor tests use mocks; account-level automatic goals and form collection remain unresolved; same-origin localStorage exposure remains open; Yandex advertising support response pending.
 
-**National recommendations preserved:** BR 12×36 **DEFER** (Phase 9); BR 6×1 **DEFER** (Phase 9); BR 5×2 national pack **REJECT**; DE Kontischicht **DEFER**.
-
-**Phase 6 verification note:** full unit suite was **not** entirely green (NY perf smoke failed under full-suite load, passed in isolation); threshold not weakened.
-
-**Planning docs (uncommitted):**  
-[`../FREEMIUM_STRATEGY.md`](../FREEMIUM_STRATEGY.md)  
-[`PHASE_7A1_MONETIZATION_DECISION.md`](./PHASE_7A1_MONETIZATION_DECISION.md)  
-[`PHASE_7A_MONETIZATION_ARCHITECTURE.md`](./PHASE_7A_MONETIZATION_ARCHITECTURE.md)  
-[`PHASE_7A_PRIVACY_THREAT_MODEL.md`](./PHASE_7A_PRIVACY_THREAT_MODEL.md)  
-[`PHASE_7A_ANALYTICS_EVENT_CONTRACT.md`](./PHASE_7A_ANALYTICS_EVENT_CONTRACT.md)
+**Report:** [`PHASE_7B_PRIVACY_AWARE_METRIKA.md`](./PHASE_7B_PRIVACY_AWARE_METRIKA.md)
 
 ---
 
 ## Agent operating reminder
 
-No production code, auth, billing, cloud storage, ad activation, commit, or push in this update. SaaS is post-release. Preserve free functionality and noindex.
+Do not enable Shift Work Metrika or advertising. Restricted Metrika flags are not complete isolation from same-origin JavaScript. No SaaS, cross-origin migration, merge, deploy, or indexing without owner command.

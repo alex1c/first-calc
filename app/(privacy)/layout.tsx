@@ -113,7 +113,11 @@ export default async function ShiftWorkPrivacyLayout ({
 	return (
 		<html lang={htmlLang} data-privacy-surface="shift-work">
 			<head>
-				{/* No third-party analytics or advertising scripts. */}
+				{/*
+				 * Phase 7B: Shift Work vendor analytics stay unloaded.
+				 * SHIFT_WORK_ANALYTICS_ENABLED is false, so no Metrika tag is mounted.
+				 * No third-party analytics or advertising scripts.
+				 */}
 				<meta name="first-calc-tracking" content="disabled" />
 			</head>
 			<body>

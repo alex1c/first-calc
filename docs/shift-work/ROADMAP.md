@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #22 — freemium strategy accepted; Phase 7B next  
+**Status:** GIT CHECKPOINT #23 COMPLETE — Phase 7B accepted; temporary order 7B → 7D → 7C → 7E  
 
 
 
@@ -135,13 +135,14 @@ Historical 7A/7A.1 option analysis remains on record. The **current** direction 
 
 | Subphase | Intent | Status |
 |---|---|---|
-| **7A / 7A.1** | Architecture + origin-isolation options | **COMPLETE as research** — Stage-1 “no vendor ads on tools” is **superseded** as a permanent rule |
-| **7B** | Analytics with privacy restrictions | NOT STARTED — prefer existing Yandex Metrika + allowlisted goals; custom backend only if Metrika cannot meet the privacy bar |
-| **7C** | Advertising, consent, disclosures | NOT STARTED — investigate safe Autoplacement on interactive tools (**hypothesis** pending Yandex support). Controlled blocks = fallback. No activation until verified |
-| **7D** | App promotion | NOT STARTED — verified listings only; Google Play off until a public listing exists |
+| **Checkpoint #22** | Freemium strategy + Phase 7 architecture docs | **COMPLETE** — `970f40cc7f40034a7a08d016b43620fe2563d282` |
+| **7B** | Privacy-aware Yandex Metrika (disabled) | **COMPLETE / ACCEPTED** — `PHASE_7B_PRIVACY_AWARE_METRIKA.md` |
+| **Checkpoint #23** | Commit Phase 7B | **COMPLETE** — SHA recorded after push |
+| **7D** | App promotion | NEXT — verified listings only; Google Play off until a public listing exists |
+| **7C** | Advertising, consent, disclosures | NOT STARTED — deferred while Yandex support is pending (temporary order 7B → 7D → 7C → 7E) |
 | **7E** | Privacy/security quality gate (+ one Codex checkpoint after implementation) | NOT STARTED |
 
-No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release. No commit of 7A docs until an owner commit brief.
+Temporary execution order while Yandex advertising support is pending: **7B → 7D → 7C → 7E**. Phase numbering and original scope are preserved. No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release.
 
 ### Architectural constraints to preserve (not new infrastructure)
 

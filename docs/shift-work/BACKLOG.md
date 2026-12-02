@@ -149,9 +149,9 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | BR 5×2 national pack (separate from international) | — | **REJECT** — keep localized international `5-on-2-off` |
 | DE Kontischicht / complex continuous patterns | Phase 9 candidate | **DEFER** — blocked; no automatic preset approval |
 | Safe analytics + monetization architecture | Phase 7A / 7A.1 | **Research complete** — permanent “no ads on tools” recommendation **superseded** by D-20261202-02 |
-| Privacy-restricted analytics (prefer Metrika + allowlisted goals) | Phase 7B | Next after owner review of strategic update. Custom backend only if Metrika cannot comply |
-| Advertising, consent, disclosures | Phase 7C | After Yandex support verifies Autoplacement / disableGrab / inputs / localStorage. Controlled blocks = fallback. No activation yet |
-| App promotion | Phase 7D | Verified listings only. Google Play off until a public listing exists |
+| Privacy-restricted analytics (prefer Metrika + allowlisted goals) | Phase 7B | **COMPLETE / ACCEPTED** (Checkpoint #23) — disabled; restricted profile prepared; mocks for automated vendor tests; account-level goals/forms unresolved |
+| App promotion | Phase 7D | NEXT (temporary order 7B → 7D → 7C → 7E). Verified listings only. Google Play off until a public listing exists |
+| Advertising, consent, disclosures | Phase 7C | Deferred while Yandex support verifies Autoplacement / disableGrab / inputs / localStorage. Controlled blocks = fallback. No activation yet |
 | Privacy/security quality gate | Phase 7E | End of Phase 7; one Codex privacy checkpoint after implementation |
 | Safe analytics + monetization review (parent) | Phase 7 | **Mandatory / in progress** |
 | Cross-origin storage isolation | — | **Not started** — deferred; not a Phase 7 milestone |
