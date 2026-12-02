@@ -6,6 +6,10 @@ declare global {
 	}
 }
 
+/**
+ * Tracked homepage Metrika runs only after optional analytics consent
+ * (Scenario B / Phase 7E.2 prior opt-in). Grant accept-all before asserting.
+ */
 test('Metrika initializes once and tracks App Router navigation without a duplicate initial hit', async ({
 	page,
 }) => {
@@ -16,6 +20,9 @@ test('Metrika initializes once and tracks App Router navigation without a duplic
 	})
 
 	await page.goto('/')
+	await expect(page.getByTestId('consent-accept-all')).toBeVisible()
+	await page.getByTestId('consent-accept-all').click()
+
 	await expect
 		.poll(() =>
 			page.evaluate(() => window.__ymCalls.filter(call => call[1] === 'init').length),

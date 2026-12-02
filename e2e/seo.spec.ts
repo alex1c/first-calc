@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 
 test.describe('SEO Metadata', () => {
-	test('homepage renders webmaster verification and Metrika noscript fallback', async ({
+	test('homepage renders webmaster verification without pre-consent Metrika markup', async ({
 		request,
 	}) => {
 		const response = await request.get('/')
@@ -16,23 +16,37 @@ test.describe('SEO Metadata', () => {
 		)
 		expect(html.match(/name="yandex-verification"/g)).toHaveLength(1)
 		expect(html.match(/name="google-site-verification"/g)).toHaveLength(1)
+		// Prior opt-in: Metrika noscript fallback must not appear before consent.
 		expect(
 			html.match(/<img[^>]*src="https:\/\/mc\.yandex\.ru\/watch\/48325316"/g),
-		).toHaveLength(1)
+		).toBeNull()
 	})
 
-	test('homepage renders Yandex Autoplacement scripts once', async ({ request }) => {
+	test('homepage does not SSR Autoplacement before consent; mounts after accept-all', async ({
+		page,
+		request,
+	}) => {
 		const response = await request.get('/')
 		expect(response.ok()).toBe(true)
 
 		const html = await response.text()
 		expect(
 			html.match(/<script[^>]*src="https:\/\/yandex\.ru\/ads\/system\/context\.js"[^>]*>/g),
-		).toHaveLength(1)
+		).toBeNull()
 		expect(
 			html.match(/<script[^>]*src="https:\/\/yandex\.ru\/ads\/system\/ap-loader\.js"[^>]*>/g),
-		).toHaveLength(1)
-		expect(html.match(/data-page-id="19853636"/g)).toHaveLength(1)
+		).toBeNull()
+		expect(html.match(/data-page-id="19853636"/g)).toBeNull()
+
+		await page.goto('/')
+		await page.getByTestId('consent-accept-all').click()
+		await expect(
+			page.locator('script[src="https://yandex.ru/ads/system/context.js"]'),
+		).toHaveCount(1)
+		await expect(
+			page.locator('script[src="https://yandex.ru/ads/system/ap-loader.js"]'),
+		).toHaveCount(1)
+		await expect(page.locator('script[data-page-id="19853636"]')).toHaveCount(1)
 	})
 
 	test('limited locale hub does not advertise English fallback calculators', async ({ request }) => {
