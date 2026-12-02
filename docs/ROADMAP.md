@@ -15,3 +15,4 @@
 - **CMS/API source**: Plug in a headless CMS or API-backed loader using the registry abstractions (calculators, standards, learn).
 - **Component library**: Extract calculator blocks (form/results/how-to/examples/faq/related) into a shared design system package.
 - **Accessibility and performance**: Continue ARIA coverage, keyboard navigation, and Core Web Vitals improvements across locales.
+- **First Calc Mobile Web (Phase 9 research)**: Owner-approved post-release PWA / TWA feasibility workstream — installability, offline suitable calculators, service-worker strategy, Google Play TWA, RuStore feasibility, store policy, advertising compatibility, and future account/sync. Must not delay the initial public release. Specialized React Native apps remain independent. No PWA/TWA implementation before Phase 9 research authorization (D-20261202-07).

@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** GIT CHECKPOINT #23 COMPLETE — Phase 7B accepted; temporary order 7B → 7D → 7C → 7E  
+**Status:** GIT CHECKPOINT #24 COMPLETE — Phase 7D accepted; PWA/TWA Phase 9 research recorded; temporary order 7B → 7D → 7C → 7E  
 
 
 
@@ -137,12 +137,13 @@ Historical 7A/7A.1 option analysis remains on record. The **current** direction 
 |---|---|---|
 | **Checkpoint #22** | Freemium strategy + Phase 7 architecture docs | **COMPLETE** — `970f40cc7f40034a7a08d016b43620fe2563d282` |
 | **7B** | Privacy-aware Yandex Metrika (disabled) | **COMPLETE / ACCEPTED** — `PHASE_7B_PRIVACY_AWARE_METRIKA.md` |
-| **Checkpoint #23** | Commit Phase 7B | **COMPLETE** — SHA recorded after push |
-| **7D** | App promotion | NEXT — verified listings only; Google Play off until a public listing exists |
-| **7C** | Advertising, consent, disclosures | NOT STARTED — deferred while Yandex support is pending (temporary order 7B → 7D → 7C → 7E) |
+| **Checkpoint #23** | Commit Phase 7B | **COMPLETE** — `f377620f026a64ee3c9abe8d76add4c536417787` |
+| **7D** | App promotion | **COMPLETE / ACCEPTED** — infrastructure preserved; RuStore off EN/pt-BR/de; Google Play off — `PHASE_7D_APP_ECOSYSTEM.md` |
+| **Checkpoint #24** | Commit Phase 7D + PWA/TWA strategy docs | **COMPLETE** — SHA recorded after push |
+| **7C / 7C.1** | Advertising readiness (then activation later) | NEXT — prepare only while Yandex support is pending |
 | **7E** | Privacy/security quality gate (+ one Codex checkpoint after implementation) | NOT STARTED |
 
-Temporary execution order while Yandex advertising support is pending: **7B → 7D → 7C → 7E**. Phase numbering and original scope are preserved. No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release.
+Temporary execution order while Yandex advertising support is pending: **7B → 7D → 7C → 7E**. Phase numbering and original scope are preserved. No cross-origin storage migration in Phase 7. No SaaS, auth, billing, or cloud sync before release. PWA/TWA is Phase 9 research only (D-20261202-07).
 
 ### Architectural constraints to preserve (not new infrastructure)
 
@@ -180,6 +181,7 @@ Any acceleration or reordering of Phase 0–9 requires explicit owner approval +
 | Brazil (pt-BR) and Germany (de) | Phase 6 (shipped) | **Approved** — moved from Phase 9 by D-20261201-26 |
 | Vacation optimization | Phase 9 / Post-MVP | **Approved deferred** |
 | Country-specific pay calculators | Phase 9 / Post-MVP | **Approved deferred** |
+| First Calc Mobile Web (PWA / TWA research) | Phase 9 / Post-MVP | **Approved strategic direction** — research/feasibility only; must not delay Phase 8 (D-20261202-07) |
 | Optional sitewide auth + cloud sync + paid ad-free | Post-release (separate approval) | **Deferred** — see `docs/FREEMIUM_STRATEGY.md`. Not a pre-release milestone |
 | Safe analytics, advertising, app promotion | Phase 7 | **Approved mandatory** — D-20261202-02 |
 | Early B2B workforce management | — | **Excluded** |

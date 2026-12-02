@@ -1,0 +1,11 @@
+{
+	"shift-calendar": {
+		"title": "Android Shift Calendar app",
+		"description": "Prefer planning on your phone? An Android companion app is available on RuStore.",
+		"availabilityNote": "RuStore listing only. The mobile app UI is currently Russian. This is not a Google Play listing.",
+		"storeLabel": {
+			"rustore": "Open on RuStore",
+			"google_play": "Open on Google Play"
+		}
+	}
+}

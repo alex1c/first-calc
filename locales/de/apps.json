@@ -1,0 +1,11 @@
+{
+	"shift-calendar": {
+		"title": "Android-Schichtkalender-App",
+		"description": "Lieber am Telefon planen? Eine Android-Begleit-App ist im RuStore verfügbar.",
+		"availabilityNote": "Nur RuStore-Eintrag. Die App-Oberfläche ist derzeit auf Russisch. Dies ist kein Google-Play-Eintrag.",
+		"storeLabel": {
+			"rustore": "Im RuStore öffnen",
+			"google_play": "Bei Google Play öffnen"
+		}
+	}
+}

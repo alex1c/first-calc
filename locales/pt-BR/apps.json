@@ -1,0 +1,11 @@
+{
+	"shift-calendar": {
+		"title": "Aplicativo Android de calendário de escalas",
+		"description": "Prefere planejar no celular? Há um aplicativo Android companion disponível na RuStore.",
+		"availabilityNote": "Listagem apenas na RuStore. A interface do aplicativo está em russo. Isto não é uma listagem do Google Play.",
+		"storeLabel": {
+			"rustore": "Abrir na RuStore",
+			"google_play": "Abrir no Google Play"
+		}
+	}
+}

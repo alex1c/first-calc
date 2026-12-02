@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { AppPromoCard } from '@/components/apps/app-promo-card'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ShiftCalendarApp } from '@/components/shift-work/shift-calendar-app'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
@@ -7,6 +8,7 @@ import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
+import { SHIFT_CALENDAR_APP_ID } from '@/lib/apps'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
@@ -142,6 +144,13 @@ export default async function ShiftWorkCalendarPage ({ params }: PageProps) {
 							'SW-SCH-4-4',
 							'SW-METHODOLOGY',
 						]}
+					/>
+					{/* Below the interactive tool and related links — does not cover controls. */}
+					<AppPromoCard
+						appId={SHIFT_CALENDAR_APP_ID}
+						locale={locale}
+						placement="tool"
+						className="max-w-3xl"
 					/>
 				</section>
 			</div>

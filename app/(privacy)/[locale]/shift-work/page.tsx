@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { AppPromoCard } from '@/components/apps/app-promo-card'
 import { HardNavLink } from '@/components/hard-nav-link'
 import {
 	ShiftWorkBreadcrumbs,
 	ShiftWorkJsonLd,
 } from '@/components/shift-work/seo/shift-work-page-chrome'
+import { SHIFT_CALENDAR_APP_ID } from '@/lib/apps'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
@@ -423,6 +425,13 @@ export default function ShiftWorkHubPage ({ params }: PageProps) {
 						))}
 					</ol>
 				</section>
+
+				{/* Soft app discovery after primary tool navigation — tool-first UX. */}
+				<AppPromoCard
+					appId={SHIFT_CALENDAR_APP_ID}
+					locale={locale}
+					placement="hub"
+				/>
 			</article>
 		</>
 	)

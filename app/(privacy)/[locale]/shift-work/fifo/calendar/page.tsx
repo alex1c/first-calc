@@ -7,8 +7,10 @@
 
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { AppPromoCard } from '@/components/apps/app-promo-card'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ShiftCalendarApp } from '@/components/shift-work/shift-calendar-app'
+import { SHIFT_CALENDAR_APP_ID } from '@/lib/apps'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
 import { FifoTemplateYearTable } from '@/components/shift-work/seo/fifo-template-year-table'
 import { FifoRosterComparisonTable } from '@/components/shift-work/seo/fifo-roster-comparison-table'
@@ -182,6 +184,12 @@ export default async function FifoCalendarPage ({ params }: PageProps) {
 						'SW-003',
 						'SW-METHODOLOGY',
 					]}
+				/>
+				<AppPromoCard
+					appId={SHIFT_CALENDAR_APP_ID}
+					locale={locale}
+					placement="tool"
+					className="max-w-3xl"
 				/>
 			</article>
 		</>

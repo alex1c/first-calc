@@ -8,8 +8,10 @@
 import type { Metadata } from 'next'
 import { generateShiftWorkPageMetadata } from '@/lib/shift-work/seo/generate-page-metadata'
 import { notFound } from 'next/navigation'
+import { AppPromoCard } from '@/components/apps/app-promo-card'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { ShiftCalendarApp } from '@/components/shift-work/shift-calendar-app'
+import { SHIFT_CALENDAR_APP_ID } from '@/lib/apps'
 import { ImplementedShiftWorkLinks } from '@/components/shift-work/seo/implemented-links'
 import { NurseTemplateYearTable } from '@/components/shift-work/seo/nurse-template-year-table'
 import {
@@ -162,6 +164,12 @@ export default async function NurseCalendarPage ({ params }: PageProps) {
 						'SW-002',
 						'SW-METHODOLOGY',
 					]}
+				/>
+				<AppPromoCard
+					appId={SHIFT_CALENDAR_APP_ID}
+					locale={locale}
+					placement="tool"
+					className="max-w-3xl"
 				/>
 			</article>
 		</>

@@ -31,7 +31,37 @@ Existing free functionality is preserved. Authentication, billing, and cloud sto
 3. Maximize organic growth (SEO / AEO / GEO, sharing) under release-controlled indexing.  
 4. Monetize through advertising once provider capabilities and privacy requirements are **verified** — not before.  
 5. Promote mobile applications only via **verified** public listings.  
-6. Learn from real market demand after launch (Phase 9).
+6. Learn from real market demand after launch (Phase 9).  
+7. After release, research **First Calc Mobile Web** (installable PWA / possible TWA store distribution) without delaying Phase 8.
+
+---
+
+## Post-release mobile web direction (approved strategy — not implementation)
+
+**Decision:** D-20261202-07  
+
+Owner approves **PWA / TWA** as a **post-release strategic direction** and Phase 9 research/feasibility workstream named **First Calc Mobile Web**.
+
+Future evaluation topics (hypotheses until researched):
+
+- Installable PWA experience  
+- Android and iOS installation UX  
+- Offline availability for suitable calculators  
+- Service worker and cache update strategy  
+- Trusted Web Activity distribution through Google Play  
+- RuStore distribution feasibility  
+- Store policy compliance  
+- Advertising compatibility  
+- Future account, subscription, and synchronization integration  
+- A universal First Calc calculators and tools web application  
+
+**Constraints**
+
+- Existing specialized React Native applications remain **independent products**.  
+- PWA / TWA **must not delay** the initial public release.  
+- No PWA, TWA, or service-worker implementation is authorized by this section alone.
+
+Distinguish: owner-approved strategic direction ≠ verified technical/commercial feasibility.
 
 ---
 

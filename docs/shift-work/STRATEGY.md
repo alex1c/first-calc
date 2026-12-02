@@ -36,7 +36,7 @@ Build a privacy-first, verified, shareable shift-work calendar and related tools
 | **Share First** | Share tool URL / approved summaries; never encode personal schedules in URLs; preview before personal share. |
 | **Original Data** | Prefer engine-generated calendars and stats over scraped competitor content. |
 | **Verified Calculations** | Domain engine + releasable presets only; unverified named rotations stay deferred. Engines stay independent of auth and billing. |
-| **App Ecosystem** | Promote verified mobile listings. Accounts and cloud sync are post-release. |
+| **App Ecosystem** | Promote verified mobile listings. Accounts and cloud sync are post-release. PWA/TWA (“First Calc Mobile Web”) is an owner-approved Phase 9 research direction — not a release blocker (D-20261202-07). Specialized React Native apps remain independent. |
 | **Sustainable Growth** | SEO + share + localization compound. Advertising supports the free product without capturing schedule content. |
 | **Safe Monetization** | Phase 7 advertising is strategic. Tools are not permanently excluded from ads. Activation waits on verified Yandex capabilities, consent, and matching privacy disclosures. Webvisor off sensitive tools. Controlled ad blocks are the fallback. |
 | **Quality Gates** | G0–G5, G-privacy, Codex checkpoints; STOP blocks progression. |

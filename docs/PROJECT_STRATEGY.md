@@ -27,7 +27,7 @@ Do **not** invent market volumes, competitive rankings, or revenue claims here. 
 | **Share First** | Sharing grows the product; share the **tool URL** or approved result formats — never encode private schedules in URLs. |
 | **Original Data** | Prefer engine-generated, reproducible calendars/stats over scraped competitor copy. |
 | **Verified Calculations** | Domain engine and releasable presets are source of truth; do not invent named rotations (Panama/Pitman/etc.) without verification. |
-| **App Ecosystem** | Promote verified mobile listings from the free web product. Unified accounts and sync are post-release, not a launch dependency. |
+| **App Ecosystem** | Promote verified mobile listings from the free web product. Unified accounts and sync are post-release, not a launch dependency. **PWA / TWA** (“First Calc Mobile Web”) is an owner-approved **post-release Phase 9 research** direction — not a release blocker and not an implementation authorization (D-20261202-07). Specialized React Native apps remain independent products. |
 | **Sustainable Growth** | Prefer compounding SEO, share, and localization over paid acquisition spikes that fight privacy. |
 | **Safe Monetization** | Advertising is the near-term revenue path (free, ad-supported). Interactive tools are **not** permanently excluded, but ads stay off until provider capabilities (including Yandex Autoplacement / input handling) are verified. Paid ad-free access is a later freemium direction — no prices or tiers yet. |
 | **Quality Gates** | STOP gates (G0–G5, G-privacy, Codex checkpoints) block progression; do not skip for convenience. |

@@ -527,13 +527,35 @@
 - **Summary:** Accepts the shared collection policy, restricted Metrika init profile for counter 48325316, and typed allowlisted product events. Shift Work collection stays **off**, so sensitive routes still do not load Metrika. Tracked pages are unchanged. No separate counter was created. No custom backend. Restricted flags are not claimed to be complete same-origin isolation.  
 - **Preserved limitations:** automated vendor tests use mocks; account-level automatic goals and form collection remain unresolved; same-origin localStorage exposure remains open; Yandex advertising support response pending.  
 - **Source:** `PHASE_7B_PRIVACY_AWARE_METRIKA.md`  
-- **Recorded SHA:** recorded after Checkpoint #23 push (local must equal remote)  
+- **Recorded SHA:** `f377620f026a64ee3c9abe8d76add4c536417787` (Checkpoint #23)  
 
 ### D-20261202-05 — Checkpoint #23: privacy-aware Metrika and product events
 
 - **Status:** **Accepted**  
 - **Authority:** Owner Checkpoint #23 brief  
 - **Summary:** Commits accepted Phase 7B implementation and documentation. Temporary Phase 7 execution order while Yandex support is pending: **7B → 7D → 7C → 7E**. Phase numbering and scope preserved. No advertising activation. No Shift Work Metrika activation. Phase 7D follows without implementing 7C.  
+- **Source:** Checkpoint #23 commit  
+- **Recorded SHA:** `f377620f026a64ee3c9abe8d76add4c536417787` (local = remote at Checkpoint #23)  
+
+### D-20261202-06 — Phase 7D app ecosystem accepted
+
+- **Status:** **Accepted**  
+- **Authority:** Owner Checkpoint #24 brief  
+- **Summary:** Accepts reusable app registry and `AppPromoCard`. RuStore listing for `com.calculatorplatform.shiftcalendar` remains verified. International EN / pt-BR / de RuStore promotion is **temporarily disabled**; eligibility prepared for future Russian-language pages. Google Play remains disabled until a public listing is verified. Analytics wiring preserved while collection stays off. Infrastructure is not removed.  
+- **Source:** `PHASE_7D_APP_ECOSYSTEM.md`  
+
+### D-20261202-07 — First Calc Mobile Web (PWA / TWA) post-release direction
+
+- **Status:** **Approved strategic direction** (research only; not implementation)  
+- **Authority:** Owner Checkpoint #24 brief  
+- **Summary:** Approves PWA/TWA as a post-release Phase 9 research and feasibility workstream named First Calc Mobile Web. Evaluate installable PWA, Android/iOS install UX, offline suitable calculators, service-worker/cache strategy, Google Play Trusted Web Activity, RuStore feasibility, store policy, advertising compatibility, future account/subscription/sync, and a universal First Calc calculators/tools web app. Specialized React Native apps remain independent products. **Must not delay** the initial public release. No PWA/TWA/service-worker implementation is authorized now. Distinguish approved direction from unverified technical/commercial hypotheses.  
+- **Source:** `docs/FREEMIUM_STRATEGY.md`; `docs/PROJECT_STRATEGY.md`; `docs/ROADMAP.md`  
+
+### D-20261202-08 — Checkpoint #24: app promotion infrastructure + mobile web strategy
+
+- **Status:** **Accepted**  
+- **Authority:** Owner Checkpoint #24 brief  
+- **Summary:** Commits accepted Phase 7D infrastructure (with international RuStore promotion disabled) and PWA/TWA strategic documentation. Phase 7C.1 advertising readiness follows without activation.  
 - **Source:** this commit  
 - **Recorded SHA:** recorded after push (local must equal remote)  
 
@@ -547,6 +569,8 @@
 4. When standalone Am I Working gains enough distinct intent to ship?  
 5. 2028 year page creation timing (after 2027 utility window)?  
 7. Whether Yandex can disable input/localStorage capture (`disableGrab` or equivalent) for Autoplacement on calculator pages? **Open — support request submitted; not verified.**  
-8. Whether Metrika allowlisted goals can be used without a custom analytics backend? **Open until a privacy-restricted configuration is proven.**
+8. Whether Metrika allowlisted goals can be used without a custom analytics backend? **Open until a privacy-restricted configuration is proven.**  
+9. When to re-enable RuStore promotion on international pages vs wait for Google Play / Russian web locale?  
+10. PWA/TWA technical and commercial feasibility after Phase 8 — research only until a Phase 9 brief authorizes work.
 
 Record answers here when decided.
