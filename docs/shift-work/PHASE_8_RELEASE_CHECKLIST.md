@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** PHASE 8D.1 COMPLETE — MAIN CI GREEN — READY FOR MANUAL PRODUCTION DEPLOYMENT  
+**Status:** PHASE 8D.2 BLOCKED — SSH AUTH FAILURE — PRODUCTION UNCHANGED  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -151,11 +151,22 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Follow-up CI unblockers on main: Ubuntu 24.04 pin (PR #9); consent-aligned legacy e2e (PR #10)
 - [x] CI **success** for exact deploy SHA `66bff5d00c72508068503411394cadbd5df687f8` (run 46918727414)
 - [x] `deploy.yml` on main: `workflow_dispatch` only; verify-deploy + detached SHA; concurrency `production-deploy`; rollback preserve
-- [x] Deploy workflow remains **`disabled_manually`**; no production deployment started
-- [ ] **OWNER:** Re-enable Actions workflow “Deploy to Server”
-- [ ] **OWNER:** `workflow_dispatch` with SHA `66bff5d00c72508068503411394cadbd5df687f8`
+- [x] Deploy workflow was `disabled_manually` at 8D.1 close
+
+## Phase 8D.2 — Controlled production deployment
+
+- [x] Pre-deploy: SHA on main; CI `46918727414` success; manual-only workflow; no concurrent deploys
+- [x] Enabled Deploy to Server (`active`)
+- [x] Dispatched exact SHA `66bff5d00c72508068503411394cadbd5df687f8`
+- [x] Verify-deploy-candidate passed in Actions
+- [x] **FAILED** Test SSH connection — `Permission denied (publickey)` — run https://github.com/alex1c/first-calc/actions/runs/46924022295
+- [x] Deploy step skipped → production **unchanged** (`/shift-work` still 404)
+- [x] Evidence: [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md)
+- [ ] **OWNER:** Repair SSH (`SSH_PRIVATE_KEY` / server `authorized_keys` / host access)
+- [ ] **OWNER:** Re-dispatch **same** SHA `66bff5d00c72508068503411394cadbd5df687f8` after SSH works
+- [ ] Production smoke matrix (59 + Scenario B) after successful deploy
 - [ ] Indexing / vendor activation — **still blocked**
 
 ## STOP
 
-No deploy, indexing, or vendor activation without further owner command. Deploy workflow must stay disabled until the owner enables it for the manual dispatch.
+No deploy retry until SSH is fixed. No indexing. No vendor activation. Do not deploy a different SHA without approval.

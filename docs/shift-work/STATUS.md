@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-02 (Phase 8D.1 — main CI green; ready for manual production deployment)  
+**Last updated:** 2026-12-02 (Phase 8D.2 blocked — SSH publickey failure; production unchanged)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,28 +9,23 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 8D.1 COMPLETE — MAIN CI GREEN — READY FOR MANUAL PRODUCTION DEPLOYMENT** |
-| **Next** | Owner: re-enable Deploy to Server → `workflow_dispatch` with deploy SHA below → verify production health |
-| **Checkpoint #28 final RC** | `ce74a4f564678b45d84e34fa8700da994f136773` |
-| **Feature tip at freeze** | `2185247ad5586056aa5953e5a316f1dc5e3a29d7` |
-| **Integrated main (PR #8 merge)** | `21e69d50662fa4768ee06cd7ca75e3fa2419820a` |
-| **Manual deploy SHA (CI success)** | `66bff5d00c72508068503411394cadbd5df687f8` |
-| **CI run** | https://github.com/alex1c/first-calc/actions/runs/46918727414 |
-| **Direction** | Product First → Market First → SaaS Later (D-20261202-01) |
-| **Consent** | Global prior opt-in (D-20261202-11); 7E.3 gate passed |
+| **Phase** | **PHASE 8D.2 BLOCKED — SSH AUTH FAILURE — PRODUCTION UNCHANGED** |
+| **Next** | Owner: repair `SSH_PRIVATE_KEY` / server `authorized_keys` → re-dispatch **same** SHA `66bff5d…` → smoke → indexing later |
+| **Approved deploy SHA** | `66bff5d00c72508068503411394cadbd5df687f8` |
+| **CI (exact SHA)** | success — https://github.com/alex1c/first-calc/actions/runs/46918727414 |
+| **Deploy attempt** | failure — https://github.com/alex1c/first-calc/actions/runs/46924022295 (`Permission denied (publickey)`) |
+| **Deploy workflow** | **active** (manual `workflow_dispatch` only) |
+| **Production** | Unchanged — `/shift-work` still **404** on https://first-calc.com |
 | **Shift Work analytics** | **Disabled** |
 | **Shift Work advertising** | **Disabled** |
-| **Indexability** | noindex; sitemap excludes Shift Work; **59** combinations `implemented` only |
-| **Deploy workflow** | `workflow_dispatch` + full SHA only; remote state **`disabled_manually`** |
+| **Indexability** | noindex intended under Scenario B; not verified on live SW pages (not deployed) |
 
-**Independent Phase 8C audit (historical):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md) — **NO-GO for production deployment** preserved.  
-**Remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md).  
-**Reports:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md) · [`PHASE_8_RELEASE_CHECKLIST.md`](./PHASE_8_RELEASE_CHECKLIST.md)
+**Evidence:** [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md)
 
-Scenario B owner-approved and merged. Production host **unchanged** (no deploy started).
+Scenario B + main integration remain approved. Application candidate is CI-green. Release is blocked only on production SSH credentials.
 
 ---
 
 ## Agent operating reminder
 
-Do not enable Shift Work Metrika or advertising. No deploy, indexing, or vendor activation without owner command. Do not enable the Deploy workflow without owner command.
+Do not retry deploy until SSH is fixed. Do not deploy a different SHA without approval. No indexing or vendor activation.
