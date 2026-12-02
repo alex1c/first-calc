@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** PHASE 8D.2 BLOCKED — SSH AUTH FAILURE — PRODUCTION UNCHANGED  
+**Status:** PHASE 8D.2 BLOCKED — SERVER GIT WORKSPACE MISSING — PRODUCTION UNCHANGED  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -159,14 +159,17 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Enabled Deploy to Server (`active`)
 - [x] Dispatched exact SHA `66bff5d00c72508068503411394cadbd5df687f8`
 - [x] Verify-deploy-candidate passed in Actions
-- [x] **FAILED** Test SSH connection — `Permission denied (publickey)` — run https://github.com/alex1c/first-calc/actions/runs/46924022295
-- [x] Deploy step skipped → production **unchanged** (`/shift-work` still 404)
+- [x] Attempt 1 **FAILED** SSH — `Permission denied (publickey)` — https://github.com/alex1c/first-calc/actions/runs/46924022295
+- [x] Owner repaired SSH; attempt 2 SSH **OK**
+- [x] Attempt 2 **FAILED** deploy — `git clone` into non-empty `/var/www/first-calc` without `.git` (exit 128) — https://github.com/alex1c/first-calc/actions/runs/46925940152
+- [x] `deploy-production.sh` not reached → production **unchanged**
 - [x] Evidence: [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md)
-- [ ] **OWNER:** Repair SSH (`SSH_PRIVATE_KEY` / server `authorized_keys` / host access)
-- [ ] **OWNER:** Re-dispatch **same** SHA `66bff5d00c72508068503411394cadbd5df687f8` after SSH works
-- [ ] Production smoke matrix (59 + Scenario B) after successful deploy
+- [ ] **OWNER:** Prepare `/var/www/first-calc` as git work tree (or empty clone target)
+- [ ] **OWNER:** Re-dispatch **same** SHA `66bff5d00c72508068503411394cadbd5df687f8`
+- [ ] Verify deployed SHA / health / rollback image
+- [ ] Production smoke matrix (59 + Scenario B)
 - [ ] Indexing / vendor activation — **still blocked**
 
 ## STOP
 
-No deploy retry until SSH is fixed. No indexing. No vendor activation. Do not deploy a different SHA without approval.
+No deploy retry until server git workspace is fixed. No indexing. No vendor activation. Do not deploy a different SHA without approval.
