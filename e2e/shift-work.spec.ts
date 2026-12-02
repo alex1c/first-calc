@@ -86,10 +86,16 @@ test.describe('Shift Work calendar', () => {
 		})
 
 		await page.goto('/shift-work/calendar')
-		await page.getByRole('button', { name: /Customize this pattern/i }).click()
+		// Copy uses "Edit schedule" (Phase 5+ UX); keep the custom-editor heading.
+		await page.getByRole('button', { name: /Edit schedule/i }).first().click()
 		await expect(
 			page.getByRole('heading', { name: /Custom shift pattern/i }),
 		).toBeVisible()
+		// Unchanged Apply is a no-op — mutate the draft so the badge appears.
+		await page
+			.getByTestId('shift-work-custom-editor')
+			.getByRole('button', { name: /Add off day/i })
+			.click()
 
 		await page.evaluate((markers) => {
 			const el = document.createElement('div')
@@ -99,9 +105,9 @@ test.describe('Shift Work calendar', () => {
 			document.title = `${document.title} ${markers[0]}`
 		}, [...PRIVACY_SYNTHETIC_MARKERS])
 
-		await page.getByRole('button', { name: /Apply pattern/i }).click()
+		await page.getByTestId('shift-work-editor-apply').click()
 		await expect(
-			page.getByText('Custom pattern', { exact: true }),
+			page.getByText('Customized schedule', { exact: true }),
 		).toBeVisible()
 
 		const markerLeak = thirdParty.some((url) =>
@@ -116,14 +122,31 @@ test.describe('Shift Work calendar', () => {
 	}) => {
 		const calendarThirdParty: string[] = []
 
-		await page.goto('/')
-		await expect(
-			page
-				.locator('script[src*="yandex.ru/ads"], script[src*="mc.yandex"]')
-				.first(),
+		/*
+		 * Intercept vendor hosts so the gate proves script mount/drop without
+		 * contacting production Metrika or ads endpoints.
+		 */
+		await page.route(
+			/mc\.yandex\.(ru|com)|yandex\.ru\/ads|webvisor|an\.yandex\.ru/,
+			async (route) => {
+				await route.fulfill({
+					status: 204,
+					contentType: 'text/plain',
+					body: '',
+				})
+			},
 		)
-			.toBeAttached({ timeout: 10000 })
-			.catch(() => undefined)
+
+		await page.goto('/')
+		/*
+		 * Phase 7E.2+: tracked vendors load only after consent. Grant accept-all
+		 * so the subsequent hard-nav into Shift Work still proves vendor drop.
+		 */
+		await expect(page.getByTestId('consent-accept-all')).toBeVisible()
+		await page.getByTestId('consent-accept-all').click()
+		await expect(page.locator('#yandex-metrika')).toBeAttached({
+			timeout: 10000,
+		})
 
 		page.on('request', (req) => {
 			if (!page.url().includes('/shift-work')) return
@@ -181,7 +204,7 @@ test.describe('Shift Work calendar', () => {
 			page.getByRole('heading', { name: /Shift Work Calendar/i }),
 		).toBeVisible()
 
-		await page.getByRole('button', { name: /Customize this pattern/i }).click()
+		await page.getByRole('button', { name: /Edit schedule/i }).first().click()
 		await expect(
 			page.getByRole('heading', { name: /Custom shift pattern/i }),
 		).toBeVisible()
@@ -189,9 +212,14 @@ test.describe('Shift Work calendar', () => {
 			path: path.join(QA_DIR_2B, 'desktop-custom-editor.png'),
 			fullPage: false,
 		})
-		await page.getByRole('button', { name: /Apply pattern/i }).click()
+		// Unchanged Apply is a no-op — add an off day so the customized badge appears.
+		await page
+			.getByTestId('shift-work-custom-editor')
+			.getByRole('button', { name: /Add off day/i })
+			.click()
+		await page.getByTestId('shift-work-editor-apply').click()
 		await expect(
-			page.getByText('Custom pattern', { exact: true }),
+			page.getByText('Customized schedule', { exact: true }),
 		).toBeVisible()
 
 		// Select a day cell and open override controls.

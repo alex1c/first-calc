@@ -1,0 +1,126 @@
+# Phase 8A–8B — Release Checklist
+
+**Status:** GIT CHECKPOINT #27 — RELEASE CANDIDATE FROZEN (pending SHA after commit)  
+**Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
+**Phase 8 baseline HEAD:** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
+**Checkpoint #27:** Phase 8 docs + e2e maintenance committed/pushed; immutable RC SHA recorded in STATUS after push
+
+Use this checklist for owner go/no-go. Items marked **DONE** were verified in Phase 8. Items marked **OWNER** require explicit approval before action.
+
+---
+
+## A. Governance
+
+- [x] Read AGENTS, strategy, freemium, shift-work STRATEGY/ROADMAP/SEO/RESEARCH/DECISIONS/STATUS/BACKLOG
+- [x] Verify local HEAD = origin/feature = expected tip
+- [x] Inspect origin/main relationship (main ancestor of feature)
+- [x] Preserve Scenario B + D-20261202 decisions
+- [x] No unrelated worktree modifications
+
+## B. Inventory
+
+- [x] EN 24 + pt-BR 17 + de 18 = 59
+- [x] Candidates excluded (`SW-TOOL-AM-I-WORKING`, `SW-RESEARCH-HUB`)
+- [x] All combinations `implemented`, not `release-approved`
+- [x] All noindex / sitemap-ineligible
+- [x] No unfinished pages in release set
+
+## C. Product QA
+
+- [x] Hub / first visit
+- [x] Standard + custom schedules
+- [x] Month/year navigation
+- [x] Overrides / overnight / stats / in-tool Am I Working
+- [x] Persistence + JSON backup/restore
+- [x] PDF / CSV / ICS / print / share
+- [x] Compare-schedules vs Days Off Together
+- [x] Firefighter / nurse / FIFO templates
+- [x] Desktop + mobile + 320px overflow smoke
+- [x] Launch locales EN / de / pt-BR
+
+## D. Privacy / consent (Scenario B)
+
+- [x] SW analytics disabled
+- [x] SW advertising disabled
+- [x] Global prior opt-in
+- [x] Consent does not override SW flags
+- [x] Local persistence preserved
+- [x] Dual-root + hard nav vendor drop
+- [x] Intercepted vendor proofs
+- [x] Localized privacy EN/de/pt-BR
+- [x] Residual same-origin risk documented
+- [ ] **OWNER:** Approve Scenario B public release
+
+## E. SEO / AEO / GEO
+
+- [x] SSR content, unique meta, H1, examples, methodology
+- [x] Canonical + reciprocal hreflang + x-default
+- [x] Breadcrumbs + structured data samples
+- [x] Sitemap empty of Shift Work; robots noindex
+- [x] HTTP 200 on 59 combinations; no candidate hub links
+- [x] No personal schedule indexable URLs; no infinite years
+- [x] Training crawler policy unchanged
+- [x] No llms.txt / unsupported AI promises
+- [ ] **OWNER:** Indexing flip (later, separate from deploy)
+
+## F. Annual 2027
+
+- [x] Year URLs + metadata + calculations checked
+- [x] Lifecycle preserved (no unlimited years)
+
+## G. Performance / a11y
+
+- [x] Lab metrics recorded (not RUM CWV)
+- [x] No release-blocking a11y regressions in scoped gates
+- [ ] Formal WCAG pass (backlog)
+
+## H. Full verification
+
+- [x] Unit 512/512
+- [x] Playwright evidence split documented (full-suite vs targeted); freeze confirmation recorded in readiness
+- [x] tsc / lint / i18n validate
+- [x] Production standalone used for e2e + lab metrics
+- [x] Consent + calculator smoke
+- [x] E2E maintenance reviewed: privacy/consent/SEO assertions not weakened
+- [x] Essential Phase 8 evidence kept under `docs/shift-work/evidence/phase-8/`; generated qa-artifacts/playwright-report excluded from commit
+
+## I. Indexing preparation (do not activate)
+
+- [x] Document exact `release-approved` flip procedure
+- [x] Document expected sitemap/canonical/hreflang outcomes
+- [x] Keep current branch noindex / sitemap-excluded
+- [ ] **OWNER:** Authorize indexing subset
+- [ ] **OWNER:** Authorize IndexNow (optional, after indexable)
+
+## J. Integration / deploy
+
+- [x] Document merge readiness (feature contains main)
+- [x] Document deploy workflow (CI on main)
+- [x] Document rollback (prior main SHA / redeploy)
+- [ ] **OWNER:** Authorize merge to main
+- [ ] **OWNER:** Authorize production deploy
+- [x] Phase 8 itself: no merge / no deploy
+
+## K. Final independent audit
+
+- [ ] **OWNER:** Invoke Codex with scope in readiness §12
+
+## L. Deferred (preserve)
+
+- [x] Monetization activation deferred
+- [x] National patterns deferred/rejected as recorded
+- [x] Freemium / SaaS deferred
+- [x] PWA/TWA Phase 9 research only
+
+---
+
+## Checkpoint #27
+
+- [x] Owner accepted Phase 8A–8B
+- [x] Commit Phase 8 docs + e2e maintenance (+ reproducible lab scripts/evidence)
+- [x] Push `feature/shift-work-tools`; local HEAD equals origin
+- [ ] Merge / deploy / indexing / vendor activation — **still blocked**
+
+## STOP
+
+No merge, deploy, indexing, or vendor activation without further owner command.

@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 7E REMEDIATION VERIFIED — CHECKPOINT #26 — READY FOR PHASE 8 REVIEW  
+**Status:** GIT CHECKPOINT #27 COMPLETE — RELEASE CANDIDATE FROZEN  
 
 
 
@@ -53,8 +53,8 @@
 | **5** | Persistence + export + comparison (parent) | **COMPLETE** | Checkpoints #13–#16; 5D NO-GO → 5E fix |
 | **6** | Localization (parent; Option B) | **COMPLETE** | Checkpoint #21; EN 24 + pt-BR 17 + de 18 = 59 combinations |
 | **7** | SEO, analytics, monetization, app promotion | **COMPLETE (implementation)** | 7A–7D + 7C.1 + 7E.1–7E.3 done (D-20261202-11/12). Shift Work vendors still off. Monetization activation deferred. No SaaS. |
-| **8A** | Final QA & independent audit | **NOT STARTED** | Codex G4; Scenario B prepared |
-| **8B** | Initial public release | **NOT STARTED** | G5 owner command only. Free product; no mandatory SaaS. Scenario B still needs explicit approval. |
+| **8A** | Final QA & release readiness | **COMPLETE (Cursor)** | See `PHASE_8_RELEASE_READINESS.md` + checklist. Independent Codex audit still owner-invoked. |
+| **8B** | Initial public release | **READY FOR OWNER COMMAND** | Scenario B RC prepared; merge/deploy/indexing/go-live each need explicit approval. Free product; no mandatory SaaS. |
 | **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---

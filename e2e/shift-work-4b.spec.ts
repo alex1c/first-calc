@@ -142,9 +142,14 @@ test.describe('Shift Work 4B firefighter tools', () => {
 			1,
 		)
 
-		await page.getByRole('button', { name: /Share/i }).click()
+		// Prefer the tool share control; "Share results" is a separate Phase 5B action.
+		await page
+			.getByRole('button', { name: 'Share Shift Work Calendar link' })
+			.click()
 		await expect(
-			page.getByRole('button', { name: /Link copied|Share/i }),
+			page.getByRole('button', {
+				name: /Link copied|Share Shift Work Calendar link/i,
+			}),
 		).toBeVisible()
 	})
 

@@ -305,7 +305,10 @@ test.describe('Shift Work 4E.3 audit remediation', () => {
 			requests.push(req.url())
 		})
 
-		await page.getByRole('button', { name: /Share/i }).click()
+		// Prefer the tool share control; "Share results" is a separate Phase 5B action.
+		await page
+			.getByRole('button', { name: 'Share Shift Work Calendar link' })
+			.click()
 		await page.waitForTimeout(500)
 
 		expect(requests.some((url) => /mc\.yandex|yandex\.ru\/ads|metrika/i.test(url))).toBe(

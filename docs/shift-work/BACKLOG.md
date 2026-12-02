@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Checkpoint #21 `b4b90a8…` — Phase 6 COMPLETE; freemium direction recorded 2026-12-02 (uncommitted); Phase 7 revised — ads on tools are a hypothesis pending Yandex; national DEFER/REJECT preserved; SaaS post-release only  
+**Status:** Phase 8A–8B RC ready for review (HEAD baseline `9e1410d…`); Scenario B / merge / deploy / indexing still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
 
 
 
@@ -157,7 +157,9 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Localized privacy policy pages (pt-BR / de) | Phase 7E.3 | **Done** behavioural mirrors |
 | Localized privacy policy pages (ru / es / tr / hi) | Post-7E | EN fallback intentional; expand only with owner scope |
 | Regional / certified CMP (TCF, AdSense) | Deferred | Global prior opt-in shipped (D-20261202-11); regional optimization deferred |
-| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8 | Prepared — **explicit owner approval still required** |
+| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8B | **RC ready** — explicit owner approval still required before public go-live |
+| Clarify Share vs Share results control naming | Non-blocking UX | Phase 8 e2e targets aria-label; optional UI copy polish |
+| Formal WCAG-oriented calendar pass | Pre-release / post-RC | Still deferred; scoped e2e gates are not a WCAG claim |
 | First Calc Mobile Web (PWA / TWA) | Phase 9 research | **Approved direction** (D-20261202-07) — feasibility only; no implementation now; must not delay release |
 | Safe analytics + monetization review (parent) | Phase 7 | **Mandatory / in progress** |
 | Cross-origin storage isolation | — | **Not started** — deferred; not a Phase 7 milestone |
@@ -166,7 +168,8 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Privacy policy rewrite (match actual Metrika/Webvisor/ads) | Phase 7E.2 | **EN updated** (consent-gated tracked vendors; Shift Work flags off). Localized pages still backlog |
 | Bing Webmaster verification meta | Phase 7 | Not in app layouts today |
 | Crawler / AI Search readiness audit | Phase 7/8 | |
-| Final QA + release | Phase 8A/8B | |
+| Final QA + release | Phase 8A/8B | **8A Cursor complete**; 8B owner commands remaining |
+| Phase 8 e2e gate maintenance | Checkpoint #27 | Hreflang multi-locale, DOT hub, custom Apply mutate, Share disambiguation, consent reload wait, cross-tab withdraw sync — committed in RC freeze |
 | Additional Shift Work locales (fr/es/pl/it/…) | Phase 9 | After pt-BR/de |
 | Vacation optimization | Phase 9 / Post-MVP | |
 | Country-specific pay calculators | Phase 9 / Post-MVP | |

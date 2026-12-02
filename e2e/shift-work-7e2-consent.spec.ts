@@ -105,12 +105,18 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		await mockVendors(page)
 		await page.goto('/')
 		await page.getByTestId('consent-accept-all').click()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(1)
 		await page.getByTestId('consent-footer-preferences').click()
 		await page.getByTestId('consent-toggle-analytics').uncheck()
 		await page.getByTestId('consent-toggle-advertising').uncheck()
+		/*
+		 * TrackedVendorGate reloads after withdrawing initialized vendors.
+		 * Assert on the post-reload document (allow time for the hard refresh).
+		 */
 		await page.getByTestId('consent-save-preferences').click()
-		await page.waitForLoadState('domcontentloaded')
-		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {
+			timeout: 15000,
+		})
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 	})
 

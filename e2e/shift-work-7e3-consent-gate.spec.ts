@@ -114,9 +114,19 @@ test.describe('Phase 7E.3 Consent quality gate (mocked vendors)', () => {
 		await pageB.getByTestId('consent-toggle-analytics').uncheck()
 		await pageB.getByTestId('consent-toggle-advertising').uncheck()
 		await pageB.getByTestId('consent-save-preferences').click()
+		/*
+		 * Wait for page B persist + TrackedVendorGate reload before proving
+		 * page A picks up the withdrawn record on its own reload.
+		 */
+		await expect(pageB.locator('#yandex-metrika')).toHaveCount(0, {
+			timeout: 15000,
+		})
+		await expect(pageB.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 
 		await pageA.reload()
-		await expect(pageA.locator('#yandex-metrika')).toHaveCount(0)
+		await expect(pageA.locator('#yandex-metrika')).toHaveCount(0, {
+			timeout: 15000,
+		})
 		await expect(pageA.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 		await context.close()
 	})

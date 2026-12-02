@@ -128,7 +128,14 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 				for (let i = 0; i < hreflangCount; i += 1) {
 					langs.push((await hreflang.nth(i).getAttribute('hreflang')) || '')
 				}
-				expect(langs.sort()).toEqual(['en', 'x-default'].sort())
+				/*
+				 * Phase 6+: reciprocal hreflang includes every available locale
+				 * plus x-default → English. EN-only pages stay en + x-default.
+				 */
+				const expected = [...pageMeta.availableLocales, 'x-default'].sort()
+				expect(langs.sort()).toEqual(expected)
+				expect(langs).toContain('en')
+				expect(langs).toContain('x-default')
 				for (let i = 0; i < hreflangCount; i += 1) {
 					const href = await hreflang.nth(i).getAttribute('href')
 					expect(href || '').not.toMatch(/\/en(\/|$)/)
@@ -232,12 +239,10 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 
 	test('candidate routes stay out of public hub links', async ({ page }) => {
 		await page.goto('/shift-work')
+		// Candidates / deferred only — Days Off Together is implemented.
 		await expect(page.locator('a[href*="am-i-working"]')).toHaveCount(0)
 		await expect(page.locator('a[href*="/research"]')).toHaveCount(0)
 		await expect(page.locator('a[href*="panama"]')).toHaveCount(0)
-		await expect(
-			page.getByText(/days off together/i),
-		).toHaveCount(0)
 	})
 
 	test('compare-schedules is standard-pattern comparison only', async ({
