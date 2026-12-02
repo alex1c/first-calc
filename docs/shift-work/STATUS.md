@@ -16,7 +16,7 @@
 | **Checkpoint #26 tip** | `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9` |
 | **Checkpoint #27 (prior RC)** | `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac` |
 | **Tip before 8C.1** | `8924d454da5c69c57c8685a1ff16198bdf410021` |
-| **Checkpoint #28 (final immutable RC)** | _recorded after freeze commit_ |
+| **Checkpoint #28 (final immutable RC)** | `ce74a4f564678b45d84e34fa8700da994f136773` |
 | **Direction** | Product First → Market First → SaaS Later (D-20261202-01) |
 | **Consent** | Global prior opt-in (D-20261202-11); 7E.3 gate passed |
 | **Privacy disclosures** | EN + de + pt-BR behavioural mirrors; other site locales EN fallback |

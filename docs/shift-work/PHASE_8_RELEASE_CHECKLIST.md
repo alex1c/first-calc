@@ -6,7 +6,8 @@
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
 **Phase 8 baseline HEAD:** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
 **Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`  
-**Tip at 8C.1 start:** `8924d454da5c69c57c8685a1ff16198bdf410021`
+**Tip at 8C.1 start:** `8924d454da5c69c57c8685a1ff16198bdf410021`  
+**Checkpoint #28 final immutable RC:** `ce74a4f564678b45d84e34fa8700da994f136773`
 
 Use this checklist for owner go/no-go. Items marked **DONE** were verified in Phase 8. Items marked **OWNER** require explicit approval before action.
 

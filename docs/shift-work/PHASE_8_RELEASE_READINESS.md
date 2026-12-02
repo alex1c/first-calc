@@ -7,6 +7,7 @@
 **Baseline HEAD (Checkpoint #26 tip):** `9e1410d1db3b64d21aac53ce67a9e3b95c70e7f9`  
 **Checkpoint #27 immutable RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`  
 **Tip at 8C.1 start:** `8924d454da5c69c57c8685a1ff16198bdf410021`  
+**Checkpoint #28 final immutable RC:** `ce74a4f564678b45d84e34fa8700da994f136773`  
 **merge-base with `origin/main`:** `73ce02abf450de27af78592f00cac61cc687c656` (= `origin/main`; feature contains main)
 
 **Verdict:** Scenario B product/privacy remains release-ready under noindex. Independent Phase 8C audit recorded a **deploy NO-GO** ([`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)); Phase 8C.1 remediates controlled SHA deploy, rollback, and DE/pt-BR Home breadcrumbs ([`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)). Indexing, merge, controlled deploy, Shift Work analytics/ads, and Scenario B public go-live remain **owner-gated**.

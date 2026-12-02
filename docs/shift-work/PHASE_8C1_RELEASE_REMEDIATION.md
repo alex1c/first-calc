@@ -5,6 +5,7 @@
 **Branch:** `feature/shift-work-tools`  
 **Baseline tip before remediation:** `8924d454da5c69c57c8685a1ff16198bdf410021`  
 **Audited RC:** `bece09f7acfa2f61d05ac888af13b2bfd6fe7bac`  
+**Checkpoint #28 final immutable RC:** `ce74a4f564678b45d84e34fa8700da994f136773`  
 **Historical audit:** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md) (NO-GO preserved)
 
 **Actions note (Checkpoint #28):** remote workflow `.github/workflows/deploy.yml` was observed as `disabled_manually` on GitHub. Owner must re-enable before the first controlled `workflow_dispatch`. No queued/running deploy runs were found at freeze time.

@@ -57,7 +57,7 @@
 | **8B** | Initial public release | **READY FOR OWNER COMMAND** | Scenario B RC prepared; merge/deploy/indexing/go-live each need explicit approval. Free product; no mandatory SaaS. |
 | **8C** | Independent release audit | **COMPLETE — NO-GO (deploy)** | Historical: `PHASE_8C_INDEPENDENT_AUDIT.md`. Product/privacy PASS; deploy ops NO-GO. |
 | **8C.1** | Final release blocker remediation | **COMPLETE / ACCEPTED** | Controlled SHA deploy + rollback + DE/pt-BR crumbs; Checkpoint #28. |
-| **Checkpoint #28** | Final RC freeze (8C.1) | **COMPLETE** | Manual SHA deploy; merge does not auto-deploy. |
+| **Checkpoint #28** | Final RC freeze (8C.1) | **COMPLETE** | Final RC `ce74a4f564678b45d84e34fa8700da994f136773`; manual SHA deploy; merge does not auto-deploy. |
 | **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---
