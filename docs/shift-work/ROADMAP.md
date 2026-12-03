@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 8D.3 SEO LAUNCH — INDEXING ACTIVATION (Scenario B)  
+**Status:** PHASE 8 COMPLETE — SHIFT WORK TOOLS PUBLIC SEO LAUNCH VERIFIED — READY FOR PHASE 9  
 
 
 
@@ -60,8 +60,8 @@
 | **Checkpoint #28** | Final RC freeze (8C.1) | **COMPLETE** | Final RC `ce74a4f564678b45d84e34fa8700da994f136773`; manual SHA deploy; merge does not auto-deploy. |
 | **8D.1** | Controlled release integration | **COMPLETE** | PR #8 → `21e69d5…`; deploy SHA with green CI `66bff5d…`. |
 | **8D.2** | Controlled production deployment | **COMPLETE** | Deployed `5053c78…` via run `47066787950`; 59/59 smoke; Scenario B live. See `PHASE_8D2_PRODUCTION_DEPLOYMENT.md`. |
-| **8D.3** | SEO launch / indexing activation | **IN PROGRESS** | Flip 24 pages → `release-approved` (59 combos); sitemap in; Scenario B vendors still off. See `PHASE_8D3_SEO_LAUNCH.md`. |
-| **8** | Public SEO launch (parent) | **IN PROGRESS** | Closes when 8D.3 post-deploy SEO verification is recorded. |
+| **8D.3** | SEO launch / indexing activation | **COMPLETE** | Deployed `acb4af3…`; 59/59 indexable; sitemap 59; Scenario B vendors still off. See `PHASE_8D3_SEO_LAUNCH.md`. |
+| **8** | Public SEO launch (parent) | **COMPLETE** | Scenario B public SEO launch verified. Ready for Phase 9. |
 | **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---
@@ -221,7 +221,7 @@ Also preserve **`/shift-work/research`** as a future original-research section c
 | G3 | After 5C |
 | G4 | After 8A |
 | G5 | Owner release command |
-| Privacy/noindex | Until approved release/indexing gate |
+| Privacy dual-root + Scenario B vendors | Ongoing — SW analytics/ads remain off until separate GO |
 
 ---
 

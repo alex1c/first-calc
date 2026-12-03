@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** PHASE 8D.3 SEO LAUNCH — INDEXING ACTIVATION (Scenario B)  
+**Status:** PHASE 8 COMPLETE — SHIFT WORK TOOLS PUBLIC SEO LAUNCH VERIFIED — READY FOR PHASE 9  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -184,14 +184,15 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Flip 24 shipped pages `implemented` → `release-approved` (candidates remain out)
 - [x] Sitemap eligibility for 59 locale URLs + meaningful lastmod when trustworthy
 - [x] Unit/SEO regression suites updated for indexable posture
-- [ ] PR → main + CI green for exact indexing SHA
-- [ ] Exact-SHA production deploy + clean build-context check
-- [ ] Post-deploy SEO verification for all 59 combinations
-- [ ] Webmaster sitemap submission instructions recorded (Google / Yandex / Bing)
-- [ ] IndexNow remaining steps documented (not fired)
-- [ ] Final Phase 8 Git checkpoint
+- [x] PR #18 → main `acb4af3…` + CI green https://github.com/alex1c/first-calc/actions/runs/47080993423
+- [x] Exact-SHA deploy https://github.com/alex1c/first-calc/actions/runs/47082487925 (healthy, localhost bind, rollback preserved)
+- [x] Post-deploy SEO verification 59/59 — [`evidence/phase-8d3/post-deploy-seo.json`](./evidence/phase-8d3/post-deploy-seo.json)
+- [x] Webmaster sitemap submission instructions recorded (Google / Yandex / Bing)
+- [x] IndexNow remaining steps documented (not fired)
+- [x] Final Phase 8 Git checkpoint
 - [ ] Vendor activation — **still blocked**
+- [ ] IndexNow fire — **still blocked**
 
 ## STOP
 
-Indexing activation in progress under Scenario B. No vendor activation. No IndexNow until separate readiness + owner GO.
+Phase 8 complete under Scenario B. No vendor activation. No IndexNow until separate readiness + owner GO.

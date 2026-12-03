@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 8D.3 indexing activation (Scenario B vendors still off); IndexNow + training-crawler policy + vendor activation still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
+**Status:** Phase 8 complete (Scenario B public SEO launch verified); IndexNow + training-crawler policy + vendor activation still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
 
 
 
