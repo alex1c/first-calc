@@ -107,6 +107,17 @@ export function ConsentProvider ({ children }: { children: ReactNode }) {
 		persist({ analytics: false, advertising: false })
 	}, [persist])
 
+	/* Stable identities so preference-dialog effects do not reset drafts. */
+	const openPreferences = useCallback(() => {
+		setPreferencesOpen(true)
+	}, [])
+	const closePreferences = useCallback(() => {
+		setPreferencesOpen(false)
+	}, [])
+	const markVendorsInitialized = useCallback(() => {
+		setVendorsWereInitialized(true)
+	}, [])
+
 	const value = useMemo<ConsentContextValue>(() => {
 		const choices = resolveGrantedCategories(state)
 		return {
@@ -114,24 +125,27 @@ export function ConsentProvider ({ children }: { children: ReactNode }) {
 			choices,
 			showBanner: hydrated && needsConsentPrompt(state),
 			preferencesOpen,
-			openPreferences: () => setPreferencesOpen(true),
-			closePreferences: () => setPreferencesOpen(false),
+			openPreferences,
+			closePreferences,
 			acceptAll,
 			rejectAll,
 			saveChoices,
 			withdrawOptional,
 			vendorsWereInitialized,
-			markVendorsInitialized: () => setVendorsWereInitialized(true),
+			markVendorsInitialized,
 		}
 	}, [
 		state,
 		hydrated,
 		preferencesOpen,
+		openPreferences,
+		closePreferences,
 		acceptAll,
 		rejectAll,
 		saveChoices,
 		withdrawOptional,
 		vendorsWereInitialized,
+		markVendorsInitialized,
 	])
 
 	return (

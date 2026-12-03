@@ -34,10 +34,21 @@ export function ConsentManager ({
 	const [draftAnalytics, setDraftAnalytics] = useState(false)
 	const [draftAdvertising, setDraftAdvertising] = useState(false)
 
+	/*
+	 * Sync drafts only when the dialog opens. Depending on the whole
+	 * `consent` object (or unstable closePreferences identity) re-ran this
+	 * effect when markVendorsInitialized flipped, resetting unchecked drafts
+	 * back to granted values and causing intermittent withdraw e2e failures.
+	 */
 	useEffect(() => {
 		if (!consent.preferencesOpen) return
-		setDraftAnalytics(consent.choices.analytics)
-		setDraftAdvertising(consent.choices.advertising)
+
+		const analyticsGranted = consent.choices.analytics
+		const advertisingGranted = consent.choices.advertising
+		const closePreferences = consent.closePreferences
+
+		setDraftAnalytics(analyticsGranted)
+		setDraftAdvertising(advertisingGranted)
 		previouslyFocused.current =
 			document.activeElement instanceof HTMLElement
 				? document.activeElement
@@ -47,7 +58,7 @@ export function ConsentManager ({
 
 		function onKeyDown (event: KeyboardEvent) {
 			if (event.key === 'Escape') {
-				consent.closePreferences()
+				closePreferences()
 			}
 		}
 		document.addEventListener('keydown', onKeyDown)
@@ -55,7 +66,9 @@ export function ConsentManager ({
 			document.removeEventListener('keydown', onKeyDown)
 			previouslyFocused.current?.focus()
 		}
-	}, [consent.preferencesOpen, consent])
+		// Only re-sync when the open flag changes — not on consent identity.
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- see comment
+	}, [consent.preferencesOpen])
 
 	return (
 		<>
