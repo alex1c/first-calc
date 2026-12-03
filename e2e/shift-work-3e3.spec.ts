@@ -9,7 +9,7 @@ import { test, expect, type Page } from '@playwright/test'
 import path from 'node:path'
 import fs from 'node:fs'
 import {
-	listShiftWorkPagesByReleaseStatus,
+	listShiftWorkShippedPages,
 	requireShiftWorkSeoPage,
 	type ShiftWorkPageId,
 } from '../lib/shift-work/seo'
@@ -20,8 +20,8 @@ const OUT = path.join(process.cwd(), 'qa-artifacts', 'phase-3e3')
 const SHOTS = path.join(OUT, 'screenshots')
 const FAILURES = path.join(OUT, 'failures')
 
-const IMPLEMENTED = listShiftWorkPagesByReleaseStatus('implemented')
-const IMPLEMENTED_ROUTES = IMPLEMENTED.map((page) => page.route)
+const SHIPPED = listShiftWorkShippedPages()
+const SHIPPED_ROUTES = SHIPPED.map((page) => page.route)
 
 const FORBIDDEN_PUBLIC_COPY = [
 	/noindex/i,
@@ -60,20 +60,16 @@ test.beforeAll(() => {
 })
 
 test.describe('Phase 3E.3 SEO quality gate', () => {
-	test('implemented inventory matches registry and is never release-approved', async () => {
-		expect(IMPLEMENTED_ROUTES.length).toBeGreaterThanOrEqual(17)
+	test('shipped inventory matches registry as release-approved', async () => {
+		expect(SHIPPED_ROUTES.length).toBeGreaterThanOrEqual(17)
+		expect(SHIPPED).toHaveLength(24)
 		expect(
-			IMPLEMENTED.every((page) => page.releaseStatus === 'implemented'),
+			SHIPPED.every((page) => page.releaseStatus === 'release-approved'),
 		).toBe(true)
-		expect(
-			IMPLEMENTED.every((page) => page.releaseStatus !== 'release-approved'),
-		).toBe(true)
-		expect(IMPLEMENTED.every((page) => page.privacySurface === 'privacy')).toBe(
-			true,
-		)
+		expect(SHIPPED.every((page) => page.privacySurface === 'privacy')).toBe(true)
 	})
 
-	for (const pageMeta of IMPLEMENTED) {
+	for (const pageMeta of SHIPPED) {
 		test(`${pageMeta.route} returns 200 with SEO/privacy/SSR contracts`, async ({
 			page,
 			baseURL,
@@ -106,7 +102,9 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 			const robots = await page
 				.locator('meta[name="robots"]')
 				.getAttribute('content')
-			expect(robots || '').toMatch(/noindex/i)
+			expect(robots || '').toMatch(/\bindex\b/i)
+			expect(robots || '').toMatch(/index/i)
+			expect(robots || '').not.toMatch(/noindex/i)
 
 			const canonical = await page
 				.locator('link[rel="canonical"]')
@@ -210,12 +208,12 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 		})
 	}
 
-	test('titles and descriptions are unique across implemented pages', async ({
+	test('titles and descriptions are unique across shipped pages', async ({
 		page,
 	}) => {
 		const titles: string[] = []
 		const descriptions: string[] = []
-		for (const route of IMPLEMENTED_ROUTES) {
+		for (const route of SHIPPED_ROUTES) {
 			await page.goto(route)
 			titles.push(await page.title())
 			descriptions.push(
@@ -228,13 +226,15 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 		expect(new Set(descriptions).size).toBe(descriptions.length)
 	})
 
-	test('sitemap contribution for Shift Work remains empty', async ({
+	test('sitemap includes indexable Shift Work locale URLs', async ({
 		request,
 	}) => {
 		const res = await request.get('/sitemap.xml')
 		expect(res.status()).toBe(200)
 		const xml = await res.text()
-		expect(xml).not.toMatch(/\/shift-work/)
+		expect(xml).toMatch(/\/shift-work/)
+		const matches = xml.match(/<loc>[^<]*\/shift-work[^<]*<\/loc>/gi) || []
+		expect(matches.length).toBeGreaterThanOrEqual(24)
 	})
 
 	test('candidate routes stay out of public hub links', async ({ page }) => {
@@ -303,13 +303,13 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 		await context.close()
 	})
 
-	test('internal Shift Work links resolve to implemented routes', async ({
+	test('internal Shift Work links resolve to shipped routes', async ({
 		page,
 		request,
 	}) => {
 		// Hub now links firefighter/nurse/FIFO profession trees — allow extra GET budget.
 		test.setTimeout(60_000)
-		const implemented = new Set(IMPLEMENTED_ROUTES)
+		const shipped = new Set(SHIPPED_ROUTES)
 		const broken: string[] = []
 		const sampled = [
 			'/shift-work',
@@ -323,8 +323,8 @@ test.describe('Phase 3E.3 SEO quality gate', () => {
 			await page.goto(route)
 			const hrefs = await collectShiftWorkHrefs(page)
 			for (const href of hrefs) {
-				if (!implemented.has(href)) {
-					broken.push(`${route} -> ${href} (not implemented)`)
+				if (!shipped.has(href)) {
+					broken.push(`${route} -> ${href} (not shipped)`)
 					continue
 				}
 				const res = await request.get(href)

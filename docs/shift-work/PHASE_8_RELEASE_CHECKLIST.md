@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** PHASE 8D.2 BLOCKED — SERVER UNTRACKED ROUTE TREE — PRODUCTION UNCHANGED  
+**Status:** PHASE 8D.3 SEO LAUNCH — INDEXING ACTIVATION (Scenario B)  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -169,13 +169,29 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] CI green on hotfix tip `5053c782d55fc1c20d01f294af28bbe02d80d21b` (run 46928757784)
 - [x] Owner GO for deploy of `5053c78…`
 - [x] Attempt https://github.com/alex1c/first-calc/actions/runs/47065380544 — SSH/checkout OK; **FAILED** Docker build (parallel `app/[locale]` leftover + `app/(tracked)/[locale]`)
-- [x] Production unchanged (build failed before container replace); `/` and calculators 200; `/shift-work` still 404
-- [ ] **OWNER:** Quarantine conflicting untracked `app/[locale]` (keep backups) on `/var/www/first-calc`
-- [ ] **OWNER:** Re-dispatch **same** SHA `5053c782d55fc1c20d01f294af28bbe02d80d21b`
-- [ ] Verify deployed SHA / health / `127.0.0.1:3003:3000` / rollback image
-- [ ] Production smoke matrix (59 + Scenario B)
-- [ ] Indexing / vendor activation — **still blocked**
+- [x] Production unchanged after attempt 3 (build failed before container replace)
+- [x] **OWNER:** Quarantined conflicting untracked `app/[locale]` (external backup; porcelain empty)
+- [x] **OWNER:** Re-dispatched **same** SHA `5053c782d55fc1c20d01f294af28bbe02d80d21b`
+- [x] Deploy success — https://github.com/alex1c/first-calc/actions/runs/47066787950
+- [x] Verify deployed SHA / health / `127.0.0.1:3003->3000/tcp` / `first-calc:rollback` + `pre-shift-work-backup`
+- [x] Production smoke matrix (59/59 + Scenario B) — [`evidence/phase-8d2/production-smoke.json`](./evidence/phase-8d2/production-smoke.json)
+- [x] Calculators + Google/Yandex verification metas verified on production
+- [x] **OWNER:** Authorize indexing for all 59 shipped combinations (Scenario B) — D-20261203-01
+
+## Phase 8D.3 — SEO launch / indexing activation
+
+- [x] Integrate 8D.2 docs checkpoint into indexing branch
+- [x] Flip 24 shipped pages `implemented` → `release-approved` (candidates remain out)
+- [x] Sitemap eligibility for 59 locale URLs + meaningful lastmod when trustworthy
+- [x] Unit/SEO regression suites updated for indexable posture
+- [ ] PR → main + CI green for exact indexing SHA
+- [ ] Exact-SHA production deploy + clean build-context check
+- [ ] Post-deploy SEO verification for all 59 combinations
+- [ ] Webmaster sitemap submission instructions recorded (Google / Yandex / Bing)
+- [ ] IndexNow remaining steps documented (not fired)
+- [ ] Final Phase 8 Git checkpoint
+- [ ] Vendor activation — **still blocked**
 
 ## STOP
 
-No deploy retry until server untracked route conflicts are quarantined. No indexing. No vendor activation.
+Indexing activation in progress under Scenario B. No vendor activation. No IndexNow until separate readiness + owner GO.

@@ -18,7 +18,7 @@ async function main () {
 	const de = await import('../lib/shift-work/i18n/de-page-matrix.ts')
 	const routes = await import('../lib/shift-work/i18n/routes.ts')
 
-	const en = seo.listShiftWorkPagesByReleaseStatus('implemented')
+	const en = seo.listShiftWorkShippedPages()
 	const ptIds = pt.PT_BR_PHASE_6D_PAGE_IDS || pt.default?.PT_BR_PHASE_6D_PAGE_IDS
 	const deIds = de.DE_PHASE_6E_PAGE_IDS || de.default?.DE_PHASE_6E_PAGE_IDS
 

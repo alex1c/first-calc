@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import {
 	getShiftWorkBreadcrumbs,
 	resolveShiftWorkHomeBreadcrumbHref,
-	listShiftWorkPagesByReleaseStatus,
+	listShiftWorkShippedPages,
 } from '@/lib/shift-work/seo'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import type { RoutingLocale } from '@/lib/i18n'
@@ -21,10 +21,10 @@ describe('Phase 8C.1 Shift Work home breadcrumbs', () => {
 		expect(resolveShiftWorkHomeBreadcrumbHref('ru')).toBe('/ru')
 	})
 
-	it('covers all 59 implemented page-locale combinations without locale-root Homes', () => {
-		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
+	it('covers all 59 shipped page-locale combinations without locale-root Homes', () => {
+		const shipped = listShiftWorkShippedPages()
 		let combinations = 0
-		for (const page of implemented) {
+		for (const page of shipped) {
 			for (const locale of page.availableLocales) {
 				combinations += 1
 				const crumbs = getShiftWorkBreadcrumbs(locale, page.id)
@@ -40,7 +40,7 @@ describe('Phase 8C.1 Shift Work home breadcrumbs', () => {
 					expect(home!.label.length).toBeGreaterThan(0)
 				}
 
-				// Every crumb after Home must stay on an implemented locale path.
+				// Every crumb after Home must stay on a shipped locale path.
 				for (let i = 1; i < crumbs.length; i += 1) {
 					const crumb = crumbs[i]!
 					expect(crumb.href.startsWith('http')).toBe(false)
@@ -52,7 +52,7 @@ describe('Phase 8C.1 Shift Work home breadcrumbs', () => {
 	})
 
 	it('visible trail destinations match resolveShiftWorkLocalePath for page nodes', () => {
-		for (const page of listShiftWorkPagesByReleaseStatus('implemented')) {
+		for (const page of listShiftWorkShippedPages()) {
 			for (const locale of page.availableLocales) {
 				const crumbs = getShiftWorkBreadcrumbs(locale, page.id)
 				const leaf = crumbs.at(-1)

@@ -590,12 +590,20 @@
 - **Source:** `PHASE_7E3_CONSENT_QUALITY_GATE.md`  
 - **Recorded SHA:** `8cc8fabdc0cc035b6c7c1b7bc2c2cd402b375dab` (Checkpoint #26)  
 
+### D-20261203-01 — Phase 8D.3 SEO launch / indexing activation (Scenario B)
+
+- **Status:** **Approved**  
+- **Authority:** Owner Phase 8D.3 brief — GO FOR INDEXING — SCENARIO B  
+- **Summary:** Flip all 24 shipped Shift Work pages (`implemented` → `release-approved`) so EN 24 + pt-BR 17 + de 18 = **59** combinations become indexable and sitemap-eligible. Keep candidates (`SW-TOOL-AM-I-WORKING`, `SW-RESEARCH-HUB`) excluded. Preserve Scenario B: Shift Work analytics/advertising remain disabled; consent/privacy architecture unchanged. Do not change GPTBot/Google-Extended training crawler policy. Do not fire IndexNow until implementation + ownership verification + separate owner GO. Sitemap submission to Google/Yandex/Bing is the discovery path; do not claim pages are indexed merely because they are indexable or submitted.  
+- **Source:** `PHASE_8D3_SEO_LAUNCH.md`; owner GO 2026-12-03  
+- **Supersedes open question:** timing of first indexability flip (now decided: full 59 shipped combinations)
+
 ---
 
 ## Open questions (not decisions)
 
 1. Final Panama/Pitman/DuPont/Continental releasability after full preset compare?  
-2. Exact timing of the first indexability flip (which pages in first indexed release)?  
+2. ~~Exact timing of the first indexability flip (which pages in first indexed release)?~~ **Resolved by D-20261203-01** (all 59 shipped combinations).  
 3. When to apply site-wide GPTBot / Google-Extended opt-out in `robots.txt` / CDN?  
 4. When standalone Am I Working gains enough distinct intent to ship?  
 5. 2028 year page creation timing (after 2027 utility window)?  

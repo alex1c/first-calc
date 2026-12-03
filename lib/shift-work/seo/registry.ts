@@ -27,6 +27,16 @@ import type {
 const EN = ['en'] as const
 
 /**
+ * Whether a release status counts as a shipped public page (pre- or post-
+ * indexing gate). Candidates stay excluded.
+ */
+export function isShiftWorkShippedReleaseStatus (
+	status: ShiftWorkReleaseStatus | undefined,
+): boolean {
+	return status === 'implemented' || status === 'release-approved'
+}
+
+/**
  * Apply Phase 6D/6E market availability, reciprocal hreflang, and justified
  * localized pathnames. Pages may be EN-only, EN+pt-BR, EN+de, or all three.
  */
@@ -84,7 +94,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'hub',
 		primaryIntent: 'Discover shift-work tools and entry points',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.hub.title',
@@ -108,7 +118,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		firstClusterCandidate: true,
 		contentRevision: '2026-12-01-4d',
 		notes:
-			'Stays under (privacy) root. Indexability is release-controlled (noindex until gate).',
+			'Stays under (privacy) root. Indexability is release-controlled via releaseStatus.',
 	},
 	{
 		id: 'SW-002',
@@ -117,7 +127,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'tool',
 		primaryIntent: 'Primary organic shift-calendar landing and interactive tool',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.calendar.title',
@@ -141,7 +151,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'year-calendar',
 		primaryIntent: 'Plan shifts for calendar year 2027',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'year-conditional',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.calendar2027.title',
@@ -174,7 +184,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'schedule-index',
 		primaryIntent: 'Browse verified rotating schedule patterns',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.schedulesIndex.title',
@@ -203,7 +213,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '2 on 2 off',
 		phase0cFlatRoute: '/shift-work/2-on-2-off',
 		intent: '2 on 2 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 	}),
 	patternPage({
 		id: 'SW-SCH-3-3',
@@ -212,7 +222,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '3 on 3 off',
 		phase0cFlatRoute: '/shift-work/3-on-3-off',
 		intent: '3 on 3 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 	}),
 	patternPage({
 		id: 'SW-SCH-4-4',
@@ -221,7 +231,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '4 on 4 off',
 		phase0cFlatRoute: '/shift-work/4-on-4-off',
 		intent: '4 on 4 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 	}),
 	patternPage({
 		id: 'SW-SCH-5-2',
@@ -230,7 +240,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '5 on 2 off',
 		phase0cFlatRoute: '/shift-work/5-on-2-off',
 		intent: '5 on 2 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 	}),
 	patternPage({
 		id: 'SW-SCH-7-7',
@@ -239,7 +249,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '7 on 7 off',
 		phase0cFlatRoute: '/shift-work/7-on-7-off',
 		intent: '7 on 7 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FIFO-HUB',
@@ -255,7 +265,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '14 on 14 off',
 		phase0cFlatRoute: '/shift-work/14-on-14-off',
 		intent: '14 on 14 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FIFO-HUB',
@@ -271,7 +281,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '21 on 21 off',
 		phase0cFlatRoute: '/shift-work/21-on-21-off',
 		intent: '21 on 21 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FIFO-HUB',
@@ -287,7 +297,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '28 on 28 off',
 		phase0cFlatRoute: '/shift-work/28-on-28-off',
 		intent: '28 on 28 off rotating schedule calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FIFO-HUB',
@@ -303,7 +313,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '24/48',
 		phase0cFlatRoute: '/shift-work/24-48',
 		intent: '24/48 firefighter-style shift calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FF-HUB',
@@ -319,7 +329,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '48/96',
 		phase0cFlatRoute: '/shift-work/48-96',
 		intent: '48/96 firefighter-style shift calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FF-HUB',
@@ -335,7 +345,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		label: '24/72',
 		phase0cFlatRoute: '/shift-work/24-72',
 		intent: '24/72 firefighter-style shift calendar',
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		relatedPageIds: [
 			'SW-SCH-INDEX',
 			'SW-FF-HUB',
@@ -351,7 +361,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Firefighter shift calendar and platoon planning with verified duty examples',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.firefighterHub.title',
@@ -383,7 +393,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Interactive firefighter platoon calendar with crew A/B/C selection',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.firefighterCalendar.title',
@@ -415,7 +425,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Nurse shift calendar planning with 8h/12h day, evening, and night templates',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.nurseHub.title',
@@ -447,7 +457,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Interactive nurse shift calendar with day/evening/night templates and overnight planning',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.nurseCalendar.title',
@@ -479,7 +489,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Australian FIFO roster calendar planning with site-on and home R&R examples',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.fifoHub.title',
@@ -514,7 +524,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Interactive FIFO roster calendar with long-cycle site/home planning and working-hours summaries',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.fifoCalendar.title',
@@ -571,7 +581,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'methodology',
 		primaryIntent: 'Explain cycle arithmetic, assumptions, and limits',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.methodology.title',
@@ -593,7 +603,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		pageType: 'compare-patterns',
 		primaryIntent: 'Compare standard verified patterns (not personal schedules)',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.compareSchedules.title',
@@ -624,7 +634,7 @@ const SHIFT_WORK_SEO_PAGES_BASE: readonly ShiftWorkSeoPage[] = Object.freeze([
 		primaryIntent:
 			'Find common fully free days between two personal shift schedules',
 		availableLocales: EN,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		hreflangPolicy: 'en-only',
 		titleKey: 'shift-work/seo.daysOffTogether.title',
@@ -715,17 +725,18 @@ function patternPage (input: {
 		breadcrumbLabelFallback: input.label,
 		privacySurface: 'privacy',
 		firstClusterCandidate: true,
-		contentRevision:
-			input.releaseStatus === 'implemented'
-				? input.slug === '7-on-7-off' ||
-					input.slug === '14-on-14-off' ||
-					input.slug === '21-on-21-off' ||
-					input.slug === '28-on-28-off'
-					? '2026-12-01-6c'
-					: '2026-11-29-3e2b'
-				: undefined,
+		// Treat release-approved the same as implemented for shipped content
+		// metadata so the indexing flip does not strip revisions / lastmod.
+		contentRevision: isShiftWorkShippedReleaseStatus(input.releaseStatus)
+			? input.slug === '7-on-7-off' ||
+				input.slug === '14-on-14-off' ||
+				input.slug === '21-on-21-off' ||
+				input.slug === '28-on-28-off'
+				? '2026-12-01-6c'
+				: '2026-11-29-3e2b'
+			: undefined,
 		contentModifiedAt:
-			input.releaseStatus === 'implemented' &&
+			isShiftWorkShippedReleaseStatus(input.releaseStatus) &&
 			(input.slug === '7-on-7-off' ||
 				input.slug === '14-on-14-off' ||
 				input.slug === '21-on-21-off' ||
@@ -773,6 +784,16 @@ export function listShiftWorkPagesByReleaseStatus (
 	return SHIFT_WORK_SEO_PAGES.filter((page) => page.releaseStatus === status)
 }
 
+/**
+ * Public shipped pages — implemented (pre-index) or release-approved (indexed).
+ * Prefer this over filtering only one status when enumerating live routes.
+ */
+export function listShiftWorkShippedPages (): ShiftWorkSeoPage[] {
+	return SHIFT_WORK_SEO_PAGES.filter((page) =>
+		isShiftWorkShippedReleaseStatus(page.releaseStatus),
+	)
+}
+
 export function listFirstClusterCandidates (): ShiftWorkSeoPage[] {
 	return SHIFT_WORK_SEO_PAGES.filter((page) => page.firstClusterCandidate)
 }
@@ -805,13 +826,9 @@ export function isShiftWorkIndexable (page: ShiftWorkSeoPage): boolean {
 	)
 }
 
-/** Public nav links — only implemented or release-approved pages. */
+/** Public nav links — only shipped (implemented or release-approved) pages. */
 export function listShiftWorkPublicNavPages (): ShiftWorkSeoPage[] {
-	return SHIFT_WORK_SEO_PAGES.filter(
-		(page) =>
-			page.releaseStatus === 'implemented' ||
-			page.releaseStatus === 'release-approved',
-	)
+	return listShiftWorkShippedPages()
 }
 
 /**

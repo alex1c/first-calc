@@ -9,7 +9,7 @@ import {
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import {
-	listShiftWorkPagesByReleaseStatus,
+	listShiftWorkShippedPages,
 	requireShiftWorkSeoPage,
 	resolveShiftWorkBreadcrumbLabel,
 } from '@/lib/shift-work/seo'
@@ -32,7 +32,8 @@ export default function ShiftWorkSchedulesIndexPage ({ params }: PageProps) {
 		notFound()
 	}
 
-	const patterns = listShiftWorkPagesByReleaseStatus('implemented').filter(
+	// Enumerate shipped patterns (release-approved after indexing gate).
+	const patterns = listShiftWorkShippedPages().filter(
 		(page) =>
 			page.pageType === 'schedule-pattern' &&
 			page.availableLocales.includes(locale),

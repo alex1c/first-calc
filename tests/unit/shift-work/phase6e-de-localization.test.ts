@@ -23,6 +23,8 @@ import {
 import { resolveShiftWorkLanguageSwitchHref } from '@/lib/shift-work/i18n/language-switch'
 import {
 	buildShiftWorkLanguageAlternates,
+	isShiftWorkIndexable,
+	isShiftWorkSitemapEligible,
 	requireShiftWorkSeoPage,
 	validateShiftWorkSeoRegistry,
 } from '@/lib/shift-work/seo'
@@ -162,11 +164,13 @@ describe('Phase 6E routing and SEO', () => {
 		).toBe('/pt-BR/shift-work')
 	})
 
-	it('keeps all Shift Work pages noindex until release approval', () => {
+	it('keeps DE matrix pages release-approved and indexable', () => {
 		for (const id of DE_PHASE_6E_PAGE_IDS) {
 			const page = requireShiftWorkSeoPage(id)
+			expect(page.releaseStatus).toBe('release-approved')
 			expect(page.indexabilityPolicy).not.toBe('indexable')
-			expect(page.releaseStatus).not.toBe('release-approved')
+			expect(isShiftWorkIndexable(page)).toBe(true)
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
 		}
 	})
 })

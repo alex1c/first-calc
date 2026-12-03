@@ -25,7 +25,9 @@ import {
 import { resolveShiftWorkLanguageSwitchHref } from '@/lib/shift-work/i18n/language-switch'
 import {
 	buildShiftWorkLanguageAlternates,
-	listShiftWorkSeoPages,
+	buildShiftWorkMetadataById,
+	isShiftWorkIndexable,
+	isShiftWorkSitemapEligible,
 	requireShiftWorkSeoPage,
 	validateShiftWorkSeoRegistry,
 } from '@/lib/shift-work/seo'
@@ -122,11 +124,14 @@ describe('Phase 6D routing and SEO', () => {
 		).toBe('/pt-BR/shift-work')
 	})
 
-	it('keeps all pages noindex until release approval', () => {
-		for (const page of listShiftWorkSeoPages()) {
-			if (page.releaseStatus === 'implemented') {
-				expect(page.indexabilityPolicy).not.toBe('indexable')
-			}
+	it('keeps pt-BR matrix pages release-approved and indexable', () => {
+		for (const id of PT_BR_PHASE_6D_PAGE_IDS) {
+			const page = requireShiftWorkSeoPage(id)
+			expect(page.releaseStatus).toBe('release-approved')
+			expect(isShiftWorkIndexable(page)).toBe(true)
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
+			const metadata = buildShiftWorkMetadataById('pt-BR', page.id)
+			expect(metadata.robots).toEqual({ index: true, follow: true })
 		}
 	})
 })

@@ -87,9 +87,11 @@ test.describe('Phase 5C Days Off Together', () => {
 		).toHaveAttribute('href', '/shift-work/tools/days-off-together')
 	})
 
-	test('page remains noindex', async ({ page }) => {
+	test('page remains indexable after release approval', async ({ page }) => {
 		await page.goto(TOOL_URL)
 		const robots = await page.locator('meta[name="robots"]').getAttribute('content')
-		expect(robots || '').toMatch(/noindex/i)
+		expect(robots || '').toMatch(/\bindex\b/i)
+		expect(robots || '').toMatch(/index/i)
+			expect(robots || '').not.toMatch(/noindex/i)
 	})
 })

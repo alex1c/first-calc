@@ -5,7 +5,7 @@
 import { test, expect } from '@playwright/test'
 import path from 'node:path'
 import fs from 'node:fs'
-import { listShiftWorkPagesByReleaseStatus } from '../lib/shift-work/seo'
+import { listShiftWorkShippedPages } from '../lib/shift-work/seo'
 import { PT_BR_PHASE_6D_PAGE_IDS } from '../lib/shift-work/i18n/pt-br-page-matrix'
 import { DE_PHASE_6E_PAGE_IDS } from '../lib/shift-work/i18n/de-page-matrix'
 import { resolveShiftWorkLocalePath } from '../lib/shift-work/i18n/routes'
@@ -21,9 +21,9 @@ test.beforeAll(() => {
 	fs.mkdirSync(OUT, { recursive: true })
 })
 
-/** All 59 implemented page×locale public paths for consolidated HTTP checks. */
-function implementedLocalePaths (): { locale: string; path: string }[] {
-	const en = listShiftWorkPagesByReleaseStatus('implemented').map((page) => ({
+/** All 59 shipped page×locale public paths for consolidated HTTP checks. */
+function shippedLocalePaths (): { locale: string; path: string }[] {
+	const en = listShiftWorkShippedPages().map((page) => ({
 		locale: 'en',
 		path: resolveShiftWorkLocalePath(page, 'en'),
 	}))
@@ -75,10 +75,10 @@ const SAMPLE_ROUTES = [
 test.describe('Phase 6F international localization quality gate', () => {
 	test.setTimeout(240_000)
 
-	test('all 59 implemented combinations return HTTP 200 with noindex HTML', async ({
+	test('all 59 shipped combinations return HTTP 200 with indexable robots HTML', async ({
 		request,
 	}) => {
-		const routes = implementedLocalePaths()
+		const routes = shippedLocalePaths()
 		expect(routes).toHaveLength(59)
 		const failures: string[] = []
 		for (const route of routes) {
@@ -88,8 +88,11 @@ test.describe('Phase 6F international localization quality gate', () => {
 				continue
 			}
 			const html = await res.text()
-			if (!/noindex/i.test(html)) {
-				failures.push(`${route.path} missing noindex`)
+			if (/name="robots"[^>]*content="[^"]*noindex/i.test(html)) {
+				failures.push(`${route.path} still has noindex`)
+			}
+			if (!/name="robots"[^>]*content="[^"]*\bindex\b/i.test(html)) {
+				failures.push(`${route.path} missing index robots`)
 			}
 			// Reject obvious raw translation-key leakage in SSR HTML.
 			if (
@@ -123,7 +126,9 @@ test.describe('Phase 6F international localization quality gate', () => {
 			const robots = await page
 				.locator('meta[name="robots"]')
 				.getAttribute('content')
-			expect(robots || '').toMatch(/noindex/i)
+			expect(robots || '').toMatch(/\bindex\b/i)
+			expect(robots || '').toMatch(/index/i)
+			expect(robots || '').not.toMatch(/noindex/i)
 		}
 	})
 

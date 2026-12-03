@@ -25,6 +25,7 @@ import {
 	listFirstClusterCandidates,
 	listShiftWorkPagesByReleaseStatus,
 	listShiftWorkPublicNavPages,
+	listShiftWorkShippedPages,
 	listShiftWorkSeoPages,
 	listSitemapEligibleShiftWorkPages,
 	requireShiftWorkSeoPage,
@@ -87,24 +88,21 @@ const UTC_2027_MATRIX = [
 ] as const
 
 describe('Phase 3E.3 registry quality gate', () => {
-	it('lists exactly the implemented cluster without silent release-approved', () => {
-		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
-		expect(implemented.length).toBeGreaterThanOrEqual(17)
-		expect(
-			listShiftWorkSeoPages().every(
-				(page) => page.releaseStatus !== 'release-approved',
-			),
-		).toBe(true)
-		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
+	it('lists the shipped cluster as release-approved with no implemented stragglers', () => {
+		const shipped = listShiftWorkShippedPages()
+		expect(shipped.length).toBeGreaterThanOrEqual(17)
+		expect(listShiftWorkPagesByReleaseStatus('implemented')).toHaveLength(0)
+		expect(listShiftWorkPagesByReleaseStatus('release-approved')).toHaveLength(24)
+		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(24)
 	})
 
-	it('keeps every implemented page noindex and sitemap-ineligible', () => {
-		for (const page of listShiftWorkPagesByReleaseStatus('implemented')) {
-			expect(isShiftWorkIndexable(page)).toBe(false)
-			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+	it('keeps every shipped page indexable with privacy surface', () => {
+		for (const page of listShiftWorkShippedPages()) {
+			expect(isShiftWorkIndexable(page)).toBe(true)
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
 			expect(page.privacySurface).toBe('privacy')
 			const metadata = buildShiftWorkMetadataById('en', page.id)
-			expect(metadata.robots).toEqual({ index: false, follow: false })
+			expect(metadata.robots).toEqual({ index: true, follow: true })
 			expect(String(metadata.alternates?.canonical)).toMatch(/^https:\/\//)
 			expect(String(metadata.alternates?.canonical)).toContain(page.route)
 			const languages = metadata.alternates?.languages as
@@ -145,10 +143,10 @@ describe('Phase 3E.3 registry quality gate', () => {
 		).toEqual(['/', '/shift-work', '/shift-work/compare-schedules'])
 	})
 
-	it('keeps titles and descriptions unique across implemented pages', () => {
-		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
-		const titles = implemented.map((page) => page.titleFallback)
-		const descriptions = implemented.map((page) => page.descriptionFallback)
+	it('keeps titles and descriptions unique across shipped pages', () => {
+		const shipped = listShiftWorkShippedPages()
+		const titles = shipped.map((page) => page.titleFallback)
+		const descriptions = shipped.map((page) => page.descriptionFallback)
 		expect(new Set(titles).size).toBe(titles.length)
 		expect(new Set(descriptions).size).toBe(descriptions.length)
 	})

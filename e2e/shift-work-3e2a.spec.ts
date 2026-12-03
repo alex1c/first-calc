@@ -25,7 +25,7 @@ test.beforeAll(() => {
 
 test.describe('Shift Work 3E.2A cluster', () => {
 	for (const route of PAGES) {
-		test(`${route} is noindex, canonical, SSR H1, privacy surface`, async ({
+		test(`${route} is indexable, canonical, SSR H1, privacy surface`, async ({
 			page,
 		}) => {
 			await page.goto(route)
@@ -34,7 +34,8 @@ test.describe('Shift Work 3E.2A cluster', () => {
 				'shift-work',
 			)
 			const robots = page.locator('meta[name="robots"]')
-			await expect(robots).toHaveAttribute('content', /noindex/i)
+			await expect(robots).toHaveAttribute('content', /\bindex\b/i)
+			await expect(robots).toHaveAttribute('content', /^(?!.*noindex).*index/i)
 			const canonical = page.locator('link[rel="canonical"]')
 			await expect(canonical).toHaveAttribute('href', new RegExp(`${route}$`))
 			await expect(page.locator('h1')).toHaveCount(1)
@@ -43,7 +44,7 @@ test.describe('Shift Work 3E.2A cluster', () => {
 		})
 	}
 
-	test('hub hierarchy links only implemented pages', async ({ page }) => {
+	test('hub hierarchy links only shipped pages', async ({ page }) => {
 		await page.goto('/shift-work')
 		await expect(
 			page.getByRole('link', { name: 'Open shift calendar' }),
