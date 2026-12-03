@@ -2,6 +2,7 @@
 
 **Date:** 2026-12-03  
 **Production indexing SHA:** `acb4af3387abb785d8a7e69618c108a72b46b6e2`  
+**Discovery tooling + IndexNow deploy SHA:** `652487017ec579fb27dbb3cdae5dd88d78f79a60`  
 **Companion:** [`PHASE_8D3_SEO_LAUNCH.md`](./PHASE_8D3_SEO_LAUNCH.md)  
 **Reusable procedure:** [`SEARCH_ENGINE_NOTIFICATION.md`](./SEARCH_ENGINE_NOTIFICATION.md)
 
@@ -9,7 +10,7 @@
 
 ## Verdict
 
-Production sitemap and robots are correct for organic discovery. IndexNow ownership key + submit tooling are implemented for the **59** release-approved Shift Work canonicals. Submission evidence is recorded after the key file is live on production.
+Production sitemap and robots are correct for organic discovery. IndexNow ownership key is live; **59** release-approved Shift Work canonicals were submitted to `api.indexnow.org` and accepted with HTTP **202**.
 
 **Do not claim pages are indexed** solely because sitemap/IndexNow submission succeeded.
 
@@ -52,7 +53,15 @@ Use in GSC **URL Inspection → Request indexing** only for intentional spot che
 Guards refuse: non-production origins, candidates, query/hash personalization, staging hosts.
 
 Payload snapshot: [`evidence/phase-8d3/indexnow-url-list.json`](./evidence/phase-8d3/indexnow-url-list.json)  
-Submission response: [`evidence/phase-8d3/indexnow-submission.json`](./evidence/phase-8d3/indexnow-submission.json) (filled after live submit)
+Live submission: [`evidence/phase-8d3/indexnow-submission.json`](./evidence/phase-8d3/indexnow-submission.json)
+
+| Field | Result |
+|---|---|
+| Key file HTTP | **200** (`ccec5f8107f847f5ff76b6e34b597b0e`) |
+| Submitted at (UTC) | `2026-12-03T17:02:17.398Z` |
+| Endpoint status | **202 Accepted** |
+| URL count | **59** |
+| Meaning | Notification accepted — **not** proof of indexing |
 
 ---
 
