@@ -7,7 +7,7 @@ import { test, expect, type Page } from '@playwright/test'
 import path from 'node:path'
 import fs from 'node:fs'
 import {
-	listShiftWorkPagesByReleaseStatus,
+	listShiftWorkShippedPages,
 } from '../lib/shift-work/seo'
 
 const OUT = path.join(process.cwd(), 'qa-artifacts', 'phase-3f1')
@@ -20,7 +20,7 @@ const RAW_I18N_KEYS = [
 	'shift-work/ui.calendar.intro',
 ]
 
-const CALENDAR_ROUTES = listShiftWorkPagesByReleaseStatus('implemented')
+const CALENDAR_ROUTES = listShiftWorkShippedPages()
 	.map((page) => page.route)
 	.filter(
 		(route) =>

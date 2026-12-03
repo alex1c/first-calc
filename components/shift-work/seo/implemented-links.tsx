@@ -8,7 +8,7 @@ import type { RoutingLocale } from '@/lib/i18n'
 import { isShiftWorkPageAvailableInLocale } from '@/lib/shift-work/i18n/access'
 import { resolveShiftWorkLocalePath } from '@/lib/shift-work/i18n/routes'
 import {
-	listShiftWorkPagesByReleaseStatus,
+	listShiftWorkShippedPages,
 	requireShiftWorkSeoPage,
 	resolveShiftWorkBreadcrumbLabel,
 	type ShiftWorkPageId,
@@ -23,11 +23,12 @@ export function ImplementedShiftWorkLinks ({
 	heading?: string
 	locale?: RoutingLocale
 }) {
-	const implemented = new Set(
-		listShiftWorkPagesByReleaseStatus('implemented').map((page) => page.id),
+	// Include both pre-index (implemented) and indexed (release-approved) pages.
+	const shipped = new Set(
+		listShiftWorkShippedPages().map((page) => page.id),
 	)
 	const links = ids
-		.filter((id) => implemented.has(id))
+		.filter((id) => shipped.has(id))
 		.filter((id) => isShiftWorkPageAvailableInLocale(id, locale))
 		.map((id) => requireShiftWorkSeoPage(id))
 

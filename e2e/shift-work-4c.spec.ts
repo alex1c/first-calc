@@ -15,7 +15,7 @@ test.beforeAll(() => {
 
 test.describe('Shift Work 4C nurse tools', () => {
 	for (const route of ROUTES) {
-		test(`${route} is noindex, canonical, SSR H1, privacy surface`, async ({
+		test(`${route} is indexable, canonical, SSR H1, privacy surface`, async ({
 			page,
 		}) => {
 			await page.goto(route)
@@ -24,7 +24,8 @@ test.describe('Shift Work 4C nurse tools', () => {
 				'shift-work',
 			)
 			const robots = page.locator('meta[name="robots"]')
-			await expect(robots).toHaveAttribute('content', /noindex/i)
+			await expect(robots).toHaveAttribute('content', /\bindex\b/i)
+			await expect(robots).toHaveAttribute('content', /^(?!.*noindex).*index/i)
 			const canonical = page.locator('link[rel="canonical"]')
 			await expect(canonical).toHaveAttribute('href', new RegExp(`${route}$`))
 			await expect(page.locator('h1')).toHaveCount(1)
@@ -189,10 +190,11 @@ test.describe('Shift Work 4C nurse tools', () => {
 		await expect(
 			page.getByRole('link', { name: /Nurse/i }).first(),
 		).toBeVisible()
-		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-			'content',
-			/noindex/i,
-		)
+		const robots = await page
+			.locator('meta[name="robots"]')
+			.getAttribute('content')
+		expect(robots || '').toMatch(/\bindex\b/i)
+		expect(robots || '').not.toMatch(/noindex/i)
 	})
 
 	test('desktop and mobile screenshots including night and rotating', async ({

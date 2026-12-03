@@ -8,7 +8,10 @@ import { isIndexingDisabled, localeUrl } from '@/lib/site-url'
 import { hasLocalizedCalculatorContent } from '@/lib/i18n/content-availability'
 import { DECADE_HUBS } from '@/lib/propisyu/decades'
 import { resolveShiftWorkPathname } from '@/lib/shift-work/i18n/routes'
-import { listSitemapEligibleShiftWorkPages } from '@/lib/shift-work/seo'
+import {
+	listSitemapEligibleShiftWorkPages,
+} from '@/lib/shift-work/seo'
+import { resolveArticleDateModified } from '@/lib/shift-work/seo/iso-date'
 
 export type SitemapGroup =
 	| 'pages'
@@ -24,6 +27,8 @@ export interface ClassifiedSitemapEntry {
 	url: string
 	group: SitemapGroup
 	locale: RoutingLocale
+	/** Trustworthy ISO date for lastmod when available (Shift Work only today). */
+	lastModified?: string
 }
 
 const publicPages = [
@@ -68,11 +73,12 @@ function addEntry(
 	locale: RoutingLocale,
 	pathname: string,
 	group: SitemapGroup,
+	lastModified?: string,
 ) {
 	const url = localeUrl(locale, pathname)
 	if (!seen.has(url)) {
 		seen.add(url)
-		entries.push({ url, group, locale })
+		entries.push({ url, group, locale, lastModified })
 	}
 }
 
@@ -153,9 +159,12 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 	}
 
 	// Shift Work: only release-approved + sitemap-eligible pages.
-	// Candidates and privacy calendar tools are excluded by registry helpers.
+	// Candidates remain excluded by registry helpers.
 	// Pathnames honor optional localeRoutes overrides (Phase 6B).
+	// lastmod uses registry contentModifiedAt only when trustworthy — no
+	// artificial bump on the indexing flip itself.
 	for (const page of listSitemapEligibleShiftWorkPages()) {
+		const lastModified = resolveArticleDateModified(page.contentModifiedAt)
 		for (const locale of page.availableLocales) {
 			addEntry(
 				entries,
@@ -163,6 +172,7 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 				locale,
 				resolveShiftWorkPathname(page, locale),
 				'shift-work',
+				lastModified,
 			)
 		}
 	}
@@ -171,5 +181,7 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	return (await buildSitemapEntries()).map(({ url }) => ({ url }))
+	return (await buildSitemapEntries()).map(({ url, lastModified }) =>
+		lastModified ? { url, lastModified } : { url },
+	)
 }

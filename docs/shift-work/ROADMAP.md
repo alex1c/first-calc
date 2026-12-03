@@ -1,6 +1,6 @@
 # Shift Work Tools — Roadmap (Canonical Progress View)
 
-**Status:** PHASE 8D.2 COMPLETE — PRODUCTION VERIFIED — READY FOR INDEXING APPROVAL  
+**Status:** PHASE 8D.3 SEO LAUNCH — INDEXING ACTIVATION (Scenario B)  
 
 
 
@@ -54,12 +54,14 @@
 | **6** | Localization (parent; Option B) | **COMPLETE** | Checkpoint #21; EN 24 + pt-BR 17 + de 18 = 59 combinations |
 | **7** | SEO, analytics, monetization, app promotion | **COMPLETE (implementation)** | 7A–7D + 7C.1 + 7E.1–7E.3 done (D-20261202-11/12). Shift Work vendors still off. Monetization activation deferred. No SaaS. |
 | **8A** | Final QA & release readiness | **COMPLETE (Cursor)** | See `PHASE_8_RELEASE_READINESS.md` + checklist. Independent Codex audit still owner-invoked. |
-| **8B** | Initial public release | **READY FOR OWNER COMMAND** | Scenario B RC prepared; merge/deploy/indexing/go-live each need explicit approval. Free product; no mandatory SaaS. |
+| **8B** | Initial public release | **COMPLETE (Scenario B)** | Public product live; indexing activated in 8D.3; SW analytics/ads remain off. |
 | **8C** | Independent release audit | **COMPLETE — NO-GO (deploy)** | Historical: `PHASE_8C_INDEPENDENT_AUDIT.md`. Product/privacy PASS; deploy ops NO-GO. |
 | **8C.1** | Final release blocker remediation | **COMPLETE / ACCEPTED** | Controlled SHA deploy + rollback + DE/pt-BR crumbs; Checkpoint #28. |
 | **Checkpoint #28** | Final RC freeze (8C.1) | **COMPLETE** | Final RC `ce74a4f564678b45d84e34fa8700da994f136773`; manual SHA deploy; merge does not auto-deploy. |
 | **8D.1** | Controlled release integration | **COMPLETE** | PR #8 → `21e69d5…`; deploy SHA with green CI `66bff5d…`. |
 | **8D.2** | Controlled production deployment | **COMPLETE** | Deployed `5053c78…` via run `47066787950`; 59/59 smoke; Scenario B live. See `PHASE_8D2_PRODUCTION_DEPLOYMENT.md`. |
+| **8D.3** | SEO launch / indexing activation | **IN PROGRESS** | Flip 24 pages → `release-approved` (59 combos); sitemap in; Scenario B vendors still off. See `PHASE_8D3_SEO_LAUNCH.md`. |
+| **8** | Public SEO launch (parent) | **IN PROGRESS** | Closes when 8D.3 post-deploy SEO verification is recorded. |
 | **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
 
 ---

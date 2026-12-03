@@ -1,7 +1,7 @@
 /**
  * Phase 6F — consolidated international localization quality gate.
  *
- * Covers all 59 implemented page×locale combinations for routing, SEO,
+ * Covers all 59 shipped page×locale combinations for routing, SEO,
  * dictionaries, privacy gates, and calculator market isolation.
  */
 
@@ -29,7 +29,7 @@ import {
 	getShiftWorkBreadcrumbs,
 	isShiftWorkIndexable,
 	isShiftWorkSitemapEligible,
-	listShiftWorkPagesByReleaseStatus,
+	listShiftWorkShippedPages,
 	listShiftWorkSeoPages,
 	requireShiftWorkSeoPage,
 	validateShiftWorkSeoRegistry,
@@ -48,8 +48,8 @@ import {
 } from '@/lib/shift-work/domain'
 import { defaultWeekStartForLocale } from '@/lib/shift-work/i18n/week-start'
 
-const EN_IMPLEMENTED = listShiftWorkPagesByReleaseStatus('implemented')
-const EN_IDS = EN_IMPLEMENTED.map((p) => p.id)
+const EN_SHIPPED = listShiftWorkShippedPages()
+const EN_IDS = EN_SHIPPED.map((p) => p.id)
 
 function combinations (): {
 	pageId: ShiftWorkPageId
@@ -70,7 +70,7 @@ function combinations (): {
 }
 
 describe('Phase 6F page×locale inventory', () => {
-	it('counts exactly 59 implemented combinations (24+17+18)', () => {
+	it('counts exactly 59 shipped combinations (24+17+18)', () => {
 		expect(EN_IDS).toHaveLength(24)
 		expect(PT_BR_PHASE_6D_PAGE_IDS).toHaveLength(17)
 		expect(DE_PHASE_6E_PAGE_IDS).toHaveLength(18)
@@ -124,16 +124,16 @@ describe('Phase 6F dictionary completeness', () => {
 })
 
 describe('Phase 6F SEO / AEO / GEO across 59 combinations', () => {
-	it('every implemented combination has reciprocal-safe metadata gates', () => {
+	it('every shipped combination has reciprocal-safe metadata gates', () => {
 		for (const { pageId, locale } of combinations()) {
 			expect(resolveShiftWorkPageLocale(pageId, locale)).toBe(locale)
 			const page = requireShiftWorkSeoPage(pageId)
-			expect(isShiftWorkIndexable(page)).toBe(false)
-			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+			expect(isShiftWorkIndexable(page)).toBe(true)
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
 			expect(page.privacySurface).toBe('privacy')
 
 			const metadata = buildShiftWorkMetadataById(locale, page.id)
-			expect(metadata.robots).toEqual({ index: false, follow: false })
+			expect(metadata.robots).toEqual({ index: true, follow: true })
 			const canonical = String(metadata.alternates?.canonical || '')
 			expect(canonical.startsWith('https://first-calc.com')).toBe(true)
 			expect(canonical).not.toContain('/en/')
@@ -300,12 +300,10 @@ describe('Phase 6F calculator market isolation', () => {
 		expect(locales).not.toContain('de')
 	})
 
-	it('implemented Shift Work pages stay privacy-only', () => {
-		for (const page of listShiftWorkSeoPages()) {
-			if (page.releaseStatus === 'implemented') {
-				expect(page.privacySurface).toBe('privacy')
-				expect(page.indexabilityPolicy).not.toBe('indexable')
-			}
+	it('shipped Shift Work pages stay privacy-only', () => {
+		for (const page of listShiftWorkShippedPages()) {
+			expect(page.privacySurface).toBe('privacy')
+			expect(page.indexabilityPolicy).not.toBe('indexable')
 		}
 	})
 })

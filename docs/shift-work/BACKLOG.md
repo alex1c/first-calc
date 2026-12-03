@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 8D.2 production verified (Scenario B live, noindex); indexing / vendor activation still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
+**Status:** Phase 8D.3 indexing activation (Scenario B vendors still off); IndexNow + training-crawler policy + vendor activation still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
 
 
 
@@ -173,7 +173,7 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Localized privacy policy pages (pt-BR / de) | Phase 7E.3 | **Done** behavioural mirrors |
 | Localized privacy policy pages (ru / es / tr / hi) | Post-7E | EN fallback intentional; expand only with owner scope |
 | Regional / certified CMP (TCF, AdSense) | Deferred | Global prior opt-in shipped (D-20261202-11); regional optimization deferred |
-| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8B / 8D.2 | **Live on production under noindex** — indexing still requires explicit owner approval |
+| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8B / 8D.3 | **Live + indexable** — SW analytics/ads still off; IndexNow not fired |
 | Controlled immutable production deploy + rollback | Phase 8C.1 / 8D.2 | **Production verified** — merge alone must not deploy; owner SHA dispatch; rollback tag preserved |
 | Percentage calculator fractional `step=1` UI defect | Platform | **PLT-PCT-STEP-01** — backlog only; not Shift Work scope |
 | Clarify Share vs Share results control naming | Non-blocking UX | Phase 8 e2e targets aria-label; optional UI copy polish |

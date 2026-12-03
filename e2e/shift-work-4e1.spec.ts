@@ -102,10 +102,12 @@ test.describe('Shift Work 4E.1 quality gate', () => {
 			)
 			await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
 			await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
-			await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-				'content',
-				/noindex/i,
-			)
+			const robots = await page
+				.locator('meta[name="robots"]')
+				.getAttribute('content')
+			expect(robots || '').toMatch(/\bindex\b/i)
+			expect(robots || '').toMatch(/index/i)
+			expect(robots || '').not.toMatch(/noindex/i)
 		}
 	})
 

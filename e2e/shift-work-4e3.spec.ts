@@ -315,9 +315,11 @@ test.describe('Shift Work 4E.3 audit remediation', () => {
 			false,
 		)
 		expect(requests.some((url) => url.includes(marker))).toBe(false)
-		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-			'content',
-			/noindex/i,
-		)
+		const robots = await page
+			.locator('meta[name="robots"]')
+			.getAttribute('content')
+		expect(robots || '').toMatch(/\bindex\b/i)
+		expect(robots || '').toMatch(/index/i)
+			expect(robots || '').not.toMatch(/noindex/i)
 	})
 })

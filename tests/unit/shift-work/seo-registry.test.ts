@@ -23,6 +23,7 @@ import {
 	listSitemapEligibleShiftWorkPages,
 	listShiftWorkPagesByReleaseStatus,
 	listShiftWorkPublicNavPages,
+	listShiftWorkShippedPages,
 	listShiftWorkSeoPages,
 	requireShiftWorkSeoPage,
 	serializeShiftWorkJsonLd,
@@ -55,8 +56,12 @@ describe('Shift Work SEO registry', () => {
 		expect(requireShiftWorkSeoPage('SW-002').route).toBe(
 			'/shift-work/calendar',
 		)
-		expect(requireShiftWorkSeoPage('SW-001').releaseStatus).toBe('implemented')
-		expect(requireShiftWorkSeoPage('SW-002').releaseStatus).toBe('implemented')
+		expect(requireShiftWorkSeoPage('SW-001').releaseStatus).toBe(
+			'release-approved',
+		)
+		expect(requireShiftWorkSeoPage('SW-002').releaseStatus).toBe(
+			'release-approved',
+		)
 	})
 
 	it('does not introduce /en prefixes', () => {
@@ -77,74 +82,71 @@ describe('Shift Work SEO registry', () => {
 		)
 	})
 
-	it('registers firefighter profession pages without indexing', () => {
+	it('registers firefighter profession pages as release-approved and indexable', () => {
 		const hub = requireShiftWorkSeoPage('SW-FF-HUB')
 		const tool = requireShiftWorkSeoPage('SW-FF-TOOL')
 		expect(hub.route).toBe('/shift-work/firefighter')
 		expect(tool.route).toBe('/shift-work/firefighter/calendar')
 		expect(hub.pageType).toBe('profession')
 		expect(tool.pageType).toBe('profession')
-		expect(hub.releaseStatus).toBe('implemented')
-		expect(tool.releaseStatus).toBe('implemented')
+		expect(hub.releaseStatus).toBe('release-approved')
+		expect(tool.releaseStatus).toBe('release-approved')
 		expect(hub.firstClusterCandidate).toBe(false)
 		expect(tool.firstClusterCandidate).toBe(false)
-		expect(isShiftWorkIndexable(hub)).toBe(false)
-		expect(isShiftWorkIndexable(tool)).toBe(false)
-		expect(isShiftWorkSitemapEligible(hub)).toBe(false)
+		expect(isShiftWorkIndexable(hub)).toBe(true)
+		expect(isShiftWorkIndexable(tool)).toBe(true)
+		expect(isShiftWorkSitemapEligible(hub)).toBe(true)
 		expect(hub.privacySurface).toBe('privacy')
 		expect(tool.privacySurface).toBe('privacy')
 	})
 
-	it('registers nurse profession pages without indexing', () => {
+	it('registers nurse profession pages as release-approved and indexable', () => {
 		const hub = requireShiftWorkSeoPage('SW-NU-HUB')
 		const tool = requireShiftWorkSeoPage('SW-NU-TOOL')
 		expect(hub.route).toBe('/shift-work/nurse')
 		expect(tool.route).toBe('/shift-work/nurse/calendar')
 		expect(hub.pageType).toBe('profession')
 		expect(tool.pageType).toBe('profession')
-		expect(hub.releaseStatus).toBe('implemented')
-		expect(tool.releaseStatus).toBe('implemented')
+		expect(hub.releaseStatus).toBe('release-approved')
+		expect(tool.releaseStatus).toBe('release-approved')
 		expect(hub.firstClusterCandidate).toBe(false)
 		expect(tool.firstClusterCandidate).toBe(false)
-		expect(isShiftWorkIndexable(hub)).toBe(false)
-		expect(isShiftWorkIndexable(tool)).toBe(false)
-		expect(isShiftWorkSitemapEligible(hub)).toBe(false)
-		expect(isShiftWorkSitemapEligible(tool)).toBe(false)
+		expect(isShiftWorkIndexable(hub)).toBe(true)
+		expect(isShiftWorkIndexable(tool)).toBe(true)
+		expect(isShiftWorkSitemapEligible(hub)).toBe(true)
+		expect(isShiftWorkSitemapEligible(tool)).toBe(true)
 		expect(hub.privacySurface).toBe('privacy')
 		expect(tool.privacySurface).toBe('privacy')
 	})
 
-	it('registers FIFO profession pages without indexing', () => {
+	it('registers FIFO profession pages as release-approved and indexable', () => {
 		const hub = requireShiftWorkSeoPage('SW-FIFO-HUB')
 		const tool = requireShiftWorkSeoPage('SW-FIFO-TOOL')
 		expect(hub.route).toBe('/shift-work/fifo')
 		expect(tool.route).toBe('/shift-work/fifo/calendar')
 		expect(hub.pageType).toBe('profession')
 		expect(tool.pageType).toBe('profession')
-		expect(hub.releaseStatus).toBe('implemented')
-		expect(tool.releaseStatus).toBe('implemented')
+		expect(hub.releaseStatus).toBe('release-approved')
+		expect(tool.releaseStatus).toBe('release-approved')
 		expect(hub.firstClusterCandidate).toBe(false)
 		expect(tool.firstClusterCandidate).toBe(false)
-		expect(isShiftWorkIndexable(hub)).toBe(false)
-		expect(isShiftWorkIndexable(tool)).toBe(false)
-		expect(isShiftWorkSitemapEligible(hub)).toBe(false)
-		expect(isShiftWorkSitemapEligible(tool)).toBe(false)
+		expect(isShiftWorkIndexable(hub)).toBe(true)
+		expect(isShiftWorkIndexable(tool)).toBe(true)
+		expect(isShiftWorkSitemapEligible(hub)).toBe(true)
+		expect(isShiftWorkSitemapEligible(tool)).toBe(true)
 		expect(hub.privacySurface).toBe('privacy')
 		expect(tool.privacySurface).toBe('privacy')
 	})
 
-	it('keeps all 24 implemented Shift Work pages noindex, sitemap-excluded, privacy', () => {
-		const implemented = listShiftWorkPagesByReleaseStatus('implemented')
-		expect(implemented).toHaveLength(24)
-		expect(implemented.every((page) => page.privacySurface === 'privacy')).toBe(
-			true,
-		)
-		expect(implemented.every((page) => !isShiftWorkIndexable(page))).toBe(true)
-		expect(
-			implemented.every((page) => !isShiftWorkSitemapEligible(page)),
-		).toBe(true)
-		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
-		expect(implemented.map((page) => page.route).sort()).toEqual([
+	it('keeps all 24 release-approved Shift Work pages indexable, sitemap-eligible, privacy', () => {
+		const shipped = listShiftWorkShippedPages()
+		expect(shipped).toHaveLength(24)
+		expect(listShiftWorkPagesByReleaseStatus('release-approved')).toHaveLength(24)
+		expect(shipped.every((page) => page.privacySurface === 'privacy')).toBe(true)
+		expect(shipped.every((page) => isShiftWorkIndexable(page))).toBe(true)
+		expect(shipped.every((page) => isShiftWorkSitemapEligible(page))).toBe(true)
+		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(24)
+		expect(shipped.map((page) => page.route).sort()).toEqual([
 			'/shift-work',
 			'/shift-work/calendar',
 			'/shift-work/calendar-2027',
@@ -172,22 +174,21 @@ describe('Shift Work SEO registry', () => {
 		])
 	})
 
-	it('keeps implemented pages noindex until release-approved', () => {
-		const implemented = requireShiftWorkSeoPage('SW-SCH-4-4')
-		expect(implemented.releaseStatus).toBe('implemented')
-		expect(isShiftWorkIndexable(implemented)).toBe(false)
-		expect(isShiftWorkSitemapEligible(implemented)).toBe(false)
+	it('keeps candidates noindex while shipped pattern pages index', () => {
+		const pattern = requireShiftWorkSeoPage('SW-SCH-4-4')
+		expect(pattern.releaseStatus).toBe('release-approved')
+		expect(isShiftWorkIndexable(pattern)).toBe(true)
+		expect(isShiftWorkSitemapEligible(pattern)).toBe(true)
 		const deferred = requireShiftWorkSeoPage('SW-TOOL-AM-I-WORKING')
 		expect(deferred.releaseStatus).toBe('candidate')
 		expect(isShiftWorkIndexable(deferred)).toBe(false)
-		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
 	})
 
-	it('keeps calendar release-controlled (not permanently never)', () => {
+	it('keeps calendar release-controlled and indexable after approval', () => {
 		const calendar = requireShiftWorkSeoPage('SW-002')
 		expect(calendar.indexabilityPolicy).toBe('after-release-gate')
-		expect(calendar.releaseStatus).toBe('implemented')
-		expect(isShiftWorkIndexable(calendar)).toBe(false)
+		expect(calendar.releaseStatus).toBe('release-approved')
+		expect(isShiftWorkIndexable(calendar)).toBe(true)
 		expect(calendar.privacySurface).toBe('privacy')
 	})
 
@@ -201,25 +202,25 @@ describe('Shift Work SEO registry', () => {
 })
 
 describe('Shift Work SEO metadata', () => {
-	it('emits canonical and noindex for implemented hub', () => {
+	it('emits canonical and indexable robots for shipped hub', () => {
 		const metadata = buildShiftWorkMetadataById('en', 'SW-001')
-		expect(metadata.robots).toEqual({ index: false, follow: false })
+		expect(metadata.robots).toEqual({ index: true, follow: true })
 		expect(metadata.alternates?.canonical).toContain('/shift-work')
 		expect(metadata.openGraph?.url).toContain('/shift-work')
 	})
 
-	it('emits noindex for implemented 3E.2B pattern pages', () => {
+	it('emits indexable robots for release-approved 3E.2B pattern pages', () => {
 		const page = requireShiftWorkSeoPage('SW-SCH-2-2')
-		expect(page.releaseStatus).toBe('implemented')
+		expect(page.releaseStatus).toBe('release-approved')
 		const metadata = buildShiftWorkPageMetadata({ locale: 'en', page })
-		expect(metadata.robots).toEqual({ index: false, follow: false })
+		expect(metadata.robots).toEqual({ index: true, follow: true })
 		expect(String(metadata.alternates?.canonical)).toContain(
 			'/shift-work/schedules/2-on-2-off',
 		)
-		expect(isShiftWorkSitemapEligible(page)).toBe(false)
+		expect(isShiftWorkSitemapEligible(page)).toBe(true)
 	})
 
-	it('marks 3E.2B cluster pages implemented but not release-approved', () => {
+	it('marks 3E.2B cluster pages release-approved and indexable', () => {
 		const ids = [
 			'SW-SCH-2-2',
 			'SW-SCH-3-3',
@@ -233,9 +234,9 @@ describe('Shift Work SEO metadata', () => {
 		] as const
 		for (const id of ids) {
 			const page = requireShiftWorkSeoPage(id)
-			expect(page.releaseStatus).toBe('implemented')
-			expect(isShiftWorkIndexable(page)).toBe(false)
-			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+			expect(page.releaseStatus).toBe('release-approved')
+			expect(isShiftWorkIndexable(page)).toBe(true)
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
 		}
 	})
 
@@ -320,7 +321,7 @@ describe('Shift Work annual lifecycle and crawler policy', () => {
 		).toBe(true)
 		const yearPage = requireShiftWorkSeoPage('SW-003')
 		expect(isYearPageLifecycleEligible(yearPage)).toBe(true)
-		expect(isShiftWorkIndexable(yearPage)).toBe(false)
+		expect(isShiftWorkIndexable(yearPage)).toBe(true)
 	})
 
 	it('keeps IndexNow disabled and records search allow + training opt-out proposal', () => {
@@ -353,9 +354,13 @@ describe('Shift Work SSR foundation stubs', () => {
 })
 
 describe('Shift Work sitemap integration', () => {
-	it('keeps Shift Work pages out of sitemap eligibility before release approval', () => {
-		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(0)
-		for (const page of listShiftWorkSeoPages()) {
+	it('includes release-approved Shift Work pages in sitemap eligibility', () => {
+		expect(listSitemapEligibleShiftWorkPages()).toHaveLength(24)
+		for (const page of listShiftWorkShippedPages()) {
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
+			expect(isShiftWorkIndexable(page)).toBe(true)
+		}
+		for (const page of listShiftWorkPagesByReleaseStatus('candidate')) {
 			expect(isShiftWorkSitemapEligible(page)).toBe(false)
 			expect(isShiftWorkIndexable(page)).toBe(false)
 		}
@@ -363,7 +368,7 @@ describe('Shift Work sitemap integration', () => {
 })
 
 describe('Phase 3E.3 SEO registry extensions', () => {
-	it('implements the full verified pattern + compare cluster without release-approved', () => {
+	it('implements the full verified pattern + compare cluster as release-approved', () => {
 		const requiredImplemented = [
 			'SW-001',
 			'SW-002',
@@ -386,10 +391,9 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 
 		for (const id of requiredImplemented) {
 			const page = requireShiftWorkSeoPage(id)
-			expect(page.releaseStatus).toBe('implemented')
-			expect(page.releaseStatus).not.toBe('release-approved')
-			expect(isShiftWorkIndexable(page)).toBe(false)
-			expect(isShiftWorkSitemapEligible(page)).toBe(false)
+			expect(page.releaseStatus).toBe('release-approved')
+			expect(isShiftWorkIndexable(page)).toBe(true)
+			expect(isShiftWorkSitemapEligible(page)).toBe(true)
 			expect(
 				page.hreflangPolicy === 'en-only' ||
 					page.hreflangPolicy === 'reciprocal',
@@ -413,13 +417,11 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 		)
 	})
 
-	it('emits absolute canonical URLs and locale-aware alternates for every implemented page', () => {
-		const implemented = listShiftWorkSeoPages().filter(
-			(page) => page.releaseStatus === 'implemented',
-		)
+	it('emits absolute canonical URLs and locale-aware alternates for every shipped page', () => {
+		const shipped = listShiftWorkShippedPages()
 		const titles = new Set<string>()
 		const descriptions = new Set<string>()
-		for (const page of implemented) {
+		for (const page of shipped) {
 			const metadata = buildShiftWorkMetadataById('en', page.id)
 			const canonical = String(metadata.alternates?.canonical || '')
 			expect(canonical.startsWith('https://')).toBe(true)
@@ -433,7 +435,7 @@ describe('Phase 3E.3 SEO registry extensions', () => {
 			titles.add(page.titleFallback)
 			descriptions.add(page.descriptionFallback)
 		}
-		expect(titles.size).toBe(implemented.length)
-		expect(descriptions.size).toBe(implemented.length)
+		expect(titles.size).toBe(shipped.length)
+		expect(descriptions.size).toBe(shipped.length)
 	})
 })

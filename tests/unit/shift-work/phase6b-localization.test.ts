@@ -240,12 +240,12 @@ describe('Phase 6B SEO hreflang and metadata', () => {
 		expect(national?.de).toContain('/de/shift-work/schichtkalender')
 	})
 
-	it('self-canonical stays noindex for unreleased pages in every locale', () => {
+	it('self-canonical stays indexable for SW-001 without /en/ prefix', () => {
 		const meta = buildShiftWorkPageMetadata({
 			locale: 'en',
 			page: requireShiftWorkSeoPage('SW-001'),
 		})
-		expect(meta.robots).toEqual({ index: false, follow: false })
+		expect(meta.robots).toEqual({ index: true, follow: true })
 		expect(String(meta.alternates?.canonical)).toContain('/shift-work')
 		expect(String(meta.alternates?.canonical)).not.toContain('/en/')
 	})
@@ -262,7 +262,7 @@ describe('Phase 6B SEO hreflang and metadata', () => {
 	it('availability helper respects releaseStatus and availableLocales', () => {
 		expect(
 			isShiftWorkPageRecordAvailableInLocale(
-				{ availableLocales: ['en'], releaseStatus: 'implemented' },
+				{ availableLocales: ['en'], releaseStatus: 'release-approved' },
 				'en',
 			),
 		).toBe(true)
