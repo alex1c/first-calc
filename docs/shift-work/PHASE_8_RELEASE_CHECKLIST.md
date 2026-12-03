@@ -94,7 +94,7 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Document expected sitemap/canonical/hreflang outcomes
 - [x] Keep current branch noindex / sitemap-excluded
 - [ ] **OWNER:** Authorize indexing subset
-- [ ] **OWNER:** Authorize IndexNow (optional, after indexable)
+- [x] **OWNER:** Authorize IndexNow (optional, after indexable) — fired 2026-12-03
 
 ## J. Integration / deploy
 
@@ -188,11 +188,11 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Exact-SHA deploy https://github.com/alex1c/first-calc/actions/runs/47082487925 (healthy, localhost bind, rollback preserved)
 - [x] Post-deploy SEO verification 59/59 — [`evidence/phase-8d3/post-deploy-seo.json`](./evidence/phase-8d3/post-deploy-seo.json)
 - [x] Webmaster sitemap submission instructions recorded (Google / Yandex / Bing)
-- [x] IndexNow remaining steps documented (not fired)
+- [x] IndexNow remaining steps documented
+- [x] IndexNow live submit — HTTP **202** for 59 URLs (`evidence/phase-8d3/indexnow-submission.json`)
 - [x] Final Phase 8 Git checkpoint
 - [ ] Vendor activation — **still blocked**
-- [ ] IndexNow fire — **still blocked**
 
 ## STOP
 
-Phase 8 complete under Scenario B. No vendor activation. No IndexNow until separate readiness + owner GO.
+Phase 8 complete under Scenario B. No vendor activation. IndexNow notification accepted (≠ indexed). Training-crawler policy unchanged.

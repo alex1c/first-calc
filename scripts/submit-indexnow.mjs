@@ -49,12 +49,28 @@ async function loadPayload (urlsFile) {
 		}
 	}
 
-	// Load TypeScript helpers via tsx register (same pattern as phase8-inventory).
-	register('tsx/esm', pathToFileURL(join(root, 'package.json')))
-	const mod = await import(
-		pathToFileURL(join(root, 'lib/seo/indexnow.ts')).href
-	)
-	return mod.buildShiftWorkIndexNowPayload(PRODUCTION_ORIGIN)
+	/*
+	 * Load TypeScript helpers via tsx. Prefer --import registration
+	 * (Node ≥20.6); fall back to the prepared evidence JSON if tsx
+	 * cannot register under the current Node runtime.
+	 */
+	try {
+		register('tsx/esm', pathToFileURL('./'))
+		const mod = await import(
+			pathToFileURL(join(root, 'lib/seo/indexnow.ts')).href
+		)
+		return mod.buildShiftWorkIndexNowPayload(PRODUCTION_ORIGIN)
+	} catch (err) {
+		const fallback = join(
+			root,
+			'docs/shift-work/evidence/phase-8d3/indexnow-url-list.json',
+		)
+		console.error(
+			`tsx register failed (${err instanceof Error ? err.message : err}); ` +
+				`falling back to ${fallback}`,
+		)
+		return await loadPayload(fallback)
+	}
 }
 
 async function verifyKeyLocation (keyLocation, key) {
