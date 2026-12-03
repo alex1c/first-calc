@@ -1,6 +1,6 @@
 # Phase 8A–8B — Release Checklist
 
-**Status:** PHASE 8D.2 PROD CONFIG HOTFIX — AWAITING CI / OWNER DEPLOY APPROVAL  
+**Status:** PHASE 8D.2 BLOCKED — SERVER UNTRACKED ROUTE TREE — PRODUCTION UNCHANGED  
 **Companion report:** [`PHASE_8_RELEASE_READINESS.md`](./PHASE_8_RELEASE_READINESS.md)  
 **8C audit (historical NO-GO):** [`PHASE_8C_INDEPENDENT_AUDIT.md`](./PHASE_8C_INDEPENDENT_AUDIT.md)  
 **8C.1 remediation:** [`PHASE_8C1_RELEASE_REMEDIATION.md`](./PHASE_8C1_RELEASE_REMEDIATION.md)  
@@ -167,11 +167,15 @@ Use this checklist for owner go/no-go. Items marked **DONE** were verified in Ph
 - [x] Owner prepared `/var/www/first-calc` git workspace + backups (`first-calc:pre-shift-work-backup`)
 - [x] Prod config hotfix: localhost bind `127.0.0.1:3003:3000` + checkout harden + legacy health compatibility — [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md)
 - [x] CI green on hotfix tip `5053c782d55fc1c20d01f294af28bbe02d80d21b` (run 46928757784)
-- [ ] **OWNER:** Approve deploy of `5053c782d55fc1c20d01f294af28bbe02d80d21b` (do not deploy superseded `66bff5d…`)
-- [ ] Verify deployed SHA / health / rollback image
+- [x] Owner GO for deploy of `5053c78…`
+- [x] Attempt https://github.com/alex1c/first-calc/actions/runs/47065380544 — SSH/checkout OK; **FAILED** Docker build (parallel `app/[locale]` leftover + `app/(tracked)/[locale]`)
+- [x] Production unchanged (build failed before container replace); `/` and calculators 200; `/shift-work` still 404
+- [ ] **OWNER:** Quarantine conflicting untracked `app/[locale]` (keep backups) on `/var/www/first-calc`
+- [ ] **OWNER:** Re-dispatch **same** SHA `5053c782d55fc1c20d01f294af28bbe02d80d21b`
+- [ ] Verify deployed SHA / health / `127.0.0.1:3003:3000` / rollback image
 - [ ] Production smoke matrix (59 + Scenario B)
 - [ ] Indexing / vendor activation — **still blocked**
 
 ## STOP
 
-No deployment until owner approval of the new CI-verified hotfix SHA. No indexing. No vendor activation.
+No deploy retry until server untracked route conflicts are quarantined. No indexing. No vendor activation.

@@ -1,94 +1,70 @@
 # Phase 8D.2 — Controlled Production Deployment
 
-**Date:** 2026-12-02  
-**Approved candidate SHA:** `66bff5d00c72508068503411394cadbd5df687f8`  
-**Approved CI run:** https://github.com/alex1c/first-calc/actions/runs/46918727414 (`success`)
+**Date:** 2026-12-03 (final approved attempt)  
+**Approved candidate SHA:** `5053c782d55fc1c20d01f294af28bbe02d80d21b`  
+**Approved CI:** https://github.com/alex1c/first-calc/actions/runs/46928757784 (`success`)
 
 ---
 
 ## Current verdict
 
-# BLOCKED — production unchanged after SSH fix
+# BLOCKED — production unchanged (build failed before container replace)
 
-SSH authentication is **repaired**. A second controlled dispatch still **did not** mutate the running application.
+| Attempt | Run | Result | Cause |
+|---|---|---|---|
+| 1 | [46924022295](https://github.com/alex1c/first-calc/actions/runs/46924022295) | failure | SSH `Permission denied (publickey)` |
+| 2 | [46925940152](https://github.com/alex1c/first-calc/actions/runs/46925940152) | failure | `git clone` into non-empty dir without `.git` |
+| 3 (approved SHA) | [47065380544](https://github.com/alex1c/first-calc/actions/runs/47065380544) | failure | Docker `npm run build`: **parallel pages** `app/[locale]/(legacy)/…` **and** `app/(tracked)/[locale]/(legacy)/…` |
 
----
+SSH, git workspace init, and localhost bind hotfix are in place. Attempt 3 passed verify-deploy + SSH + detached checkout, then failed inside **image build**.
 
-## Attempt 1 (pre-SSH fix)
-
-| Field | Value |
-|---|---|
-| Run | https://github.com/alex1c/first-calc/actions/runs/46924022295 |
-| Result | **failure** |
-| Cause | `Test SSH connection` → `Permission denied (publickey)` |
-| Server mutation | None |
-
-Owner repaired dedicated Actions SSH key; local `SSH_OK`; GitHub `SSH_PRIVATE_KEY` updated.
+`deploy-production.sh` fails at `compose build --no-cache` **before** `compose down` / replace → prior production container remains serving traffic.
 
 ---
 
-## Attempt 2 (post-SSH fix)
+## Exact root cause (attempt 3)
 
-| Field | Value |
-|---|---|
-| Run | https://github.com/alex1c/first-calc/actions/runs/46925940152 |
-| Result | **failure** |
-| Passed | SHA validate → verify-deploy-candidate → Setup SSH → **Test SSH connection** |
-| Failed | `Deploy exact verified SHA` |
-| Exact error | `Cloning repository...` / `fatal: destination path '.' already exists and is not an empty directory.` (git exit **128**) |
-| Server mutation | Clone aborted; `deploy-production.sh` **not** reached |
+Clean git tree for `5053c78…` contains **`app/(tracked)/…` only** — path `app/[locale]` **does not exist** in that commit.
 
-### Root cause
+Server work tree still has **leftover untracked** (or otherwise non-cleaned) `app/[locale]/(legacy)/…` from the pre-git production layout. Deploy intentionally does **not** `git clean`. Docker `COPY . .` therefore includes both trees → Next.js:
 
-Remote path `/var/www/first-calc` exists and is **non-empty**, but has **no `.git` directory**.
-
-The deploy remote script does:
-
-1. `if [ -d .git ]` → fetch + `checkout --detach $SHA`  
-2. else → `git clone https://github.com/alex1c/first-calc.git .`
-
-Branch (2) fails when the directory already contains files without a git work tree.
-
-This is a **server workspace layout** blocker, not an application defect in `66bff5d…`.
-
-### Evidence not available
-
-- Deployed SHA on host  
-- Docker image / rollback tag identities  
-- Container health after candidate deploy  
-- Production smoke for Shift Work release  
-
-### Production baseline still observed
-
-https://first-calc.com `/shift-work` was **404** before attempt 2; attempt 2 did not complete deploy, so Scenario B smoke against the candidate remains **not verified**.
-
----
-
-## Exact owner actions to unblock (no agent code change)
-
-Prepare `/var/www/first-calc` as a git checkout **or** an empty clone target, then re-dispatch the **same** SHA.
-
-Recommended (owner on server):
-
-```bash
-# Option A — convert existing tree into a fetchable clone (preferred if files must stay)
-cd /var/www/first-calc
-git init
-git remote add origin https://github.com/alex1c/first-calc.git
-git fetch --prune origin
-# Do not start the app from tip; the Actions job will detach to the approved SHA.
-
-# Option B — if the directory may be replaced safely
-# move aside non-git contents, leave an empty /var/www/first-calc for clone
+```text
+You cannot have two parallel pages that resolve to the same path.
+Please check /(tracked)/[locale]/(legacy)/… and /[locale]/(legacy)/…
 ```
 
-Then: Actions → Deploy to Server → `sha=66bff5d00c72508068503411394cadbd5df687f8`.
+This is a **server work-tree contamination** issue, not an application defect in the approved SHA (CI build of the clean tree succeeded).
 
-Do **not** deploy tip unless separately approved and CI-green.
+---
+
+## Production baseline after attempt 3
+
+| URL | Status |
+|---|---|
+| `https://first-calc.com/` | 200 |
+| calculator sample | 200 |
+| `/shift-work` | **404** (candidate not live) |
+| `/robots.txt`, `/sitemap.xml` | 200 |
+
+Smoke matrix for 59 Shift Work combinations / Scenario B on the candidate: **not executed** (release not running on production).
+
+---
+
+## Exact owner action to unblock (no blind agent retry)
+
+On the server under `/var/www/first-calc` (backups already exist):
+
+1. Confirm conflict sources, e.g. untracked/duplicated `app/[locale]` (and any other paths that collide with `app/(tracked)/[locale]`).  
+2. **Quarantine** those conflicting trees into the existing backup area — do not delete blindly; do not remove `first-calc:pre-shift-work-backup` / source archives.  
+3. Ensure `git status` no longer shows conflicting untracked route trees that Docker would copy.  
+4. Re-dispatch **the same** approved SHA only:  
+   `5053c782d55fc1c20d01f294af28bbe02d80d21b`
+
+Optional hardening (separate owner-approved code change later): deploy via `git archive` / rsync of tracked files into a clean build context so untracked leftovers cannot enter `docker build`. Not applied in this STOP.
 
 ---
 
 ## STOP
 
-No further deploy retries until `/var/www/first-calc` has a usable `.git` (or is empty for clone).  
-No indexing. No vendor activation. No workflow code changes in this retry phase.
+No further deploy retries until conflicting untracked route trees are quarantined.  
+No indexing. No vendor activation.

@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-02 (Phase 8D.2 prod config hotfix — awaiting CI / owner deploy approval)  
+**Last updated:** 2026-12-03 (Phase 8D.2 blocked — server untracked route tree breaks Docker build)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,22 +9,21 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 8D.2 PROD CONFIG HOTFIX — CI GREEN — AWAITING OWNER DEPLOY APPROVAL** |
-| **Next** | Owner: controlled deploy of new candidate SHA below (do not deploy superseded `66bff5d…`) |
-| **New deploy candidate** | `5053c782d55fc1c20d01f294af28bbe02d80d21b` |
+| **Phase** | **PHASE 8D.2 BLOCKED — SERVER UNTRACKED ROUTE TREE — PRODUCTION UNCHANGED** |
+| **Next** | Owner: quarantine conflicting untracked `app/[locale]` on server → re-dispatch SHA `5053c78…` |
+| **Approved deploy SHA** | `5053c782d55fc1c20d01f294af28bbe02d80d21b` |
 | **CI (exact SHA)** | success — https://github.com/alex1c/first-calc/actions/runs/46928757784 |
-| **Prior candidate (superseded)** | `66bff5d00c72508068503411394cadbd5df687f8` — lacked localhost port bind + checkout harden |
-| **Hotfix** | [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md) — `127.0.0.1:3003:3000`, deploy checkout `--force --detach`, legacy health=`none` OK |
-| **Deploy workflow** | **active** (manual `workflow_dispatch` only) |
-| **Production** | Still on pre-Shift-Work release until new SHA is explicitly deployed |
+| **Latest deploy attempt** | failure — https://github.com/alex1c/first-calc/actions/runs/47065380544 |
+| **Cause** | Docker build saw both `app/[locale]` (leftover) and `app/(tracked)/[locale]` → Next.js parallel page conflict |
+| **Production** | Still pre–Shift Work (`/shift-work` 404); homepage/calculators 200 |
+| **Deploy workflow** | **active** (manual only) |
 | **Shift Work analytics** | **Disabled** |
 | **Shift Work advertising** | **Disabled** |
-| **Indexability** | Scenario B noindex / sitemap exclusion preserved in code |
 
-**Prior deploy attempts:** SSH fixed; git workspace recovered; deploy of `66bff5d…` not completed before this hotfix. See [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md).
+**Evidence:** [`PHASE_8D2_PRODUCTION_DEPLOYMENT.md`](./PHASE_8D2_PRODUCTION_DEPLOYMENT.md) · hotfix notes [`PHASE_8D2_PROD_CONFIG_HOTFIX.md`](./PHASE_8D2_PROD_CONFIG_HOTFIX.md)
 
 ---
 
 ## Agent operating reminder
 
-Do not deploy until the hotfix SHA has successful CI and owner approval. Do not deploy superseded `66bff5d…` after this hotfix lands. No indexing or vendor activation.
+Do not retry deploy until conflicting untracked app routes are quarantined on the server. Do not `git clean -fd` blindly over backups. No indexing or vendor activation.
