@@ -1,70 +1,90 @@
 # Phase 8D.2 — Controlled Production Deployment
 
-**Date:** 2026-12-03 (final approved attempt)  
+**Date:** 2026-12-03  
 **Approved candidate SHA:** `5053c782d55fc1c20d01f294af28bbe02d80d21b`  
-**Approved CI:** https://github.com/alex1c/first-calc/actions/runs/46928757784 (`success`)
+**Approved CI:** https://github.com/alex1c/first-calc/actions/runs/46928757784 (`success`)  
+**Successful deploy run:** https://github.com/alex1c/first-calc/actions/runs/47066787950 (`success`)
 
 ---
 
 ## Current verdict
 
-# BLOCKED — production unchanged (build failed before container replace)
+# PHASE 8D.2 COMPLETE — PRODUCTION VERIFIED — READY FOR INDEXING APPROVAL
+
+Scenario B posture remains in force: **59** page-locale combinations live under **noindex**, excluded from sitemap, Shift Work analytics/advertising **disabled**. Indexing and vendor activation are **not** approved by this phase.
+
+---
+
+## Attempt history
 
 | Attempt | Run | Result | Cause |
 |---|---|---|---|
 | 1 | [46924022295](https://github.com/alex1c/first-calc/actions/runs/46924022295) | failure | SSH `Permission denied (publickey)` |
 | 2 | [46925940152](https://github.com/alex1c/first-calc/actions/runs/46925940152) | failure | `git clone` into non-empty dir without `.git` |
-| 3 (approved SHA) | [47065380544](https://github.com/alex1c/first-calc/actions/runs/47065380544) | failure | Docker `npm run build`: **parallel pages** `app/[locale]/(legacy)/…` **and** `app/(tracked)/[locale]/(legacy)/…` |
-
-SSH, git workspace init, and localhost bind hotfix are in place. Attempt 3 passed verify-deploy + SSH + detached checkout, then failed inside **image build**.
-
-`deploy-production.sh` fails at `compose build --no-cache` **before** `compose down` / replace → prior production container remains serving traffic.
+| 3 | [47065380544](https://github.com/alex1c/first-calc/actions/runs/47065380544) | failure | Docker build: parallel pages `app/[locale]` leftover + `app/(tracked)/[locale]` |
+| 4 (final) | [47066787950](https://github.com/alex1c/first-calc/actions/runs/47066787950) | **success** | Owner quarantined untracked route trees; clean work tree; exact SHA deploy |
 
 ---
 
-## Exact root cause (attempt 3)
+## Deploy verification (attempt 4)
 
-Clean git tree for `5053c78…` contains **`app/(tracked)/…` only** — path `app/[locale]` **does not exist** in that commit.
+From Actions deploy log for run `47066787950`:
 
-Server work tree still has **leftover untracked** (or otherwise non-cleaned) `app/[locale]/(legacy)/…` from the pre-git production layout. Deploy intentionally does **not** `git clean`. Docker `COPY . .` therefore includes both trees → Next.js:
-
-```text
-You cannot have two parallel pages that resolve to the same path.
-Please check /(tracked)/[locale]/(legacy)/… and /[locale]/(legacy)/…
-```
-
-This is a **server work-tree contamination** issue, not an application defect in the approved SHA (CI build of the clean tree succeeded).
-
----
-
-## Production baseline after attempt 3
-
-| URL | Status |
+| Check | Result |
 |---|---|
-| `https://first-calc.com/` | 200 |
-| calculator sample | 200 |
-| `/shift-work` | **404** (candidate not live) |
-| `/robots.txt`, `/sitemap.xml` | 200 |
+| Deploy candidate SHA | `5053c782d55fc1c20d01f294af28bbe02d80d21b` |
+| Detached HEAD on server | `5053c78` — matches approved SHA |
+| Previous image preserved | `first-calc:rollback` ← `sha256:4b331dbc6b973dc80eb9f96d1db308f3b6872e832a2163c8502f488b46b74426` |
+| Owner pre-deploy backup image | `first-calc:pre-shift-work-backup` (preserved before this release) |
+| New image manifest | `sha256:e983295caa50daf90a1306ad9d29b2150898f62245153b95c9b682ab8f150da6` |
+| Container health | `first-calc` **healthy** / `running` |
+| Port binding | `127.0.0.1:3003->3000/tcp` (localhost-only) |
+| Image prune | skipped (`SKIP_IMAGE_PRUNE=1`) to retain rollback artifacts |
 
-Smoke matrix for 59 Shift Work combinations / Scenario B on the candidate: **not executed** (release not running on production).
+Owner pre-flight (before attempt 4): `/var/www/first-calc` is a valid git repo; porcelain empty; `git clean -ndx` empty; eight legacy untracked objects moved to external backup.
 
 ---
 
-## Exact owner action to unblock (no blind agent retry)
+## Production smoke (HTTPS)
 
-On the server under `/var/www/first-calc` (backups already exist):
+Evidence: [`evidence/phase-8d2/production-smoke.json`](./evidence/phase-8d2/production-smoke.json) · path inventory [`evidence/phase-8d2/paths-59.json`](./evidence/phase-8d2/paths-59.json)
 
-1. Confirm conflict sources, e.g. untracked/duplicated `app/[locale]` (and any other paths that collide with `app/(tracked)/[locale]`).  
-2. **Quarantine** those conflicting trees into the existing backup area — do not delete blindly; do not remove `first-calc:pre-shift-work-backup` / source archives.  
-3. Ensure `git status` no longer shows conflicting untracked route trees that Docker would copy.  
-4. Re-dispatch **the same** approved SHA only:  
-   `5053c782d55fc1c20d01f294af28bbe02d80d21b`
+| Check | Result |
+|---|---|
+| Shift Work page-locale combinations | **59/59** HTTP 200 |
+| Locale split | EN 24 + pt-BR 17 + de 18 |
+| `robots` meta | `noindex, nofollow` on all 59 |
+| `first-calc-tracking` | `disabled` on all 59 |
+| `data-privacy-surface` | `shift-work` on all 59 |
+| Active vendor script src / inline loaders | **none** on Shift Work pages (consent copy may mention Metrika by name) |
+| Sitemap Shift Work URLs | **0** |
+| `/robots.txt` | `Allow: /`; Disallow `/admin`, `/api/`; Sitemap pointed at production |
+| Homepage | HTTP 200 |
+| Calculator samples (`/calculators`, percentage, `/ru/calculators`) | HTTP 200 |
+| Google / Yandex site verification meta | present on homepage and Shift Work hub |
+| `/privacy` | HTTP 200 |
 
-Optional hardening (separate owner-approved code change later): deploy via `git archive` / rsync of tracked files into a clean build context so untracked leftovers cannot enter `docker build`. Not applied in this STOP.
+---
+
+## Scenario B posture (confirmed live)
+
+- **noindex** on all implemented Shift Work combinations  
+- Shift Work **excluded** from XML sitemap  
+- Shift Work analytics **disabled**  
+- Shift Work advertising **disabled**  
+- No indexing activation  
+- No IndexNow  
+- No vendor activation  
+
+---
+
+## Future hardening (backlog — not in this release)
+
+Recorded for later owner-approved ops work: deploy via clean tracked-only build context (`git archive` / rsync of tracked files) so leftover untracked server files cannot enter `docker build` again. See [`BACKLOG.md`](./BACKLOG.md) item **OPS-BUILD-CONTEXT-01**.
 
 ---
 
 ## STOP
 
-No further deploy retries until conflicting untracked route trees are quarantined.  
-No indexing. No vendor activation.
+Phase 8D.2 deployment and production verification are complete.  
+**No indexing.** **No vendor activation.** Await explicit owner indexing approval.
