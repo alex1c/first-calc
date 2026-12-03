@@ -324,8 +324,13 @@ describe('Shift Work annual lifecycle and crawler policy', () => {
 		expect(isShiftWorkIndexable(yearPage)).toBe(true)
 	})
 
-	it('keeps IndexNow disabled and records search allow + training opt-out proposal', () => {
+	it('records IndexNow production authorization without claiming Phase 3E.1 enablement', () => {
+		// Historical 3E.1 gate stays false; 8D.3 authorizes production submit only.
 		expect(SHIFT_WORK_INDEXNOW_REQUIREMENTS.enabledInPhase3E1).toBe(false)
+		expect(
+			SHIFT_WORK_INDEXNOW_REQUIREMENTS.productionIntegrationAuthorized,
+		).toBe(true)
+		expect(SHIFT_WORK_INDEXNOW_REQUIREMENTS.noGuaranteedIndexing).toBe(true)
 		expect([...SHIFT_WORK_POST_RELEASE_SEARCH_CRAWLERS]).toEqual([
 			'Googlebot',
 			'Bingbot',

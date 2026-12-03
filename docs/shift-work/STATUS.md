@@ -10,14 +10,14 @@
 | Field | Value |
 |---|---|
 | **Phase** | **PHASE 8 COMPLETE — SHIFT WORK TOOLS PUBLIC SEO LAUNCH VERIFIED — READY FOR PHASE 9** |
-| **Next** | Phase 9 owner brief. Optional: IndexNow after readiness; training-crawler policy; SW vendor activation — each separate GO |
+| **Next** | Complete IndexNow live submit + docs checkpoint; then Phase 9 owner brief. Training-crawler / SW vendors still separate GO |
 | **Production SHA** | `acb4af3387abb785d8a7e69618c108a72b46b6e2` |
 | **CI (exact SHA)** | success — https://github.com/alex1c/first-calc/actions/runs/47080993423 |
 | **Deploy run** | success — https://github.com/alex1c/first-calc/actions/runs/47082487925 |
 | **Indexable scope** | EN 24 + pt-BR 17 + de 18 = **59** (candidates excluded) |
 | **Sitemap** | 59 Shift Work URLs present |
 | **Scenario B** | Analytics **off**; advertising **off** |
-| **IndexNow** | Not fired — remaining steps documented |
+| **IndexNow** | Integration in Phase 8D.3 search discovery (submit after key file deploy) |
 | **Training crawlers** | Unchanged |
 | **Port bind** | `127.0.0.1:3003->3000/tcp` |
 | **Rollback** | `first-calc:rollback` preserved from prior image |

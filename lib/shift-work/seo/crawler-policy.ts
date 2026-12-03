@@ -86,10 +86,16 @@ export const SHIFT_WORK_PROPOSED_TRAINING_OPTOUTS = [
 ] as const
 
 export interface IndexNowReleaseRequirements {
+	/** Historical Phase 3E.1 posture — IndexNow was not shipped then. */
 	enabledInPhase3E1: false
 	requiresApprovedPublishGate: true
 	complementsSitemapDoesNotReplace: true
 	noGuaranteedIndexing: true
+	/**
+	 * Phase 8D.3 search-discovery: production key file + submit script are
+	 * authorized for the 59 release-approved Shift Work canonicals only.
+	 */
+	productionIntegrationAuthorized: true
 	notes: string
 }
 
@@ -98,8 +104,9 @@ export const SHIFT_WORK_INDEXNOW_REQUIREMENTS: IndexNowReleaseRequirements = {
 	requiresApprovedPublishGate: true,
 	complementsSitemapDoesNotReplace: true,
 	noGuaranteedIndexing: true,
+	productionIntegrationAuthorized: true,
 	notes:
-		'Integrate IndexNow only after release-approved pages are publicly indexable. Never submit candidate or privacy-tool URLs.',
+		'Phase 8D.3: submit only release-approved Shift Work canonicals via api.indexnow.org after the public key file is live. Never submit candidate, staging, noindex, or personalized URLs. Acceptance ≠ indexed.',
 }
 
 /** Locally unverifiable production concerns for the architecture report. */
