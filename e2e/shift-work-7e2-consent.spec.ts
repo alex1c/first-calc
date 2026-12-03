@@ -110,16 +110,34 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		await page.getByTestId('consent-toggle-analytics').uncheck()
 		await page.getByTestId('consent-toggle-advertising').uncheck()
 		/*
-		 * Persist withdrawal. TrackedVendorGate may hard-reload after
-		 * initialized vendors are withdrawn — wait for clearance first
-		 * (same semantics as the 7E.3 cross-tab gate), then confirm on a
-		 * fresh document load so CI is not raced by reload timing.
+		 * Persist withdrawal first. TrackedVendorGate may also hard-reload;
+		 * waiting on the same document for script removal races the reload.
+		 * Poll localStorage until denied categories are written, then force a
+		 * clean document load and assert vendors are absent.
 		 */
 		await page.getByTestId('consent-save-preferences').click()
-		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {
-			timeout: 15000,
-		})
-		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		await expect
+			.poll(
+				async () => {
+					return page.evaluate(() => {
+						try {
+							const raw = window.localStorage.getItem('first-calc-consent')
+							if (!raw) return false
+							const parsed = JSON.parse(raw) as {
+								analytics?: boolean
+								advertising?: boolean
+							}
+							return (
+								parsed.analytics === false && parsed.advertising === false
+							)
+						} catch {
+							return false
+						}
+					})
+				},
+				{ timeout: 15000 },
+			)
+			.toBe(true)
 		await page.reload({ waitUntil: 'domcontentloaded' })
 		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
 		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {

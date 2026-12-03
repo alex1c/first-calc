@@ -25,6 +25,8 @@
 		"smoke:legacy": "tsx scripts/smoke-legacy.ts",
 		"find:broken": "tsx scripts/find-broken-calculators.ts",
 		"seo:metadata-check": "node scripts/seo-metadata-check.mjs",
+		"seo:indexnow:dry-run": "node scripts/submit-indexnow.mjs --dry-run",
+		"seo:indexnow:submit": "node scripts/submit-indexnow.mjs",
 		"quality:calculators": "node scripts/calculator-content-audit.mjs",
 		"import:calc1:batch": "tsx scripts/import-calc1-batch.ts"
 	},
