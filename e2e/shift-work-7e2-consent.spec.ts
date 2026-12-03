@@ -107,8 +107,12 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		await page.getByTestId('consent-accept-all').click()
 		await expect(page.locator('#yandex-metrika')).toHaveCount(1)
 		await page.getByTestId('consent-footer-preferences').click()
+		await expect(page.getByTestId('consent-preferences-dialog')).toBeVisible()
 		await page.getByTestId('consent-toggle-analytics').uncheck()
 		await page.getByTestId('consent-toggle-advertising').uncheck()
+		/* Guard against draft-reset races before persist. */
+		await expect(page.getByTestId('consent-toggle-analytics')).not.toBeChecked()
+		await expect(page.getByTestId('consent-toggle-advertising')).not.toBeChecked()
 		/*
 		 * Persist withdrawal first. TrackedVendorGate may also hard-reload;
 		 * waiting on the same document for script removal races the reload.

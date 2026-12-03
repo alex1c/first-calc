@@ -111,19 +111,45 @@ test.describe('Phase 7E.3 Consent quality gate (mocked vendors)', () => {
 		await pageB.goto('/')
 		await expect(pageB.getByTestId('consent-banner')).toHaveCount(0)
 		await pageB.getByTestId('consent-footer-preferences').click()
+		await expect(pageB.getByTestId('consent-preferences-dialog')).toBeVisible()
 		await pageB.getByTestId('consent-toggle-analytics').uncheck()
 		await pageB.getByTestId('consent-toggle-advertising').uncheck()
+		await expect(pageB.getByTestId('consent-toggle-analytics')).not.toBeChecked()
+		await expect(pageB.getByTestId('consent-toggle-advertising')).not.toBeChecked()
 		await pageB.getByTestId('consent-save-preferences').click()
 		/*
-		 * Wait for page B persist + TrackedVendorGate reload before proving
+		 * Persist on B first (TrackedVendorGate may hard-reload). Then prove
 		 * page A picks up the withdrawn record on its own reload.
 		 */
+		await expect
+			.poll(
+				async () => {
+					return pageB.evaluate(() => {
+						try {
+							const raw = window.localStorage.getItem('first-calc-consent')
+							if (!raw) return false
+							const parsed = JSON.parse(raw) as {
+								analytics?: boolean
+								advertising?: boolean
+							}
+							return (
+								parsed.analytics === false && parsed.advertising === false
+							)
+						} catch {
+							return false
+						}
+					})
+				},
+				{ timeout: 15000 },
+			)
+			.toBe(true)
+		await pageB.reload({ waitUntil: 'domcontentloaded' })
 		await expect(pageB.locator('#yandex-metrika')).toHaveCount(0, {
 			timeout: 15000,
 		})
 		await expect(pageB.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 
-		await pageA.reload()
+		await pageA.reload({ waitUntil: 'domcontentloaded' })
 		await expect(pageA.locator('#yandex-metrika')).toHaveCount(0, {
 			timeout: 15000,
 		})
