@@ -110,13 +110,21 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		await page.getByTestId('consent-toggle-analytics').uncheck()
 		await page.getByTestId('consent-toggle-advertising').uncheck()
 		/*
-		 * Persist withdrawal. TrackedVendorGate may hard-reload; assert on a
+		 * Persist withdrawal. TrackedVendorGate may hard-reload after
+		 * initialized vendors are withdrawn — wait for clearance first
+		 * (same semantics as the 7E.3 cross-tab gate), then confirm on a
 		 * fresh document load so CI is not raced by reload timing.
 		 */
 		await page.getByTestId('consent-save-preferences').click()
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {
+			timeout: 15000,
+		})
+		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 		await page.reload({ waitUntil: 'domcontentloaded' })
 		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
-		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0, {
+			timeout: 15000,
+		})
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 	})
 
