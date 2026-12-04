@@ -19,6 +19,12 @@ async function mockVendors (page: Page) {
 			body: '',
 		})
 	})
+	/* Phase 9A.1: allow localhost Metrika mounting under mocked vendors only. */
+	await page.addInitScript(() => {
+		;(window as Window & {
+			__FIRST_CALC_ALLOW_ANALYTICS_TEST__?: boolean
+		}).__FIRST_CALC_ALLOW_ANALYTICS_TEST__ = true
+	})
 }
 
 function collectVendorRequests (page: Page): string[] {
@@ -37,10 +43,10 @@ test.describe('Phase 7E.3 Consent quality gate (mocked vendors)', () => {
 		page,
 	}) => {
 		await mockVendors(page)
-		const hits = collectVendorRequests(page)
 		await page.goto('/')
 		await page.getByTestId('consent-reject-all').click()
 		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
+		const hits = collectVendorRequests(page)
 		await page.goto('/calculators')
 		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
 		await expect(page.locator('main')).toBeVisible()
@@ -63,7 +69,7 @@ test.describe('Phase 7E.3 Consent quality gate (mocked vendors)', () => {
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(2)
 	})
 
-	test('hard navigation tracked → privacy keeps Shift Work vendor-free', async ({
+	test('hard navigation tracked → privacy keeps Shift Work ads-free', async ({
 		page,
 	}) => {
 		await mockVendors(page)
@@ -75,10 +81,20 @@ test.describe('Phase 7E.3 Consent quality gate (mocked vendors)', () => {
 			'data-privacy-surface',
 			'shift-work',
 		)
-		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 		await expect(page.getByTestId('consent-footer-preferences')).toBeVisible()
-		expect(hits).toEqual([])
+		const optionB =
+			(await page.locator('html').getAttribute('data-analytics-policy')) ===
+			'option-b'
+		if (optionB) {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+			expect(hits.filter((u) => /yandex\.ru\/ads|an\.yandex/.test(u))).toEqual(
+				[],
+			)
+		} else {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+			expect(hits).toEqual([])
+		}
 	})
 
 	test('footer preferences remain available after reject all', async ({

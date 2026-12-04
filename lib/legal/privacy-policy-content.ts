@@ -35,7 +35,7 @@ const EN: PrivacyPolicyContent = {
 		{
 			heading: 'Local Shift Work calculations',
 			paragraphs: [
-				'Shift Work Tools calculate schedules in your browser. Personal schedule configurations are intended to stay on your device unless you export or share them. Shift Work pages currently do not load Yandex Metrika or advertising scripts while Shift Work analytics and advertising activation flags remain disabled — even if you grant optional consent for general pages.',
+				'Shift Work Tools calculate schedules in your browser. Personal schedule configurations are intended to stay on your device unless you export or share them. Shift Work advertising scripts stay off while Shift Work advertising remains disabled. Basic Metrika on Shift Work pages follows the active analytics policy (prior opt-in fallback vs Option B sitewide minimal analytics); see the Analytics section.',
 			],
 		},
 		{
@@ -54,13 +54,15 @@ const EN: PrivacyPolicyContent = {
 		{
 			heading: 'Consent preferences',
 			paragraphs: [
-				'First Calc uses a first-party Consent Manager with the same opt-in rules in every country. Essential functionality works without accepting optional categories. Analytics and advertising are separate optional choices, denied by default until you enable them. You can accept all, reject all, or set granular preferences, and you can change or withdraw those choices later through Cookie preferences in the footer.',
+				'First Calc uses a first-party Consent Manager with the same controls in every country. Essential functionality works without accepting advertising. Advertising remains optional and denied by default until you enable it. Depending on the active analytics policy (see Analytics), basic traffic measurement may either require prior opt-in or may run until you opt out. You can accept all, reject analytics and ads, or set granular preferences, and you can change or withdraw those choices later through Cookie preferences in the footer. This description is not a claim of universal GDPR, ePrivacy, or LGPD compliance.',
 			],
 		},
 		{
 			heading: 'Analytics (Yandex Metrika)',
 			paragraphs: [
-				'On general First Calc pages, Yandex Metrika may load only after you grant analytics consent. The tracked configuration may include features such as page views and, where enabled in the counter settings, Webvisor or similar session tools on those general pages. Shift Work interactive pages do not load Metrika while Shift Work analytics remain disabled. We do not intend to send personal schedule contents as analytics event parameters.',
+				'First Calc uses Yandex Metrika (counter 48325316) for basic traffic measurement: pageviews, visits, sources, and device/browser statistics. Our application initialization disables Webvisor (session replay), click maps, automatic outbound-link tracking, and ecommerce data collection. Automatic goals and form analysis are controlled in the Metrika dashboard and must be kept off for the minimal profile. We do not intend to send calculator inputs, schedule configurations, notes, personal results, or saved workspace contents as analytics parameters. Hit URLs are limited to origin and path (no query or hash).',
+				'Policy modes: (1) Prior opt-in fallback — Metrika loads on general pages only after analytics consent; Shift Work pages do not load Metrika while sitewide minimal analytics remains inactive. (2) Option B sitewide minimal analytics — when explicitly activated by the site owner, Metrika may load on public pages including Shift Work Tools without prior analytics consent, but an explicit saved analytics refusal is respected and stops further collection. Analytics are only sent from the production hostname allowlist (first-calc.com), not from localhost, CI, or preview hosts.',
+				'Residual risk: disabling Webvisor is not the same as isolating third-party scripts from same-origin browser storage. Once Metrika runs on this origin, the vendor script may be able to read same-origin LocalStorage. Restricted mode and IP masking are Metrika account settings; they do not make analytics anonymous or cookieless.',
 			],
 		},
 		{
@@ -132,13 +134,14 @@ const DE: PrivacyPolicyContent = {
 		{
 			heading: 'Einwilligungspräferenzen',
 			paragraphs: [
-				'First Calc verwendet einen eigenen Consent Manager mit denselben Opt-in-Regeln in jedem Land. Wesentliche Funktionen funktionieren ohne Annahme optionaler Kategorien. Analyse und Werbung sind getrennte optionale Wahlmöglichkeiten und standardmäßig abgelehnt, bis Sie sie aktivieren. Sie können alles annehmen, alles ablehnen oder granulare Einstellungen wählen und diese später über die Cookie-Einstellungen in der Fußzeile ändern oder widerrufen.',
+				'First Calc verwendet einen eigenen Consent Manager mit denselben Steuerungen in jedem Land. Werbung bleibt optional und standardmäßig aus, bis Sie sie aktivieren. Je nach aktiver Analyse-Policy kann die grundlegende Reichweitenmessung entweder vorherige Einwilligung erfordern oder bis zum Opt-out laufen. Dies ist keine Aussage über universelle DSGVO-/ePrivacy-/LGPD-Konformität.',
 			],
 		},
 		{
 			heading: 'Analyse (Yandex Metrika)',
 			paragraphs: [
-				'Auf allgemeinen First-Calc-Seiten kann Yandex Metrika erst nach Ihrer Analyse-Einwilligung geladen werden. Die getrackte Konfiguration kann Seitenaufrufe und — sofern in den Zählereinstellungen aktiviert — Webvisor oder ähnliche Sitzungswerkzeuge auf diesen allgemeinen Seiten umfassen. Interaktive Shift-Work-Seiten laden keine Metrika, solange die Shift-Work-Analyse deaktiviert bleibt. Persönliche Schichtplaninhalte sollen nicht als Analytics-Ereignisparameter gesendet werden.',
+				'First Calc nutzt Yandex Metrika (Zähler 48325316) für grundlegende Reichweitenmessung. In der Anwendungs-Initialisierung sind Webvisor, Klickkarte, automatische Outbound-Link-Verfolgung und Ecommerce deaktiviert. Persönliche Schichtplan- oder Rechnereingaben sollen nicht als Event-Parameter gesendet werden. Treffer-URLs sind auf Origin und Pfad beschränkt.',
+				'Modi: Prior-Opt-in-Fallback oder Option B (siteweite Minimal-Analyse) nach Freigabe durch den Betreiber. Explizite Analyse-Ablehnung wird respektiert. Auslieferung nur von der Produktions-Hostname-Allowlist.',
 			],
 		},
 		{
@@ -210,13 +213,14 @@ const PT_BR: PrivacyPolicyContent = {
 		{
 			heading: 'Preferências de consentimento',
 			paragraphs: [
-				'O First Calc usa um Consent Manager próprio, com as mesmas regras de opt-in em todos os países. A funcionalidade essencial funciona sem aceitar categorias opcionais. Análises e publicidade são escolhas opcionais separadas, negadas por padrão até você ativá-las. Você pode aceitar tudo, recusar tudo ou definir preferências granulares, e alterar ou retirar essas escolhas depois em Preferências de cookies no rodapé.',
+				'O First Calc usa um Consent Manager próprio, com os mesmos controlos em todos os países. A publicidade permanece opcional e negada por padrão até você ativá-la. Conforme a política de análises ativa, a medição básica de tráfego pode exigir opt-in prévio ou pode funcionar até você optar por sair. Isto não é uma alegação de conformidade universal com GDPR, ePrivacy ou LGPD.',
 			],
 		},
 		{
 			heading: 'Análises (Yandex Metrika)',
 			paragraphs: [
-				'Nas páginas gerais do First Calc, a Yandex Metrika só pode carregar depois do consentimento de análises. A configuração rastreada pode incluir visualizações de página e, quando habilitado nas configurações do contador, Webvisor ou ferramentas semelhantes de sessão nessas páginas gerais. As páginas interativas do Shift Work não carregam Metrika enquanto as análises do Shift Work permanecerem desativadas. Não pretendemos enviar conteúdos pessoais de escala como parâmetros de eventos de analytics.',
+				'O First Calc usa a Yandex Metrika (contador 48325316) para medição básica de tráfego. Na inicialização da aplicação, Webvisor, mapa de cliques, rastreamento automático de links externos e ecommerce estão desativados. Não pretendemos enviar entradas de calculadoras, escalas, notas ou resultados pessoais como parâmetros de eventos. URLs de hit ficam limitadas a origem e caminho.',
+				'Modos: fallback de opt-in prévio ou Opção B (análises mínimas em todo o site) após ativação explícita pelo operador. Uma recusa explícita de análises é respeitada. Entrega apenas a partir da allowlist de hostname de produção.',
 			],
 		},
 		{

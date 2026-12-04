@@ -17,7 +17,7 @@ describe('Shift Work privacy surface', () => {
 		expect(SHIFT_WORK_PRIVACY_SURFACE).toBe('shift-work')
 	})
 
-	it('privacy root layout omits Metrika and Ads script URLs', () => {
+	it('privacy root layout omits Ads and uses gated SiteMetrikaGate', () => {
 		const layout = readFileSync(
 			join(process.cwd(), 'app/(privacy)/layout.tsx'),
 			'utf8',
@@ -25,6 +25,7 @@ describe('Shift Work privacy surface', () => {
 		expect(layout).not.toContain('mc.yandex.ru')
 		expect(layout).not.toContain('yandex.ru/ads')
 		expect(layout).not.toContain('YandexMetrika')
+		expect(layout).toContain('SiteMetrikaGate')
 		expect(layout).toContain('data-privacy-surface="shift-work"')
 		// Layout must not permanently force noindex — pages own release-controlled robots.
 		expect(layout).toContain('Indexability is owned by per-page registry metadata')
@@ -44,7 +45,7 @@ describe('Shift Work privacy surface', () => {
 			join(process.cwd(), 'components/consent/tracked-vendor-gate.tsx'),
 			'utf8',
 		)
-		expect(gate).toContain('getYandexMetrikaBootstrap')
+		expect(gate).toContain('SiteMetrikaGate')
 		expect(gate).toContain('yandex.ru/ads')
 	})
 

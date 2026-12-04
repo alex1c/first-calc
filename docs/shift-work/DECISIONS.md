@@ -577,10 +577,11 @@
 
 ### D-20261202-11 — Global prior opt-in Consent Manager (no geolocation)
 
-- **Status:** **Approved**  
+- **Status:** **Approved** (historical; **basic analytics partially superseded by proposed D-20261204-01** when Option B is production-activated)  
 - **Authority:** Owner Phase 7E.1–7E.2 brief  
 - **Summary:** Implement a minimal site-wide first-party Consent Manager with the **same prior opt-in rules in every country**. No geolocation or regional detection. Optional analytics and advertising are separate categories, denied by default. Timely public release is prioritized over regional advertising revenue optimization. Regional/certified CMP optimization (including future AdSense requirements) is deferred. Shift Work analytics/advertising activation flags remain false and cannot be overridden by user consent. Scenario B remains the preferred proposed interim release posture; Scenario A stays blocked pending provider confirmation and separate owner approval. Codex Phase 7E checkpoint was not invoked for this remediation cycle; readiness-package historical conclusions are preserved.  
 - **Source:** `docs/PHASE_7E1_CONSENT_ARCHITECTURE.md`; `docs/PHASE_7E2_CONSENT_IMPLEMENTATION.md`; `docs/shift-work/PHASE_7E_INDEPENDENT_AUDIT.md`  
+- **Note:** Advertising prior opt-in from this decision remains in force. Basic analytics prior opt-in remains the runtime fallback until Option B is explicitly activated.  
 
 ### D-20261202-12 — Phase 7E.3 final consent gate + Checkpoint #26
 
@@ -598,6 +599,15 @@
 - **Source:** `PHASE_8D3_SEO_LAUNCH.md`; owner GO 2026-12-03  
 - **Supersedes open question:** timing of first indexability flip (now decided: full 59 shipped combinations)
 
+### D-20261204-01 — Option B sitewide minimal Metrika (basic analytics only)
+
+- **Status:** **Approved for implementation; production activation PENDING**  
+- **Authority:** Owner Phase 9A.1 brief — Option B  
+- **Summary:** Restore **basic** Yandex Metrika (counter 48325316) across the entire public website, including all 59 Shift Work pages, with initialization **independent of prior analytics consent** when Option B is enabled. Use a documented minimal init profile (Webvisor/clickmap/trackLinks/ecommerce off; path-only hits). Respect explicit analytics refusals and persist opt-out. Keep a configurable fallback to D-20261202-11 prior opt-in when Option B is off. Production hostname allowlist only. **Advertising consent requirements and Shift Work advertising flags are unchanged** (`SHIFT_WORK_ADVERTISING_ENABLED` remains false). Production stays off until a separate release gate (`NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1`) after legal applicability review. Does **not** claim universal GDPR/ePrivacy/LGPD compliance.  
+- **Supersedes (basic analytics only, when activated):** prior-opt-in requirement for Metrika in D-20261202-11  
+- **Does not supersede:** advertising prior opt-in; Scenario B advertising posture; training-crawler policy  
+- **Source:** `PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`; owner Option B decision 2026-12-04  
+
 ---
 
 ## Open questions (not decisions)
@@ -608,8 +618,10 @@
 4. When standalone Am I Working gains enough distinct intent to ship?  
 5. 2028 year page creation timing (after 2027 utility window)?  
 7. Whether Yandex can disable input/localStorage capture (`disableGrab` or equivalent) for Autoplacement on calculator pages? **Open — support request submitted; not verified.**  
-8. Whether Metrika allowlisted goals can be used without a custom analytics backend? **Open until a privacy-restricted configuration is proven.**  
+8. Whether Metrika allowlisted goals can be used without a custom analytics backend? **Narrowed by Phase 9A.1** — prefer dashboard automatic goals **off**; allowlisted product events remain optional under Option B.  
 9. When to re-enable RuStore promotion on international pages vs wait for Google Play / Russian web locale?  
-10. PWA/TWA technical and commercial feasibility after Phase 8 — research only until a Phase 9 brief authorizes work.
+10. PWA/TWA technical and commercial feasibility after Phase 8 — research only until a Phase 9 brief authorizes work.  
+11. Legal applicability of consent-independent Yandex Metrika (Option B) for EU/EEA, UK, Switzerland, Brazil, and Russia? **Open — blocks production activation.**  
+12. Confirm Metrika dashboard Restricted mode + IP masking + automatic goals/forms off before Option B go-live? **Open — owner/ops.**
 
 Record answers here when decided.

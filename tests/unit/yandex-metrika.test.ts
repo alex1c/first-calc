@@ -14,17 +14,18 @@ describe('Yandex integration', () => {
 		)
 	})
 
-	it('initializes one deferred counter and records one explicit initial hit', () => {
+	it('initializes one deferred minimal counter and records one explicit initial hit', () => {
 		const bootstrap = getYandexMetrikaBootstrap()
 
 		expect(YANDEX_METRIKA_COUNTER_ID).toBe(48325316)
 		expect(bootstrap.match(/48325316, 'init'/g)).toHaveLength(1)
 		expect(bootstrap.match(/48325316, 'hit'/g)).toHaveLength(1)
 		expect(bootstrap.match(/mc\.yandex\.ru\/metrika\/tag\.js/g)).toHaveLength(1)
-		expect(bootstrap).toContain('webvisor: true')
-		expect(bootstrap).toContain('clickmap: true')
+		expect(bootstrap).toContain('webvisor: false')
+		expect(bootstrap).toContain('clickmap: false')
 		expect(bootstrap).toContain('accurateTrackBounce: true')
-		expect(bootstrap).toContain('trackLinks: true')
+		expect(bootstrap).toContain('trackLinks: false')
+		expect(bootstrap).toContain('ecommerce: false')
 		expect(bootstrap).toContain('defer: true')
 	})
 })

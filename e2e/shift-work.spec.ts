@@ -117,7 +117,7 @@ test.describe('Shift Work calendar', () => {
 		expect(thirdParty).toEqual([])
 	})
 
-	test('hard navigation from tracked page drops Metrika before calendar', async ({
+	test('hard navigation from tracked page keeps Shift Work ads-free', async ({
 		page,
 	}) => {
 		const calendarThirdParty: string[] = []
@@ -136,11 +136,17 @@ test.describe('Shift Work calendar', () => {
 				})
 			},
 		)
+		await page.addInitScript(() => {
+			;(window as Window & {
+				__FIRST_CALC_ALLOW_ANALYTICS_TEST__?: boolean
+			}).__FIRST_CALC_ALLOW_ANALYTICS_TEST__ = true
+		})
 
 		await page.goto('/')
 		/*
-		 * Phase 7E.2+: tracked vendors load only after consent. Grant accept-all
-		 * so the subsequent hard-nav into Shift Work still proves vendor drop.
+		 * Phase 7E.2+: tracked vendors load only after consent (prior opt-in)
+		 * or immediately under Option B. Grant accept-all so Metrika is present
+		 * on tracked before hard-nav into Shift Work.
 		 */
 		await expect(page.getByTestId('consent-accept-all')).toBeVisible()
 		await page.getByTestId('consent-accept-all').click()
@@ -152,8 +158,8 @@ test.describe('Shift Work calendar', () => {
 			if (!page.url().includes('/shift-work')) return
 			const url = req.url()
 			if (
-				url.includes('mc.yandex.ru') ||
 				url.includes('yandex.ru/ads') ||
+				url.includes('an.yandex.ru') ||
 				url.includes('webvisor')
 			) {
 				calendarThirdParty.push(url)
@@ -165,8 +171,16 @@ test.describe('Shift Work calendar', () => {
 			'data-privacy-surface',
 			'shift-work',
 		)
-		await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		const optionB =
+			(await page.locator('html').getAttribute('data-analytics-policy')) ===
+			'option-b'
+		if (optionB) {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+		} else {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+			await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
+		}
 		expect(calendarThirdParty).toEqual([])
 
 		await page.goto('/calculators')
@@ -176,10 +190,15 @@ test.describe('Shift Work calendar', () => {
 		)
 	})
 
-	test('mobile menu hard-navigates into Shift Work without Metrika', async ({
+	test('mobile menu hard-navigates into Shift Work without ads', async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width: 390, height: 844 })
+		await page.addInitScript(() => {
+			;(window as Window & {
+				__FIRST_CALC_ALLOW_ANALYTICS_TEST__?: boolean
+			}).__FIRST_CALC_ALLOW_ANALYTICS_TEST__ = true
+		})
 		await page.goto('/')
 		await page.getByRole('button', { name: /Open menu/i }).click()
 		await page
@@ -191,8 +210,13 @@ test.describe('Shift Work calendar', () => {
 			'data-privacy-surface',
 			'shift-work',
 		)
-		await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
+		const optionB =
+			(await page.locator('html').getAttribute('data-analytics-policy')) ===
+			'option-b'
+		if (!optionB) {
+			await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
+		}
 	})
 
 	test('custom cycle, date override, and clean 2B screenshots', async ({

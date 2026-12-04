@@ -104,6 +104,25 @@ describe('Phase 8C.1 controlled deploy guards', () => {
 		expect(rollback).toMatch(/cannot be identified/i)
 	})
 
+	it('Dockerfile bakes NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS at build time', () => {
+		const dockerfile = fs.readFileSync(
+			path.join(root, 'Dockerfile'),
+			'utf8',
+		)
+		const compose = fs.readFileSync(
+			path.join(root, 'docker-compose.yml'),
+			'utf8',
+		)
+		expect(dockerfile).toMatch(
+			/ARG NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS/,
+		)
+		expect(dockerfile).toMatch(
+			/ENV NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=\$NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS/,
+		)
+		expect(compose).toMatch(/NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS/)
+		expect(compose).toMatch(/args:/)
+	})
+
 	it('compose and rollback publish localhost-only host port 3003', () => {
 		const compose = fs.readFileSync(
 			path.join(root, 'docker-compose.yml'),

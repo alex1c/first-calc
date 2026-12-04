@@ -21,6 +21,7 @@ describe('Phase 7C.1 advertising readiness', () => {
 			resolveCollectionPolicy({
 				surface: 'sensitive-tool',
 				consentGranted: true,
+				sitewideMinimalAnalyticsEnabled: false,
 			}),
 		).toEqual({
 			loadMetrika: false,
@@ -28,6 +29,7 @@ describe('Phase 7C.1 advertising readiness', () => {
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
+			optionB: false,
 		})
 	})
 
@@ -58,12 +60,18 @@ describe('Phase 7C.1 advertising readiness', () => {
 	})
 
 	it('keeps disabled surfaces fully quiet', () => {
-		expect(resolveCollectionPolicy({ surface: 'disabled' })).toEqual({
+		expect(
+			resolveCollectionPolicy({
+				surface: 'disabled',
+				sitewideMinimalAnalyticsEnabled: false,
+			}),
+		).toEqual({
 			loadMetrika: false,
 			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
+			optionB: false,
 		})
 	})
 })

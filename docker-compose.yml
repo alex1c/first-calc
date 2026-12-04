@@ -3,6 +3,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # Bake public env into the Next.js client bundle (Phase 9A.2 Option B).
+      args:
+        NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-https://first-calc.com}
+        NEXT_PUBLIC_ENV: ${NEXT_PUBLIC_ENV:-production}
+        NEXT_PUBLIC_DATA_SOURCE: local
+        NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS: ${NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS:-1}
     container_name: first-calc
     restart: unless-stopped
     # Bind to loopback only — Apache (or another host reverse proxy) reaches
@@ -15,6 +21,8 @@ services:
       - NEXT_PUBLIC_DATA_SOURCE=local
       - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL:-https://first-calc.com}
       - NEXT_PUBLIC_ENV=${NEXT_PUBLIC_ENV:-production}
+      # Runtime mirror for operators; client behavior is determined at image build.
+      - NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=${NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS:-1}
     # Check the Next.js server inside the container without external tools or DNS.
     healthcheck:
       test:
