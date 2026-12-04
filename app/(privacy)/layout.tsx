@@ -115,20 +115,25 @@ export default async function ShiftWorkPrivacyLayout ({
 			? chromeLocale
 			: undefined
 
+	const optionB = isSitewideMinimalAnalyticsEnabled()
+	const analyticsPolicy = optionB ? 'option-b' : 'prior-opt-in'
+
 	return (
-		<html lang={htmlLang} data-privacy-surface="shift-work">
+		<html
+			lang={htmlLang}
+			data-privacy-surface="shift-work"
+			data-analytics-policy={analyticsPolicy}
+		>
 			<head>
 				{/*
-				 * Phase 9A.1: when Option B is inactive, SW tracking stays disabled.
-				 * When Option B is enabled (separate release gate), minimal Metrika
-				 * may mount client-side subject to opt-out + host allowlist.
+				 * Phase 9A.1/9A.2: when Option B is inactive, SW tracking stays
+				 * disabled. When Option B is enabled, minimal Metrika may mount
+				 * client-side subject to opt-out + host allowlist.
 				 * Advertising never mounts on this root while SW ads flag is false.
 				 */}
 				<meta
 					name="first-calc-tracking"
-					content={
-						isSitewideMinimalAnalyticsEnabled() ? 'minimal' : 'disabled'
-					}
+					content={optionB ? 'minimal' : 'disabled'}
 				/>
 			</head>
 			<body>

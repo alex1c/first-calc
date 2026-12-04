@@ -8,6 +8,7 @@ import { SearchProvider } from '@/components/search/search-provider'
 import { ConsentProvider } from '@/components/consent/consent-provider'
 import { ConsentManager } from '@/components/consent/consent-manager'
 import { TrackedVendorGate } from '@/components/consent/tracked-vendor-gate'
+import { isSitewideMinimalAnalyticsEnabled } from '@/lib/analytics/policy'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
 import type { Locale } from '@/lib/i18n'
 import { loadNamespaces } from '@/lib/i18n'
@@ -69,13 +70,17 @@ export default async function RootLayout({
 		'consent',
 	])
 
+	const analyticsPolicy = isSitewideMinimalAnalyticsEnabled()
+		? 'option-b'
+		: 'prior-opt-in'
+
 	return (
-		<html lang={htmlLang}>
+		<html lang={htmlLang} data-analytics-policy={analyticsPolicy}>
 			<head>
 				{/*
-				 * Phase 7E.2: optional Yandex Metrika / Autoplacement scripts are
-				 * mounted client-side only after Consent Manager grants.
-				 * No vendor tags in SSR head — fail closed before choice.
+				 * Phase 7E.2 / 9A.1: Autoplacement remains consent-gated.
+				 * Metrika follows analytics policy (prior opt-in vs Option B).
+				 * No vendor tags in SSR head — client gates mount scripts.
 				 */}
 			</head>
 			<body>

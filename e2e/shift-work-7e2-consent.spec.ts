@@ -41,8 +41,13 @@ function collectVendorRequests (page: Page): string[] {
 	return hits
 }
 
+async function isOptionB (page: Page): Promise<boolean> {
+	const policy = await page.locator('html').getAttribute('data-analytics-policy')
+	return policy === 'option-b'
+}
+
 test.describe('Phase 7E.2 Consent Manager', () => {
-	test('fresh tracked page shows banner and makes zero vendor requests', async ({
+	test('fresh tracked page shows banner and keeps ads quiet before choice', async ({
 		page,
 	}) => {
 		await mockVendors(page)
@@ -51,22 +56,28 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		await expect(page.getByTestId('consent-banner')).toBeVisible()
 		await expect(page.getByTestId('consent-reject-all')).toBeVisible()
 		await expect(page.getByTestId('consent-accept-all')).toBeVisible()
-		await expect(page.locator('script[src*="mc.yandex"]')).toHaveCount(0)
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
-		expect(hits).toEqual([])
+		if (await isOptionB(page)) {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+		} else {
+			await expect(page.locator('script[src*="mc.yandex"]')).toHaveCount(0)
+			expect(hits.filter((u) => /mc\.yandex/.test(u))).toEqual([])
+		}
+		expect(hits.filter((u) => /yandex\.ru\/ads|an\.yandex/.test(u))).toEqual([])
 	})
 
 	test('reject all keeps tracked vendors quiet after reload', async ({
 		page,
 	}) => {
 		await mockVendors(page)
-		const hits = collectVendorRequests(page)
 		await page.goto('/')
 		await page.getByTestId('consent-reject-all').click()
 		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
+		/* Collect only post-refusal traffic (Option B may have hit before reject). */
+		const hits = collectVendorRequests(page)
 		await page.reload()
 		await expect(page.getByTestId('consent-banner')).toHaveCount(0)
-		await expect(page.locator('script[src*="mc.yandex"]')).toHaveCount(0)
+		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 		expect(hits).toEqual([])
 	})
@@ -89,9 +100,17 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 	}) => {
 		await mockVendors(page)
 		await page.goto('/')
+		const optionB = await isOptionB(page)
 		await page.getByTestId('consent-customize').click()
 		await page.getByTestId('consent-toggle-advertising').check()
-		await expect(page.getByTestId('consent-toggle-analytics')).not.toBeChecked()
+		if (!optionB) {
+			await expect(
+				page.getByTestId('consent-toggle-analytics'),
+			).not.toBeChecked()
+		} else {
+			/* Option B pre-fills analytics as on until explicit opt-out. */
+			await page.getByTestId('consent-toggle-analytics').uncheck()
+		}
 		await page.getByTestId('consent-save-preferences').click()
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(2)
 		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
@@ -177,7 +196,7 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 		expect(hits).toEqual([])
 	})
 
-	test('Shift Work stays vendor-free after accept all on tracked', async ({
+	test('Shift Work stays ads-free after accept all on tracked', async ({
 		page,
 	}) => {
 		await mockVendors(page)
@@ -189,10 +208,17 @@ test.describe('Phase 7E.2 Consent Manager', () => {
 			'data-privacy-surface',
 			'shift-work',
 		)
-		await expect(page.locator('#yandex-metrika')).toHaveCount(0)
 		await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 		await expect(page.getByTestId('consent-footer-preferences')).toBeVisible()
-		expect(hits).toEqual([])
+		if (await isOptionB(page)) {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(1)
+			expect(hits.filter((u) => /yandex\.ru\/ads|an\.yandex/.test(u))).toEqual(
+				[],
+			)
+		} else {
+			await expect(page.locator('#yandex-metrika')).toHaveCount(0)
+			expect(hits).toEqual([])
+		}
 	})
 
 	test('calculators remain usable without consent choice', async ({ page }) => {

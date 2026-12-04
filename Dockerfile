@@ -22,6 +22,17 @@ COPY . .
 # Set environment variable for build
 ENV NEXT_TELEMETRY_DISABLED 1
 
+# NEXT_PUBLIC_* must be present at `next build` time to bake into the client
+# bundle. Runtime container env alone does not flip Option B analytics.
+ARG NEXT_PUBLIC_BASE_URL=https://first-calc.com
+ARG NEXT_PUBLIC_ENV=production
+ARG NEXT_PUBLIC_DATA_SOURCE=local
+ARG NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=0
+ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
+ENV NEXT_PUBLIC_ENV=$NEXT_PUBLIC_ENV
+ENV NEXT_PUBLIC_DATA_SOURCE=$NEXT_PUBLIC_DATA_SOURCE
+ENV NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=$NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS
+
 # Build Next.js application
 RUN npm run build
 
