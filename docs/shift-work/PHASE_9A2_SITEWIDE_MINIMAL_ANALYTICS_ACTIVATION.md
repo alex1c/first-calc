@@ -10,10 +10,13 @@
 
 | Field | Value |
 |---|---|
-| **Production SHA** | `ac6e04b38ee64131bddb3a700c8da9842bed90e7` |
-| **Merge** | PR #23 → `main` |
-| **CI (exact SHA)** | [run 47336196918](https://github.com/alex1c/first-calc/actions/runs/47336196918) — success |
-| **Deploy workflow** | [run 47338172194](https://github.com/alex1c/first-calc/actions/runs/47338172194) — success |
+| **Option B activation SHA** | `ac6e04b38ee64131bddb3a700c8da9842bed90e7` |
+| **Live production SHA (closeout)** | `3f67285800f47d223d6c5703145fc905a53d4337` |
+| **Merge** | PR #23 (activation) + PR #24 (docs/hub copy) → `main` |
+| **CI (activation SHA)** | [run 47336196918](https://github.com/alex1c/first-calc/actions/runs/47336196918) — success |
+| **CI (closeout SHA)** | [run 47344862577](https://github.com/alex1c/first-calc/actions/runs/47344862577) — success |
+| **Deploy (activation)** | [run 47338172194](https://github.com/alex1c/first-calc/actions/runs/47338172194) — success |
+| **Deploy (closeout)** | [run 47346863528](https://github.com/alex1c/first-calc/actions/runs/47346863528) — success |
 | **Container** | `first-calc` healthy; bind `127.0.0.1:3003->3000/tcp` |
 | **Rollback image** | Preserved as `first-calc:rollback` during deploy |
 | **Build-time flag** | `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS` baked via Docker build-arg (compose default `1`) |
@@ -111,7 +114,7 @@ Intermittent `ERR_CONNECTION_CLOSED` / TLS handshake failures occurred from some
 3. **Domain restriction** persistence: confirm with owner if saving/enabling remains unverified.
 4. **Residual same-origin risk:** once `tag.js` runs on `first-calc.com`, the vendor script can access same-origin storage. Disabling Webvisor is not isolation.
 5. **Metrika nohit `page-url`:** application-controlled hits are path-only; Metrika’s own initialization/`nohit` requests may still echo the browser’s full `location.href` (including query) until further hardening. Do not treat query stripping as fully provider-enforced.
-6. **Hub honesty copy:** EN methodology blurb historically claimed “without third-party analytics”; corrected in the closeout checkpoint (may trail the activation SHA by one docs/hotfix deploy).
+6. **Hub honesty copy:** EN methodology blurb corrected on live SHA `3f67285…` (no longer claims zero third-party analytics while Option B is on).
 7. Dashboard **visit counts** not confirmed in this closeout — only network delivery.
 
 ---
