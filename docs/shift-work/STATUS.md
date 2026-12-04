@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-04 (Phase 9A.1 Option B implemented — production analytics activation still OFF)  
+**Last updated:** 2026-12-04 (Phase 9A.2 Option B production activation verified)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,19 +9,23 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE 9A.1 COMPLETE (implementation) — READY FOR OWNER PRODUCTION ACTIVATION DECISION** |
-| **Next** | Owner legal review + Metrika dashboard checklist + optional `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1` deploy |
-| **Production SHA (live)** | `9edd2eaf888764ccbb1cf8b12840c7ba1d763141` (pre–9A.1) until 9A.1 is deployed |
-| **Option B runtime** | **OFF** (prior opt-in fallback; SW Metrika off) |
+| **Phase** | **PHASE 9A COMPLETE — SITEWIDE MINIMAL ANALYTICS PRODUCTION VERIFIED** |
+| **Next** | Owner-gated Phase 9 items only (markets / vacation / pay / crawlers / ads). No new analytics projects without a new brief. |
+| **Production SHA (live)** | `ac6e04b38ee64131bddb3a700c8da9842bed90e7` |
+| **Deploy run** | `47338172194` |
+| **Option B runtime** | **ON** (`NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1` baked at image build) |
+| **Counter** | `48325316` — sitewide minimal profile |
 | **Indexable scope** | EN 24 + pt-BR 17 + de 18 = **59** (candidates excluded) |
-| **Sitemap / IndexNow** | 59 SW URLs; IndexNow 202 recorded |
+| **Sitemap / IndexNow** | Unchanged by 9A.2 |
 | **Scenario B ads** | Advertising **off** on Shift Work (`SHIFT_WORK_ADVERTISING_ENABLED=false`) |
 | **Training crawlers** | Unchanged |
 
-**Evidence / spec:** [`PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`](./PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md)
+**Evidence / reports:**  
+- [`PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`](./PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md)  
+- [`PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`](./PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md)
 
 ---
 
 ## Agent operating reminder
 
-Do not enable Option B in production without an explicit owner release gate. Do not claim pages are indexed from IndexNow alone. Do not enable Shift Work advertising.
+Do not claim Restricted mode establishes legal compliance. Do not enable Shift Work advertising without owner GO. Do not start additional analytics phases without a new owner brief.
