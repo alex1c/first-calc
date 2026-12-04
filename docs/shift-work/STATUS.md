@@ -11,8 +11,9 @@
 |---|---|
 | **Phase** | **PHASE 9A COMPLETE — SITEWIDE MINIMAL ANALYTICS PRODUCTION VERIFIED** |
 | **Next** | Owner-gated Phase 9 items only (markets / vacation / pay / crawlers / ads). No new analytics projects without a new brief. |
-| **Production SHA (live)** | `ac6e04b38ee64131bddb3a700c8da9842bed90e7` |
-| **Deploy run** | `47338172194` |
+| **Production SHA (live)** | `3f67285800f47d223d6c5703145fc905a53d4337` |
+| **Option B activation SHA** | `ac6e04b38ee64131bddb3a700c8da9842bed90e7` (deploy `47338172194`) |
+| **Closeout deploy run** | `47346863528` |
 | **Option B runtime** | **ON** (`NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1` baked at image build) |
 | **Counter** | `48325316` — sitewide minimal profile |
 | **Indexable scope** | EN 24 + pt-BR 17 + de 18 = **59** (candidates excluded) |
