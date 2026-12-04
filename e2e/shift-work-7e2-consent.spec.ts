@@ -18,6 +18,16 @@ async function mockVendors (page: Page) {
 			body: '',
 		})
 	})
+	/*
+	 * Phase 9A.1 host allowlist blocks real Metrika on localhost. Enable the
+	 * test harness so consent-gated script mounting can be asserted while
+	 * vendor network remains mocked above.
+	 */
+	await page.addInitScript(() => {
+		;(window as Window & {
+			__FIRST_CALC_ALLOW_ANALYTICS_TEST__?: boolean
+		}).__FIRST_CALC_ALLOW_ANALYTICS_TEST__ = true
+	})
 }
 
 function collectVendorRequests (page: Page): string[] {

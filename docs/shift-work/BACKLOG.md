@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 8 complete (Scenario B public SEO launch verified; IndexNow 59-URL notification accepted 2026-12-03); training-crawler policy + vendor activation still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
+**Status:** Phase 8 complete; Phase 9A.1 Option B implemented with production activation still OFF; training-crawler policy + SW advertising still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
 
 
 
@@ -173,7 +173,8 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 | Localized privacy policy pages (pt-BR / de) | Phase 7E.3 | **Done** behavioural mirrors |
 | Localized privacy policy pages (ru / es / tr / hi) | Post-7E | EN fallback intentional; expand only with owner scope |
 | Regional / certified CMP (TCF, AdSense) | Deferred | Global prior opt-in shipped (D-20261202-11); regional optimization deferred |
-| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8B / 8D.3 | **Live + indexable** — SW analytics/ads still off; IndexNow **202 Accepted** (≠ indexed) |
+| Interim release with Shift Work ads/analytics off (Scenario B) | Phase 8B / 8D.3 | **Live + indexable** — SW ads still off; SW analytics off until Option B activation; IndexNow **202 Accepted** (≠ indexed) |
+| Option B sitewide minimal Metrika activation | Phase 9A.1 | **Code ready** — blocked on legal applicability + dashboard checklist + env flag deploy |
 | Controlled immutable production deploy + rollback | Phase 8C.1 / 8D.2 | **Production verified** — merge alone must not deploy; owner SHA dispatch; rollback tag preserved |
 | Percentage calculator fractional `step=1` UI defect | Platform | **PLT-PCT-STEP-01** — backlog only; not Shift Work scope |
 | Clarify Share vs Share results control naming | Non-blocking UX | Phase 8 e2e targets aria-label; optional UI copy polish |

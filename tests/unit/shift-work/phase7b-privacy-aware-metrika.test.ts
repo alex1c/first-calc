@@ -34,6 +34,7 @@ describe('Phase 7B collection policy', () => {
 			resolveCollectionPolicy({
 				surface: 'sensitive-tool',
 				consentGranted: true,
+				sitewideMinimalAnalyticsEnabled: false,
 			}),
 		).toEqual({
 			loadMetrika: false,
@@ -41,16 +42,23 @@ describe('Phase 7B collection policy', () => {
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
+			optionB: false,
 		})
 	})
 
 	it('fails closed on tracked pages without consent', () => {
-		expect(resolveCollectionPolicy({ surface: 'tracked' })).toEqual({
+		expect(
+			resolveCollectionPolicy({
+				surface: 'tracked',
+				sitewideMinimalAnalyticsEnabled: false,
+			}),
+		).toEqual({
 			loadMetrika: false,
 			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
+			optionB: false,
 		})
 	})
 
@@ -59,12 +67,14 @@ describe('Phase 7B collection policy', () => {
 			resolveCollectionPolicy({
 				surface: 'tracked',
 				analyticsConsentGranted: true,
+				analyticsConsentStatus: 'ready',
+				sitewideMinimalAnalyticsEnabled: false,
 			}),
 		).toMatchObject({
 			loadMetrika: true,
 			loadAdvertising: false,
 			loadVendorScript: true,
-			profile: 'tracked-default',
+			profile: 'sitewide-minimal',
 			advertising: 'none',
 		})
 	})
@@ -99,22 +109,28 @@ describe('Phase 7B collection policy', () => {
 	})
 
 	it('disabled mode loads nothing', () => {
-		expect(resolveCollectionPolicy({ surface: 'disabled' })).toEqual({
+		expect(
+			resolveCollectionPolicy({
+				surface: 'disabled',
+				sitewideMinimalAnalyticsEnabled: false,
+			}),
+		).toEqual({
 			loadMetrika: false,
 			loadAdvertising: false,
 			loadVendorScript: false,
 			profile: 'none',
 			advertising: 'none',
+			optionB: false,
 		})
 	})
 })
 
 describe('Phase 7B restricted Metrika profile', () => {
-	it('keeps the existing tracked bootstrap unchanged', () => {
+	it('uses the sitewide minimal bootstrap for tracked pages', () => {
 		const bootstrap = getYandexMetrikaBootstrap()
-		expect(bootstrap).toContain('webvisor: true')
-		expect(bootstrap).toContain('clickmap: true')
-		expect(bootstrap).toContain('trackLinks: true')
+		expect(bootstrap).toContain('webvisor: false')
+		expect(bootstrap).toContain('clickmap: false')
+		expect(bootstrap).toContain('trackLinks: false')
 	})
 
 	it('disables replay, click map, link tracking, and titles', () => {
@@ -122,11 +138,11 @@ describe('Phase 7B restricted Metrika profile', () => {
 		expect(bootstrap).toContain('webvisor: false')
 		expect(bootstrap).toContain('clickmap: false')
 		expect(bootstrap).toContain('trackLinks: false')
-		expect(bootstrap).toContain('accurateTrackBounce: false')
+		expect(bootstrap).toContain('accurateTrackBounce: true')
 		expect(bootstrap).toContain('sendTitle: false')
 		expect(bootstrap).toContain('location.origin + location.pathname')
 		expect(bootstrap).not.toContain('webvisor: true')
-		expect(bootstrap).not.toContain('document.referrer')
+		expect(bootstrap).toContain('document.referrer')
 	})
 
 	it('strips query strings from restricted hit URLs', () => {

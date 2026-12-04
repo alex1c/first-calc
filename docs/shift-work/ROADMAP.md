@@ -62,7 +62,8 @@
 | **8D.2** | Controlled production deployment | **COMPLETE** | Deployed `5053c78…` via run `47066787950`; 59/59 smoke; Scenario B live. See `PHASE_8D2_PRODUCTION_DEPLOYMENT.md`. |
 | **8D.3** | SEO launch / indexing activation | **COMPLETE** | Deployed `acb4af3…`; 59/59 indexable; sitemap 59; IndexNow **202** on `6524870…`; Scenario B vendors still off. See `PHASE_8D3_SEO_LAUNCH.md` / `PHASE_8D3_SEARCH_DISCOVERY.md`. |
 | **8** | Public SEO launch (parent) | **COMPLETE** | Scenario B public SEO launch verified. Ready for Phase 9. |
-| **9** | Organic growth, market validation, product expansion | **NOT STARTED** | Additional markets, vacation, pay. National pattern candidates. **No early B2B.** SaaS remains a separate post-release decision. |
+| **9A.1** | Sitewide minimal analytics (Option B) | **COMPLETE (impl) / activation PENDING** | Code + docs ready; prod flag off. See `PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`. |
+| **9** | Organic growth, market validation, product expansion | **IN PROGRESS** | 9A.1 implemented; activation + further markets/vacation/pay still owner-gated. **No early B2B.** |
 
 ---
 

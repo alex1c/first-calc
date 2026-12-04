@@ -10,6 +10,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useConsent } from '@/components/consent/consent-provider'
+import { isSitewideMinimalAnalyticsEnabled } from '@/lib/analytics/policy'
 import { resolveConsentCopy } from '@/lib/consent/copy'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import type { Dictionary } from '@/lib/i18n'
@@ -43,11 +44,20 @@ export function ConsentManager ({
 	useEffect(() => {
 		if (!consent.preferencesOpen) return
 
-		const analyticsGranted = consent.choices.analytics
+		/*
+		 * Under Option B, unknown visitors already receive basic analytics.
+		 * Prefill the analytics toggle as on so the dialog matches reality
+		 * until they explicitly opt out (ready + analytics false).
+		 */
+		const optionB = isSitewideMinimalAnalyticsEnabled()
+		const analyticsDraft =
+			optionB && consent.state.status === 'unknown'
+				? true
+				: consent.choices.analytics
 		const advertisingGranted = consent.choices.advertising
 		const closePreferences = consent.closePreferences
 
-		setDraftAnalytics(analyticsGranted)
+		setDraftAnalytics(analyticsDraft)
 		setDraftAdvertising(advertisingGranted)
 		previouslyFocused.current =
 			document.activeElement instanceof HTMLElement

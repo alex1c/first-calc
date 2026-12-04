@@ -19,6 +19,8 @@ import { HtmlLangSync } from '@/components/html-lang-sync'
 import { SearchProvider } from '@/components/search/search-provider'
 import { ConsentProvider } from '@/components/consent/consent-provider'
 import { ConsentManager } from '@/components/consent/consent-manager'
+import { SiteMetrikaGate } from '@/components/analytics/site-metrika-gate'
+import { isSitewideMinimalAnalyticsEnabled } from '@/lib/analytics/policy'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
 import {
 	isSiteLocale,
@@ -117,18 +119,25 @@ export default async function ShiftWorkPrivacyLayout ({
 		<html lang={htmlLang} data-privacy-surface="shift-work">
 			<head>
 				{/*
-				 * Phase 7B: Shift Work vendor analytics stay unloaded.
-				 * SHIFT_WORK_ANALYTICS_ENABLED is false, so no Metrika tag is mounted.
-				 * No third-party analytics or advertising scripts.
+				 * Phase 9A.1: when Option B is inactive, SW tracking stays disabled.
+				 * When Option B is enabled (separate release gate), minimal Metrika
+				 * may mount client-side subject to opt-out + host allowlist.
+				 * Advertising never mounts on this root while SW ads flag is false.
 				 */}
-				<meta name="first-calc-tracking" content="disabled" />
+				<meta
+					name="first-calc-tracking"
+					content={
+						isSitewideMinimalAnalyticsEnabled() ? 'minimal' : 'disabled'
+					}
+				/>
 			</head>
 			<body>
-				{/*
-				 * Consent UI is site-wide, but Shift Work activation flags stay
-				 * false — user consent never mounts Metrika/ads on this root.
-				 */}
 				<ConsentProvider>
+					{/*
+					 * Metrika only — never advertising on the privacy root.
+					 * Residual same-origin script access risk applies if Metrika loads.
+					 */}
+					<SiteMetrikaGate surface="sensitive-tool" />
 					<SearchProvider>
 						<HtmlLangSync />
 						<Header

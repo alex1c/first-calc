@@ -1,8 +1,12 @@
 /**
  * Consent UI copy with English fallback for all routing locales.
+ *
+ * Phase 9A.1: when Option B (sitewide minimal analytics) is enabled, banner
+ * and analytics copy describe opt-out semantics. Advertising stays opt-in.
  */
 
 import type { Dictionary } from '@/lib/i18n'
+import { isSitewideMinimalAnalyticsEnabled } from '@/lib/analytics/policy'
 
 export interface ConsentCopy {
 	bannerTitle: string
@@ -49,6 +53,19 @@ const EN: ConsentCopy = {
 	close: 'Close',
 	footerLink: 'Cookie preferences',
 	dialogLabel: 'Privacy preference dialog',
+}
+
+/** Option B copy — basic Metrika may run until the visitor opts out. */
+const EN_OPTION_B: ConsentCopy = {
+	...EN,
+	bannerBody:
+		'First Calc measures basic site traffic with Yandex Metrika (pageviews and sources) across public pages, including Shift Work Tools. Webvisor and click maps are off in our tag configuration. Advertising stays off until you opt in. You can opt out of analytics anytime.',
+	preferencesBody:
+		'Essential storage keeps the site working. Basic traffic analytics may run until you opt out. Advertising remains off until you enable it. The same controls apply in every country. This is not a claim of universal GDPR/ePrivacy/LGPD compliance.',
+	analyticsTitle: 'Basic traffic analytics',
+	analyticsBody:
+		'Yandex Metrika pageviews and traffic sources on public First Calc pages, including Shift Work Tools. Session replay and click maps are disabled in our initialization. Uncheck to opt out; we respect a saved refusal.',
+	rejectAll: 'Reject analytics & ads',
 }
 
 const BY_LOCALE: Record<string, ConsentCopy> = {
@@ -161,7 +178,18 @@ export function resolveConsentCopy (
 	locale: string,
 	dict?: Dictionary,
 ): ConsentCopy {
-	const base = BY_LOCALE[locale] || EN
+	const optionB = isSitewideMinimalAnalyticsEnabled()
+	const localized = BY_LOCALE[locale] || EN
+	const base = optionB
+		? {
+				...localized,
+				bannerBody: EN_OPTION_B.bannerBody,
+				preferencesBody: EN_OPTION_B.preferencesBody,
+				analyticsTitle: EN_OPTION_B.analyticsTitle,
+				analyticsBody: EN_OPTION_B.analyticsBody,
+				rejectAll: EN_OPTION_B.rejectAll,
+			}
+		: localized
 	const pick = (key: keyof ConsentCopy) =>
 		readDictString(dict, ['consent', key]) ||
 		readDictString(dict, [key]) ||

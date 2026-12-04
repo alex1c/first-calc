@@ -6,7 +6,10 @@
  * before any vendor function runs.
  */
 
-import { SHIFT_WORK_ANALYTICS_ENABLED } from '@/lib/analytics/policy'
+import {
+	isSitewideMinimalAnalyticsEnabled,
+	SHIFT_WORK_ANALYTICS_ENABLED,
+} from '@/lib/analytics/policy'
 import { YANDEX_METRIKA_COUNTER_ID } from '@/lib/analytics/yandex-metrika'
 
 export const PRODUCT_EVENT_NAMES = [
@@ -243,7 +246,14 @@ export function emitProductEvent (
 			return { ok: false, reason: 'duplicate' }
 		}
 		seen.set(key, now)
-		const send = options?.forceTransport === true || SHIFT_WORK_ANALYTICS_ENABLED
+		/*
+		 * Product events use allowlisted enums only (no schedules / inputs).
+		 * Transport runs when Option B or the legacy SW switch is on.
+		 */
+		const send =
+			options?.forceTransport === true ||
+			isSitewideMinimalAnalyticsEnabled() ||
+			SHIFT_WORK_ANALYTICS_ENABLED
 		if (!send) {
 			return { ok: true, sent: false, params: sanitized.params }
 		}

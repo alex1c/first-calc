@@ -19,6 +19,12 @@ async function mockVendors (page: Page) {
 			body: '',
 		})
 	})
+	/* Phase 9A.1: allow localhost Metrika mounting under mocked vendors only. */
+	await page.addInitScript(() => {
+		;(window as Window & {
+			__FIRST_CALC_ALLOW_ANALYTICS_TEST__?: boolean
+		}).__FIRST_CALC_ALLOW_ANALYTICS_TEST__ = true
+	})
 }
 
 function collectVendorRequests (page: Page): string[] {
