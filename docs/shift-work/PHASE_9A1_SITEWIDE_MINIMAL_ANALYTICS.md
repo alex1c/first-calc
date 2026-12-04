@@ -1,7 +1,7 @@
 # Phase 9A.1 — Sitewide Minimal Analytics Restoration (Option B)
 
 **Date:** 2026-12-04  
-**Status:** Implemented locally — **production activation OFF**  
+**Status:** Implemented — production activation completed in **Phase 9A.2**  
 **Counter:** `48325316`  
 **Authority:** Owner Option B decision (implementation approved; production gate separate)
 
@@ -10,7 +10,7 @@
 ## Verdict (this phase)
 
 Code and docs for Option B are ready for owner review.  
-`NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS` is **unset / not `1`**, so production continues prior opt-in fallback until an explicit activation GO.
+Phase 9A.1 shipped with activation **off**. Phase **9A.2** baked `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1` into the production image and verified live behaviour — see `PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`.
 
 **Do not claim** universal GDPR / ePrivacy / LGPD compliance from this technical profile.
 
@@ -67,17 +67,14 @@ Also respects `window['disableYaCounter48325316']` on withdrawal.
 
 ## Activation
 
-1. Owner confirms legal applicability for target jurisdictions (or accepts residual risk).  
-2. Apply dashboard settings above.  
-3. Set `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1` in production env and rebuild/deploy exact SHA.  
-4. Smoke: homepage + one calculator + EN/DE/pt-BR Shift Work — Metrika present without consent; ads absent; refusal works.  
-5. Record evidence; do not equate Metrika visits with “compliance complete”.
+Completed in **Phase 9A.2** — see `PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`  
+(production SHA `ac6e04b38ee64131bddb3a700c8da9842bed90e7`, deploy run `47338172194`).
 
 ## Rollback
 
-1. Unset / set `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=0` and redeploy.  
-2. Or redeploy previous image / `first-calc:rollback`.  
-3. Prior opt-in fallback returns; Shift Work Metrika off again.
+1. Rebuild/deploy with `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=0` (build-time bake required).  
+2. Or redeploy previous image / `first-calc:rollback` / prior SHA via deploy workflow.  
+3. Prior opt-in fallback returns; Shift Work Metrika off again when Option B is off.
 
 ---
 

@@ -601,12 +601,12 @@
 
 ### D-20261204-01 — Option B sitewide minimal Metrika (basic analytics only)
 
-- **Status:** **Approved for implementation; production activation PENDING**  
-- **Authority:** Owner Phase 9A.1 brief — Option B  
-- **Summary:** Restore **basic** Yandex Metrika (counter 48325316) across the entire public website, including all 59 Shift Work pages, with initialization **independent of prior analytics consent** when Option B is enabled. Use a documented minimal init profile (Webvisor/clickmap/trackLinks/ecommerce off; path-only hits). Respect explicit analytics refusals and persist opt-out. Keep a configurable fallback to D-20261202-11 prior opt-in when Option B is off. Production hostname allowlist only. **Advertising consent requirements and Shift Work advertising flags are unchanged** (`SHIFT_WORK_ADVERTISING_ENABLED` remains false). Production stays off until a separate release gate (`NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1`) after legal applicability review. Does **not** claim universal GDPR/ePrivacy/LGPD compliance.  
-- **Supersedes (basic analytics only, when activated):** prior-opt-in requirement for Metrika in D-20261202-11  
+- **Status:** **Approved and PRODUCTION ACTIVE**  
+- **Authority:** Owner Phase 9A.1 brief — Option B; Phase 9A.2 activation GO  
+- **Summary:** Restore **basic** Yandex Metrika (counter 48325316) across the entire public website, including all 59 Shift Work pages, with initialization **independent of prior analytics consent** when Option B is enabled. Use a documented minimal init profile (Webvisor/clickmap/trackLinks/ecommerce off; path-only application hits). Respect explicit analytics refusals and persist opt-out. Keep a configurable fallback to D-20261202-11 prior opt-in when Option B is off. Production hostname allowlist only. **Advertising consent requirements and Shift Work advertising flags are unchanged** (`SHIFT_WORK_ADVERTISING_ENABLED` remains false). Activated in production via build-time `NEXT_PUBLIC_SITEWIDE_MINIMAL_ANALYTICS=1` on SHA `ac6e04b38ee64131bddb3a700c8da9842bed90e7` (deploy run `47338172194`). Does **not** claim universal GDPR/ePrivacy/LGPD compliance; Restricted mode ≠ legal compliance; IP masking remains unconfirmed.  
+- **Supersedes (basic analytics only, while Option B is on):** prior-opt-in requirement for Metrika in D-20261202-11  
 - **Does not supersede:** advertising prior opt-in; Scenario B advertising posture; training-crawler policy  
-- **Source:** `PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`; owner Option B decision 2026-12-04  
+- **Source:** `PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`; `PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`; owner Option B decision 2026-12-04  
 
 ---
 
@@ -621,7 +621,7 @@
 8. Whether Metrika allowlisted goals can be used without a custom analytics backend? **Narrowed by Phase 9A.1** — prefer dashboard automatic goals **off**; allowlisted product events remain optional under Option B.  
 9. When to re-enable RuStore promotion on international pages vs wait for Google Play / Russian web locale?  
 10. PWA/TWA technical and commercial feasibility after Phase 8 — research only until a Phase 9 brief authorizes work.  
-11. Legal applicability of consent-independent Yandex Metrika (Option B) for EU/EEA, UK, Switzerland, Brazil, and Russia? **Open — blocks production activation.**  
-12. Confirm Metrika dashboard Restricted mode + IP masking + automatic goals/forms off before Option B go-live? **Open — owner/ops.**
+11. Legal applicability of consent-independent Yandex Metrika (Option B) for EU/EEA, UK, Switzerland, Brazil, and Russia? **Open residual — production activated per owner Option B; Restricted mode ≠ compliance; regional mandatory-consent gaps may still require prior opt-in locally.**  
+12. Metrika dashboard Restricted mode + automatic goals/forms off: **Owner-configured ON/OFF as listed in Phase 9A.2 report.** IP masking: **still unconfirmed.** Domain-restriction save: confirm with owner if unverified.
 
 Record answers here when decided.

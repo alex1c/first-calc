@@ -205,7 +205,7 @@ function hubCopy (locale: RoutingLocale) {
 		compareCta: 'Compare schedules',
 		methodTitle: 'Methodology and privacy',
 		methodBlurb:
-			'This section runs without third-party analytics or ads. Personal schedules stay in your browser. Read how cycle arithmetic, hours, and timezones are calculated before comparing year totals.',
+			'Shift Work advertising scripts stay off. Basic traffic analytics may run under the sitewide minimal Metrika policy until you opt out; personal schedules stay in your browser. Read how cycle arithmetic, hours, and timezones are calculated before comparing year totals.',
 		methodCta: 'Read methodology',
 		howTitle: 'How to use these tools',
 		howSteps: [

@@ -1,6 +1,6 @@
 # Shift Work Tools — Backlog
 
-**Status:** Phase 8 complete; Phase 9A.1 Option B implemented with production activation still OFF; training-crawler policy + SW advertising still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
+**Status:** Phase 8 complete; Phase 9A Option B production-verified (sitewide minimal Metrika ON; SW ads still OFF); training-crawler policy + SW advertising still owner-gated; freemium + national DEFER/REJECT + SaaS/PWA preserved  
 
 
 
