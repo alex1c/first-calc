@@ -1,0 +1,50 @@
+# Morse Code Tools — Roadmap
+
+**Status:** W0 CLOSED — W1 COMPLETE — READY FOR W2  
+**Live status:** [`STATUS.md`](./STATUS.md)
+
+---
+
+## Approved sequence
+
+| Phase | Intent | Status |
+|---|---|---|
+| **W0** | Project establishment, governance, reserved URLs | **CLOSED** |
+| **W1** | Domain engine (catalog, codec, timing, timeline) | **COMPLETE** |
+| **W2** | Translator and interactive alphabet, EN/RU | Next |
+| **W3** | Audio generator, responsive UX, Share | Pending |
+| **W4** | SEO/AEO/GEO, registry, localized content | Pending |
+| **W4.1** | Complete localization EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID | **Mandatory public release gate** |
+| **W5** | Release QA, privacy, deployment, search-engine notification | Pending — blocked on W4.1 |
+| **W6** | Trainer + Practice | Pending |
+| **W7** | Koch / Farnsworth (verified effective timing) | Pending |
+| **W8** | SEO cluster expansion based on demand | Pending |
+| **W9** | Traffic, monetization, and app conversion analysis | Pending |
+
+Do not reorder without an owner decision.
+
+---
+
+## W4.1 public release gate
+
+Target **40 localized page variants**:
+
+- Hub `/morse-code`
+- Translator `/morse-code/translator`
+- Alphabet `/morse-code/alphabet`
+- Audio generator `/morse-code/audio-generator`
+
+across **EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID**.
+
+Publish only validated, genuinely localized pages. English fallback must not masquerade as a translation.
+
+English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru/...`, `/de/...`, `/pt-BR/...`, …). FR, IT, PL, and ID are **not** current First Calc routing locales and must be added before those 16 variants can ship.
+
+---
+
+## W1 exit criteria
+
+- Domain modules ported with provenance SHA.
+- Round-trip, ambiguity, whitespace, invalid input, timing, and input-limit tests pass.
+- User text remains client-side in the engine design.
+- No UI, merge, or deploy in W1.

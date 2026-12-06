@@ -1,0 +1,58 @@
+# Morse Code Tools — Decisions Log
+
+**Rule:** Append-only for approved decisions. Supersessions cite the prior ID.
+
+---
+
+### D-20261206-01 — Establish Morse Code Tools on first-calc.com
+
+- **Status:** Approved  
+- **Authority:** Owner Phase W0/W1 brief  
+- **Summary:** Start Morse Code Tools as a first-calc.com product. Reuse the verified mobile domain engine. Keep the mobile repository unmodified.  
+- **Source:** Owner W0/W1 brief 2026-12-06  
+
+### D-20261206-02 — Approved W1–W9 roadmap
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** W1 domain engine; W2 translator + alphabet EN/RU; W3 audio/UX/Share; W4 SEO/AEO/GEO; **W4.1 mandatory** 10-language localization (40 variants); W5 release QA/privacy/deploy/search notification; W6 Trainer+Practice; W7 Koch/Farnsworth; W8 demand-based SEO expansion; W9 traffic/monetization/app conversion.  
+- **Source:** Owner W0/W1 brief  
+
+### D-20261206-03 — Reserved Morse URLs
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** Reserve `/morse-code`, `/morse-code/translator`, `/morse-code/alphabet`, `/morse-code/audio-generator`. English unprefixed; other locales follow existing prefix conventions. Routes are not implemented in W1.  
+
+### D-20261206-04 — Mobile engine pin
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner brief  
+- **Summary:** Port from `alex1c/morseCodeRuStore` branch `release/rustore-1.1.0` at immutable SHA `c589522441a8b29bf3732a54c750f34899458d3a`. No shared npm package. No new dependencies.  
+
+### D-20261206-05 — Client-side user text
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** All user text processing stays in the browser. No network transmission, analytics payloads, URL parameters, or server processing of message content.  
+
+### D-20261206-06 — Simplified Farnsworth is a W7 limitation
+
+- **Status:** Approved (limitation recorded)  
+- **Authority:** Owner W1 brief  
+- **Summary:** Preserve verified mobile timing. Document simplified Farnsworth gap scaling. Do not claim standards-compliant effective WPM without W7 verification.  
+
+### D-20261206-07 — W4.1 is the public release gate
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** Do not publicly release Morse pages until 40 genuinely localized variants exist for hub, translator, alphabet, and audio generator in EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID. Unvalidated or fallback-only pages stay unpublished.
+
+---
+
+## Open questions
+
+1. Exact public indexing date after W4.1/W5.  
+2. When Morse advertising may be considered (default: off).  
+3. Verified RuStore / Play listing URLs for later app promotion.  
+4. Whether FR/IT/PL/ID routing is added as Morse market locales (Shift Work pattern) or site locales.

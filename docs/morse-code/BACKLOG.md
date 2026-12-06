@@ -1,0 +1,37 @@
+# Morse Code Tools — Backlog
+
+**Status:** W1 complete. Deferred work stays here until ROADMAP + owner promotion.
+
+---
+
+## Approved deferred
+
+| ID | Item | Phase |
+|---|---|---|
+| **MC-W2** | Translator + interactive alphabet, EN/RU | W2 |
+| **MC-W3-AUDIO** | Web Audio generator from the W1 timeline | W3 |
+| **MC-W3-SHARE** | Share control that copies the tool source URL only | W3 |
+| **MC-W3-UX** | Responsive layout, a11y, empty/error states | W3 |
+| **MC-W4** | SEO registry, SSR metadata, canonical, hreflang | W4 |
+| **MC-W4.1** | Genuine localization × 10 languages (40 variants) | W4.1 gate |
+| **MC-W4.1-LOCALES** | Add routing for FR, IT, PL, ID (not current routing locales) | Before W4.1 publish |
+| **MC-W5** | Release QA, privacy copy, SHA deploy, sitemap/IndexNow | W5 |
+| **MC-W6** | Trainer + Practice | W6 |
+| **MC-W7** | Verified Koch / Farnsworth effective timing | W7 |
+| **MC-STORE** | Verified app-store links after URL confirmation | W3+ |
+| **MC-ADS** | Safe monetization under existing consent; default off | Owner-gated |
+
+---
+
+## Limitations carried forward
+
+- Simplified Farnsworth; no standards-compliant effective WPM claim.
+- Catalog punctuation is an ITU subset, not the full M.1677 mark list.
+- Mobile `LICENSE` at the pin is Expo template MIT; reuse is owner-controlled source.
+- `hi` is a site locale but is **not** in the W4.1 ten-language set.
+
+---
+
+## Excluded from W1
+
+UI, merge, deploy, trainer, audio playback, analytics events, advertising, and mobile-repo changes.
