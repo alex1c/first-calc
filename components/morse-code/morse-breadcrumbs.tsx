@@ -41,6 +41,12 @@ export function MorseBreadcrumbs ({
 			label: t('morse-code.ui.nav.alphabet'),
 		})
 	}
+	if (page === 'audioGenerator') {
+		items.push({
+			href: morseLocalePath(locale, 'audioGenerator'),
+			label: t('morse-code.ui.nav.audio'),
+		})
+	}
 
 	return (
 		<nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-4">

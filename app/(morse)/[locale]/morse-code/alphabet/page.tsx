@@ -35,7 +35,7 @@ export default async function MorseAlphabetPage ({ params }: PageProps) {
 				<p className="mt-3 mb-6 text-slate-700">
 					{t('morse-code.ui.alphabet.intro')}
 				</p>
-				<MorseAlphabet dict={dict} />
+				<MorseAlphabet locale={locale} dict={dict} />
 			</div>
 		</div>
 	)

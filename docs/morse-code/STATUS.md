@@ -1,6 +1,6 @@
 # Morse Code Tools — Live Status
 
-**Last updated:** 2026-12-06 (W2 translator and interactive alphabet complete)  
+**Last updated:** 2026-12-06 (W3 audio generator, UX, and Share complete)  
 **Update rule:** Refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,35 +9,34 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE W2 COMPLETE — READY FOR W3** |
-| **Next** | W3 audio generator, responsive UX polish, Share. No audio in W2. |
+| **Phase** | **PHASE W3 COMPLETE — READY FOR W4** |
+| **Next** | W4 SEO/AEO/GEO, registry, localized content. No public indexing in W3. |
 | **Branch** | `feature/morse-code-tools` |
 | **Base** | `origin/main` `624b94a0af30b9aa8401fff648090a491cccc20a` |
-| **W2 baseline** | `3d5d5bd1802ae7ee0fa4ac48639e97b9db467cb2` |
+| **W3 baseline** | `92b598ed912978439b4045ae7bbd1c8f898455c5` |
 | **Mobile source SHA** | `c589522441a8b29bf3732a54c750f34899458d3a` (`release/rustore-1.1.0`) |
 | **DevTools** | v1.6.0 @ `a17760fd4b48d7e22fdc09b2893ba71dccd3e46a` |
-| **Public routes** | EN/RU hub, translator, alphabet implemented; audio reserved |
+| **Public routes** | EN/RU hub, translator, alphabet, audio generator implemented |
 | **Indexing** | Morse pages `noindex,nofollow`; not in sitemap |
-| **User-text privacy** | Translator and alphabet keep user text in client memory |
+| **User-text privacy** | Conversion, playback, WAV export, and Share keep user text in client memory |
 | **Ads / Metrika on Morse** | Not mounted; vendor-free `(morse)` root |
 
 ---
 
-## W2 delivered
+## W3 delivered
 
-- EN `/morse-code`, `/morse-code/translator`, `/morse-code/alphabet`
-- RU `/ru/morse-code`, `/ru/morse-code/translator`, `/ru/morse-code/alphabet`
-- Live text ↔ Morse conversion using the W1 domain engine only
-- Explicit LATIN / RU alphabet selection, independent of page locale
-- Unicode paste, standard separators, unsupported and unknown warnings
-- 4000-character input cap
-- Interactive Latin, Russian, digit, and punctuation tables with search, filter, selection, and copy
-- EN/RU UI dictionaries ready for later W4.1 expansion
-- Hard navigation across the Morse privacy boundary
-- No audio controls, trainer, extra locales, sitemap, or public indexing
+- Reusable Web Audio adapter scheduled on the audio clock with gain ramps
+- EN `/morse-code/audio-generator` and RU `/ru/morse-code/audio-generator`
+- Text or Morse input, LATIN/RU, 5–50 WPM, 300–1000 Hz, volume, play, stop
+- Estimated duration and client-side WAV download
+- Shared playback controls on translator and alphabet
+- Share uses native share where available and copy-link fallback
+- Shared URL is the canonical tool path; message text is never added
+- Duration and WAV allocation bounds; 4000-character input cap preserved
+- Farnsworth / effective WPM controls remain deferred to W7
 
 ---
 
 ## Agent operating reminder
 
-Do not merge or deploy W2. Do not implement audio until W3. Do not publish locale pages before W4.1. Do not modify `morseCodeRuStore`. Do not enable third-party scripts on Morse pages until privacy requirements are verified.
+Do not merge or deploy W3. Do not publish locale pages before W4.1. Do not modify `morseCodeRuStore`. Do not enable third-party scripts on Morse pages until privacy requirements are verified. Do not claim standards-compliant effective WPM.

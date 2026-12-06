@@ -8,6 +8,14 @@
 import { useMemo, useState } from 'react'
 import { createT } from '@/lib/i18n'
 import type { Dictionary } from '@/lib/i18n'
+import { MorseAudioControls } from '@/components/morse-code/morse-audio-controls'
+import { MorseShare } from '@/components/morse-code/morse-share'
+import { useMorseAudio } from '@/components/morse-code/use-morse-audio'
+import {
+	MORSE_AUDIO_DEFAULTS,
+	clampMorseAudioSettings,
+	type MorseAudioSettings,
+} from '@/lib/morse-code/audio-settings'
 import {
 	listDigits,
 	listLatinLetters,
@@ -16,6 +24,8 @@ import {
 	sequenceToPattern,
 	type MorseSymbol,
 } from '@/lib/morse-code/domain'
+import type { MorseUiLocale } from '@/lib/morse-code/paths'
+import { prepareMorsePlayback } from '@/lib/morse-code/prepare-playback'
 
 type FamilyFilter = 'all' | 'LATIN' | 'RU' | 'DIGIT' | 'PUNCTUATION'
 
@@ -29,12 +39,22 @@ function familyLabel (
 	return t('morse-code.ui.alphabet.familyPunct')
 }
 
-export function MorseAlphabet ({ dict }: { dict: Dictionary }) {
+export function MorseAlphabet ({
+	locale,
+	dict,
+}: {
+	locale: MorseUiLocale
+	dict: Dictionary
+}) {
 	const t = createT(dict)
 	const [query, setQuery] = useState('')
 	const [filter, setFilter] = useState<FamilyFilter>('all')
 	const [selectedId, setSelectedId] = useState<string | null>(null)
 	const [copied, setCopied] = useState<'char' | 'pattern' | null>(null)
+	const audio = useMorseAudio()
+	const [audioSettings, setAudioSettings] = useState<MorseAudioSettings>(
+		clampMorseAudioSettings(MORSE_AUDIO_DEFAULTS),
+	)
 
 	const rows = useMemo(() => {
 		const all = [
@@ -59,6 +79,16 @@ export function MorseAlphabet ({ dict }: { dict: Dictionary }) {
 	}, [query, filter])
 
 	const selected = rows.find((row) => row.id === selectedId) ?? null
+	const playback = useMemo(
+		() =>
+			selected
+				? prepareMorsePlayback(
+						{ kind: 'code', code: selected.code },
+						audioSettings,
+				  )
+				: null,
+		[selected, audioSettings],
+	)
 
 	async function copyValue (value: string, kind: 'char' | 'pattern') {
 		try {
@@ -167,6 +197,7 @@ export function MorseAlphabet ({ dict }: { dict: Dictionary }) {
 												onClick={() => {
 													setSelectedId(symbol.id)
 													setCopied(null)
+													audio.stop()
 												}}
 											>
 												{symbol.character}
@@ -236,6 +267,32 @@ export function MorseAlphabet ({ dict }: { dict: Dictionary }) {
 					</p>
 				)}
 			</section>
+
+			<MorseAudioControls
+				dict={dict}
+				settings={audioSettings}
+				onSettingsChange={(next) => {
+					setAudioSettings(clampMorseAudioSettings(next))
+					audio.stop()
+				}}
+				durationMs={
+					playback?.ok ? playback.timeline.totalDurationMs : null
+				}
+				isPlaying={audio.isPlaying}
+				canPlay={Boolean(playback?.ok)}
+				onPlay={() => {
+					if (!playback?.ok) return
+					void audio.play(playback.timeline, playback.settings)
+				}}
+				onStop={audio.stop}
+			/>
+			{audio.playError ? (
+				<p role="alert" className="text-sm text-red-700">
+					{t('morse-code.ui.audio.playError')}
+				</p>
+			) : null}
+
+			<MorseShare locale={locale} page="alphabet" dict={dict} />
 		</div>
 	)
 }

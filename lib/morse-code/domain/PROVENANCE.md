@@ -30,6 +30,7 @@ The mobile repository `LICENSE` file at this SHA is the Expo template MIT text, 
 - `limits.ts`: `MORSE_MAX_INPUT_LENGTH = 4000`; encode/decode fail closed when exceeded.
 - Public re-exports live at `@/lib/morse-code/domain`.
 - Mobile UI, audio, ads, and trainer modules were **not** ported in W1.
+- W3 browser audio lives in `lib/morse-code/audio-player.ts` and `wav.ts`. Those adapters consume the ported timeline; they are First Calc web code, not a mobile audio-module port.
 
 ## Mapping sources
 

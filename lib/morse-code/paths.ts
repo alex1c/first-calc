@@ -15,6 +15,7 @@ export const MORSE_PATHS = {
 	hub: '/morse-code',
 	translator: '/morse-code/translator',
 	alphabet: '/morse-code/alphabet',
+	audioGenerator: '/morse-code/audio-generator',
 } as const
 
 export type MorsePageId = keyof typeof MORSE_PATHS

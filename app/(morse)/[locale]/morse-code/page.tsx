@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { MorseBreadcrumbs } from '@/components/morse-code/morse-breadcrumbs'
+import { MorseShare } from '@/components/morse-code/morse-share'
 import { createT } from '@/lib/i18n'
 import { loadMorseUiDictionary } from '@/lib/morse-code/load-ui-dict'
 import { generateMorsePageMetadata } from '@/lib/morse-code/metadata'
@@ -45,7 +46,7 @@ export default async function MorseHubPage ({ params }: PageProps) {
 					{t('morse-code.ui.hub.privacyNote')}
 				</p>
 
-				<div className="mt-8 grid gap-4 sm:grid-cols-2">
+				<div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					<section className="rounded-lg border border-slate-200 bg-white p-5">
 						<h2 className="text-xl font-semibold">
 							{t('morse-code.ui.nav.translator')}
@@ -74,11 +75,25 @@ export default async function MorseHubPage ({ params }: PageProps) {
 							{t('morse-code.ui.hub.openAlphabet')}
 						</HardNavLink>
 					</section>
+					<section className="rounded-lg border border-slate-200 bg-white p-5">
+						<h2 className="text-xl font-semibold">
+							{t('morse-code.ui.nav.audio')}
+						</h2>
+						<p className="mt-2 text-sm text-slate-600">
+							{t('morse-code.ui.hub.audioBlurb')}
+						</p>
+						<HardNavLink
+							href={morseLocalePath(locale, 'audioGenerator')}
+							className="mt-4 inline-flex rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+						>
+							{t('morse-code.ui.hub.openAudio')}
+						</HardNavLink>
+					</section>
 				</div>
 
-				<p className="mt-6 text-sm text-slate-500">
-					{t('morse-code.ui.hub.audioLater')}
-				</p>
+				<div className="mt-6">
+					<MorseShare locale={locale} page="hub" dict={dict} />
+				</div>
 			</div>
 		</div>
 	)

@@ -1,27 +1,31 @@
 {
 	"meta": {
 		"hubTitle": "Morse Code Tools | First Calc",
-		"hubDescription": "Translate text and Morse code, and browse Latin and Russian alphabets in your browser.",
+		"hubDescription": "Translate text and Morse code, browse alphabets, and play Morse audio in your browser.",
 		"translatorTitle": "Morse Code Translator | First Calc",
 		"translatorDescription": "Convert text to Morse and Morse to text with explicit Latin or Russian alphabet selection.",
 		"alphabetTitle": "Morse Code Alphabet | First Calc",
-		"alphabetDescription": "Interactive Latin, Russian, digit, and punctuation Morse tables with search and copy."
+		"alphabetDescription": "Interactive Latin, Russian, digit, and punctuation Morse tables with search and copy.",
+		"audioTitle": "Morse Code Audio Generator | First Calc",
+		"audioDescription": "Play text or Morse as timed tones and download a WAV file in the browser."
 	},
 	"hub": {
 		"eyebrow": "Morse Code Tools",
 		"h1": "Morse Code Tools",
-		"intro": "Translate messages and study International and Russian Morse in the browser. Your text stays on this device.",
-		"privacyNote": "Conversion runs in this browser only. Message text is not sent to the server, stored in the URL, or included in analytics.",
+		"intro": "Translate messages, study International and Russian Morse, and play timed audio in the browser. Your text stays on this device.",
+		"privacyNote": "Conversion and audio run in this browser only. Message text is not sent to the server, stored in the URL, or included in analytics.",
 		"openTranslator": "Open translator",
 		"openAlphabet": "Open alphabet",
+		"openAudio": "Open audio generator",
 		"translatorBlurb": "Text to Morse and Morse to text, with Latin or Russian selected explicitly.",
 		"alphabetBlurb": "Latin, Russian, digits, and supported punctuation with search and copy.",
-		"audioLater": "Audio playback is planned for a later release."
+		"audioBlurb": "Play text or Morse with adjustable character speed, tone, and volume."
 	},
 	"nav": {
 		"hub": "Morse Code",
 		"translator": "Translator",
 		"alphabet": "Alphabet",
+		"audio": "Audio generator",
 		"home": "Home"
 	},
 	"translator": {
@@ -79,5 +83,39 @@
 		"familyRu": "Russian",
 		"familyDigit": "Digit",
 		"familyPunct": "Punctuation"
+	},
+	"audio": {
+		"h1": "Morse Code Audio Generator",
+		"intro": "Enter text or Morse, choose Latin or Russian, then play or download the tones. Playback starts only after you press Play.",
+		"controls": "Audio controls",
+		"wpm": "Character speed",
+		"frequency": "Tone frequency",
+		"volume": "Volume",
+		"play": "Play",
+		"stop": "Stop",
+		"download": "Download WAV",
+		"playing": "Playing Morse audio",
+		"idle": "Audio idle",
+		"modeText": "Text input",
+		"modeMorse": "Morse input",
+		"empty": "Enter text or Morse code to generate audio.",
+		"emptyError": "There is no playable Morse in this input.",
+		"unplayableError": "None of the entered characters can be played as Morse.",
+		"limitError": "Input is longer than 4000 characters. Shorten the message and try again.",
+		"durationError": "This message is too long to play or export. Shorten it or raise the character speed.",
+		"playError": "Audio playback could not start in this browser.",
+		"durationEmpty": "Estimated duration appears after you enter playable Morse.",
+		"durationValue": "Estimated duration: {duration}",
+		"timingNote": "Character speed uses International Morse timing. Effective WPM and Farnsworth spacing are not offered in this release.",
+		"defaultsHint": "Defaults are {wpm} WPM and {hz} Hz."
+	},
+	"share": {
+		"share": "Share tool",
+		"copyLink": "Copy tool link",
+		"copied": "Link copied",
+		"shared": "Shared",
+		"failed": "Could not share or copy the tool link.",
+		"summary": "Morse Code Tools on First Calc. Open the tool in your browser.",
+		"attribution": "Source: {url}"
 	}
 }

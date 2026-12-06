@@ -1,6 +1,6 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — READY FOR W3  
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — READY FOR W4  
 **Live status:** [`STATUS.md`](./STATUS.md)
 
 ---
@@ -12,8 +12,8 @@
 | **W0** | Project establishment, governance, reserved URLs | **CLOSED** |
 | **W1** | Domain engine (catalog, codec, timing, timeline) | **COMPLETE** |
 | **W2** | Translator and interactive alphabet, EN/RU | **COMPLETE** |
-| **W3** | Audio generator, responsive UX, Share | Next |
-| **W4** | SEO/AEO/GEO, registry, localized content | Pending |
+| **W3** | Audio generator, responsive UX, Share | **COMPLETE** |
+| **W4** | SEO/AEO/GEO, registry, localized content | Next |
 | **W4.1** | Complete localization EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID | **Mandatory public release gate** |
 | **W5** | Release QA, privacy, deployment, search-engine notification | Pending — blocked on W4.1 |
 | **W6** | Trainer + Practice | Pending |
@@ -41,6 +41,15 @@ Publish only validated, genuinely localized pages. English fallback must not mas
 English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru/...`, `/de/...`, `/pt-BR/...`, …). FR, IT, PL, and ID are **not** current First Calc routing locales and must be added before those 16 variants can ship.
 
 ---
+
+## W3 exit criteria
+
+- EN/RU audio generator routes work with existing locale routing.
+- Playback uses the W1 timeline and a shared Web Audio adapter.
+- WAV export, Share, and playback stay client-side.
+- User text never appears in shared URLs or telemetry payloads.
+- Morse pages stay out of public indexing and sitemap until W4/W5.
+- Farnsworth / effective WPM remain deferred to W7.
 
 ## W2 exit criteria
 

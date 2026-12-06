@@ -18,12 +18,14 @@ const TITLE_KEYS: Record<MorsePageId, string> = {
 	hub: 'morse-code.ui.meta.hubTitle',
 	translator: 'morse-code.ui.meta.translatorTitle',
 	alphabet: 'morse-code.ui.meta.alphabetTitle',
+	audioGenerator: 'morse-code.ui.meta.audioTitle',
 }
 
 const DESCRIPTION_KEYS: Record<MorsePageId, string> = {
 	hub: 'morse-code.ui.meta.hubDescription',
 	translator: 'morse-code.ui.meta.translatorDescription',
 	alphabet: 'morse-code.ui.meta.alphabetDescription',
+	audioGenerator: 'morse-code.ui.meta.audioDescription',
 }
 
 export async function generateMorsePageMetadata (

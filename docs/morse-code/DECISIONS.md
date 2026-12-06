@@ -66,6 +66,24 @@
 - **Authority:** Owner W2 brief  
 - **Summary:** Implemented Morse URLs emit `noindex,nofollow` and stay out of the sitemap. Public indexing waits for W4 SEO work and the W4.1/W5 release gates. Audio generator remains reserved and unimplemented until W3.
 
+### D-20261206-11 — Shared Web Audio adapter for W3 playback
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W3 brief  
+- **Summary:** Live playback and WAV export consume the W1 timeline. Scheduling uses the AudioContext clock and short gain ramps. One adapter is reused by the audio generator, translator, and alphabet. Farnsworth and effective WPM controls stay deferred to W7.
+
+### D-20261206-12 — Share publishes the canonical tool URL only
+
+- **Status:** Approved  
+- **Authority:** Owner W3 brief  
+- **Summary:** Morse Share uses existing Web Share helpers and a copy-link fallback. The payload contains the public tool URL and generic tool copy. User message text is never placed in query parameters, hash fragments, or telemetry.
+
+### D-20261206-13 — Playback duration and WAV allocation bounds
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W3 brief  
+- **Summary:** Keep the 4000-character input cap. Playback and WAV export also fail closed above 180 seconds or 12 MiB so a slow long message cannot allocate unbounded audio buffers.
+
 ---
 
 ## Open questions

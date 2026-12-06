@@ -8,6 +8,14 @@
 import { useMemo, useState } from 'react'
 import { createT } from '@/lib/i18n'
 import type { Dictionary } from '@/lib/i18n'
+import { MorseAudioControls } from '@/components/morse-code/morse-audio-controls'
+import { MorseShare } from '@/components/morse-code/morse-share'
+import { useMorseAudio } from '@/components/morse-code/use-morse-audio'
+import {
+	MORSE_AUDIO_DEFAULTS,
+	clampMorseAudioSettings,
+	type MorseAudioSettings,
+} from '@/lib/morse-code/audio-settings'
 import {
 	buildBreakdown,
 	convertLive,
@@ -17,6 +25,7 @@ import {
 } from '@/lib/morse-code/convert'
 import { MORSE_MAX_INPUT_LENGTH } from '@/lib/morse-code/domain'
 import type { MorseUiLocale } from '@/lib/morse-code/paths'
+import { prepareMorsePlayback } from '@/lib/morse-code/prepare-playback'
 
 export function MorseTranslator ({
 	locale,
@@ -32,6 +41,23 @@ export function MorseTranslator ({
 	)
 	const [input, setInput] = useState('')
 	const [copied, setCopied] = useState(false)
+	const audio = useMorseAudio()
+	const [audioSettings, setAudioSettings] = useState<MorseAudioSettings>(
+		clampMorseAudioSettings(MORSE_AUDIO_DEFAULTS),
+	)
+
+	const playback = useMemo(
+		() =>
+			prepareMorsePlayback(
+				{
+					kind: direction === 'text-to-morse' ? 'text' : 'morse',
+					value: input,
+					alphabet,
+				},
+				audioSettings,
+			),
+		[direction, input, alphabet, audioSettings],
+	)
 
 	const live = useMemo(
 		() => convertLive(direction, input, alphabet),
@@ -57,6 +83,7 @@ export function MorseTranslator ({
 		setDirection(nextDirection)
 		setInput(live.output)
 		setCopied(false)
+		audio.stop()
 	}
 
 	async function handleCopy () {
@@ -74,6 +101,7 @@ export function MorseTranslator ({
 		setAlphabet(nextAlphabet)
 		setInput(value)
 		setCopied(false)
+		audio.stop()
 	}
 
 	return (
@@ -150,6 +178,7 @@ export function MorseTranslator ({
 						onChange={(event) => {
 							setInput(event.target.value)
 							setCopied(false)
+							audio.stop()
 						}}
 						rows={8}
 						maxLength={MORSE_MAX_INPUT_LENGTH + 1}
@@ -196,6 +225,7 @@ export function MorseTranslator ({
 					onClick={() => {
 						setInput('')
 						setCopied(false)
+						audio.stop()
 					}}
 					className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
 				>
@@ -326,6 +356,35 @@ export function MorseTranslator ({
 					</ul>
 				</section>
 			) : null}
+
+			<MorseAudioControls
+				dict={dict}
+				settings={audioSettings}
+				onSettingsChange={(next) => {
+					setAudioSettings(clampMorseAudioSettings(next))
+					audio.stop()
+				}}
+				durationMs={playback.ok ? playback.timeline.totalDurationMs : null}
+				isPlaying={audio.isPlaying}
+				canPlay={playback.ok}
+				onPlay={() => {
+					if (!playback.ok) return
+					void audio.play(playback.timeline, playback.settings)
+				}}
+				onStop={audio.stop}
+			/>
+			{audio.playError ? (
+				<p role="alert" className="text-sm text-red-700">
+					{t('morse-code.ui.audio.playError')}
+				</p>
+			) : null}
+			{!playback.ok && input && playback.error === 'duration' ? (
+				<p role="alert" className="text-sm text-red-700">
+					{t('morse-code.ui.audio.durationError')}
+				</p>
+			) : null}
+
+			<MorseShare locale={locale} page="translator" dict={dict} />
 		</div>
 	)
 }
