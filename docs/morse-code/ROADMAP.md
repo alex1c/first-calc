@@ -1,6 +1,6 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — READY FOR W2  
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — READY FOR W3  
 **Live status:** [`STATUS.md`](./STATUS.md)
 
 ---
@@ -11,8 +11,8 @@
 |---|---|---|
 | **W0** | Project establishment, governance, reserved URLs | **CLOSED** |
 | **W1** | Domain engine (catalog, codec, timing, timeline) | **COMPLETE** |
-| **W2** | Translator and interactive alphabet, EN/RU | Next |
-| **W3** | Audio generator, responsive UX, Share | Pending |
+| **W2** | Translator and interactive alphabet, EN/RU | **COMPLETE** |
+| **W3** | Audio generator, responsive UX, Share | Next |
 | **W4** | SEO/AEO/GEO, registry, localized content | Pending |
 | **W4.1** | Complete localization EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID | **Mandatory public release gate** |
 | **W5** | Release QA, privacy, deployment, search-engine notification | Pending — blocked on W4.1 |
@@ -41,6 +41,14 @@ Publish only validated, genuinely localized pages. English fallback must not mas
 English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru/...`, `/de/...`, `/pt-BR/...`, …). FR, IT, PL, and ID are **not** current First Calc routing locales and must be added before those 16 variants can ship.
 
 ---
+
+## W2 exit criteria
+
+- EN/RU hub, translator, and alphabet routes work with existing locale routing.
+- Conversion uses the W1 domain engine; mappings are not duplicated.
+- User text stays in client memory; no URL, persistence, server processing, or telemetry payloads.
+- Morse pages stay out of public indexing and sitemap until W4/W5.
+- Audio controls remain unimplemented until W3.
 
 ## W1 exit criteria
 

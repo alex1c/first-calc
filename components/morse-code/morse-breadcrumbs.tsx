@@ -1,0 +1,66 @@
+/**
+ * Server-rendered Morse breadcrumbs. Uses hard links so privacy-root
+ * chrome stays consistent with document navigation.
+ */
+
+import { HardNavLink } from '@/components/hard-nav-link'
+import { createT } from '@/lib/i18n'
+import type { Dictionary } from '@/lib/i18n'
+import {
+	morseLocalePath,
+	type MorsePageId,
+	type MorseUiLocale,
+} from '@/lib/morse-code/paths'
+
+export function MorseBreadcrumbs ({
+	locale,
+	page,
+	dict,
+}: {
+	locale: MorseUiLocale
+	page: MorsePageId
+	dict: Dictionary
+}) {
+	const t = createT(dict)
+	const items: { href: string; label: string }[] = [
+		{ href: locale === 'ru' ? '/ru' : '/', label: t('morse-code.ui.nav.home') },
+		{
+			href: morseLocalePath(locale, 'hub'),
+			label: t('morse-code.ui.nav.hub'),
+		},
+	]
+	if (page === 'translator') {
+		items.push({
+			href: morseLocalePath(locale, 'translator'),
+			label: t('morse-code.ui.nav.translator'),
+		})
+	}
+	if (page === 'alphabet') {
+		items.push({
+			href: morseLocalePath(locale, 'alphabet'),
+			label: t('morse-code.ui.nav.alphabet'),
+		})
+	}
+
+	return (
+		<nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-4">
+			<ol className="flex flex-wrap items-center gap-2">
+				{items.map((item, index) => (
+					<li key={item.href} className="flex items-center gap-2">
+						{index > 0 ? <span aria-hidden="true">/</span> : null}
+						{index === items.length - 1 ? (
+							<span aria-current="page">{item.label}</span>
+						) : (
+							<HardNavLink
+								href={item.href}
+								className="hover:text-slate-900 underline-offset-2 hover:underline"
+							>
+								{item.label}
+							</HardNavLink>
+						)}
+					</li>
+				))}
+			</ol>
+		</nav>
+	)
+}

@@ -7,6 +7,7 @@
  */
 
 import type { ReactNode, AnchorHTMLAttributes } from 'react'
+import { isMorsePrivacyPath } from '@/lib/morse-code/paths'
 
 type HardNavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 	href: string
@@ -39,4 +40,9 @@ export function isShiftWorkPrivacyPath (pathname: string | null): boolean {
 		// Site locales (ru/es/…) and Shift Work markets (pt-BR, de).
 		/\/(pt-BR|de|[a-z]{2})\/shift-work(\/|$)/.test(pathname)
 	)
+}
+
+/** True when a path belongs to a privacy-isolated surface (Shift Work or Morse). */
+export function isPrivacyIsolatedPath (pathname: string | null): boolean {
+	return isShiftWorkPrivacyPath(pathname) || isMorsePrivacyPath(pathname)
 }

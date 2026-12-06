@@ -27,6 +27,7 @@ export type Namespace =
 	| 'tools/ui'
 	| 'shift-work/ui'
 	| 'shift-work/seo'
+	| 'morse-code/ui'
 	| 'seo/templates'
 	| `calculators/items/${string}`
 	| `standards/items/${string}`

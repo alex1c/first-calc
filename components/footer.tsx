@@ -218,6 +218,17 @@ export function Footer({
 									{t('navigation.menu.shiftWork')}
 								</FooterLink>
 							</li>
+							{locale === 'en' || locale === 'ru' ? (
+								<li>
+									<FooterLink
+										hard
+										href={localePath(locale, '/morse-code')}
+										className="text-slate-300 hover:text-white transition-colors"
+									>
+										{t('navigation.menu.morseCode')}
+									</FooterLink>
+								</li>
+							) : null}
 						</ul>
 					</div>
 					<div>

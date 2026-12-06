@@ -19,7 +19,12 @@ import {
 } from '@/lib/i18n'
 import { SearchButton } from '@/components/search/search-button'
 import { Logo } from '@/components/logo'
-import { HardNavLink, isShiftWorkPrivacyPath } from '@/components/hard-nav-link'
+import {
+	HardNavLink,
+	isPrivacyIsolatedPath,
+	isShiftWorkPrivacyPath,
+} from '@/components/hard-nav-link'
+import { isMorsePrivacyPath, morseLocalePath } from '@/lib/morse-code/paths'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -30,6 +35,7 @@ const menuItems = [
 	{ href: '/standards', key: 'standards' },
 	{ href: '/tools', key: 'tools' },
 	{ href: '/shift-work', key: 'shiftWork', englishOnly: true },
+	{ href: '/morse-code', key: 'morseCode', morseLocalesOnly: true },
 	{ href: '/learn', key: 'learn' },
 	{ href: '/about', key: 'about' },
 	{ href: '/contact', key: 'contact' },
@@ -54,11 +60,14 @@ export function Header ({
 	const pathname = usePathname()
 	const routingLocale: RoutingLocale =
 		resolveUiLocaleFromPathname(pathname) || initialLocale
-	const onPrivacySurface =
-		hardNavigateExternal || isShiftWorkPrivacyPath(pathname)
+	const onMorse = isMorsePrivacyPath(pathname)
 	const onShiftWork =
-		onPrivacySurface ||
+		isShiftWorkPrivacyPath(pathname) ||
 		(pathname || '').includes('/shift-work')
+	const onPrivacySurface =
+		hardNavigateExternal ||
+		isPrivacyIsolatedPath(pathname) ||
+		onShiftWork
 
 	// Market locales keep their own chrome dictionaries on privacy surfaces.
 	const isMarketShiftWorkLocale =
@@ -105,6 +114,11 @@ export function Header ({
 				return null
 			}
 		}
+		if ('morseLocalesOnly' in item && item.morseLocalesOnly) {
+			if (tLocale !== 'en' && tLocale !== 'ru') {
+				return null
+			}
+		}
 		const href =
 			item.href === '/shift-work'
 				? tLocale === 'pt-BR'
@@ -112,10 +126,14 @@ export function Header ({
 					: tLocale === 'de'
 						? '/de/shift-work'
 						: '/shift-work'
-				: getLocalizedPath(item.href)
+				: item.href === '/morse-code'
+					? morseLocalePath(tLocale === 'ru' ? 'ru' : 'en', 'hub')
+					: getLocalizedPath(item.href)
 		const label = t(`navigation.menu.${item.key}`)
 		const needsHardNav =
-			onPrivacySurface || item.href === '/shift-work'
+			onPrivacySurface ||
+			item.href === '/shift-work' ||
+			item.href === '/morse-code'
 		if (needsHardNav) {
 			return (
 				<HardNavLink key={item.href} href={href} className={className}>
@@ -130,24 +148,38 @@ export function Header ({
 		)
 	}
 
-	const languageOptions: { value: string; label: string }[] = onShiftWork
+	const languageOptions: { value: string; label: string }[] = onMorse
 		? [
 				{ value: 'en', label: 'EN' },
-				{ value: 'pt-BR', label: 'PT-BR' },
-				{ value: 'de', label: 'DE' },
+				{ value: 'ru', label: 'RU' },
 			]
-		: siteLocales.map((loc) => ({
-				value: loc,
-				label: loc.toUpperCase(),
-			}))
+		: onShiftWork
+			? [
+					{ value: 'en', label: 'EN' },
+					{ value: 'pt-BR', label: 'PT-BR' },
+					{ value: 'de', label: 'DE' },
+				]
+			: siteLocales.map((loc) => ({
+					value: loc,
+					label: loc.toUpperCase(),
+				}))
 
-	const selectValue = onShiftWork
-		? routingLocale === 'pt-BR' || routingLocale === 'de'
-			? routingLocale
+	const selectValue = onMorse
+		? routingLocale === 'ru'
+			? 'ru'
 			: 'en'
-		: currentLocale
+		: onShiftWork
+			? routingLocale === 'pt-BR' || routingLocale === 'de'
+				? routingLocale
+				: 'en'
+			: currentLocale
 
 	function handleLanguageChange (next: string) {
+		if (onMorse) {
+			const target = next === 'ru' ? 'ru' : 'en'
+			window.location.href = localePath(target, currentLogicalPath)
+			return
+		}
 		if (onShiftWork) {
 			const target = next as RoutingLocale
 			const from =

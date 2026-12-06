@@ -48,6 +48,24 @@
 - **Authority:** Owner  
 - **Summary:** Do not publicly release Morse pages until 40 genuinely localized variants exist for hub, translator, alphabet, and audio generator in EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID. Unvalidated or fallback-only pages stay unpublished.
 
+### D-20261206-08 — Vendor-free Morse root for W2 interactive pages
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W2 brief  
+- **Summary:** Ship EN/RU hub, translator, and alphabet on a new `(morse)` root that omits Metrika, ads, and other third-party scripts. Global analytics and advertising policy on other surfaces is unchanged. Hard navigation is used when entering or leaving Morse pages.
+
+### D-20261206-09 — Interface locale stays separate from Morse alphabet
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W2 brief  
+- **Summary:** Page language (`en`/`ru`) and Morse alphabet (`LATIN`/`RU`) are independent controls. RU pages default to `RU`; EN pages default to `LATIN`. Users may switch either control without changing the other. Conversion uses the W1 domain engine only.
+
+### D-20261206-10 — W2 pages stay unpublished until W4/W5
+
+- **Status:** Approved  
+- **Authority:** Owner W2 brief  
+- **Summary:** Implemented Morse URLs emit `noindex,nofollow` and stay out of the sitemap. Public indexing waits for W4 SEO work and the W4.1/W5 release gates. Audio generator remains reserved and unimplemented until W3.
+
 ---
 
 ## Open questions
