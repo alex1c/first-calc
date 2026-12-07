@@ -1,7 +1,8 @@
 # Morse Code Tools — SEO, AEO & GEO Posture
 
-**Status:** W1 — architecture reserved; pages not published  
-**Site SEO:** [`docs/SEO.md`](../SEO.md)
+**Status:** W4 — registry, SSR metadata, and EN/RU AEO/GEO content shipped; pages remain unpublished  
+**Site SEO:** [`docs/SEO.md`](../SEO.md)  
+**Code registry:** `lib/morse-code/seo/`
 
 ---
 
@@ -42,4 +43,14 @@ Pages stay unpublished / noindex until W5 after W4.1.
 
 ## Current runtime posture
 
-No Morse routes exist in W1. Production metadata, sitemap, robots, and hreflang are unchanged.
+| Surface | Indexing posture | Rationale |
+|---|---|---|
+| EN/RU hub, translator, alphabet, audio | **noindex,nofollow** | W4 implemented; W4.1/W5 gates not passed |
+| `/de`, `/es`, `/fr`, `/pt-BR`, `/it`, `/pl`, `/tr`, `/id` Morse URLs | **404 / unpublished** | W4.1 localization and FR/IT/PL/ID routing still required |
+| Sitemap / IndexNow | Morse URLs excluded | `releaseStatus` is `implemented`, not `release-approved` |
+
+Hreflang lists only EN and RU. Planned W4.1 locales are recorded on the registry and are not advertised.
+
+SSR owns H1, definitions, methodology, FAQ, engine tables, breadcrumbs, internal links, and JSON-LD. Interactive conversion and playback remain client islands. Tables are generated from the W1 catalog, not a second mapping.
+
+Open Graph and Twitter cards reuse the same localized title/description as the document metadata.

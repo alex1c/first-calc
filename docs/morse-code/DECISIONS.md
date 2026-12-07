@@ -84,6 +84,13 @@
 - **Authority:** Engineering under owner W3 brief  
 - **Summary:** Keep the 4000-character input cap. Playback and WAV export also fail closed above 180 seconds or 12 MiB so a slow long message cannot allocate unbounded audio buffers.
 
+### D-20261207-14 — W4 reuses Shift Work SEO gates and keeps Morse unpublished
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W4 brief  
+- **Summary:** Ship a Morse SEO registry, canonical/hreflang metadata, SSR AEO/GEO content, and JSON-LD for implemented EN/RU pages. Keep `releaseStatus` at `implemented`, `noindex,nofollow`, and sitemap/IndexNow exclusion until W4.1 genuine localization and the W5 public release gate. Planned W4.1 locales are recorded and not advertised.  
+- **Source:** Owner W4 resume brief 2026-12-07  
+
 ---
 
 ## Open questions

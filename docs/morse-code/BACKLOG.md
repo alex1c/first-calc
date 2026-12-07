@@ -1,6 +1,6 @@
 # Morse Code Tools — Backlog
 
-**Status:** W1 complete. Deferred work stays here until ROADMAP + owner promotion.
+**Status:** W4 complete. W4.1 and later items stay here until ROADMAP + owner promotion.
 
 ---
 
@@ -12,7 +12,7 @@
 | **MC-W3-AUDIO** | Web Audio generator from the W1 timeline | W3 |
 | **MC-W3-SHARE** | Share control that copies the tool source URL only | W3 |
 | **MC-W3-UX** | Responsive layout, a11y, empty/error states | W3 |
-| **MC-W4** | SEO registry, SSR metadata, canonical, hreflang | W4 |
+| **MC-W4** | SEO registry, SSR metadata, canonical, hreflang | W4 complete |
 | **MC-W4.1** | Genuine localization × 10 languages (40 variants) | W4.1 gate |
 | **MC-W4.1-LOCALES** | Add routing for FR, IT, PL, ID (not current routing locales) | Before W4.1 publish |
 | **MC-W5** | Release QA, privacy copy, SHA deploy, sitemap/IndexNow | W5 |

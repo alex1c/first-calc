@@ -2,14 +2,17 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { MorseBreadcrumbs } from '@/components/morse-code/morse-breadcrumbs'
+import { MorseJsonLd } from '@/components/morse-code/morse-json-ld'
 import { MorseShare } from '@/components/morse-code/morse-share'
+import { MorseSsrContent } from '@/components/morse-code/morse-ssr-content'
 import { createT } from '@/lib/i18n'
-import { loadMorseUiDictionary } from '@/lib/morse-code/load-ui-dict'
+import { loadMorsePageDictionaries } from '@/lib/morse-code/load-seo-dict'
 import { generateMorsePageMetadata } from '@/lib/morse-code/metadata'
 import {
 	isMorseUiLocale,
 	morseLocalePath,
 } from '@/lib/morse-code/paths'
+import { readSeoFaq } from '@/lib/morse-code/seo'
 
 type PageProps = {
 	params: { locale: string }
@@ -26,12 +29,17 @@ export default async function MorseHubPage ({ params }: PageProps) {
 		notFound()
 	}
 	const locale = params.locale
-	const dict = await loadMorseUiDictionary(locale)
+	const dict = await loadMorsePageDictionaries(locale)
 	const t = createT(dict)
 
 	return (
 		<div className="container mx-auto px-4 py-8">
 			<div className="mx-auto max-w-4xl">
+				<MorseJsonLd
+					pageId="MC-HUB"
+					locale={locale}
+					faqs={readSeoFaq(dict, 'hub')}
+				/>
 				<MorseBreadcrumbs locale={locale} page="hub" dict={dict} />
 				<p className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
 					{t('morse-code.ui.hub.eyebrow')}
@@ -94,6 +102,8 @@ export default async function MorseHubPage ({ params }: PageProps) {
 				<div className="mt-6">
 					<MorseShare locale={locale} page="hub" dict={dict} />
 				</div>
+
+				<MorseSsrContent pageId="MC-HUB" locale={locale} dict={dict} />
 			</div>
 		</div>
 	)

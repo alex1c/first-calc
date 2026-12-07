@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { MorseAudioGenerator } from '@/components/morse-code/morse-audio-generator'
 import { MorseBreadcrumbs } from '@/components/morse-code/morse-breadcrumbs'
+import { MorseJsonLd } from '@/components/morse-code/morse-json-ld'
+import { MorseSsrContent } from '@/components/morse-code/morse-ssr-content'
 import { createT } from '@/lib/i18n'
-import { loadMorseUiDictionary } from '@/lib/morse-code/load-ui-dict'
+import { loadMorsePageDictionaries } from '@/lib/morse-code/load-seo-dict'
 import { generateMorsePageMetadata } from '@/lib/morse-code/metadata'
 import { isMorseUiLocale } from '@/lib/morse-code/paths'
+import { readSeoFaq } from '@/lib/morse-code/seo'
 
 type PageProps = {
 	params: { locale: string }
@@ -22,12 +25,17 @@ export default async function MorseAudioGeneratorPage ({ params }: PageProps) {
 		notFound()
 	}
 	const locale = params.locale
-	const dict = await loadMorseUiDictionary(locale)
+	const dict = await loadMorsePageDictionaries(locale)
 	const t = createT(dict)
 
 	return (
 		<div className="container mx-auto px-4 py-8">
 			<div className="mx-auto max-w-5xl">
+				<MorseJsonLd
+					pageId="MC-AU"
+					locale={locale}
+					faqs={readSeoFaq(dict, 'audio')}
+				/>
 				<MorseBreadcrumbs
 					locale={locale}
 					page="audioGenerator"
@@ -40,6 +48,7 @@ export default async function MorseAudioGeneratorPage ({ params }: PageProps) {
 					{t('morse-code.ui.audio.intro')}
 				</p>
 				<MorseAudioGenerator locale={locale} dict={dict} />
+				<MorseSsrContent pageId="MC-AU" locale={locale} dict={dict} />
 			</div>
 		</div>
 	)

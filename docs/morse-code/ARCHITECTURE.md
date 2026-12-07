@@ -1,6 +1,6 @@
 # Morse Code Tools — Architecture
 
-**Phase:** W3 audio generator, UX, and Share  
+**Phase:** W4 SEO/AEO/GEO, registry, and EN/RU localized content  
 **Source pin:** `alex1c/morseCodeRuStore` `release/rustore-1.1.0` @ `c589522441a8b29bf3732a54c750f34899458d3a`
 
 ---
@@ -28,7 +28,7 @@ Current First Calc routing locales: `en`, `ru`, `es`, `tr`, `hi`, plus Shift Wor
 | UI / routes | `app/`, `components/` | W2–W3 EN/RU tools |
 | Localized copy | `locales/` | W2–W3 EN/RU UI dictionaries |
 | Audio | Web Audio adapter over the W1 timeline | W3 |
-| SEO registry | follow Shift Work registry pattern | Future W4 |
+| SEO registry | `lib/morse-code/seo/` following the Shift Work pattern | W4 EN/RU; indexing gated |
 
 Keep UI, domain logic, localized content, and registry data separate.
 

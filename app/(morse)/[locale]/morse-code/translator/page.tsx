@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { MorseBreadcrumbs } from '@/components/morse-code/morse-breadcrumbs'
+import { MorseJsonLd } from '@/components/morse-code/morse-json-ld'
+import { MorseSsrContent } from '@/components/morse-code/morse-ssr-content'
 import { MorseTranslator } from '@/components/morse-code/morse-translator'
 import { createT } from '@/lib/i18n'
-import { loadMorseUiDictionary } from '@/lib/morse-code/load-ui-dict'
+import { loadMorsePageDictionaries } from '@/lib/morse-code/load-seo-dict'
 import { generateMorsePageMetadata } from '@/lib/morse-code/metadata'
 import { isMorseUiLocale } from '@/lib/morse-code/paths'
+import { readSeoFaq } from '@/lib/morse-code/seo'
 
 type PageProps = {
 	params: { locale: string }
@@ -22,12 +25,17 @@ export default async function MorseTranslatorPage ({ params }: PageProps) {
 		notFound()
 	}
 	const locale = params.locale
-	const dict = await loadMorseUiDictionary(locale)
+	const dict = await loadMorsePageDictionaries(locale)
 	const t = createT(dict)
 
 	return (
 		<div className="container mx-auto px-4 py-8">
 			<div className="mx-auto max-w-5xl">
+				<MorseJsonLd
+					pageId="MC-TR"
+					locale={locale}
+					faqs={readSeoFaq(dict, 'translator')}
+				/>
 				<MorseBreadcrumbs
 					locale={locale}
 					page="translator"
@@ -40,6 +48,7 @@ export default async function MorseTranslatorPage ({ params }: PageProps) {
 					{t('morse-code.ui.translator.intro')}
 				</p>
 				<MorseTranslator locale={locale} dict={dict} />
+				<MorseSsrContent pageId="MC-TR" locale={locale} dict={dict} />
 			</div>
 		</div>
 	)

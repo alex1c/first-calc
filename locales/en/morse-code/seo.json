@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Morse Code Tools | First Calc",
+		"description": "Translate text and Morse code, browse alphabets, and play Morse audio in your browser.",
+		"definition": "Morse Code Tools convert plain text and International or Russian Morse in the browser. Choose Latin or Russian explicitly, then translate, study the alphabet, or play timed tones.",
+		"sections": [
+			{
+				"heading": "How the tools work",
+				"body": "The translator, alphabet, and audio generator all use the same catalog. Letters map to dots and dashes. Words are separated with a slash in written Morse. Digits and a punctuation subset are shared across Latin and Russian."
+			},
+			{
+				"heading": "Alphabet choice is independent of page language",
+				"body": "English pages default to the Latin alphabet. Russian pages default to Russian. You can switch either control without changing the other. Decoding needs an explicit primary alphabet because some patterns collide, for example -..- is Latin X and Russian Ь."
+			},
+			{
+				"heading": "Privacy",
+				"body": "Message text stays in this browser. It is not sent to the server, stored in the URL, or added to analytics. Share copies the tool page address only."
+			}
+		],
+		"faq": [
+			{
+				"question": "What can I do with Morse Code Tools?",
+				"answer": "Translate text to Morse and Morse to text, browse Latin and Russian alphabets, and play or download timed Morse audio."
+			},
+			{
+				"question": "Does my message leave this device?",
+				"answer": "No. Conversion and playback run in the browser. The shared link is the tool URL, never the message text."
+			},
+			{
+				"question": "Why must I pick Latin or Russian?",
+				"answer": "Several Morse patterns mean different letters in each alphabet. The tools never silently transliterate between them."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "SOS in Latin Morse is {pattern}.",
+		"timingHeading": "Timing ratios",
+		"timingBody": "International timing uses a dot of 1 unit, a dash of 3, a gap of 1 inside a character, 3 between letters, and 7 between words. At {wpm} characters per minute the unit lasts {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
+	},
+	"translator": {
+		"title": "Morse Code Translator | First Calc",
+		"description": "Convert text to Morse and Morse to text with explicit Latin or Russian alphabet selection.",
+		"definition": "The Morse Code Translator converts typed or pasted text into Morse and Morse back into text. Select Latin or Russian before converting. Pasted Unicode dots, dashes, and slash or pipe word breaks are accepted.",
+		"sections": [
+			{
+				"heading": "Text to Morse",
+				"body": "Each supported character becomes a catalog pattern. Unsupported characters appear as ? and are listed in a warning. Input longer than 4000 characters is rejected."
+			},
+			{
+				"heading": "Morse to text",
+				"body": "Letter groups are separated by spaces. Words are separated by / . Unknown patterns become ? and are listed. Decode uses the selected primary alphabet only."
+			},
+			{
+				"heading": "Ё and collisions",
+				"body": "Russian Ё encodes as a single dot, the same as Е. Decoding that pattern in Russian returns Е. Patterns such as .- map to A or А depending on the selected alphabet."
+			}
+		],
+		"faq": [
+			{
+				"question": "How do I convert text to Morse code?",
+				"answer": "Open the translator, choose Text to Morse, select Latin or Russian, then type or paste the message. The Morse result updates in the browser."
+			},
+			{
+				"question": "Which Morse separators are supported?",
+				"answer": "Letters are separated by spaces. Words are separated by / . A pipe character is treated as a word break when pasted."
+			},
+			{
+				"question": "Is the message saved in the page URL?",
+				"answer": "No. Conversion stays in page memory. Share copies the translator URL without the message."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked examples",
+		"exampleBody": "Latin SOS encodes as {sos}. Russian ПРИВЕТ encodes as {privet}.",
+		"timingHeading": "Playback after conversion",
+		"timingBody": "After a successful conversion you can play the same timeline used by the audio generator. Character speed uses International timing, not Farnsworth effective WPM.",
+		"tablesHeading": "Collision examples from the catalog"
+	},
+	"alphabet": {
+		"title": "Morse Code Alphabet | First Calc",
+		"description": "Interactive Latin, Russian, digit, and punctuation Morse tables with search and copy.",
+		"definition": "The Morse Code Alphabet lists Latin A–Z, 33 Russian letters, digits 0–9, and the supported punctuation subset. Patterns are taken from the same catalog used by the translator.",
+		"sections": [
+			{
+				"heading": "International Latin letters",
+				"body": "Latin A–Z follow ITU-R M.1677-1. The catalog includes a punctuation subset, not every ITU mark."
+			},
+			{
+				"heading": "Russian letters",
+				"body": "The Russian table has 33 letters. Ъ is --.--. Ь is -..-, the same pattern as Latin X, so decode is context-sensitive. Ё uses the same code as Е."
+			},
+			{
+				"heading": "How to use the interactive table",
+				"body": "Search by letter, digit, or Morse pattern. Select a row to inspect it, play the tone, or copy the character or code."
+			}
+		],
+		"faq": [
+			{
+				"question": "What is the Morse code for SOS?",
+				"answer": "In Latin Morse, SOS is {sos}."
+			},
+			{
+				"question": "Does Ё have its own Morse code?",
+				"answer": "Ё encodes as a single dot, the same pattern as Е. Decoding that pattern in Russian returns Е."
+			},
+			{
+				"question": "Are Latin and Russian tables the same?",
+				"answer": "Some letters share patterns, but the alphabets are listed separately. Decode always uses the selected primary alphabet."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "Latin A is .- . SOS is {sos}.",
+		"timingHeading": "Listening to a selected symbol",
+		"timingBody": "Playback of a selected letter uses International character timing. Effective WPM and Farnsworth spacing are not offered in this release.",
+		"tablesHeading": "Catalog tables"
+	},
+	"audio": {
+		"title": "Morse Code Audio Generator | First Calc",
+		"description": "Play text or Morse as timed tones and download a WAV file in the browser.",
+		"definition": "The Morse Code Audio Generator turns text or Morse into timed tones. Choose Latin or Russian, set character speed from 5 to 50 WPM, set tone from 300 to 1000 Hz, then play or download a WAV file.",
+		"sections": [
+			{
+				"heading": "Character speed",
+				"body": "Speed is character WPM using the PARIS unit formula. The default is 20 WPM and 600 Hz. Farnsworth spacing and standards-compliant effective WPM are not offered yet."
+			},
+			{
+				"heading": "Playback and WAV export",
+				"body": "Audio starts only after you press Play. WAV export uses the same timeline. Playback and export stop if the message would exceed 180 seconds or 12 MiB, or if input exceeds 4000 characters."
+			},
+			{
+				"heading": "Privacy",
+				"body": "The message is scheduled in the browser. Share copies the audio generator URL only. The text is never placed in query parameters or hash fragments."
+			}
+		],
+		"faq": [
+			{
+				"question": "How do I hear Morse code in the browser?",
+				"answer": "Enter text or Morse, choose the alphabet, then press Play. Playback uses Web Audio on this device."
+			},
+			{
+				"question": "Can I download the tones?",
+				"answer": "Yes. Download WAV saves a file generated in the browser from the same timeline as live playback."
+			},
+			{
+				"question": "Does this generator use Farnsworth timing?",
+				"answer": "No. This release uses character WPM with International ratios. Farnsworth and effective WPM controls wait for a later verified release."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "SOS in Latin Morse is {sos}. At 20 WPM that timeline can be played or exported as WAV.",
+		"timingHeading": "Timing used for audio",
+		"timingBody": "Dot 1, dash 3, intra-character gap 1, letter gap 3, word gap 7. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Timing ratios"
+	}
+}

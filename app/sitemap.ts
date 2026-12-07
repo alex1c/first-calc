@@ -11,6 +11,7 @@ import { resolveShiftWorkPathname } from '@/lib/shift-work/i18n/routes'
 import {
 	listSitemapEligibleShiftWorkPages,
 } from '@/lib/shift-work/seo'
+import { listSitemapEligibleMorsePages } from '@/lib/morse-code/seo'
 import { resolveArticleDateModified } from '@/lib/shift-work/seo/iso-date'
 
 export type SitemapGroup =
@@ -22,6 +23,7 @@ export type SitemapGroup =
 	| 'other'
 	| 'propisyu-decades'
 	| 'shift-work'
+	| 'morse-code'
 
 export interface ClassifiedSitemapEntry {
 	url: string
@@ -174,6 +176,14 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 				'shift-work',
 				lastModified,
 			)
+		}
+	}
+
+	// Morse: only release-approved pages after the W4.1/W5 public gate.
+	// W4 keeps every implemented page out of the sitemap.
+	for (const page of listSitemapEligibleMorsePages()) {
+		for (const locale of page.availableLocales) {
+			addEntry(entries, seen, locale, page.route, 'morse-code')
 		}
 	}
 
