@@ -1,12 +1,13 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — POST-W5 SEO REMEDIATION DEPLOYED — PRODUCTION VERIFIED — PHASE W6 DEPLOYED — PRODUCTION VERIFIED — PHASE W7 COMPLETE — READY FOR RELEASE REVIEW  
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — POST-W5 SEO REMEDIATION DEPLOYED — PRODUCTION VERIFIED — PHASE W6 DEPLOYED — PRODUCTION VERIFIED — PHASE W7 DEPLOYED — PRODUCTION VERIFIED — MORSE CORE PRODUCT COMPLETE  
 
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **W5A notes:** [`PHASE_W5A_RELEASE_READINESS.md`](./PHASE_W5A_RELEASE_READINESS.md)  
 **W5B notes:** [`PHASE_W5B_PRODUCTION_RELEASE.md`](./PHASE_W5B_PRODUCTION_RELEASE.md)  
 **W5C notes:** [`PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md`](./PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md)  
-**W6 release notes:** [`PHASE_W6_PRODUCTION_RELEASE.md`](./PHASE_W6_PRODUCTION_RELEASE.md)
+**W6 release notes:** [`PHASE_W6_PRODUCTION_RELEASE.md`](./PHASE_W6_PRODUCTION_RELEASE.md)  
+**W7 release notes:** [`PHASE_W7_PRODUCTION_RELEASE.md`](./PHASE_W7_PRODUCTION_RELEASE.md)
 
 ---
 
@@ -24,7 +25,7 @@
 | **W5B** | Owner-gated merge, exact-SHA deploy, indexing/sitemap, IndexNow prepared | **COMPLETE — PRODUCTION VERIFIED** |
 | **W5C** | IndexNow submission and platform-default analytics/ads | **COMPLETE — READY FOR W6** |
 | **W6** | Trainer + Practice | **DEPLOYED — PRODUCTION VERIFIED — READY FOR W7** |
-| **W7** | Koch / Farnsworth (verified effective timing) | **COMPLETE — READY FOR RELEASE REVIEW** |
+| **W7** | Koch / Farnsworth (verified effective timing) | **DEPLOYED — PRODUCTION VERIFIED — MORSE CORE PRODUCT COMPLETE** |
 | **W8** | SEO cluster expansion based on demand | Pending |
 | **W9** | Traffic, monetization, and app conversion analysis | Pending |
 
@@ -121,8 +122,10 @@ English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru
 - `/morse-code/koch-trainer` and `/morse-code/farnsworth-trainer` exist in all 10 approved languages.
 - Farnsworth timing uses ARRL PARIS redistribution, not the simplified gap multiplier.
 - LATIN/RU alphabet selection stays independent of interface language.
-- New routes stay noindex and outside sitemap until owner release GO.
-- Existing 60 Morse and 59 Shift Work sitemap variants remain unchanged.
+- New routes stayed noindex and outside sitemap until the owner release GO.
+- Existing 60 Morse and 59 Shift Work sitemap variants remained unchanged during implementation.
+- W7 release opened indexing/sitemap for the 20 new routes, deployed exact SHA `e6d7cc6ee1608bdc66dc1015888a9eff753431f9`, and submitted IndexNow after production verification.
+- Live sitemap totals are 80 Morse and 59 Shift Work variants.
 
 ## W2 exit criteria
 

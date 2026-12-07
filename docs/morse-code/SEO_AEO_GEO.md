@@ -1,6 +1,6 @@
 # Morse Code Tools — SEO, AEO & GEO Posture
 
-**Status:** W6 trainer and practice indexed after production release — 2026-12-07  
+**Status:** W7 Koch and Farnsworth indexed after production release — 2026-12-07  
 **Site SEO:** [`docs/SEO.md`](../SEO.md)  
 **Code registry:** `lib/morse-code/seo/`
 
@@ -38,6 +38,8 @@
 | MC-AU | `/morse-code/audio-generator` | Playback of encoded text |
 | MC-TRN | `/morse-code/trainer` | Character learning and audio recognition |
 | MC-PR | `/morse-code/practice` | Letters, digits, mixed groups, words, and phrases |
+| MC-KOCH | `/morse-code/koch-trainer` | Progressive Koch character introduction |
+| MC-FARN | `/morse-code/farnsworth-trainer` | ARRL PARIS Farnsworth recognition practice |
 
 80 variants are release-approved: the original 40 tools, 20 trainer/practice URLs, and 20 Koch/Farnsworth URLs.
 
@@ -47,7 +49,7 @@
 
 | Surface | Indexing posture | Rationale |
 |---|---|---|
-| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio / trainer / practice | **index,follow** | W6 release opened the 20 new trainer/practice variants |
+| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio / trainer / practice / koch-trainer / farnsworth-trainer | **index,follow** | W7 release opened the 20 new Koch/Farnsworth variants |
 | `/hi/morse-code` | **404 / unpublished** | Hindi is a site chrome locale and is outside the W4.1 ten-language gate |
 | `/de`, `/pt-BR`, `/fr`, `/it`, `/pl`, `/id` non-Morse market URLs | **404** | Market locales route Morse pages only |
 | Sitemap / IndexNow | 80 Morse URLs in the sitemap; 20 new W7 URLs submitted after production verification | All eight Morse page types are `release-approved` |
