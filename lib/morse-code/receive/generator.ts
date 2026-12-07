@@ -16,12 +16,28 @@ import {
 	getSymbolById,
 	type RandomLike,
 } from '@/lib/morse-code/learning'
+import type { MorseSymbol } from '@/lib/morse-code/domain'
 import type {
 	ReceiveAlphabet,
 	ReceiveQuestion,
 	ReceiveSessionLength,
 	ReceiveSymbolPreset,
 } from './types'
+
+/**
+ * Letter symbols must match the selected alphabet. Digits and punctuation
+ * are shared across alphabets and stay eligible when a caller (for example
+ * Koch) puts them in the custom pool.
+ */
+function isEligibleReceiveSymbol (
+	alphabet: ReceiveAlphabet,
+	symbol: MorseSymbol,
+): boolean {
+	if (symbol.family === 'DIGIT' || symbol.family === 'PUNCTUATION') {
+		return true
+	}
+	return symbol.family === alphabet
+}
 import {
 	buildAdaptiveSessionPool,
 	DEFAULT_COOLDOWN_N,
@@ -135,12 +151,7 @@ export function generateReceiveQuestions (
 ): ReceiveQuestion[] {
 	const pool = [...new Set(input.symbolPool)].filter((id) => {
 		const symbol = getSymbolById(id)
-		if (!symbol) {
-			return false
-		}
-		return input.alphabet === 'RU'
-			? symbol.family === 'RU'
-			: symbol.family === 'LATIN'
+		return symbol ? isEligibleReceiveSymbol(input.alphabet, symbol) : false
 	})
 	if (pool.length === 0) {
 		return []
@@ -217,9 +228,17 @@ export function expandReceiveOptionPool (
 			...lesson.newSymbolIds,
 			...lesson.reviewSymbolIds,
 		]) ?? []
+	const practiceSet = new Set(practicePool)
 	return [...new Set([...practicePool, ...coursePool])].filter((id) => {
 		const symbol = getSymbolById(id)
-		return symbol?.family === alphabet
+		if (!symbol) {
+			return false
+		}
+		// Keep every valid practice-pool member, including shared digits/punct.
+		if (practiceSet.has(id)) {
+			return isEligibleReceiveSymbol(alphabet, symbol)
+		}
+		return symbol.family === alphabet
 	})
 }
 

@@ -20,6 +20,7 @@ import {
 	kochSymbolPool,
 	nextKochProgress,
 } from '@/lib/morse-code/koch'
+import { generateReceiveQuestions } from '@/lib/morse-code/receive'
 import {
 	createDefaultStoredProgress,
 	readMorseProgress,
@@ -125,6 +126,28 @@ describe('Morse W7 Koch progression', () => {
 			promoted: true,
 			completed: false,
 		})
+	})
+
+	it('keeps shared digits and punctuation inside Koch receive pools', () => {
+		const pool = ['latin-k', 'latin-m', 'punct-period', 'digit-0']
+		const questions = generateReceiveQuestions({
+			alphabet: 'LATIN',
+			symbolPool: pool,
+			sessionLength: 20,
+			seed: 11,
+		})
+		expect(questions).toHaveLength(20)
+		const asked = new Set(questions.map((item) => item.symbolId))
+		expect(asked.has('digit-0') || asked.has('punct-period')).toBe(true)
+		for (const question of questions) {
+			expect(pool).toContain(question.symbolId)
+			expect(question.optionSymbolIds).toContain(question.symbolId)
+		}
+	})
+
+	it('includes Russian Я at the end of the Koch order', () => {
+		expect(KOCH_RU_ORDER.at(-1)).toBe('ru-ya')
+		expect(kochSymbolPool('RU', KOCH_RU_ORDER.length)).toContain('ru-ya')
 	})
 
 	it('persists Koch and Farnsworth fields in local progress', () => {

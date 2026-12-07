@@ -12,7 +12,9 @@
  * K M R S U A P T L O W I . N J E F 0 Y V , G 5 / Q 9 Z H 3 8 B ? 4 2 7 C 1 D 6 X
  *
  * Russian is the same Morse-code sequence mapped to Cyrillic equivalents,
- * then the remaining unique Russian letters that have no Latin counterpart.
+ * then the remaining unique Russian letters that have no Latin counterpart
+ * (including Я at the end). Ё stays out of Koch listening because it shares
+ * Е's Morse code.
  */
 
 import type { ReceiveAlphabet } from '@/lib/morse-code/receive/types'
@@ -111,6 +113,7 @@ export const KOCH_RU_ORDER: readonly string[] = [
 	'ru-e2',
 	'ru-yu',
 	'ru-hard',
+	'ru-ya',
 ]
 
 /** Koch always starts with the first two characters of the selected alphabet. */

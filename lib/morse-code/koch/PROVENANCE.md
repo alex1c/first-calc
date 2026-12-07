@@ -27,3 +27,6 @@ W7 reuses those verified components and cites both SHAs. The simplified multipli
 - Progress uses browser `localStorage` (`first-calc:morse-code:progress:v1`).
 - New routes stay `implemented` / noindex until a later release approval.
 - Adaptive learning, accounts, cloud sync, and subscriptions stay out of scope.
+- Receive question generation keeps shared `DIGIT` / `PUNCTUATION` ids when a
+  custom Koch pool includes them (mobile still filters those families out).
+- Russian Koch order appends `ru-ya` (Я), which the mobile order omitted.
