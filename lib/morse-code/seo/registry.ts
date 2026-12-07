@@ -382,7 +382,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			'Learn Morse with the Koch method: progressive characters and accuracy promotion',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.koch.title',
 		descriptionKey: 'morse-code.seo.koch.description',
@@ -429,7 +429,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			id: 'Pelatih Koch',
 		},
 		privacySurface: 'morse',
-		notes: 'W7 implemented. Remains noindex and outside sitemap until release approval.',
+		notes: 'W7 release. Indexable and sitemap-included with the other Morse tools.',
 	},
 	{
 		id: 'MC-FARN',
@@ -440,7 +440,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			'Practice Morse with independent character and effective WPM (ARRL PARIS Farnsworth)',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.farnsworth.title',
 		descriptionKey: 'morse-code.seo.farnsworth.description',
@@ -487,7 +487,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			id: 'Pelatih Farnsworth',
 		},
 		privacySurface: 'morse',
-		notes: 'W7 implemented. Remains noindex and outside sitemap until release approval.',
+		notes: 'W7 release. Indexable and sitemap-included with the other Morse tools.',
 	},
 ]
 

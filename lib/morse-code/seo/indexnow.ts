@@ -1,5 +1,5 @@
 /**
- * Morse IndexNow URL preparation (Phase W5B / W6 release).
+ * Morse IndexNow URL preparation (Phase W5B / W6 / W7 release).
  *
  * Lists only release-approved, sitemap-eligible, indexable Morse
  * canonicals. Production submission waits for HTTPS sitemap verification.
@@ -14,11 +14,14 @@ import {
 	listMorseShippedPages,
 } from './registry'
 
-/** Full public Morse set after the W6 trainer/practice release. */
-export const MORSE_RELEASED_CANONICAL_COUNT = 60
+/** Full public Morse set after the W7 Koch/Farnsworth release. */
+export const MORSE_RELEASED_CANONICAL_COUNT = 80
 
 /** Newly published W6 trainer and practice variants. */
 export const MORSE_W6_NEW_CANONICAL_COUNT = 20
+
+/** Newly published W7 Koch and Farnsworth variants. */
+export const MORSE_W7_NEW_CANONICAL_COUNT = 20
 
 /**
  * Canonical absolute URLs for every release-approved Morse locale page.
@@ -54,7 +57,22 @@ export function listW6MorseCanonicalUrls (
 	origin: string = PRODUCTION_ORIGIN,
 ): string[] {
 	return listApprovedMorseCanonicalUrls(origin).filter(
-		(url) => url.includes('/morse-code/trainer') || url.includes('/morse-code/practice'),
+		(url) =>
+			url.includes('/morse-code/trainer') ||
+			url.includes('/morse-code/practice'),
+	)
+}
+
+/**
+ * Canonical URLs for the 20 newly published Koch and Farnsworth pages.
+ */
+export function listW7MorseCanonicalUrls (
+	origin: string = PRODUCTION_ORIGIN,
+): string[] {
+	return listApprovedMorseCanonicalUrls(origin).filter(
+		(url) =>
+			url.includes('/morse-code/koch-trainer') ||
+			url.includes('/morse-code/farnsworth-trainer'),
 	)
 }
 
@@ -79,7 +97,7 @@ function assertProductionMorseUrls (urls: string[]): void {
 	}
 }
 
-/** Fail closed unless the Morse IndexNow set is exactly the 60 public variants. */
+/** Fail closed unless the Morse IndexNow set is exactly the 80 public variants. */
 export function assertApprovedMorseIndexNowSet (urls: string[]): void {
 	if (urls.length !== MORSE_RELEASED_CANONICAL_COUNT) {
 		throw new Error(
@@ -89,7 +107,7 @@ export function assertApprovedMorseIndexNowSet (urls: string[]): void {
 	assertProductionMorseUrls(urls)
 }
 
-/** Fail closed unless the W6 IndexNow set is exactly the 20 new trainer/practice URLs. */
+/** Fail closed unless the W6 IndexNow set is exactly the 20 trainer/practice URLs. */
 export function assertW6MorseIndexNowSet (urls: string[]): void {
 	if (urls.length !== MORSE_W6_NEW_CANONICAL_COUNT) {
 		throw new Error(
@@ -103,6 +121,24 @@ export function assertW6MorseIndexNowSet (urls: string[]): void {
 			!url.includes('/morse-code/practice')
 		) {
 			throw new Error(`Non-W6 Morse IndexNow URL refused: ${url}`)
+		}
+	}
+}
+
+/** Fail closed unless the W7 IndexNow set is exactly the 20 Koch/Farnsworth URLs. */
+export function assertW7MorseIndexNowSet (urls: string[]): void {
+	if (urls.length !== MORSE_W7_NEW_CANONICAL_COUNT) {
+		throw new Error(
+			`IndexNow W7 Morse set must be exactly ${MORSE_W7_NEW_CANONICAL_COUNT} URLs, got ${urls.length}`,
+		)
+	}
+	assertProductionMorseUrls(urls)
+	for (const url of urls) {
+		if (
+			!url.includes('/morse-code/koch-trainer') &&
+			!url.includes('/morse-code/farnsworth-trainer')
+		) {
+			throw new Error(`Non-W7 Morse IndexNow URL refused: ${url}`)
 		}
 	}
 }
@@ -125,6 +161,19 @@ export function buildW6MorseIndexNowPayload (
 ): IndexNowPayload {
 	const urlList = listW6MorseCanonicalUrls(origin)
 	assertW6MorseIndexNowSet(urlList)
+	return {
+		host: new URL(origin).host,
+		key: INDEXNOW_KEY,
+		keyLocation: getIndexNowKeyLocation(origin),
+		urlList,
+	}
+}
+
+export function buildW7MorseIndexNowPayload (
+	origin: string = PRODUCTION_ORIGIN,
+): IndexNowPayload {
+	const urlList = listW7MorseCanonicalUrls(origin)
+	assertW7MorseIndexNowSet(urlList)
 	return {
 		host: new URL(origin).host,
 		key: INDEXNOW_KEY,

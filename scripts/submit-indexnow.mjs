@@ -95,13 +95,13 @@ async function main () {
 		Boolean(args.urlsFile) &&
 		payload.urlList.every((url) => url.includes('/morse-code'))
 	/*
-	 * Morse URL files may be the 20 newly published W6 trainer/practice
-	 * canonicals or the full 60-URL released Morse set. Shift Work stays 59.
+	 * Morse URL files may be the 20 newly published W6 or W7 tool
+	 * canonicals, or the full 80-URL released Morse set. Shift Work stays 59.
 	 */
-	const expectedMorseCounts = [20, 60]
+	const expectedMorseCounts = [20, 60, 80]
 	if (isMorseSet && !expectedMorseCounts.includes(payload.urlList.length)) {
 		throw new Error(
-			`Expected Morse IndexNow set of 20 or 60 URLs, got ${payload.urlList.length}`,
+			`Expected Morse IndexNow set of 20, 60, or 80 URLs, got ${payload.urlList.length}`,
 		)
 	}
 	const expectedCount = isMorseSet ? payload.urlList.length : 59
@@ -110,6 +110,22 @@ async function main () {
 			`Expected ${expectedCount} URLs, got ${payload.urlList.length}`,
 		)
 	}
+	const isW7Twenty =
+		isMorseSet &&
+		payload.urlList.length === 20 &&
+		payload.urlList.every(
+			(url) =>
+				url.includes('/morse-code/koch-trainer') ||
+				url.includes('/morse-code/farnsworth-trainer'),
+		)
+	const isW6Twenty =
+		isMorseSet &&
+		payload.urlList.length === 20 &&
+		payload.urlList.every(
+			(url) =>
+				url.includes('/morse-code/trainer') ||
+				url.includes('/morse-code/practice'),
+		)
 	for (const url of payload.urlList) {
 		if (!url.startsWith(`${PRODUCTION_ORIGIN}/`)) {
 			throw new Error(`Refusing non-production URL: ${url}`)
@@ -125,13 +141,10 @@ async function main () {
 		if (isMorseSet && url.includes('/hi/morse-code')) {
 			throw new Error(`Refusing unpublished Morse URL: ${url}`)
 		}
-		if (
-			isMorseSet &&
-			payload.urlList.length === 20 &&
-			!url.includes('/morse-code/trainer') &&
-			!url.includes('/morse-code/practice')
-		) {
-			throw new Error(`Refusing non-W6 Morse URL in the 20-URL set: ${url}`)
+		if (isMorseSet && payload.urlList.length === 20 && !isW6Twenty && !isW7Twenty) {
+			throw new Error(
+				`Refusing mixed or unrecognized 20-URL Morse IndexNow set: ${url}`,
+			)
 		}
 	}
 
@@ -156,15 +169,19 @@ async function main () {
 			'HTTP 200/202 means IndexNow accepted the notification. It does not mean pages are indexed.',
 	}
 
+	const defaultEvidencePath = isMorseSet
+		? isW7Twenty
+			? 'docs/morse-code/evidence/w7/indexnow-submission.json'
+			: 'docs/morse-code/evidence/w6/indexnow-submission.json'
+		: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json'
+
 	if (!keyCheck.ok) {
 		evidence.error = `IndexNow key file not verifiable at ${payload.keyLocation} (status=${keyCheck.status})`
 		const out =
 			args.outFile ||
 			join(
 				root,
-				isMorseSet
-					? 'docs/morse-code/evidence/w6/indexnow-submission.json'
-					: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
+				defaultEvidencePath,
 			)
 		mkdirSync(dirname(out), { recursive: true })
 		writeFileSync(out, JSON.stringify(evidence, null, 2))
@@ -219,9 +236,7 @@ async function main () {
 		args.outFile ||
 		join(
 			root,
-				isMorseSet
-					? 'docs/morse-code/evidence/w6/indexnow-submission.json'
-					: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
+			defaultEvidencePath,
 		)
 	mkdirSync(dirname(out), { recursive: true })
 	writeFileSync(out, JSON.stringify(evidence, null, 2))

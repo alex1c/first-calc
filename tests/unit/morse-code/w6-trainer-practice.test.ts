@@ -235,7 +235,7 @@ describe('Morse W6 trainer and practice', () => {
 		)
 	})
 
-	it('indexes W6 routes and includes them in the 60-URL Morse sitemap', async () => {
+	it('indexes W6 routes and includes them in the 80-URL Morse sitemap', async () => {
 		const trainer = requireMorseSeoPage('MC-TRN')
 		const practice = requireMorseSeoPage('MC-PR')
 		expect(trainer.releaseStatus).toBe('release-approved')
@@ -249,6 +249,8 @@ describe('Morse W6 trainer and practice', () => {
 			'MC-AU',
 			'MC-TRN',
 			'MC-PR',
+			'MC-KOCH',
+			'MC-FARN',
 		])
 
 		const metadata = buildMorseMetadataById('en', 'MC-TRN')
@@ -270,10 +272,10 @@ describe('Morse W6 trainer and practice', () => {
 		const morseUrls = entries
 			.map((entry) => entry.url)
 			.filter((url) => url.includes('/morse-code'))
-		expect(morseUrls).toHaveLength(60)
+		expect(morseUrls).toHaveLength(80)
 		expect(morseUrls.some((url) => url.includes('/trainer'))).toBe(true)
 		expect(morseUrls.some((url) => url.includes('/practice'))).toBe(true)
-		expect(listApprovedMorseCanonicalUrls()).toHaveLength(60)
+		expect(listApprovedMorseCanonicalUrls()).toHaveLength(80)
 		expect(listApprovedShiftWorkCanonicalUrls()).toHaveLength(59)
 
 		const newUrls = listW6MorseCanonicalUrls()

@@ -152,6 +152,14 @@
 - **Source:** Owner W7 brief 2026-12-07  
 - **Supersedes:** D-20261206-06 limitation that standards-compliant effective WPM remains deferred; simplified multiplier stays legacy-only  
 
+### D-20261207-23 — W7 release publishes Koch and Farnsworth
+
+- **Status:** Approved  
+- **Authority:** Owner W7 release brief  
+- **Summary:** Publish Koch and Farnsworth trainers in all 10 Morse languages. Open indexing and sitemap inclusion for the 20 new routes. Preserve Option B analytics, consent-gated ads, local answers/progress, and verified RuStore promotion. Release from `feature/morse-w7-koch-farnsworth` including the Koch shared-symbol / Я follow-up (`0ddb626…`), not only the earlier docs checkpoint `62027d9…`. Merge, exact-SHA deploy, production-verify, then submit the 20 new URLs through IndexNow. Sitemap totals become 80 Morse and 59 Shift Work variants. IndexNow acceptance is not indexing.  
+- **Source:** Owner W7 release brief 2026-12-07  
+- **Supersedes:** W7 unpublished/noindex posture in D-20261207-22 for the 20 Koch and Farnsworth routes  
+
 ---
 
 ## Open questions

@@ -28,9 +28,11 @@ import {
 } from '@/lib/morse-code/learning/progress'
 import { prepareMorsePlayback } from '@/lib/morse-code/prepare-playback'
 import {
+	assertW7MorseIndexNowSet,
 	isMorseIndexable,
 	listApprovedMorseCanonicalUrls,
 	listSitemapEligibleMorsePages,
+	listW7MorseCanonicalUrls,
 	MORSE_RELEASED_CANONICAL_COUNT,
 	requireMorseSeoPage,
 } from '@/lib/morse-code/seo'
@@ -170,48 +172,53 @@ describe('Morse W7 Koch progression', () => {
 })
 
 describe('Morse W7 SEO gate', () => {
-	it('keeps Koch and Farnsworth noindex and outside sitemap', async () => {
+	it('indexes Koch and Farnsworth in the 80-URL Morse sitemap', async () => {
 		const koch = requireMorseSeoPage('MC-KOCH')
 		const farn = requireMorseSeoPage('MC-FARN')
-		expect(koch.releaseStatus).toBe('implemented')
-		expect(farn.releaseStatus).toBe('implemented')
-		expect(isMorseIndexable(koch)).toBe(false)
-		expect(isMorseIndexable(farn)).toBe(false)
-		expect(
-			listSitemapEligibleMorsePages().some(
-				(page) => page.id === 'MC-KOCH' || page.id === 'MC-FARN',
-			),
-		).toBe(false)
+		expect(koch.releaseStatus).toBe('release-approved')
+		expect(farn.releaseStatus).toBe('release-approved')
+		expect(isMorseIndexable(koch)).toBe(true)
+		expect(isMorseIndexable(farn)).toBe(true)
+		expect(listSitemapEligibleMorsePages()).toHaveLength(8)
 
 		const kochMeta = buildMorseMetadataById('en', 'MC-KOCH')
-		expect(kochMeta.robots).toEqual({ index: false, follow: false })
+		expect(kochMeta.robots).toEqual({ index: true, follow: true })
 		expect(kochMeta.alternates?.canonical).toBe(
 			'https://first-calc.com/morse-code/koch-trainer',
+		)
+		expect(Object.keys(kochMeta.alternates?.languages ?? {})).toHaveLength(
+			11,
+		)
+
+		const farnMeta = buildMorseMetadataById('ru', 'MC-FARN')
+		expect(farnMeta.robots).toEqual({ index: true, follow: true })
+		expect(farnMeta.alternates?.canonical).toBe(
+			'https://first-calc.com/ru/morse-code/farnsworth-trainer',
 		)
 
 		const approved = listApprovedMorseCanonicalUrls()
 		expect(approved).toHaveLength(MORSE_RELEASED_CANONICAL_COUNT)
-		expect(
-			approved.some((url) => url.includes('/koch-trainer')),
-		).toBe(false)
+		expect(approved.some((url) => url.includes('/koch-trainer'))).toBe(true)
 		expect(
 			approved.some((url) => url.includes('/farnsworth-trainer')),
-		).toBe(false)
+		).toBe(true)
 
 		const sitemap = await buildSitemapEntries()
 		const morseUrls = sitemap
 			.map((entry) => entry.url)
 			.filter((url) => url.includes('/morse-code'))
-		expect(morseUrls).toHaveLength(60)
-		expect(morseUrls.some((url) => url.includes('/koch-trainer'))).toBe(
-			false,
-		)
+		expect(morseUrls).toHaveLength(80)
+		expect(morseUrls.some((url) => url.includes('/koch-trainer'))).toBe(true)
 		expect(
 			morseUrls.some((url) => url.includes('/farnsworth-trainer')),
-		).toBe(false)
+		).toBe(true)
 
 		const shiftWork = listApprovedShiftWorkCanonicalUrls()
 		expect(shiftWork).toHaveLength(59)
+
+		const newUrls = listW7MorseCanonicalUrls()
+		assertW7MorseIndexNowSet(newUrls)
+		expect(newUrls).toHaveLength(20)
 
 		for (const locale of MORSE_UI_LOCALES) {
 			expect(morseLocalePath(locale, 'kochTrainer')).toMatch(

@@ -1,13 +1,13 @@
 /**
  * Phase W7 Morse Koch and Farnsworth smoke.
- * New routes stay noindex and outside sitemap until release approval.
+ * After release approval the 20 routes are indexable and sitemap-included.
  */
 
 import { expect, test } from '@playwright/test'
 import { MORSE_UI_LOCALES, morseLocalePath } from '../lib/morse-code/paths'
 
 test.describe('Morse Code W7', () => {
-	test('all 20 new localized Koch and Farnsworth routes are available and noindex', async ({
+	test('all 20 new localized Koch and Farnsworth routes are available and indexable', async ({
 		page,
 	}) => {
 		for (const locale of MORSE_UI_LOCALES) {
@@ -21,7 +21,7 @@ test.describe('Morse Code W7', () => {
 				await expect(page.locator('h1')).toBeVisible()
 				await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 					'content',
-					/noindex/i,
+					/index,\s*follow/i,
 				)
 				await expect(
 					page.locator('link[rel="canonical"]'),
@@ -45,8 +45,12 @@ test.describe('Morse Code W7', () => {
 		expect(sitemap.ok()).toBeTruthy()
 		const body = await sitemap.text()
 		expect(body).toMatch(/https:\/\/first-calc\.com\/morse-code\/trainer/)
-		expect(body).not.toMatch(/\/morse-code\/koch-trainer/)
-		expect(body).not.toMatch(/\/morse-code\/farnsworth-trainer/)
+		expect(body).toMatch(
+			/https:\/\/first-calc\.com\/morse-code\/koch-trainer/,
+		)
+		expect(body).toMatch(
+			/https:\/\/first-calc\.com\/id\/morse-code\/farnsworth-trainer/,
+		)
 		expect(body).not.toMatch(/\/hi\/morse-code/)
 	})
 
