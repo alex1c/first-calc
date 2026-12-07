@@ -1,9 +1,11 @@
 # Targeted SEO review after Morse W5 — 2026-12-07
 
-**Mode:** Read-only review plus documentation  
+**Mode:** Review, remediation, and production verification  
 **Production:** `https://first-calc.com`  
-**Live Morse/W5C SHA:** `7e231a07d85aaafb624f2a242a3b892d794f8073`  
-**CI / deploy:** `47821856664` / `47823737999`  
+**Live SHA:** `204bbb53d6857fc6a7026255cd2b41dba190951d`  
+**CI / deploy:** `47850977186` / `47853409890`  
+**Previous live SHA:** `7e231a07d85aaafb624f2a242a3b892d794f8073`  
+**Rollback image:** `sha256:722aeaf6a5ba352455c5a88740212e391c6b1ba56df57b7b8c3552bee4776303` as `first-calc:rollback`  
 **Analytics / ads:** Option B Metrika active; Morse ads consent-gated; Shift Work ads off  
 **IndexNow:** 40 Morse URLs submitted `2026-12-07T12:33:40.370Z`, HTTP 200. Acceptance is not indexing.  
 **Original Qwen audit text:** still unrecovered. See [`2026-12-07-QWEN-SEO-AUDIT.md`](./2026-12-07-QWEN-SEO-AUDIT.md).  
@@ -40,9 +42,15 @@ This review re-checked the actionable SEO checklist against current production a
 | R-23 | Option B inactive / Morse still vendor-free | **FALSE POSITIVE** | Sampled pages emit `data-analytics-policy="option-b"`; Morse surface is `morse-code` | W5C activated platform-default Morse analytics |
 | R-24 | Shift Work advertising is live | **FALSE POSITIVE** | Calendar HTML had no store/ads requirement from this review; W5C production browser check found Shift Work ads scripts absent after advertising consent | `SHIFT_WORK_ADVERTISING_ENABLED=false` remains approved |
 
-## Remediation (2026-12-07, branch `feature/post-w5-seo-remediation`)
+## Remediation and production verification (2026-12-07)
 
-Owner GO covered branch, commit, and push only. Merge and deployment remain owner-gated. Remediation commit: `9682ddc74e7a88f90c5b5848233a080b9ce4d65a`.
+Implementation branch: `feature/post-w5-seo-remediation`  
+Remediation commits: `9682ddc74e7a88f90c5b5848233a080b9ce4d65a`, `44e391691cf325f0c5c9b40367fdf286b5c3769e`  
+Merge: PR [#26](https://github.com/alex1c/first-calc/pull/26) → `204bbb53d6857fc6a7026255cd2b41dba190951d`  
+CI on the deployment SHA: [`47850977186`](https://github.com/alex1c/first-calc/actions/runs/47850977186) success  
+First deploy attempt [`47852774986`](https://github.com/alex1c/first-calc/actions/runs/47852774986) failed before checkout because the server could not reach GitHub. Production stayed on `7e231a07`.  
+Exact-SHA deploy: [`47853409890`](https://github.com/alex1c/first-calc/actions/runs/47853409890) success  
+Rollback image: `sha256:722aeaf6a5ba352455c5a88740212e391c6b1ba56df57b7b8c3552bee4776303` as `first-calc:rollback`
 
 | ID | Result | Decision / evidence |
 |---|---|---|
@@ -56,6 +64,18 @@ Owner GO covered branch, commit, and push only. Merge and deployment remain owne
 | R-18 | **FIXED** | Methodology pages publish IANA, ECMA-402/`Intl.DateTimeFormat`, ISO 8601, and RFC 5545 references already required by the Architecture/export contracts. |
 
 Unchanged: 59 Shift Work URLs, 40 Morse URLs, Option B / consent-gated ads architecture, Shift Work ads off, privacy isolation, and unpublished Play listings.
+
+Production verification after deploy:
+
+- Sitemap no longer lists `/calculators/everyday/numbers-to-words`; `/numbers-to-words` is 200 and the categorized URL remains 404
+- Legacy EN/RU percentage URLs are indexable and self-canonical; categorized and ES fallback percentage URLs are `noindex,follow`
+- Homepage hreflang is EN/RU only; ES homepage is `noindex,follow` with self-canonical
+- Homepage Organization/WebSite JSON-LD and About self-canonical are live
+- pt-BR/de Shift Work WebApplication schema is localized and includes `inLanguage`
+- Methodology Sources section is live
+- All 59 Shift Work and 40 Morse sitemap URLs returned 200 without `noindex`
+- Option B remains active; Shift Work calendar HTML still has no ads scripts
+- Production `/`, `/calculators`, and `/about` return 200 with an internal `/en` rewrite and no redirect loop
 
 ## Recommended minimal fixes
 

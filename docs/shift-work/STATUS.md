@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-07 (Post-W5 SEO remediation ready for owner review; production SHA unchanged)  
+**Last updated:** 2026-12-07 (Post-W5 SEO remediation deployed and production-verified)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -25,14 +25,16 @@
 - [`PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`](./PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md)  
 - [`PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`](./PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md)
 
-### Post-W5 SEO remediation (not deployed)
+### Post-W5 SEO remediation (production verified)
 
-- Branch: `feature/post-w5-seo-remediation`
-- Remediation SHA: `9682ddc74e7a88f90c5b5848233a080b9ce4d65a`
-- Production baseline remains `7e231a07d85aaafb624f2a242a3b892d794f8073`
+- Deployed SHA: `204bbb53d6857fc6a7026255cd2b41dba190951d`
+- CI: `47850977186` success
+- Deploy: `47853409890` success
+- Previous production HEAD: `7e231a07d85aaafb624f2a242a3b892d794f8073`
+- Rollback image: `sha256:722aeaf6a5ba352455c5a88740212e391c6b1ba56df57b7b8c3552bee4776303` as `first-calc:rollback`
 - Shift Work schema names/descriptions/`inLanguage` localized; methodology sources published
-- 59 Shift Work sitemap variants preserved
-- Merge/deploy wait for owner review
+- All 59 Shift Work sitemap variants remain 200 and indexable
+- Shift Work advertising remains off
 
 ---
 
