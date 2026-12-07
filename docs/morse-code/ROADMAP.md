@@ -1,10 +1,11 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — POST-W5 SEO REMEDIATION DEPLOYED — PRODUCTION VERIFIED — PHASE W6 COMPLETE — READY FOR RELEASE REVIEW  
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — POST-W5 SEO REMEDIATION DEPLOYED — PRODUCTION VERIFIED — PHASE W6 DEPLOYED — PRODUCTION VERIFIED — READY FOR W7  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **W5A notes:** [`PHASE_W5A_RELEASE_READINESS.md`](./PHASE_W5A_RELEASE_READINESS.md)  
 **W5B notes:** [`PHASE_W5B_PRODUCTION_RELEASE.md`](./PHASE_W5B_PRODUCTION_RELEASE.md)  
-**W5C notes:** [`PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md`](./PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md)
+**W5C notes:** [`PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md`](./PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md)  
+**W6 release notes:** [`PHASE_W6_PRODUCTION_RELEASE.md`](./PHASE_W6_PRODUCTION_RELEASE.md)
 
 ---
 
@@ -21,7 +22,7 @@
 | **W5A** | Release readiness: QA, privacy, SEO gate prep, deploy/rollback plan | **COMPLETE — READY FOR W5B** |
 | **W5B** | Owner-gated merge, exact-SHA deploy, indexing/sitemap, IndexNow prepared | **COMPLETE — PRODUCTION VERIFIED** |
 | **W5C** | IndexNow submission and platform-default analytics/ads | **COMPLETE — READY FOR W6** |
-| **W6** | Trainer + Practice | **COMPLETE — READY FOR RELEASE REVIEW** |
+| **W6** | Trainer + Practice | **DEPLOYED — PRODUCTION VERIFIED — READY FOR W7** |
 | **W7** | Koch / Farnsworth (verified effective timing) | Pending |
 | **W8** | SEO cluster expansion based on demand | Pending |
 | **W9** | Traffic, monetization, and app conversion analysis | Pending |
@@ -34,9 +35,9 @@ Do not reorder without an owner decision.
 - `/morse-code/trainer` and `/morse-code/practice` exist in all 10 approved languages.
 - LATIN/RU alphabet selection stays independent of interface language.
 - Speed, replay, session statistics, and local progress persistence work without sending answers to analytics.
-- New routes stay noindex and outside sitemap until a later release approval.
-- Existing 40 Morse and 59 Shift Work sitemap variants remain unchanged.
-- No merge or deploy in W6.
+- New routes stayed noindex and outside sitemap until the owner release GO.
+- Existing 40 Morse and 59 Shift Work sitemap variants remained unchanged during implementation.
+- W6 release opened indexing/sitemap for the 20 new routes, deployed exact SHA, and submitted IndexNow after production verification.
 
 ---
 

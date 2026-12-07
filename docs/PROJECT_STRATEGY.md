@@ -1,6 +1,6 @@
 # First Calc — Project Strategy (Canonical)
 
-**Status:** Updated 2026-12-07 — Morse Phase W6 trainer and practice implemented; unpublished pending release review  
+**Status:** Updated 2026-12-07 — Morse Phase W6 trainer and practice deployed and production-verified  
 **Authority:** Owner-approved strategic principles  
 **Scope:** Site-wide orientation for First Calc, with Shift Work as the active product program  
 **Freemium:** [`FREEMIUM_STRATEGY.md`](./FREEMIUM_STRATEGY.md)

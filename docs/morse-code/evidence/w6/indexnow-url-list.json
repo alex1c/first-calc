@@ -1,0 +1,27 @@
+{
+  "host": "first-calc.com",
+  "key": "ccec5f8107f847f5ff76b6e34b597b0e",
+  "keyLocation": "https://first-calc.com/ccec5f8107f847f5ff76b6e34b597b0e.txt",
+  "urlList": [
+    "https://first-calc.com/de/morse-code/practice",
+    "https://first-calc.com/de/morse-code/trainer",
+    "https://first-calc.com/es/morse-code/practice",
+    "https://first-calc.com/es/morse-code/trainer",
+    "https://first-calc.com/fr/morse-code/practice",
+    "https://first-calc.com/fr/morse-code/trainer",
+    "https://first-calc.com/id/morse-code/practice",
+    "https://first-calc.com/id/morse-code/trainer",
+    "https://first-calc.com/it/morse-code/practice",
+    "https://first-calc.com/it/morse-code/trainer",
+    "https://first-calc.com/morse-code/practice",
+    "https://first-calc.com/morse-code/trainer",
+    "https://first-calc.com/pl/morse-code/practice",
+    "https://first-calc.com/pl/morse-code/trainer",
+    "https://first-calc.com/pt-BR/morse-code/practice",
+    "https://first-calc.com/pt-BR/morse-code/trainer",
+    "https://first-calc.com/ru/morse-code/practice",
+    "https://first-calc.com/ru/morse-code/trainer",
+    "https://first-calc.com/tr/morse-code/practice",
+    "https://first-calc.com/tr/morse-code/trainer"
+  ]
+}

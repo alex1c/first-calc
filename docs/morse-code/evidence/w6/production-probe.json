@@ -1,0 +1,34 @@
+{
+  "probedAt": "2026-12-07T16:21:20.000Z",
+  "origin": "https://first-calc.com",
+  "deployedSha": "fc3225923b2f123890c481c7e6058c326dfdc8b4",
+  "ok": true,
+  "httpRedirect": { "status": 301, "location": "https://first-calc.com/" },
+  "robots": {
+    "status": 200,
+    "disallowAdmin": true,
+    "disallowApi": true,
+    "sitemap": true
+  },
+  "sitemap": {
+    "status": 200,
+    "morse": 60,
+    "shiftWork": 59,
+    "trainer": 10,
+    "practice": 10,
+    "hindi": 0
+  },
+  "routeCount": 20,
+  "closed": [
+    { "path": "/hi/morse-code", "status": 404 },
+    { "path": "/hi/morse-code/trainer", "status": 404 },
+    { "path": "/de", "status": 404 },
+    { "path": "/fr", "status": 404 }
+  ],
+  "browser": {
+    "trainer": "EN lesson 1 intro, replay, and Correct feedback; URL stayed /morse-code/trainer; local progress stored",
+    "practice": "RU digits session length 10, replay, answer check; URL stayed /ru/morse-code/practice",
+    "metadata": "index, follow; self-canonical; 11 hreflang alternates; option-b; morse-code privacy surface"
+  },
+  "note": "Local TLS to first-calc.com was intermittent after the first 20-route probe. Follow-up verification used WebFetch, live DOM inspection, and a recovered HTTPS window."
+}

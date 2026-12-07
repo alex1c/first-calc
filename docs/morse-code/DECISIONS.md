@@ -136,6 +136,14 @@
 - **Summary:** Implement `/morse-code/trainer` and `/morse-code/practice` in all 10 Morse languages. Reuse verified learning, session, and practice algorithms from `alex1c/morseCodeRuStore` at SHA `c589522441a8b29bf3732a54c750f34899458d3a`. Keep LATIN/RU selection independent of interface language. Persist answers and progress locally only. Keep the 20 new routes `noindex` and outside sitemap/IndexNow until a later release approval. Koch/Farnsworth, adaptive learning, accounts, cloud sync, and multilingual corpus expansion stay out of scope. No merge or deploy in W6.  
 - **Source:** Owner W6 brief 2026-12-07  
 
+### D-20261207-21 — W6 release publishes trainer and practice
+
+- **Status:** Approved  
+- **Authority:** Owner W6 release brief  
+- **Summary:** Publish Morse Trainer and Practice in all 10 languages. Open indexing and sitemap inclusion for the 20 new routes. Preserve Option B analytics, consent-gated ads, local answers/progress, and verified RuStore promotion. Merge, exact-SHA deploy `fc3225923b2f123890c481c7e6058c326dfdc8b4`, production-verify, then submit the 20 new URLs through IndexNow. Sitemap totals become 60 Morse and 59 Shift Work variants. IndexNow acceptance is not indexing.  
+- **Source:** Owner W6 release brief 2026-12-07  
+- **Supersedes:** W6 unpublished/noindex posture in D-20261207-20 for the 20 trainer and practice routes  
+
 ---
 
 ## Open questions

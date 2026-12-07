@@ -1,6 +1,6 @@
 # Morse Code Tools — SEO, AEO & GEO Posture
 
-**Status:** W5A — release readiness verified; pages remain unpublished pending W5B owner GO  
+**Status:** W6 trainer and practice indexed after production release — 2026-12-07  
 **Site SEO:** [`docs/SEO.md`](../SEO.md)  
 **Code registry:** `lib/morse-code/seo/`
 
@@ -39,7 +39,7 @@
 | MC-TRN | `/morse-code/trainer` | Character learning and audio recognition |
 | MC-PR | `/morse-code/practice` | Letters, digits, mixed groups, words, and phrases |
 
-40 variants are implemented and remain unpublished / noindex until W5B.
+60 variants are release-approved: the original 40 tools plus 20 trainer/practice URLs.
 
 ---
 
@@ -47,10 +47,10 @@
 
 | Surface | Indexing posture | Rationale |
 |---|---|---|
-| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio | **noindex,nofollow** | W5A readiness passed; W5B indexing gate not opened |
+| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio / trainer / practice | **index,follow** | W6 release opened the 20 new trainer/practice variants |
 | `/hi/morse-code` | **404 / unpublished** | Hindi is a site chrome locale and is outside the W4.1 ten-language gate |
 | `/de`, `/pt-BR`, `/fr`, `/it`, `/pl`, `/id` non-Morse market URLs | **404** | Market locales route Morse pages only |
-| Sitemap / IndexNow | Morse URLs excluded | `releaseStatus` is `implemented`, not `release-approved` |
+| Sitemap / IndexNow | 60 Morse URLs in the sitemap; 20 new W6 URLs submitted after production verification | All six Morse page types are `release-approved` |
 
 Hreflang lists the ten shipped Morse locales plus `x-default`. Planned locales are empty. Site homepage hreflang stays on `siteLocales` and does not advertise Morse-only markets.
 

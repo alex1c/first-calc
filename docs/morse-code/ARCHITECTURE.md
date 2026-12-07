@@ -31,7 +31,7 @@ Current First Calc routing locales: `en`, `ru`, `es`, `tr`, `hi`, plus Shift Wor
 | UI / routes | `app/`, `components/` | W2–W3 tools; W6 trainer and practice |
 | Localized copy | `locales/` | W4.1 ten-language UI/SEO; W6 trainer/practice copy |
 | Audio | Web Audio adapter over the W1 timeline | W3, reused by W6 |
-| SEO registry | `lib/morse-code/seo/` following the Shift Work pattern | W5B released the first 40 variants; W6 routes stay unpublished |
+| SEO registry | `lib/morse-code/seo/` following the Shift Work pattern | W5B released 40 variants; W6 release added 20 trainer/practice variants |
 
 Keep UI, domain logic, localized content, and registry data separate.
 
