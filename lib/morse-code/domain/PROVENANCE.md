@@ -17,7 +17,7 @@ Copied from `src/domain/morse/` at the SHA above into `lib/morse-code/domain/`:
 | `alphabets.ts` | Explicit RU/LATIN lookup maps |
 | `normalize.ts` | Case folding without transliteration |
 | `codec.ts` | Encode / decode |
-| `timing.ts` | PARIS unit timing + Farnsworth gap scale |
+| `timing.ts` | PARIS unit timing; W7 adds ARRL effective-WPM redistribution (also verified at `af979f66…`) |
 | `timeline.ts` | Tone/silence event list |
 | `validation.ts` | Catalog integrity helpers |
 

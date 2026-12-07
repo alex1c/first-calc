@@ -15,6 +15,8 @@ export type MorseSeoPageId =
 	| 'MC-AU'
 	| 'MC-TRN'
 	| 'MC-PR'
+	| 'MC-KOCH'
+	| 'MC-FARN'
 
 export type MorseSeoPageType = 'hub' | 'tool'
 

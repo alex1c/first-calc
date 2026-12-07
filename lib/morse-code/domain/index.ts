@@ -69,11 +69,18 @@ export {
 } from './codec'
 
 export {
+	MIN_SELECTABLE_WPM,
+	PARIS_UNITS,
 	TIMING_UNITS,
 	createTimingModel,
+	createTimingModelFromEffectiveWpm,
 	createTimingModelFromPreferences,
 	durationMsFromUnits,
+	effectiveWpmFromMultiplier,
 	farnsworthMultiplierFromSpeeds,
+	multiplierFromEffectiveWpm,
+	resolveEffectiveWpm,
+	selectableEffectiveWpm,
 	unitMsFromWpm,
 	type CreateTimingModelInput,
 	type TimingModel,

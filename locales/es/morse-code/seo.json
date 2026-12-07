@@ -180,7 +180,7 @@
 			},
 			{
 				"question": "¿Se incluyen los métodos Koch o Farnsworth?",
-				"answer": "No. Koch, Farnsworth y la velocidad efectiva quedan aplazados."
+				"answer": "Los entrenadores Koch y Farnsworth están disponibles como herramientas separadas en este sitio. Esta página se centra en lecciones de caracteres y reconocimiento de audio."
 			},
 			{
 				"question": "¿Dónde se guarda el progreso?",
@@ -232,5 +232,83 @@
 		"timingHeading": "Tiempos usados para el audio",
 		"timingBody": "Punto 1, raya 3, pausa interna 1, entre letras 3, entre palabras 7. A {wpm} WPM la unidad dura {unitMs} ms.",
 		"tablesHeading": "Tablas de referencia del motor"
+	},
+	"koch": {
+		"title": "Entrenador Morse Koch | First Calc",
+		"description": "Entrene Morse con el método Koch: introducción progresiva, velocidad configurable y desbloqueo por precisión.",
+		"definition": "Empiece con dos caracteres, escuche, elija lo oído y desbloquee el siguiente tras una sesión sólida. El progreso permanece en este dispositivo.",
+		"sections": [
+			{
+				"heading": "El método Koch mantiene una velocidad de entrena",
+				"body": "El método Koch mantiene una velocidad de entrenamiento bastante alta y añade caracteres solo cuando reconoce con precisión el conjunto actual."
+			},
+			{
+				"heading": "Recognition practice",
+				"body": "Cada sesión reproduce 20 caracteres del conjunto desbloqueado. Alcance 90% de precisión para desbloquear el siguiente."
+			},
+			{
+				"heading": "Local progress",
+				"body": "El progreso Koch se guarda solo en este navegador."
+			}
+		],
+		"faq": [
+			{
+				"question": "How does Koch progression work here?",
+				"answer": "Cada sesión reproduce 20 caracteres del conjunto desbloqueado. Alcance 90% de precisión para desbloquear el siguiente."
+			},
+			{
+				"question": "Is the alphabet tied to page language?",
+				"answer": "No. Latin and Russian Morse remain independent of the interface language."
+			},
+			{
+				"question": "Where is Koch progress stored?",
+				"answer": "El progreso Koch se guarda solo en este navegador."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "El latín sigue el orden clásico de Koch. El ruso sigue la secuencia Morse verificada del entrenador.",
+		"timingHeading": "Timing used for Koch audio",
+		"timingBody": "Character elements use International ratios. Optional effective WPM redistributes letter and word gaps with the ARRL PARIS Farnsworth formula. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
+	},
+	"farnsworth": {
+		"title": "Entrenador Morse Farnsworth | First Calc",
+		"description": "Practique Morse con WPM de carácter y efectiva independientes según el espaciado Farnsworth ARRL PARIS.",
+		"definition": "Elija la velocidad de carácter y una velocidad efectiva más lenta. Las pausas siguen la fórmula ARRL PARIS y la práctica permanece local.",
+		"sections": [
+			{
+				"heading": "Independent speed controls",
+				"body": "El temporizado Farnsworth mantiene puntos y rayas a la WPM de carácter y coloca el tiempo extra en las pausas entre letras y palabras."
+			},
+			{
+				"heading": "ARRL PARIS timing",
+				"body": "Esta herramienta usa el estándar PARIS (31 unidades de carácter y 19 de espaciado), no un simple multiplicador de pausa."
+			},
+			{
+				"heading": "Recognition practice",
+				"body": "Los ajustes Farnsworth se guardan solo en este navegador."
+			}
+		],
+		"faq": [
+			{
+				"question": "Which Farnsworth formula is used?",
+				"answer": "Esta herramienta usa el estándar PARIS (31 unidades de carácter y 19 de espaciado), no un simple multiplicador de pausa."
+			},
+			{
+				"question": "Can effective WPM exceed character WPM?",
+				"answer": "No. Effective speed is clamped to character speed so gaps never shrink below standard International spacing."
+			},
+			{
+				"question": "Are answers uploaded?",
+				"answer": "Los ajustes Farnsworth se guardan solo en este navegador."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "A 18 / 12 WPM, la pausa de letra es … ms y la de palabra … ms.",
+		"timingHeading": "Timing used for Farnsworth audio",
+		"timingBody": "Dot 1, dash 3, and intra-character gap 1 stay at character speed. Letter and word gaps follow PARIS Farnsworth spacing. At {wpm} WPM the character unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
 	}
 }

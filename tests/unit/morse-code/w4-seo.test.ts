@@ -33,13 +33,15 @@ describe('Morse W4 SEO registry', () => {
 			'MC-AU',
 			'MC-TRN',
 			'MC-PR',
+			'MC-KOCH',
+			'MC-FARN',
 		])
 		for (const page of MORSE_SEO_PAGES) {
 			expect(page.releaseStatus).toBe('release-approved')
 			expect(page.availableLocales).toEqual([...MORSE_UI_LOCALES])
 			expect(isMorseIndexable(page)).toBe(true)
 		}
-		expect(listSitemapEligibleMorsePages()).toHaveLength(6)
+		expect(listSitemapEligibleMorsePages()).toHaveLength(8)
 		expect(MORSE_INDEXNOW_REQUIREMENTS.productionIntegrationAuthorized).toBe(
 			true,
 		)
@@ -99,12 +101,12 @@ describe('Morse W4 SEO registry', () => {
 		expect(ruSeo.alphabet.faq).toHaveLength(3)
 	})
 
-	it('includes exactly 60 Morse URLs in the sitemap after W6 release', async () => {
+	it('includes exactly 80 Morse URLs in the sitemap after W7 release', async () => {
 		const entries = await buildSitemapEntries()
 		const morseUrls = entries
 			.map((entry) => entry.url)
 			.filter((url) => url.includes('/morse-code'))
-		expect(morseUrls).toHaveLength(60)
+		expect(morseUrls).toHaveLength(80)
 		expect(morseUrls).toContain('https://first-calc.com/morse-code')
 		expect(morseUrls).toContain(
 			'https://first-calc.com/pt-BR/morse-code/translator',
@@ -115,6 +117,12 @@ describe('Morse W4 SEO registry', () => {
 		expect(morseUrls).toContain('https://first-calc.com/morse-code/trainer')
 		expect(morseUrls).toContain(
 			'https://first-calc.com/id/morse-code/practice',
+		)
+		expect(morseUrls).toContain(
+			'https://first-calc.com/morse-code/koch-trainer',
+		)
+		expect(morseUrls).toContain(
+			'https://first-calc.com/id/morse-code/farnsworth-trainer',
 		)
 		expect(morseUrls.some((url) => url.includes('/hi/morse-code'))).toBe(
 			false,

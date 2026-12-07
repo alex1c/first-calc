@@ -156,7 +156,7 @@ describe('Post-W5 SEO remediation', () => {
 		)
 	})
 
-	it('preserves 59 Shift Work and 60 Morse sitemap variants', async () => {
+	it('preserves 59 Shift Work and 80 Morse sitemap variants', async () => {
 		const previousEnv = process.env.NEXT_PUBLIC_ENV
 		process.env.NEXT_PUBLIC_ENV = 'production'
 		try {
@@ -166,7 +166,7 @@ describe('Post-W5 SEO remediation', () => {
 			)
 			expect(
 				entries.filter((entry) => entry.url.includes('/morse-code')),
-			).toHaveLength(60)
+			).toHaveLength(80)
 		} finally {
 			if (previousEnv === undefined) delete process.env.NEXT_PUBLIC_ENV
 			else process.env.NEXT_PUBLIC_ENV = previousEnv

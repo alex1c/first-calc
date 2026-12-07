@@ -1,13 +1,14 @@
 /**
- * W3 Morse audio defaults, ranges, and safety bounds.
+ * Morse audio defaults, ranges, and safety bounds.
  *
- * Timing still comes from the W1 domain engine. These values only
- * constrain the browser adapter, WAV allocation, and UI controls.
- * Farnsworth / effective WPM controls stay deferred to W7.
+ * Timing still comes from the domain engine. These values constrain the
+ * browser adapter, WAV allocation, and UI controls. W7 adds optional
+ * effective WPM for Farnsworth trainers.
  */
 
 export const MORSE_AUDIO_DEFAULTS = {
 	characterWpm: 20,
+	effectiveWpm: 20,
 	frequencyHz: 600,
 	/** Moderate playback level on a 0–1 linear gain scale. */
 	volume: 0.35,
@@ -39,6 +40,11 @@ export const MORSE_TONE_RAMP_MS = 5
 
 export type MorseAudioSettings = {
 	characterWpm: number
+	/**
+	 * Overall PARIS speed. When lower than characterWpm, letter/word gaps
+	 * stretch using the ARRL Farnsworth formula.
+	 */
+	effectiveWpm: number
 	frequencyHz: number
 	volume: number
 }
@@ -55,17 +61,27 @@ function clampFinite (
 	return Math.min(max, Math.max(min, value))
 }
 
-/** Clamp UI / caller settings into the published W3 ranges. */
+/** Clamp UI / caller settings into the published ranges. */
 export function clampMorseAudioSettings (
 	input: Partial<MorseAudioSettings> = {},
 ): MorseAudioSettings {
+	const characterWpm = clampFinite(
+		input.characterWpm ?? MORSE_AUDIO_DEFAULTS.characterWpm,
+		MORSE_AUDIO_RANGES.wpmMin,
+		MORSE_AUDIO_RANGES.wpmMax,
+		MORSE_AUDIO_DEFAULTS.characterWpm,
+	)
+	const requestedEffective =
+		input.effectiveWpm ?? input.characterWpm ?? MORSE_AUDIO_DEFAULTS.effectiveWpm
+	const effectiveWpm = clampFinite(
+		requestedEffective,
+		MORSE_AUDIO_RANGES.wpmMin,
+		characterWpm,
+		Math.min(characterWpm, MORSE_AUDIO_DEFAULTS.effectiveWpm),
+	)
 	return {
-		characterWpm: clampFinite(
-			input.characterWpm ?? MORSE_AUDIO_DEFAULTS.characterWpm,
-			MORSE_AUDIO_RANGES.wpmMin,
-			MORSE_AUDIO_RANGES.wpmMax,
-			MORSE_AUDIO_DEFAULTS.characterWpm,
-		),
+		characterWpm,
+		effectiveWpm,
 		frequencyHz: clampFinite(
 			input.frequencyHz ?? MORSE_AUDIO_DEFAULTS.frequencyHz,
 			MORSE_AUDIO_RANGES.frequencyMin,
@@ -81,7 +97,7 @@ export function clampMorseAudioSettings (
 	}
 }
 
-/** True when a timeline is within the W3 playback / WAV duration cap. */
+/** True when a timeline is within the playback / WAV duration cap. */
 export function isWithinMorsePlaybackLimit (durationMs: number): boolean {
 	return (
 		Number.isFinite(durationMs) &&

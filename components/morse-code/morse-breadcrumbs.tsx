@@ -63,6 +63,18 @@ export function MorseBreadcrumbs ({
 			label: t('morse-code.ui.nav.practice'),
 		})
 	}
+	if (page === 'kochTrainer') {
+		items.push({
+			href: morseLocalePath(locale, 'kochTrainer'),
+			label: t('morse-code.ui.nav.koch'),
+		})
+	}
+	if (page === 'farnsworthTrainer') {
+		items.push({
+			href: morseLocalePath(locale, 'farnsworthTrainer'),
+			label: t('morse-code.ui.nav.farnsworth'),
+		})
+	}
 
 	return (
 		<nav

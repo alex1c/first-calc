@@ -29,6 +29,8 @@ const SEO_PAGE_KEYS: Record<MorseSeoPageId, string> = {
 	'MC-AU': 'audio',
 	'MC-TRN': 'trainer',
 	'MC-PR': 'practice',
+	'MC-KOCH': 'koch',
+	'MC-FARN': 'farnsworth',
 }
 
 function interpolateFaq (

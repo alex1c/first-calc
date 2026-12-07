@@ -11,7 +11,11 @@
 		"trainerTitle": "Treinador de código Morse | First Calc",
 		"trainerDescription": "Aprenda caracteres Morse internacionais e russos com reconhecimento de áudio, retorno imediato e progresso local.",
 		"practiceTitle": "Prática de código Morse | First Calc",
-		"practiceDescription": "Pratique letras, dígitos, grupos mistos, palavras e frases Morse com repetição e estatísticas locais da sessão."
+		"practiceDescription": "Pratique letras, dígitos, grupos mistos, palavras e frases Morse com repetição e estatísticas locais da sessão.",
+		"kochTitle": "Treinador Morse Koch | First Calc",
+		"kochDescription": "Treine Morse com o método Koch: introdução progressiva, velocidade configurável e liberação por precisão.",
+		"farnsworthTitle": "Treinador Morse Farnsworth | First Calc",
+		"farnsworthDescription": "Pratique Morse com WPM de caractere e efetiva independentes no espaçamento Farnsworth ARRL PARIS."
 	},
 	"hub": {
 		"eyebrow": "Ferramentas de código Morse",
@@ -27,7 +31,11 @@
 		"openTrainer": "Abrir treinador",
 		"openPractice": "Abrir prática",
 		"trainerBlurb": "Aprenda caracteres ouvindo, escolhendo o símbolo ouvido e salvando o progresso local das lições.",
-		"practiceBlurb": "Pratique letras, dígitos, grupos mistos, palavras e frases verificadas."
+		"practiceBlurb": "Pratique letras, dígitos, grupos mistos, palavras e frases verificadas.",
+		"openKoch": "Abrir treinador Koch",
+		"openFarnsworth": "Abrir treinador Farnsworth",
+		"kochBlurb": "Introduza caracteres gradualmente e libere o próximo após sessões precisas de reconhecimento.",
+		"farnsworthBlurb": "Mantenha velocidade rápida do caractere e alongue as pausas entre letras e palavras para ouvir com mais clareza."
 	},
 	"promo": {
 		"title": "Treinador Morse na RuStore",
@@ -44,7 +52,9 @@
 		"home": "Início",
 		"breadcrumb": "Trilha de navegação",
 		"trainer": "Treinador",
-		"practice": "Prática"
+		"practice": "Prática",
+		"koch": "Treinador Koch",
+		"farnsworth": "Treinador Farnsworth"
 	},
 	"translator": {
 		"h1": "Tradutor de código Morse",
@@ -124,8 +134,11 @@
 		"playError": "Não foi possível iniciar a reprodução de áudio neste navegador.",
 		"durationEmpty": "A duração estimada aparece depois que você digita Morse reproduzível.",
 		"durationValue": "Duração estimada: {duration}",
-		"timingNote": "A velocidade de caracteres usa a temporização internacional do Morse. Esta versão não oferece WPM efetivo nem espaçamento Farnsworth.",
-		"defaultsHint": "Padrões: {wpm} WPM e {hz} Hz."
+		"timingNote": "A velocidade do caractere usa o timing Morse internacional. Para WPM efetiva independente, abra o treinador Farnsworth.",
+		"defaultsHint": "Padrões: {wpm} WPM e {hz} Hz.",
+		"characterWpm": "Velocidade do caractere",
+		"effectiveWpm": "Velocidade efetiva",
+		"timingNoteFarnsworth": "Os elementos do caractere mantêm a WPM do caractere. As pausas de letra e palavra seguem a fórmula Farnsworth ARRL PARIS para que a velocidade geral coincida com a WPM efetiva."
 	},
 	"share": {
 		"share": "Compartilhar ferramenta",
@@ -199,5 +212,49 @@
 		"sessionComplete": "Prática concluída",
 		"accuracy": "Precisão dos itens: {percent}%",
 		"characterAccuracy": "Precisão dos caracteres: {percent}%"
+	},
+	"koch": {
+		"h1": "Treinador Morse Koch",
+		"intro": "Comece com dois caracteres, ouça, escolha o que ouviu e libere o próximo após uma sessão sólida. O progresso fica neste dispositivo.",
+		"explain": "O método Koch mantém a velocidade de treino relativamente alta e só adiciona caracteres após reconhecer com precisão o conjunto atual.",
+		"order": "O latim segue a ordem clássica de Koch. O russo segue a sequência Morse verificada do treinador.",
+		"sessionNote": "Cada sessão toca {count} caracteres do conjunto liberado. Alcance {percent}% de precisão para liberar o próximo.",
+		"progressSaved": "O progresso Koch é armazenado apenas neste navegador.",
+		"progressLoading": "Carregando o progresso Koch local.",
+		"level": "Nível {current} de {total} caracteres",
+		"symbols": "Caracteres liberados: {symbols}",
+		"nextUnlock": "Próxima liberação: {symbol}",
+		"ready": "Todos os caracteres deste alfabeto estão liberados.",
+		"start": "Iniciar sessão Koch",
+		"questionProgress": "Pergunta {current} de {total}",
+		"replay": "Repetir",
+		"correct": "Correto.",
+		"incorrect": "Quase. O caractere era {answer}.",
+		"next": "Próximo",
+		"sessionComplete": "Sessão concluída",
+		"accuracy": "Precisão: {percent}%",
+		"promoted": "Novo caractere liberado: {symbol}",
+		"completed": "Você liberou o conjunto Koch completo deste alfabeto.",
+		"keepPracticing": "Continue praticando. Liberte o próximo caractere com {percent}% ou mais.",
+		"back": "Voltar à configuração Koch"
+	},
+	"farnsworth": {
+		"h1": "Treinador Morse Farnsworth",
+		"intro": "Defina a velocidade do caractere e uma velocidade efetiva mais lenta. As pausas seguem a fórmula ARRL PARIS; a prática permanece local.",
+		"explain": "O timing Farnsworth mantém pontos e traços na WPM do caractere e coloca o tempo extra nas pausas entre letras e palavras.",
+		"methodNote": "Esta ferramenta usa o padrão PARIS (31 unidades de caractere e 19 de espaçamento), não um simples multiplicador de pausa.",
+		"sessionLength": "Comprimento da sessão",
+		"settingsSaved": "As configurações Farnsworth são armazenadas apenas neste navegador.",
+		"settingsLoading": "Carregando as configurações Farnsworth locais.",
+		"gapSummary": "Em {characterWpm} / {effectiveWpm} WPM, a pausa de letra é {letterGapMs} ms e a de palavra {wordGapMs} ms.",
+		"start": "Iniciar prática Farnsworth",
+		"questionProgress": "Pergunta {current} de {total}",
+		"replay": "Repetir",
+		"correct": "Correto.",
+		"incorrect": "Quase. O caractere era {answer}.",
+		"next": "Próximo",
+		"sessionComplete": "Prática concluída",
+		"accuracy": "Precisão: {percent}%",
+		"back": "Voltar à configuração Farnsworth"
 	}
 }

@@ -2,10 +2,14 @@
  * International Morse timing + WPM + Farnsworth spacing.
  * Single source of truth — UI must not hardcode unit ratios.
  *
- * Provenance: alex1c/morseCodeRuStore `src/domain/morse/timing.ts`
- * at SHA c589522441a8b29bf3732a54c750f34899458d3a.
- * Farnsworth uses a simplified letter/word gap multiplier.
- * This is **not** a verified ARRL PARIS effective-WPM redistributor (W7).
+ * Provenance:
+ * - Base timing from alex1c/morseCodeRuStore `src/domain/morse/timing.ts`
+ *   at pin SHA c589522441a8b29bf3732a54c750f34899458d3a (W1).
+ * - ARRL PARIS effective-WPM redistribution verified later on the same
+ *   mobile lineage at SHA af979f6696ee0bd167408638e3440f86cf8cc1db.
+ *   W7 adopts that verified formula; the simplified
+ *   `characterWpm / effectiveWpm` multiplier is retained only as a
+ *   legacy helper and must not be used for Farnsworth trainer claims.
  */
 
 /** Canonical unit ratios (International Morse). */
@@ -15,6 +19,16 @@ export const TIMING_UNITS = {
 	intraSymbolGap: 1,
 	letterGap: 3,
 	wordGap: 7,
+} as const
+
+/**
+ * PARIS standard word: 50 units total.
+ * 31 units are character elements; 19 units are inter-character / word spacing.
+ */
+export const PARIS_UNITS = {
+	characters: 31,
+	spacing: 19,
+	total: 50,
 } as const
 
 /**
@@ -48,6 +62,12 @@ export type TimingModel = {
 	 * 1 = standard International spacing.
 	 */
 	farnsworthMultiplier: number
+	/**
+	 * Overall PARIS speed. Equals characterWpm when spacing is standard.
+	 * Present when the model was built from character + effective WPM or
+	 * derived from a legacy multiplier.
+	 */
+	effectiveWpm: number
 	/** Base unit at character speed (may be fractional before rounding). */
 	unitMs: number
 	dotMs: number
@@ -59,8 +79,13 @@ export type TimingModel = {
 
 export type CreateTimingModelInput = {
 	characterWpm: number
-	/** Defaults to 1. Must be >= 1 for slower spacing; values in (0,1) allowed but unusual. */
+	/** Defaults to 1. Must be > 0. */
 	farnsworthMultiplier?: number
+	/**
+	 * When set, letter/word gaps are redistributed with the ARRL PARIS
+	 * Farnsworth formula. Takes precedence over farnsworthMultiplier.
+	 */
+	effectiveWpm?: number
 }
 
 /**
@@ -71,6 +96,12 @@ export function createTimingModel (
 	input: CreateTimingModelInput,
 ): TimingModel {
 	const characterWpm = input.characterWpm
+	if (input.effectiveWpm != null) {
+		return createTimingModelFromEffectiveWpm(
+			characterWpm,
+			input.effectiveWpm,
+		)
+	}
 	const farnsworthMultiplier = input.farnsworthMultiplier ?? 1
 	if (!(farnsworthMultiplier > 0) || !Number.isFinite(farnsworthMultiplier)) {
 		throw new Error(
@@ -81,6 +112,10 @@ export function createTimingModel (
 	return {
 		characterWpm,
 		farnsworthMultiplier,
+		effectiveWpm: effectiveWpmFromMultiplier(
+			characterWpm,
+			farnsworthMultiplier,
+		),
 		unitMs,
 		dotMs: durationMsFromUnits(TIMING_UNITS.dot, unitMs),
 		dashMs: durationMsFromUnits(TIMING_UNITS.dash, unitMs),
@@ -99,25 +134,133 @@ export function createTimingModel (
 }
 
 /**
+ * ARRL Farnsworth timing from the PARIS standard.
+ * Characters keep characterWpm. Extra time needed to reach effectiveWpm
+ * is placed only into the 19 PARIS spacing units.
+ */
+export function createTimingModelFromEffectiveWpm (
+	characterWpm: number,
+	effectiveWpm: number,
+): TimingModel {
+	if (!(characterWpm > 0) || !Number.isFinite(characterWpm)) {
+		throw new Error(
+			`characterWpm must be a positive finite number, got ${characterWpm}`,
+		)
+	}
+	if (!(effectiveWpm > 0) || !Number.isFinite(effectiveWpm)) {
+		throw new Error(
+			`effectiveWpm must be a positive finite number, got ${effectiveWpm}`,
+		)
+	}
+	const unitMs = unitMsFromWpm(characterWpm)
+	const clampedEffective = Math.min(effectiveWpm, characterWpm)
+	let spacingUnitMs = unitMs
+	if (clampedEffective < characterWpm) {
+		const wordDurationMs = 60_000 / clampedEffective
+		const characterPortionMs = PARIS_UNITS.characters * unitMs
+		const remainingMs = Math.max(0, wordDurationMs - characterPortionMs)
+		spacingUnitMs = remainingMs / PARIS_UNITS.spacing
+	}
+	const farnsworthMultiplier = spacingUnitMs / unitMs
+	return {
+		characterWpm,
+		farnsworthMultiplier,
+		effectiveWpm: clampedEffective,
+		unitMs,
+		dotMs: durationMsFromUnits(TIMING_UNITS.dot, unitMs),
+		dashMs: durationMsFromUnits(TIMING_UNITS.dash, unitMs),
+		intraGapMs: durationMsFromUnits(TIMING_UNITS.intraSymbolGap, unitMs),
+		letterGapMs: Math.round(TIMING_UNITS.letterGap * spacingUnitMs),
+		wordGapMs: Math.round(TIMING_UNITS.wordGap * spacingUnitMs),
+	}
+}
+
+/**
+ * Resolve a stored effective WPM, falling back to the legacy multiplier.
+ * Missing values never rewrite persisted data by themselves.
+ */
+export function resolveEffectiveWpm (input: {
+	characterWpm: number
+	farnsworthMultiplier: number
+	effectiveWpm?: number | null
+}): number {
+	if (
+		typeof input.effectiveWpm === 'number' &&
+		Number.isFinite(input.effectiveWpm)
+	) {
+		return Math.min(input.characterWpm, Math.round(input.effectiveWpm))
+	}
+	return effectiveWpmFromMultiplier(
+		input.characterWpm,
+		input.farnsworthMultiplier,
+	)
+}
+
+/**
+ * Overall PARIS speed produced by a legacy Farnsworth multiplier.
+ * Character elements stay at characterWpm; only the 19 spacing units stretch.
+ */
+export function effectiveWpmFromMultiplier (
+	characterWpm: number,
+	farnsworthMultiplier: number,
+): number {
+	const unitMs = unitMsFromWpm(characterWpm)
+	const multiplier = Math.max(farnsworthMultiplier, 1)
+	const wordMs =
+		PARIS_UNITS.characters * unitMs +
+		PARIS_UNITS.spacing * unitMs * multiplier
+	const derived = 60_000 / wordMs
+	const capped = Math.min(characterWpm, derived)
+	if (capped < 5) {
+		return Number(capped.toFixed(2))
+	}
+	return Math.round(capped)
+}
+
+/** Minimum speed the user can choose. Actual Farnsworth speed may be lower. */
+export const MIN_SELECTABLE_WPM = 5
+
+/** Whole WPM used by steppers and playback decisions. */
+export function selectableEffectiveWpm (input: {
+	characterWpm: number
+	farnsworthMultiplier: number
+	effectiveWpm?: number | null
+}): number {
+	return Math.max(
+		MIN_SELECTABLE_WPM,
+		Math.round(resolveEffectiveWpm(input)),
+	)
+}
+
+/** Keep the legacy multiplier field aligned with character/effective speeds. */
+export function multiplierFromEffectiveWpm (
+	characterWpm: number,
+	effectiveWpm: number,
+): number {
+	const model = createTimingModelFromEffectiveWpm(characterWpm, effectiveWpm)
+	return Number(model.farnsworthMultiplier.toFixed(3))
+}
+
+/**
  * Compatibility helper for Phase 1 preferences
  * (`targetWpm` + `farnsworthMultiplier`).
  */
 export function createTimingModelFromPreferences (prefs: {
 	targetWpm: number
 	farnsworthMultiplier: number
+	effectiveWpm?: number
 }): TimingModel {
 	return createTimingModel({
 		characterWpm: prefs.targetWpm,
 		farnsworthMultiplier: prefs.farnsworthMultiplier,
+		effectiveWpm: prefs.effectiveWpm,
 	})
 }
 
 /**
- * Optional future-facing API: derive a Farnsworth multiplier from
- * characterWpm + effectiveWpm (effective <= character).
- *
+ * Legacy helper retained for older callers.
  * Uses a simplified gap scale: multiplier = characterWpm / effectiveWpm.
- * Documented in docs/morse-reference.md — not a full ARRL PARIS redistributor.
+ * Do not use this for W7 Farnsworth trainer claims.
  */
 export function farnsworthMultiplierFromSpeeds (
 	characterWpm: number,

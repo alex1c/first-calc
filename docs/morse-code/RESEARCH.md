@@ -18,7 +18,7 @@
 ## Distinctions
 
 - **Finding:** Cross-alphabet pattern collisions exist (e.g. `.-` → А/A; `-..-` → Ь/X). Decode needs an explicit primary alphabet.
-- **Finding:** PARIS unit timing is implemented; simplified Farnsworth is not full effective-WPM redistribution.
+- **Finding:** PARIS unit timing is implemented. W7 Farnsworth trainers use ARRL PARIS effective-WPM redistribution; the simplified gap multiplier remains legacy-only.
 - **Hypothesis:** Translator + alphabet + audio is the first organic cluster (unquantified).
 - **Not in scope:** Invented competitor rankings or keyword quotas.
 

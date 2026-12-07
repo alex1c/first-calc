@@ -180,7 +180,7 @@
 			},
 			{
 				"question": "Are Koch or Farnsworth methods included?",
-				"answer": "No. This trainer uses character lessons and audio recognition. Koch, Farnsworth, and effective WPM stay deferred."
+				"answer": "Koch and Farnsworth trainers are available as separate tools on this site. This page focuses on character lessons and audio recognition."
 			},
 			{
 				"question": "Where is my progress stored?",
@@ -231,6 +231,84 @@
 		"exampleBody": "A short Latin word such as CODE can be played, replayed, and checked against what you type.",
 		"timingHeading": "Timing used for practice audio",
 		"timingBody": "Practice uses the same International ratios. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
+	},
+	"koch": {
+		"title": "Koch Morse Trainer | First Calc",
+		"description": "Train Morse with the Koch method: progressive character introduction, configurable speed, and accuracy-based unlocks.",
+		"definition": "The Koch Morse Trainer introduces International or Russian characters gradually. You listen at a usable speed, identify the heard character, and unlock the next character after accurate sessions.",
+		"sections": [
+			{
+				"heading": "Progressive character introduction",
+				"body": "Training starts with two characters from the documented Koch order. New characters are added only after a full finite session meets the accuracy threshold."
+			},
+			{
+				"heading": "Recognition practice",
+				"body": "Each session plays characters from the unlocked set. You choose the matching symbol, replay if needed, and see immediate feedback."
+			},
+			{
+				"heading": "Local progress",
+				"body": "Unlocked character counts stay in this browser per alphabet. Answers are not placed in the URL or analytics."
+			}
+		],
+		"faq": [
+			{
+				"question": "How does Koch progression work here?",
+				"answer": "A complete 20-question session at 90% accuracy or higher unlocks one new character. Incomplete sessions never promote."
+			},
+			{
+				"question": "Is the alphabet tied to page language?",
+				"answer": "No. Latin and Russian Morse remain independent of the interface language."
+			},
+			{
+				"question": "Where is Koch progress stored?",
+				"answer": "Progress stays in local browser storage on this device. It is not sent to the server."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "A Latin Koch set may begin with K and M. After accurate recognition of that set, the next character in the documented order unlocks.",
+		"timingHeading": "Timing used for Koch audio",
+		"timingBody": "Character elements use International ratios. Optional effective WPM redistributes letter and word gaps with the ARRL PARIS Farnsworth formula. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
+	},
+	"farnsworth": {
+		"title": "Farnsworth Morse Trainer | First Calc",
+		"description": "Practice Morse with independent character and effective WPM using ARRL PARIS Farnsworth spacing.",
+		"definition": "The Farnsworth Morse Trainer keeps character elements fast while stretching letter and word gaps so overall PARIS speed matches the chosen effective WPM.",
+		"sections": [
+			{
+				"heading": "Independent speed controls",
+				"body": "Character WPM sets dots, dashes, and intra-character gaps. Effective WPM sets the overall listening pace by redistributing spacing time."
+			},
+			{
+				"heading": "ARRL PARIS timing",
+				"body": "Extra time needed for a slower effective speed is placed into the 19 PARIS spacing units. This is not a simple characterWpm/effectiveWpm gap multiplier."
+			},
+			{
+				"heading": "Recognition practice",
+				"body": "Listen to letters from the selected alphabet, choose the heard character, and review local session accuracy."
+			}
+		],
+		"faq": [
+			{
+				"question": "Which Farnsworth formula is used?",
+				"answer": "ARRL PARIS redistribution: 31 character units keep character WPM; remaining time fills 19 spacing units to reach effective WPM."
+			},
+			{
+				"question": "Can effective WPM exceed character WPM?",
+				"answer": "No. Effective speed is clamped to character speed so gaps never shrink below standard International spacing."
+			},
+			{
+				"question": "Are answers uploaded?",
+				"answer": "No. Answers and settings stay in this browser."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "At 18 character WPM and 12 effective WPM, dots and dashes stay at 18 WPM while letter and word gaps lengthen so the overall PARIS pace is 12 WPM.",
+		"timingHeading": "Timing used for Farnsworth audio",
+		"timingBody": "Dot 1, dash 3, and intra-character gap 1 stay at character speed. Letter and word gaps follow PARIS Farnsworth spacing. At {wpm} WPM the character unit is {unitMs} ms.",
 		"tablesHeading": "Engine-backed reference tables"
 	}
 }

@@ -180,7 +180,7 @@
 			},
 			{
 				"question": "Koch veya Farnsworth yöntemleri var mı?",
-				"answer": "Hayır. Koch, Farnsworth ve etkin hız ertelenmiştir."
+				"answer": "Koch ve Farnsworth eğitmenleri bu sitede ayrı araçlar olarak sunulur. Bu sayfa karakter derslerine ve sesle tanımaya odaklanır."
 			},
 			{
 				"question": "İlerleme nerede saklanır?",
@@ -232,5 +232,83 @@
 		"timingHeading": "Ses için kullanılan süreler",
 		"timingBody": "Nokta 1, çizgi 3, karakter içi boşluk 1, harfler arası 3, sözcükler arası 7. {wpm} WPM’de birim {unitMs} ms sürer.",
 		"tablesHeading": "Motor referans tabloları"
+	},
+	"koch": {
+		"title": "Koch Mors eğitmeni | First Calc",
+		"description": "Koch yöntemiyle Mors çalışın: kademeli karakterler, ayarlanabilir hız ve doğruluğa göre açılma.",
+		"definition": "İki karakterle başlayın, dinleyin, duyduğunuzu seçin ve güçlü bir oturumdan sonra sonrakini açın. İlerleme bu cihazda kalır.",
+		"sections": [
+			{
+				"heading": "Koch yöntemi eğitim hızını oldukça yüksek tutar ",
+				"body": "Koch yöntemi eğitim hızını oldukça yüksek tutar ve karakterleri yalnızca mevcut set doğru tanındığında ekler."
+			},
+			{
+				"heading": "Recognition practice",
+				"body": "Her oturum açık setinizden 20 karakter çalar. Sonrakini açmak için %90 doğruluğa ulaşın."
+			},
+			{
+				"heading": "Local progress",
+				"body": "Koch ilerlemesi yalnızca bu tarayıcıda saklanır."
+			}
+		],
+		"faq": [
+			{
+				"question": "How does Koch progression work here?",
+				"answer": "Her oturum açık setinizden 20 karakter çalar. Sonrakini açmak için %90 doğruluğa ulaşın."
+			},
+			{
+				"question": "Is the alphabet tied to page language?",
+				"answer": "No. Latin and Russian Morse remain independent of the interface language."
+			},
+			{
+				"question": "Where is Koch progress stored?",
+				"answer": "Koch ilerlemesi yalnızca bu tarayıcıda saklanır."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "Latin klasik Koch sırasını izler. Rusça, doğrulanmış eğitmen Mors dizisini izler.",
+		"timingHeading": "Timing used for Koch audio",
+		"timingBody": "Character elements use International ratios. Optional effective WPM redistributes letter and word gaps with the ARRL PARIS Farnsworth formula. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
+	},
+	"farnsworth": {
+		"title": "Farnsworth Mors eğitmeni | First Calc",
+		"description": "ARRL PARIS Farnsworth aralığıyla bağımsız karakter ve etkili WPM kullanarak Mors çalışın.",
+		"definition": "Karakter hızını ve daha yavaş etkili hızı ayarlayın. Aralıklar ARRL PARIS formülünü izler; pratik yerel kalır.",
+		"sections": [
+			{
+				"heading": "Independent speed controls",
+				"body": "Farnsworth zamanlaması nokta ve çizgileri karakter WPM’de tutar; ekstra süreyi harf ve sözcük aralarına koyar."
+			},
+			{
+				"heading": "ARRL PARIS timing",
+				"body": "Bu araç basit bir aralık çarpanı yerine PARIS standardını (31 karakter ve 19 aralık birimi) kullanır."
+			},
+			{
+				"heading": "Recognition practice",
+				"body": "Farnsworth ayarları yalnızca bu tarayıcıda saklanır."
+			}
+		],
+		"faq": [
+			{
+				"question": "Which Farnsworth formula is used?",
+				"answer": "Bu araç basit bir aralık çarpanı yerine PARIS standardını (31 karakter ve 19 aralık birimi) kullanır."
+			},
+			{
+				"question": "Can effective WPM exceed character WPM?",
+				"answer": "No. Effective speed is clamped to character speed so gaps never shrink below standard International spacing."
+			},
+			{
+				"question": "Are answers uploaded?",
+				"answer": "Farnsworth ayarları yalnızca bu tarayıcıda saklanır."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "18 / 12 WPM’de harf aralığı … ms, sözcük aralığı … ms.",
+		"timingHeading": "Timing used for Farnsworth audio",
+		"timingBody": "Dot 1, dash 3, and intra-character gap 1 stay at character speed. Letter and word gaps follow PARIS Farnsworth spacing. At {wpm} WPM the character unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
 	}
 }

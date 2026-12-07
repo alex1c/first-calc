@@ -92,7 +92,8 @@ function finalizePlan (
 
 /**
  * Prepare a domain timeline for playback or WAV export.
- * Settings are clamped; Farnsworth multiplier stays 1 in W3.
+ * When effectiveWpm is below characterWpm, ARRL PARIS Farnsworth spacing
+ * is applied. Equal speeds keep standard International gaps.
  */
 export function prepareMorsePlayback (
 	source: MorsePlaybackSource,
@@ -101,7 +102,7 @@ export function prepareMorsePlayback (
 	const settings = clampMorseAudioSettings(rawSettings)
 	const timing = createTimingModel({
 		characterWpm: settings.characterWpm,
-		farnsworthMultiplier: 1,
+		effectiveWpm: settings.effectiveWpm,
 	})
 
 	if (source.kind === 'code') {
@@ -141,7 +142,7 @@ export function prepareMorsePlayback (
 	return finalizePlan(timeline, settings)
 }
 
-/** Format a duration for UI without claiming effective WPM. */
+/** Format a duration for UI. */
 export function formatMorseDuration (durationMs: number): string {
 	const totalSeconds = Math.max(0, durationMs) / 1000
 	if (totalSeconds < 10) {

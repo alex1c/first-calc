@@ -11,7 +11,11 @@
 		"trainerTitle": "Morsecode-Trainer | First Calc",
 		"trainerDescription": "Internationale und russische Morsezeichen mit Hörtraining, Rückmeldung und lokalem Fortschritt lernen.",
 		"practiceTitle": "Morsecode-Übung | First Calc",
-		"practiceDescription": "Morse-Buchstaben, Ziffern, gemischte Gruppen, Wörter und Phrasen mit Wiederholung und lokaler Sitzungsstatistik üben."
+		"practiceDescription": "Morse-Buchstaben, Ziffern, gemischte Gruppen, Wörter und Phrasen mit Wiederholung und lokaler Sitzungsstatistik üben.",
+		"kochTitle": "Koch-Morse-Trainer | First Calc",
+		"kochDescription": "Morse mit der Koch-Methode trainieren: schrittweise Zeichen, einstellbare Geschwindigkeit und Freischaltung nach Genauigkeit.",
+		"farnsworthTitle": "Farnsworth-Morse-Trainer | First Calc",
+		"farnsworthDescription": "Morse mit unabhängiger Zeichen- und effektiver WPM nach ARRL-PARIS-Farnsworth üben."
 	},
 	"hub": {
 		"eyebrow": "Morsecode-Werkzeuge",
@@ -27,7 +31,11 @@
 		"openTrainer": "Trainer öffnen",
 		"openPractice": "Übung öffnen",
 		"trainerBlurb": "Zeichen hören, das gehörte Symbol wählen und den Lektionsfortschritt lokal speichern.",
-		"practiceBlurb": "Buchstaben, Ziffern, gemischte Gruppen, Wörter und geprüfte Phrasen üben."
+		"practiceBlurb": "Buchstaben, Ziffern, gemischte Gruppen, Wörter und geprüfte Phrasen üben.",
+		"openKoch": "Koch-Trainer öffnen",
+		"openFarnsworth": "Farnsworth-Trainer öffnen",
+		"kochBlurb": "Zeichen schrittweise einführen und das nächste nach genauen Erkennungssitzungen freischalten.",
+		"farnsworthBlurb": "Schnelle Zeichengeschwindigkeit behalten und Buchstaben- sowie Wortpausen für klareres Hören strecken."
 	},
 	"promo": {
 		"title": "Morse-Trainer im RuStore",
@@ -44,7 +52,9 @@
 		"home": "Start",
 		"breadcrumb": "Brotkrumen-Navigation",
 		"trainer": "Trainer",
-		"practice": "Übung"
+		"practice": "Übung",
+		"koch": "Koch-Trainer",
+		"farnsworth": "Farnsworth-Trainer"
 	},
 	"translator": {
 		"h1": "Morsecode-Übersetzer",
@@ -124,8 +134,11 @@
 		"playError": "Die Audiowiedergabe konnte in diesem Browser nicht starten.",
 		"durationEmpty": "Die geschätzte Dauer erscheint, sobald abspielbares Morse eingegeben ist.",
 		"durationValue": "Geschätzte Dauer: {duration}",
-		"timingNote": "Die Zeichengeschwindigkeit folgt der internationalen Morse-Taktung. Effektive WPM und Farnsworth-Pausen gibt es in dieser Version nicht.",
-		"defaultsHint": "Voreinstellung: {wpm} WPM und {hz} Hz."
+		"timingNote": "Die Zeichengeschwindigkeit nutzt internationales Morse-Timing. Für unabhängige effektive WPM öffnen Sie den Farnsworth-Trainer.",
+		"defaultsHint": "Voreinstellung: {wpm} WPM und {hz} Hz.",
+		"characterWpm": "Zeichengeschwindigkeit",
+		"effectiveWpm": "Effektive Geschwindigkeit",
+		"timingNoteFarnsworth": "Zeichenelemente behalten die Zeichen-WPM. Buchstaben- und Wortpausen folgen der ARRL-PARIS-Farnsworth-Formel, damit die Gesamtgeschwindigkeit der effektiven WPM entspricht."
 	},
 	"share": {
 		"share": "Werkzeug teilen",
@@ -199,5 +212,49 @@
 		"sessionComplete": "Übung abgeschlossen",
 		"accuracy": "Aufgabengenauigkeit: {percent}%",
 		"characterAccuracy": "Zeichengenauigkeit: {percent}%"
+	},
+	"koch": {
+		"h1": "Koch-Morse-Trainer",
+		"intro": "Beginnen Sie mit zwei Zeichen, hören Sie zu, wählen Sie das Gehörte und schalten Sie nach einer starken Sitzung das nächste Zeichen frei. Der Fortschritt bleibt auf diesem Gerät.",
+		"explain": "Die Koch-Methode hält das Trainingstempo relativ hoch und fügt Zeichen erst hinzu, wenn der aktuelle Satz genau erkannt wird.",
+		"order": "Latein folgt der klassischen Koch-Reihenfolge. Russisch folgt der geprüften Morse-Sequenz des Trainers.",
+		"sessionNote": "Jede Sitzung spielt {count} Zeichen aus Ihrem freigeschalteten Satz. Erreichen Sie {percent}% Genauigkeit, um das nächste Zeichen freizuschalten.",
+		"progressSaved": "Koch-Fortschritt wird nur in diesem Browser gespeichert.",
+		"progressLoading": "Lokaler Koch-Fortschritt wird geladen.",
+		"level": "Stufe {current} von {total} Zeichen",
+		"symbols": "Freigeschaltete Zeichen: {symbols}",
+		"nextUnlock": "Nächste Freischaltung: {symbol}",
+		"ready": "Alle Zeichen dieses Alphabets sind freigeschaltet.",
+		"start": "Koch-Sitzung starten",
+		"questionProgress": "Frage {current} von {total}",
+		"replay": "Wiederholen",
+		"correct": "Richtig.",
+		"incorrect": "Nicht ganz. Das Zeichen war {answer}.",
+		"next": "Weiter",
+		"sessionComplete": "Sitzung abgeschlossen",
+		"accuracy": "Genauigkeit: {percent}%",
+		"promoted": "Neues Zeichen freigeschaltet: {symbol}",
+		"completed": "Sie haben den vollständigen Koch-Satz für dieses Alphabet freigeschaltet.",
+		"keepPracticing": "Weiter üben. Das nächste Zeichen wird ab {percent}% freigeschaltet.",
+		"back": "Zurück zur Koch-Einrichtung"
+	},
+	"farnsworth": {
+		"h1": "Farnsworth-Morse-Trainer",
+		"intro": "Stellen Sie Zeichengeschwindigkeit und eine langsamere effektive Geschwindigkeit ein. Pausen folgen der ARRL-PARIS-Formel; die Erkennungspraxis bleibt lokal.",
+		"explain": "Farnsworth-Timing behält Punkte und Striche bei Zeichen-WPM und legt die Extrazeit in Buchstaben- und Wortabstände.",
+		"methodNote": "Dieses Werkzeug nutzt den PARIS-Standard (31 Zeicheneinheiten und 19 Abstandseinheiten), nicht einen einfachen Abstandsmultiplikator.",
+		"sessionLength": "Sitzungslänge",
+		"settingsSaved": "Farnsworth-Einstellungen werden nur in diesem Browser gespeichert.",
+		"settingsLoading": "Lokale Farnsworth-Einstellungen werden geladen.",
+		"gapSummary": "Bei {characterWpm} / {effectiveWpm} WPM beträgt der Buchstabenabstand {letterGapMs} ms und der Wortabstand {wordGapMs} ms.",
+		"start": "Farnsworth-Übung starten",
+		"questionProgress": "Frage {current} von {total}",
+		"replay": "Wiederholen",
+		"correct": "Richtig.",
+		"incorrect": "Nicht ganz. Das Zeichen war {answer}.",
+		"next": "Weiter",
+		"sessionComplete": "Übung abgeschlossen",
+		"accuracy": "Genauigkeit: {percent}%",
+		"back": "Zurück zur Farnsworth-Einrichtung"
 	}
 }

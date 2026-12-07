@@ -1,6 +1,7 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — POST-W5 SEO REMEDIATION DEPLOYED — PRODUCTION VERIFIED — PHASE W6 DEPLOYED — PRODUCTION VERIFIED — READY FOR W7  
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — POST-W5 SEO REMEDIATION DEPLOYED — PRODUCTION VERIFIED — PHASE W6 DEPLOYED — PRODUCTION VERIFIED — PHASE W7 COMPLETE — READY FOR RELEASE REVIEW  
+
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **W5A notes:** [`PHASE_W5A_RELEASE_READINESS.md`](./PHASE_W5A_RELEASE_READINESS.md)  
 **W5B notes:** [`PHASE_W5B_PRODUCTION_RELEASE.md`](./PHASE_W5B_PRODUCTION_RELEASE.md)  
@@ -23,7 +24,7 @@
 | **W5B** | Owner-gated merge, exact-SHA deploy, indexing/sitemap, IndexNow prepared | **COMPLETE — PRODUCTION VERIFIED** |
 | **W5C** | IndexNow submission and platform-default analytics/ads | **COMPLETE — READY FOR W6** |
 | **W6** | Trainer + Practice | **DEPLOYED — PRODUCTION VERIFIED — READY FOR W7** |
-| **W7** | Koch / Farnsworth (verified effective timing) | Pending |
+| **W7** | Koch / Farnsworth (verified effective timing) | **COMPLETE — READY FOR RELEASE REVIEW** |
 | **W8** | SEO cluster expansion based on demand | Pending |
 | **W9** | Traffic, monetization, and app conversion analysis | Pending |
 
@@ -112,7 +113,16 @@ English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru
 - WAV export, Share, and playback stay client-side.
 - User text never appears in shared URLs or telemetry payloads.
 - Morse pages stay out of public indexing and sitemap until W4/W5.
-- Farnsworth / effective WPM remain deferred to W7.
+- Farnsworth / effective WPM were delivered in W7.
+
+## W7 exit criteria
+
+- Koch and Farnsworth trainers reuse verified mobile algorithms with dual-SHA provenance.
+- `/morse-code/koch-trainer` and `/morse-code/farnsworth-trainer` exist in all 10 approved languages.
+- Farnsworth timing uses ARRL PARIS redistribution, not the simplified gap multiplier.
+- LATIN/RU alphabet selection stays independent of interface language.
+- New routes stay noindex and outside sitemap until owner release GO.
+- Existing 60 Morse and 59 Shift Work sitemap variants remain unchanged.
 
 ## W2 exit criteria
 

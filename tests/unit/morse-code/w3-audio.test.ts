@@ -100,6 +100,7 @@ describe('clampMorseAudioSettings', () => {
 	it('keeps W3 defaults and clamps out-of-range values', () => {
 		expect(clampMorseAudioSettings()).toEqual({
 			characterWpm: 20,
+			effectiveWpm: 20,
 			frequencyHz: 600,
 			volume: MORSE_AUDIO_DEFAULTS.volume,
 		})
@@ -111,6 +112,7 @@ describe('clampMorseAudioSettings', () => {
 			}),
 		).toEqual({
 			characterWpm: 5,
+			effectiveWpm: 5,
 			frequencyHz: 1000,
 			volume: 1,
 		})
