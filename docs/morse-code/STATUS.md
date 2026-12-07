@@ -13,6 +13,7 @@
 | **Next** | Owner W7 release review (indexing / sitemap / deploy stay gated) |
 | **Branch** | `feature/morse-w7-koch-farnsworth` |
 | **Production HEAD** | `fc3225923b2f123890c481c7e6058c326dfdc8b4` (W6 still live) |
+| **W7 implementation HEAD** | `910324d34604662c6f73f667825adf6edd190cf4` |
 | **W7 implementation base** | `0d1f5e843d74e5252c670293b7c8809362e8641e` (`origin/main` / W6 docs checkpoint) |
 | **Mobile domain pin** | `c589522441a8b29bf3732a54c750f34899458d3a` |
 | **Koch + ARRL PARIS pin** | `af979f6696ee0bd167408638e3440f86cf8cc1db` (descendant; mobile repo not modified) |
