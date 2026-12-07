@@ -12,7 +12,7 @@ export const MORSE_INDEXNOW_REQUIREMENTS = {
 	noGuaranteedIndexing: true,
 	productionIntegrationAuthorized: true,
 	notes:
-		'W5C owner GO authorizes IndexNow for the 40 release-approved Morse canonicals after live sitemap verification. Acceptance is not indexing. Never submit noindex, staging, unpublished locales, or message-bearing URLs.',
+		'W6 owner GO authorizes IndexNow for the 20 new trainer/practice canonicals after live sitemap verification of all 60 Morse URLs. Acceptance is not indexing. Never submit noindex, staging, unpublished locales, or message-bearing URLs.',
 } as const
 
 export const MORSE_POST_RELEASE_SEARCH_CRAWLERS = [

@@ -2,8 +2,8 @@
  * Morse Code SEO page registry (Phase W4).
  *
  * Single source of metadata, hreflang coverage, and sitemap eligibility.
- * W5B marks the four shipped pages release-approved so indexing and
- * sitemap inclusion can follow the public release gate.
+ * W5B marks the first four shipped pages release-approved. W6 release
+ * promotes trainer and practice so indexing and sitemap can follow.
  */
 
 import {
@@ -121,7 +121,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			tr: 'Latin veya Kiril alfabeyi açıkça seçerek metni Mors’a, Mors’u metne çevirin.',
 			id: 'Ubah teks ke Morse dan Morse ke teks dengan pilihan alfabet Latin atau Rusia yang eksplisit.',
 		},
-		relatedPageIds: ['MC-HUB', 'MC-AB', 'MC-AU'],
+		relatedPageIds: ['MC-HUB', 'MC-AB', 'MC-AU', 'MC-TRN', 'MC-PR'],
 		breadcrumbParentId: 'MC-HUB',
 		breadcrumbLabelFallback: 'Translator',
 		localizedBreadcrumbLabel: {
@@ -177,7 +177,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			tr: 'Latin, Rus, rakam ve noktalama için arama ve kopyalama özellikli etkileşimli tablolar.',
 			id: 'Tabel interaktif huruf Latin, Rusia, angka, dan tanda baca dengan pencarian dan salin.',
 		},
-		relatedPageIds: ['MC-HUB', 'MC-TR', 'MC-AU'],
+		relatedPageIds: ['MC-HUB', 'MC-TR', 'MC-AU', 'MC-TRN', 'MC-PR'],
 		breadcrumbParentId: 'MC-HUB',
 		breadcrumbLabelFallback: 'Alphabet',
 		localizedBreadcrumbLabel: {
@@ -233,7 +233,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			tr: 'Metin veya Mors’u zamanlanmış tonlar olarak çalın ve tarayıcıda WAV dosyası indirin.',
 			id: 'Putar teks atau Morse sebagai nada berwaktu dan unduh berkas WAV di peramban.',
 		},
-		relatedPageIds: ['MC-HUB', 'MC-TR', 'MC-AB'],
+		relatedPageIds: ['MC-HUB', 'MC-TR', 'MC-AB', 'MC-TRN', 'MC-PR'],
 		breadcrumbParentId: 'MC-HUB',
 		breadcrumbLabelFallback: 'Audio generator',
 		localizedBreadcrumbLabel: {
@@ -259,7 +259,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 		primaryIntent: 'Learn Morse characters by listening and choosing the heard symbol',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.trainer.title',
 		descriptionKey: 'morse-code.seo.trainer.description',
@@ -306,7 +306,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			id: 'Pelatih',
 		},
 		privacySurface: 'morse',
-		notes: 'W6 implementation. Remains noindex and sitemap-excluded until a later release approval.',
+		notes: 'W6 release. Indexable and sitemap-included with the other Morse tools.',
 	},
 	{
 		id: 'MC-PR',
@@ -316,7 +316,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 		primaryIntent: 'Practice Morse letters, digits, groups, words, and phrases',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.practice.title',
 		descriptionKey: 'morse-code.seo.practice.description',
@@ -363,7 +363,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 			id: 'Latihan',
 		},
 		privacySurface: 'morse',
-		notes: 'W6 implementation. Remains noindex and sitemap-excluded until a later release approval.',
+		notes: 'W6 release. Indexable and sitemap-included with the other Morse tools.',
 	},
 ]
 

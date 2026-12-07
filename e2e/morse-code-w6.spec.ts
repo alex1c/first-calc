@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test'
 import { MORSE_UI_LOCALES, morseLocalePath } from '../lib/morse-code/paths'
 
 test.describe('Morse Code W6', () => {
-	test('all 20 new localized trainer and practice routes are available and noindex', async ({
+	test('all 20 new localized trainer and practice routes are available and indexable', async ({
 		page,
 	}) => {
 		for (const locale of MORSE_UI_LOCALES) {
@@ -18,22 +18,37 @@ test.describe('Morse Code W6', () => {
 				await expect(page.locator('h1')).toBeVisible()
 				await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 					'content',
-					/noindex/i,
+					/index,\s*follow/i,
 				)
 				await expect(
 					page.locator('link[rel="canonical"]'),
 				).toHaveAttribute(
 					'href',
-					`https://first-calc.com${path === '/morse-code/trainer' || path === '/morse-code/practice' ? path : path}`,
+					`https://first-calc.com${path}`,
 				)
 				await expect(
 					page.locator('link[rel="alternate"][hreflang="en"]'),
 				).toHaveCount(1)
 				await expect(
+					page.locator('link[rel="alternate"][hreflang="id"]'),
+				).toHaveCount(1)
+				await expect(
 					page.locator('script[type="application/ld+json"]'),
 				).toHaveCount(3)
+				await expect(
+					page.locator('[data-privacy-surface="morse-code"]'),
+				).toHaveCount(1)
 			}
 		}
+
+		const sitemap = await page.request.get('/sitemap.xml')
+		expect(sitemap.ok()).toBeTruthy()
+		const body = await sitemap.text()
+		expect(body).toMatch(/https:\/\/first-calc\.com\/morse-code\/trainer/)
+		expect(body).toMatch(
+			/https:\/\/first-calc\.com\/id\/morse-code\/practice/,
+		)
+		expect(body).not.toMatch(/\/hi\/morse-code/)
 	})
 
 	test('existing Morse hub remains indexable and links to the new tools', async ({

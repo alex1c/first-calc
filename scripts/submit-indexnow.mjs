@@ -94,7 +94,17 @@ async function main () {
 	const isMorseSet =
 		Boolean(args.urlsFile) &&
 		payload.urlList.every((url) => url.includes('/morse-code'))
-	const expectedCount = isMorseSet ? 40 : 59
+	/*
+	 * Morse URL files may be the 20 newly published W6 trainer/practice
+	 * canonicals or the full 60-URL released Morse set. Shift Work stays 59.
+	 */
+	const expectedMorseCounts = [20, 60]
+	if (isMorseSet && !expectedMorseCounts.includes(payload.urlList.length)) {
+		throw new Error(
+			`Expected Morse IndexNow set of 20 or 60 URLs, got ${payload.urlList.length}`,
+		)
+	}
+	const expectedCount = isMorseSet ? payload.urlList.length : 59
 	if (payload.urlList.length !== expectedCount) {
 		throw new Error(
 			`Expected ${expectedCount} URLs, got ${payload.urlList.length}`,
@@ -114,6 +124,14 @@ async function main () {
 		}
 		if (isMorseSet && url.includes('/hi/morse-code')) {
 			throw new Error(`Refusing unpublished Morse URL: ${url}`)
+		}
+		if (
+			isMorseSet &&
+			payload.urlList.length === 20 &&
+			!url.includes('/morse-code/trainer') &&
+			!url.includes('/morse-code/practice')
+		) {
+			throw new Error(`Refusing non-W6 Morse URL in the 20-URL set: ${url}`)
 		}
 	}
 
@@ -145,7 +163,7 @@ async function main () {
 			join(
 				root,
 				isMorseSet
-					? 'docs/morse-code/evidence/w5c/indexnow-submission.json'
+					? 'docs/morse-code/evidence/w6/indexnow-submission.json'
 					: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
 			)
 		mkdirSync(dirname(out), { recursive: true })
@@ -201,9 +219,9 @@ async function main () {
 		args.outFile ||
 		join(
 			root,
-			isMorseSet
-				? 'docs/morse-code/evidence/w5c/indexnow-submission.json'
-				: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
+				isMorseSet
+					? 'docs/morse-code/evidence/w6/indexnow-submission.json'
+					: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
 		)
 	mkdirSync(dirname(out), { recursive: true })
 	writeFileSync(out, JSON.stringify(evidence, null, 2))
