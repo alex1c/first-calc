@@ -25,7 +25,7 @@ import enSeo from '@/locales/en/morse-code/seo.json'
 import ruSeo from '@/locales/ru/morse-code/seo.json'
 
 describe('Morse W4 SEO registry', () => {
-	it('registers all shipped Morse pages as release-approved and indexable', () => {
+	it('registers released Morse pages as indexable and keeps W7 unpublished', () => {
 		expect(MORSE_SEO_PAGES.map((page) => page.id)).toEqual([
 			'MC-HUB',
 			'MC-TR',
@@ -33,9 +33,21 @@ describe('Morse W4 SEO registry', () => {
 			'MC-AU',
 			'MC-TRN',
 			'MC-PR',
+			'MC-KOCH',
+			'MC-FARN',
 		])
-		for (const page of MORSE_SEO_PAGES) {
-			expect(page.releaseStatus).toBe('release-approved')
+		const released = MORSE_SEO_PAGES.filter(
+			(page) => page.releaseStatus === 'release-approved',
+		)
+		expect(released.map((page) => page.id)).toEqual([
+			'MC-HUB',
+			'MC-TR',
+			'MC-AB',
+			'MC-AU',
+			'MC-TRN',
+			'MC-PR',
+		])
+		for (const page of released) {
 			expect(page.availableLocales).toEqual([...MORSE_UI_LOCALES])
 			expect(isMorseIndexable(page)).toBe(true)
 		}

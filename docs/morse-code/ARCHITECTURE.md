@@ -53,7 +53,7 @@ Keep UI, domain logic, localized content, and registry data separate.
 International ratios: dot 1, dash 3, intra 1, letter gap 3, word gap 7.  
 PARIS: `unitMs = 1200 / characterWpm`. Durations use `Math.round`.
 
-Farnsworth currently scales **letter and word gaps only** by `farnsworthMultiplier`. The helper `farnsworthMultiplierFromSpeeds` is `characterWpm / effectiveWpm`. This is a **simplified** model. W1 does **not** claim a standards-compliant effective WPM. Full Koch/Farnsworth verification is W7.
+W7 trainers build timing with `createTimingModelFromEffectiveWpm` (ARRL PARIS): character elements keep `characterWpm`; extra time to reach a slower `effectiveWpm` is placed only into the 19 PARIS spacing units. The legacy helper `farnsworthMultiplierFromSpeeds` (`characterWpm / effectiveWpm`) remains for older callers and must **not** be used for Farnsworth trainer claims. Koch character orders, 90% promotion, and per-alphabet progress live under `lib/morse-code/koch/` (see provenance).
 
 ### Mapping notes
 

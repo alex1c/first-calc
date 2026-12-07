@@ -11,7 +11,11 @@
 		"trainerTitle": "Pelatih kode Morse | First Calc",
 		"trainerDescription": "Pelajari karakter Morse Internasional dan Rusia dengan pengenalan audio, umpan balik, dan kemajuan lokal.",
 		"practiceTitle": "Latihan kode Morse | First Calc",
-		"practiceDescription": "Latih huruf, angka, kelompok campuran, kata, dan frasa Morse dengan putar ulang dan statistik sesi lokal."
+		"practiceDescription": "Latih huruf, angka, kelompok campuran, kata, dan frasa Morse dengan putar ulang dan statistik sesi lokal.",
+		"kochTitle": "Pelatih Morse Koch | First Calc",
+		"kochDescription": "Latih Morse dengan metode Koch: pengenalan karakter bertahap, kecepatan dapat diatur, dan buka kunci berdasarkan akurasi.",
+		"farnsworthTitle": "Pelatih Morse Farnsworth | First Calc",
+		"farnsworthDescription": "Latih Morse dengan WPM karakter dan efektif terpisah menggunakan jarak Farnsworth ARRL PARIS."
 	},
 	"hub": {
 		"eyebrow": "Alat kode Morse",
@@ -27,7 +31,11 @@
 		"openTrainer": "Buka pelatih",
 		"openPractice": "Buka latihan",
 		"trainerBlurb": "Pelajari karakter dengan mendengarkan, memilih simbol yang terdengar, dan menyimpan kemajuan pelajaran secara lokal.",
-		"practiceBlurb": "Latih huruf, angka, kelompok campuran, kata, dan frasa yang terverifikasi."
+		"practiceBlurb": "Latih huruf, angka, kelompok campuran, kata, dan frasa yang terverifikasi.",
+		"openKoch": "Buka pelatih Koch",
+		"openFarnsworth": "Buka pelatih Farnsworth",
+		"kochBlurb": "Perkenalkan karakter secara bertahap dan buka yang berikutnya setelah sesi pengenalan yang akurat.",
+		"farnsworthBlurb": "Pertahankan kecepatan karakter yang cepat sambil memperpanjang jeda huruf dan kata agar lebih mudah didengar."
 	},
 	"promo": {
 		"title": "Pelatih Morse di RuStore",
@@ -44,7 +52,9 @@
 		"home": "Beranda",
 		"breadcrumb": "Jejak navigasi",
 		"trainer": "Pelatih",
-		"practice": "Latihan"
+		"practice": "Latihan",
+		"koch": "Pelatih Koch",
+		"farnsworth": "Pelatih Farnsworth"
 	},
 	"translator": {
 		"h1": "Penerjemah kode Morse",
@@ -124,8 +134,11 @@
 		"playError": "Pemutaran audio tidak dapat dimulai di peramban ini.",
 		"durationEmpty": "Perkiraan durasi muncul setelah Anda memasukkan Morse yang dapat diputar.",
 		"durationValue": "Perkiraan durasi: {duration}",
-		"timingNote": "Kecepatan karakter memakai pewaktuan Morse internasional. Rilis ini tidak menyediakan WPM efektif atau jarak Farnsworth.",
-		"defaultsHint": "Bawaan: {wpm} WPM dan {hz} Hz."
+		"timingNote": "Kecepatan karakter memakai timing Morse Internasional. Untuk WPM efektif terpisah, buka pelatih Farnsworth.",
+		"defaultsHint": "Bawaan: {wpm} WPM dan {hz} Hz.",
+		"characterWpm": "Kecepatan karakter",
+		"effectiveWpm": "Kecepatan efektif",
+		"timingNoteFarnsworth": "Elemen karakter tetap pada WPM karakter. Jeda huruf dan kata mengikuti rumus Farnsworth ARRL PARIS agar kecepatan keseluruhan sesuai WPM efektif."
 	},
 	"share": {
 		"share": "Bagikan alat",
@@ -199,5 +212,49 @@
 		"sessionComplete": "Latihan selesai",
 		"accuracy": "Akurasi butir: {percent}%",
 		"characterAccuracy": "Akurasi karakter: {percent}%"
+	},
+	"koch": {
+		"h1": "Pelatih Morse Koch",
+		"intro": "Mulai dengan dua karakter, dengarkan, pilih yang Anda dengar, dan buka karakter berikutnya setelah sesi yang kuat. Kemajuan tetap di perangkat ini.",
+		"explain": "Metode Koch menjaga kecepatan latihan cukup tinggi dan menambah karakter hanya setelah set saat ini dikenali dengan akurat.",
+		"order": "Latin mengikuti urutan Koch klasik. Rusia mengikuti urutan Morse terverifikasi dari pelatih.",
+		"sessionNote": "Setiap sesi memutar {count} karakter dari set yang terbuka. Capai akurasi {percent}% untuk membuka karakter berikutnya.",
+		"progressSaved": "Kemajuan Koch hanya disimpan di peramban ini.",
+		"progressLoading": "Memuat kemajuan Koch lokal.",
+		"level": "Tingkat {current} dari {total} karakter",
+		"symbols": "Karakter terbuka: {symbols}",
+		"nextUnlock": "Pembukaan berikutnya: {symbol}",
+		"ready": "Semua karakter alfabet ini sudah terbuka.",
+		"start": "Mulai sesi Koch",
+		"questionProgress": "Pertanyaan {current} dari {total}",
+		"replay": "Putar ulang",
+		"correct": "Benar.",
+		"incorrect": "Belum tepat. Karakternya {answer}.",
+		"next": "Berikutnya",
+		"sessionComplete": "Sesi selesai",
+		"accuracy": "Akurasi: {percent}%",
+		"promoted": "Karakter baru dibuka: {symbol}",
+		"completed": "Anda telah membuka set Koch penuh untuk alfabet ini.",
+		"keepPracticing": "Tetap berlatih. Buka karakter berikutnya pada {percent}% atau lebih.",
+		"back": "Kembali ke pengaturan Koch"
+	},
+	"farnsworth": {
+		"h1": "Pelatih Morse Farnsworth",
+		"intro": "Atur kecepatan karakter dan kecepatan efektif yang lebih lambat. Jeda mengikuti rumus ARRL PARIS; latihan tetap lokal.",
+		"explain": "Waktu Farnsworth menjaga titik dan garis pada WPM karakter dan menempatkan waktu ekstra pada jeda huruf dan kata.",
+		"methodNote": "Alat ini menggunakan standar PARIS (31 unit karakter dan 19 unit jarak), bukan pengali jeda sederhana.",
+		"sessionLength": "Panjang sesi",
+		"settingsSaved": "Pengaturan Farnsworth hanya disimpan di peramban ini.",
+		"settingsLoading": "Memuat pengaturan Farnsworth lokal.",
+		"gapSummary": "Pada {characterWpm} / {effectiveWpm} WPM, jeda huruf {letterGapMs} ms dan jeda kata {wordGapMs} ms.",
+		"start": "Mulai latihan Farnsworth",
+		"questionProgress": "Pertanyaan {current} dari {total}",
+		"replay": "Putar ulang",
+		"correct": "Benar.",
+		"incorrect": "Belum tepat. Karakternya {answer}.",
+		"next": "Berikutnya",
+		"sessionComplete": "Latihan selesai",
+		"accuracy": "Akurasi: {percent}%",
+		"back": "Kembali ke pengaturan Farnsworth"
 	}
 }

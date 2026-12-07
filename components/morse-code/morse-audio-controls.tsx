@@ -3,6 +3,7 @@
 /**
  * Shared Morse playback controls.
  * Play always requires a click. Settings stay in local component state.
+ * W7 can expose independent effective WPM for Farnsworth / Koch trainers.
  */
 
 import { createT } from '@/lib/i18n'
@@ -10,6 +11,7 @@ import type { Dictionary } from '@/lib/i18n'
 import {
 	MORSE_AUDIO_DEFAULTS,
 	MORSE_AUDIO_RANGES,
+	clampMorseAudioSettings,
 	type MorseAudioSettings,
 } from '@/lib/morse-code/audio-settings'
 import { formatMorseDuration } from '@/lib/morse-code/prepare-playback'
@@ -25,6 +27,7 @@ export function MorseAudioControls ({
 	onStop,
 	showDownload = false,
 	onDownload,
+	showEffectiveWpm = false,
 }: {
 	dict: Dictionary
 	settings: MorseAudioSettings
@@ -36,8 +39,19 @@ export function MorseAudioControls ({
 	onStop: () => void
 	showDownload?: boolean
 	onDownload?: () => void
+	/** When true, show separate character and effective WPM sliders. */
+	showEffectiveWpm?: boolean
 }) {
 	const t = createT(dict)
+
+	function patchSettings (partial: Partial<MorseAudioSettings>) {
+		onSettingsChange(
+			clampMorseAudioSettings({
+				...settings,
+				...partial,
+			}),
+		)
+	}
 
 	return (
 		<section
@@ -50,10 +64,16 @@ export function MorseAudioControls ({
 			>
 				{t('morse-code.ui.audio.controls')}
 			</h2>
-			<div className="grid gap-4 sm:grid-cols-3">
+			<div
+				className={`grid gap-4 ${
+					showEffectiveWpm ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'
+				}`}
+			>
 				<label className="block text-sm">
 					<span className="font-medium text-slate-800">
-						{t('morse-code.ui.audio.wpm')}
+						{showEffectiveWpm
+							? t('morse-code.ui.audio.characterWpm')
+							: t('morse-code.ui.audio.wpm')}
 					</span>
 					<input
 						type="range"
@@ -62,8 +82,7 @@ export function MorseAudioControls ({
 						step={1}
 						value={settings.characterWpm}
 						onChange={(event) =>
-							onSettingsChange({
-								...settings,
+							patchSettings({
 								characterWpm: Number(event.target.value),
 							})
 						}
@@ -73,6 +92,29 @@ export function MorseAudioControls ({
 						{settings.characterWpm} WPM
 					</span>
 				</label>
+				{showEffectiveWpm ? (
+					<label className="block text-sm">
+						<span className="font-medium text-slate-800">
+							{t('morse-code.ui.audio.effectiveWpm')}
+						</span>
+						<input
+							type="range"
+							min={MORSE_AUDIO_RANGES.wpmMin}
+							max={settings.characterWpm}
+							step={1}
+							value={settings.effectiveWpm}
+							onChange={(event) =>
+								patchSettings({
+									effectiveWpm: Number(event.target.value),
+								})
+							}
+							className="mt-2 w-full"
+						/>
+						<span className="mt-1 block text-slate-600">
+							{settings.effectiveWpm} WPM
+						</span>
+					</label>
+				) : null}
 				<label className="block text-sm">
 					<span className="font-medium text-slate-800">
 						{t('morse-code.ui.audio.frequency')}
@@ -84,8 +126,7 @@ export function MorseAudioControls ({
 						step={10}
 						value={settings.frequencyHz}
 						onChange={(event) =>
-							onSettingsChange({
-								...settings,
+							patchSettings({
 								frequencyHz: Number(event.target.value),
 							})
 						}
@@ -106,8 +147,7 @@ export function MorseAudioControls ({
 						step={0.05}
 						value={settings.volume}
 						onChange={(event) =>
-							onSettingsChange({
-								...settings,
+							patchSettings({
 								volume: Number(event.target.value),
 							})
 						}
@@ -119,7 +159,9 @@ export function MorseAudioControls ({
 				</label>
 			</div>
 			<p className="text-sm text-slate-600">
-				{t('morse-code.ui.audio.timingNote')}
+				{showEffectiveWpm
+					? t('morse-code.ui.audio.timingNoteFarnsworth')
+					: t('morse-code.ui.audio.timingNote')}
 			</p>
 			<p className="text-sm text-slate-700" data-morse-duration>
 				{durationMs === null

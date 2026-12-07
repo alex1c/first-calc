@@ -11,7 +11,11 @@
 		"trainerTitle": "Entraîneur de code Morse | First Calc",
 		"trainerDescription": "Apprenez les caractères Morse internationaux et russes avec écoute, retour immédiat et progression locale.",
 		"practiceTitle": "Entraînement au code Morse | First Calc",
-		"practiceDescription": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases Morse avec relecture et statistiques locales."
+		"practiceDescription": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases Morse avec relecture et statistiques locales.",
+		"kochTitle": "Entraîneur Morse Koch | First Calc",
+		"kochDescription": "Entraînez-vous au Morse avec la méthode Koch : introduction progressive, vitesse réglable et déblocage selon la précision.",
+		"farnsworthTitle": "Entraîneur Morse Farnsworth | First Calc",
+		"farnsworthDescription": "Entraînez-vous au Morse avec des WPM caractère et effectif indépendants selon l’espacement Farnsworth ARRL PARIS."
 	},
 	"hub": {
 		"eyebrow": "Outils de code Morse",
@@ -27,7 +31,11 @@
 		"openTrainer": "Ouvrir l’entraîneur",
 		"openPractice": "Ouvrir l’entraînement",
 		"trainerBlurb": "Apprenez les caractères en écoutant, en choisissant le symbole entendu et en gardant la progression locale.",
-		"practiceBlurb": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases vérifiées."
+		"practiceBlurb": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases vérifiées.",
+		"openKoch": "Ouvrir l’entraîneur Koch",
+		"openFarnsworth": "Ouvrir l’entraîneur Farnsworth",
+		"kochBlurb": "Introduisez les caractères progressivement et débloquez le suivant après des séances de reconnaissance précises.",
+		"farnsworthBlurb": "Gardez une vitesse de caractère rapide et allongez les pauses entre lettres et mots pour une écoute plus claire."
 	},
 	"promo": {
 		"title": "Entraîneur Morse sur RuStore",
@@ -44,7 +52,9 @@
 		"home": "Accueil",
 		"breadcrumb": "Fil d’Ariane",
 		"trainer": "Entraîneur",
-		"practice": "Entraînement"
+		"practice": "Entraînement",
+		"koch": "Entraîneur Koch",
+		"farnsworth": "Entraîneur Farnsworth"
 	},
 	"translator": {
 		"h1": "Traducteur de code Morse",
@@ -124,8 +134,11 @@
 		"playError": "La lecture audio n’a pas pu démarrer dans ce navigateur.",
 		"durationEmpty": "La durée estimée apparaît après une saisie Morse lisible.",
 		"durationValue": "Durée estimée : {duration}",
-		"timingNote": "La vitesse de caractères suit le cadencement Morse international. Cette version n’offre ni WPM effectif ni espacement Farnsworth.",
-		"defaultsHint": "Valeurs par défaut : {wpm} WPM et {hz} Hz."
+		"timingNote": "La vitesse de caractère utilise le timing Morse international. Pour une WPM effective indépendante, ouvrez l’entraîneur Farnsworth.",
+		"defaultsHint": "Valeurs par défaut : {wpm} WPM et {hz} Hz.",
+		"characterWpm": "Vitesse de caractère",
+		"effectiveWpm": "Vitesse effective",
+		"timingNoteFarnsworth": "Les éléments de caractère gardent la WPM de caractère. Les pauses lettre et mot suivent la formule Farnsworth ARRL PARIS pour que la vitesse globale corresponde à la WPM effective."
 	},
 	"share": {
 		"share": "Partager l’outil",
@@ -199,5 +212,49 @@
 		"sessionComplete": "Entraînement terminé",
 		"accuracy": "Précision des éléments : {percent} %",
 		"characterAccuracy": "Précision des caractères : {percent} %"
+	},
+	"koch": {
+		"h1": "Entraîneur Morse Koch",
+		"intro": "Commencez avec deux caractères, écoutez, choisissez ce que vous avez entendu et débloquez le suivant après une bonne séance. La progression reste sur cet appareil.",
+		"explain": "La méthode Koch garde une vitesse d’entraînement assez élevée et n’ajoute des caractères qu’après une reconnaissance précise du jeu actuel.",
+		"order": "Le latin suit l’ordre Koch classique. Le russe suit la séquence Morse vérifiée de l’entraîneur.",
+		"sessionNote": "Chaque séance joue {count} caractères du jeu débloqué. Atteignez {percent}% de précision pour débloquer le suivant.",
+		"progressSaved": "La progression Koch est stockée uniquement dans ce navigateur.",
+		"progressLoading": "Chargement de la progression Koch locale.",
+		"level": "Niveau {current} sur {total} caractères",
+		"symbols": "Caractères débloqués : {symbols}",
+		"nextUnlock": "Prochain déblocage : {symbol}",
+		"ready": "Tous les caractères de cet alphabet sont débloqués.",
+		"start": "Démarrer la séance Koch",
+		"questionProgress": "Question {current} sur {total}",
+		"replay": "Rejouer",
+		"correct": "Correct.",
+		"incorrect": "Pas tout à fait. Le caractère était {answer}.",
+		"next": "Suivant",
+		"sessionComplete": "Séance terminée",
+		"accuracy": "Précision : {percent}%",
+		"promoted": "Nouveau caractère débloqué : {symbol}",
+		"completed": "Vous avez débloqué le jeu Koch complet pour cet alphabet.",
+		"keepPracticing": "Continuez à vous entraîner. Débloquez le suivant à {percent}% ou plus.",
+		"back": "Retour aux réglages Koch"
+	},
+	"farnsworth": {
+		"h1": "Entraîneur Morse Farnsworth",
+		"intro": "Réglez la vitesse de caractère et une vitesse effective plus lente. Les pauses suivent la formule ARRL PARIS ; la pratique reste locale.",
+		"explain": "Le timing Farnsworth garde points et traits à la WPM de caractère et place le temps supplémentaire dans les pauses entre lettres et mots.",
+		"methodNote": "Cet outil utilise la norme PARIS (31 unités de caractère et 19 d’espacement), pas un simple multiplicateur de pause.",
+		"sessionLength": "Longueur de séance",
+		"settingsSaved": "Les réglages Farnsworth sont stockés uniquement dans ce navigateur.",
+		"settingsLoading": "Chargement des réglages Farnsworth locaux.",
+		"gapSummary": "À {characterWpm} / {effectiveWpm} WPM, la pause lettre est de {letterGapMs} ms et la pause mot de {wordGapMs} ms.",
+		"start": "Démarrer la pratique Farnsworth",
+		"questionProgress": "Question {current} sur {total}",
+		"replay": "Rejouer",
+		"correct": "Correct.",
+		"incorrect": "Pas tout à fait. Le caractère était {answer}.",
+		"next": "Suivant",
+		"sessionComplete": "Pratique terminée",
+		"accuracy": "Précision : {percent}%",
+		"back": "Retour aux réglages Farnsworth"
 	}
 }

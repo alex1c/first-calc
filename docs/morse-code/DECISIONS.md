@@ -144,6 +144,14 @@
 - **Source:** Owner W6 release brief 2026-12-07  
 - **Supersedes:** W6 unpublished/noindex posture in D-20261207-20 for the 20 trainer and practice routes  
 
+### D-20261207-22 — W7 ships Koch and Farnsworth unpublished
+
+- **Status:** Approved  
+- **Authority:** Owner W7 brief  
+- **Summary:** Implement `/morse-code/koch-trainer` and `/morse-code/farnsworth-trainer` in all 10 Morse languages. Reuse Koch order/promotion and ARRL PARIS Farnsworth timing verified on `alex1c/morseCodeRuStore` at SHA `af979f6696ee0bd167408638e3440f86cf8cc1db`, with domain/receive provenance still citing the immutable W1/W6 pin `c589522441a8b29bf3732a54c750f34899458d3a`. Do not use the simplified `characterWpm / effectiveWpm` multiplier for Farnsworth trainer claims. Keep LATIN/RU independent of UI locale. Persist Koch levels and Farnsworth settings locally only. Keep the 20 new routes `noindex` and outside sitemap/IndexNow until a later release approval. Preserve 60 Morse and 59 Shift Work indexed variants. No accounts, cloud sync, subscriptions, or advanced adaptive learning. Commit and push only; no merge or deploy in W7.  
+- **Source:** Owner W7 brief 2026-12-07  
+- **Supersedes:** D-20261206-06 limitation that standards-compliant effective WPM remains deferred; simplified multiplier stays legacy-only  
+
 ---
 
 ## Open questions

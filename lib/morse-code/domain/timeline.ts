@@ -112,6 +112,8 @@ export type BuildTimelineForTextOptions = {
 	alphabet: AlphabetContext
 	characterWpm: number
 	farnsworthMultiplier?: number
+	/** When set, uses ARRL PARIS Farnsworth redistribution. */
+	effectiveWpm?: number
 }
 
 /** Convenience: encode text then build timeline. */
@@ -122,6 +124,7 @@ export function buildTimelineForText (
 	const timing = createTimingModel({
 		characterWpm: options.characterWpm,
 		farnsworthMultiplier: options.farnsworthMultiplier,
+		effectiveWpm: options.effectiveWpm,
 	})
 	const encoded = encodeText(text, options.alphabet)
 	return buildTimelineFromTokens(encoded.tokens, timing)

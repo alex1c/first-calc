@@ -23,7 +23,7 @@
 3. Hreflang only for pages that exist in that language.
 4. W4.1: 40 variants, genuinely localized, or do not publish.
 5. User message text must never appear in URLs, analytics, or sitemap entries.
-6. Do not claim effective WPM standards compliance until W7 verification.
+6. Farnsworth trainer copy may cite ARRL PARIS effective WPM; do not revive the simplified gap-multiplier claim.
 7. IndexNow / sitemap inclusion only after the public release gate (W5).
 
 ---

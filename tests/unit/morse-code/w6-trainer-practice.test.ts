@@ -285,6 +285,6 @@ describe('Morse W6 trainer and practice', () => {
 			morseLocalePath(locale, 'practice'),
 		])
 		expect(newRoutes).toHaveLength(20)
-		expect(MORSE_SEO_PAGES).toHaveLength(6)
+		expect(MORSE_SEO_PAGES).toHaveLength(8)
 	})
 })

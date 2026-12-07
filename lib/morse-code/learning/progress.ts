@@ -1,8 +1,9 @@
 /**
- * Client-only Morse learning progress for W6.
+ * Client-only Morse learning progress for W6/W7.
  *
  * Progress stays in localStorage. Answers and scores are never sent to
- * analytics, URLs, or server handlers.
+ * analytics, URLs, or server handlers. W7 adds Koch level state and
+ * Farnsworth trainer settings without bumping the storage version.
  */
 
 import {
@@ -13,6 +14,10 @@ import {
 	type CourseId,
 	type LessonResult,
 } from '@/lib/morse-code/learning'
+import {
+	normalizeKochProgress,
+	type KochProgressState,
+} from '@/lib/morse-code/koch'
 
 export const MORSE_PROGRESS_STORAGE_KEY = 'first-calc:morse-code:progress:v1'
 
@@ -44,11 +49,34 @@ export type MorsePracticeSummary = {
 	completedAt: string
 }
 
+/** Farnsworth trainer preferences (local only). */
+export type MorseFarnsworthSettings = {
+	alphabet: 'LATIN' | 'RU'
+	characterWpm: number
+	effectiveWpm: number
+	frequencyHz: number
+	volume: number
+	sessionLength: 10 | 20
+}
+
+/** Koch trainer audio preferences (level progress is separate). */
+export type MorseKochSettings = {
+	alphabet: 'LATIN' | 'RU'
+	characterWpm: number
+	effectiveWpm: number
+	frequencyHz: number
+	volume: number
+}
+
 export type MorseStoredProgress = {
 	version: 1
 	learning: MorseLearningProgress
 	practiceSettings: MorsePracticeSettings
 	lastPractice: MorsePracticeSummary | null
+	/** Per-alphabet Koch unlocked character counts. */
+	koch: KochProgressState
+	kochSettings: MorseKochSettings
+	farnsworthSettings: MorseFarnsworthSettings
 }
 
 export const DEFAULT_MORSE_LEARNING_PROGRESS: MorseLearningProgress = {
@@ -68,6 +96,23 @@ export const DEFAULT_MORSE_PRACTICE_SETTINGS: MorsePracticeSettings = {
 	characterWpm: 12,
 	frequencyHz: 600,
 	volume: 0.35,
+}
+
+export const DEFAULT_MORSE_KOCH_SETTINGS: MorseKochSettings = {
+	alphabet: 'LATIN',
+	characterWpm: 20,
+	effectiveWpm: 15,
+	frequencyHz: 600,
+	volume: 0.35,
+}
+
+export const DEFAULT_MORSE_FARNSWORTH_SETTINGS: MorseFarnsworthSettings = {
+	alphabet: 'LATIN',
+	characterWpm: 18,
+	effectiveWpm: 12,
+	frequencyHz: 600,
+	volume: 0.35,
+	sessionLength: 20,
 }
 
 function firstLessonIdForCourse (courseId: CourseId): string {
@@ -228,12 +273,75 @@ function parsePracticeSummary (
 	}
 }
 
+function parseKochSettings (value: unknown): MorseKochSettings {
+	if (!value || typeof value !== 'object') {
+		return { ...DEFAULT_MORSE_KOCH_SETTINGS }
+	}
+	const raw = value as Partial<MorseKochSettings>
+	const characterWpm =
+		typeof raw.characterWpm === 'number'
+			? raw.characterWpm
+			: DEFAULT_MORSE_KOCH_SETTINGS.characterWpm
+	const effectiveWpm =
+		typeof raw.effectiveWpm === 'number'
+			? Math.min(characterWpm, raw.effectiveWpm)
+			: Math.min(characterWpm, DEFAULT_MORSE_KOCH_SETTINGS.effectiveWpm)
+	return {
+		alphabet: raw.alphabet === 'RU' ? 'RU' : 'LATIN',
+		characterWpm,
+		effectiveWpm,
+		frequencyHz:
+			typeof raw.frequencyHz === 'number'
+				? raw.frequencyHz
+				: DEFAULT_MORSE_KOCH_SETTINGS.frequencyHz,
+		volume:
+			typeof raw.volume === 'number'
+				? raw.volume
+				: DEFAULT_MORSE_KOCH_SETTINGS.volume,
+	}
+}
+
+function parseFarnsworthSettings (value: unknown): MorseFarnsworthSettings {
+	if (!value || typeof value !== 'object') {
+		return { ...DEFAULT_MORSE_FARNSWORTH_SETTINGS }
+	}
+	const raw = value as Partial<MorseFarnsworthSettings>
+	const characterWpm =
+		typeof raw.characterWpm === 'number'
+			? raw.characterWpm
+			: DEFAULT_MORSE_FARNSWORTH_SETTINGS.characterWpm
+	const effectiveWpm =
+		typeof raw.effectiveWpm === 'number'
+			? Math.min(characterWpm, raw.effectiveWpm)
+			: Math.min(
+				characterWpm,
+				DEFAULT_MORSE_FARNSWORTH_SETTINGS.effectiveWpm,
+			)
+	return {
+		alphabet: raw.alphabet === 'RU' ? 'RU' : 'LATIN',
+		characterWpm,
+		effectiveWpm,
+		frequencyHz:
+			typeof raw.frequencyHz === 'number'
+				? raw.frequencyHz
+				: DEFAULT_MORSE_FARNSWORTH_SETTINGS.frequencyHz,
+		volume:
+			typeof raw.volume === 'number'
+				? raw.volume
+				: DEFAULT_MORSE_FARNSWORTH_SETTINGS.volume,
+		sessionLength: raw.sessionLength === 10 ? 10 : 20,
+	}
+}
+
 export function createDefaultStoredProgress (): MorseStoredProgress {
 	return {
 		version: 1,
 		learning: { ...DEFAULT_MORSE_LEARNING_PROGRESS },
 		practiceSettings: { ...DEFAULT_MORSE_PRACTICE_SETTINGS },
 		lastPractice: null,
+		koch: normalizeKochProgress(null),
+		kochSettings: { ...DEFAULT_MORSE_KOCH_SETTINGS },
+		farnsworthSettings: { ...DEFAULT_MORSE_FARNSWORTH_SETTINGS },
 	}
 }
 
@@ -253,6 +361,11 @@ export function readMorseProgress (
 			learning: parseLearning(parsed.learning),
 			practiceSettings: parsePracticeSettings(parsed.practiceSettings),
 			lastPractice: parsePracticeSummary(parsed.lastPractice),
+			koch: normalizeKochProgress(parsed.koch),
+			kochSettings: parseKochSettings(parsed.kochSettings),
+			farnsworthSettings: parseFarnsworthSettings(
+				parsed.farnsworthSettings,
+			),
 		}
 	} catch {
 		return createDefaultStoredProgress()
@@ -275,6 +388,9 @@ export function writeMorseProgress (
 				learning: reconcileUnlockedLessons(progress.learning),
 				practiceSettings: progress.practiceSettings,
 				lastPractice: progress.lastPractice,
+				koch: normalizeKochProgress(progress.koch),
+				kochSettings: progress.kochSettings,
+				farnsworthSettings: progress.farnsworthSettings,
 			}),
 		)
 		return true

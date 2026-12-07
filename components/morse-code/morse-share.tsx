@@ -36,21 +36,23 @@ export function MorseShare ({
 
 	function buildPayload () {
 		const sourceUrl = buildPublicToolSourceUrl(locale, MORSE_PATHS[page])
-		const toolName = t(
-			`morse-code.ui.meta.${
-				page === 'audioGenerator'
-					? 'audioTitle'
-					: page === 'translator'
-						? 'translatorTitle'
-						: page === 'alphabet'
-							? 'alphabetTitle'
-							: page === 'trainer'
-								? 'trainerTitle'
-								: page === 'practice'
-									? 'practiceTitle'
-									: 'hubTitle'
-			}`,
-		)
+		const metaKey =
+			page === 'audioGenerator'
+				? 'audioTitle'
+				: page === 'translator'
+					? 'translatorTitle'
+					: page === 'alphabet'
+						? 'alphabetTitle'
+						: page === 'trainer'
+							? 'trainerTitle'
+							: page === 'practice'
+								? 'practiceTitle'
+								: page === 'kochTrainer'
+									? 'kochTitle'
+									: page === 'farnsworthTrainer'
+										? 'farnsworthTitle'
+										: 'hubTitle'
+		const toolName = t(`morse-code.ui.meta.${metaKey}`)
 		return {
 			toolName,
 			summaryText: t('morse-code.ui.share.summary'),

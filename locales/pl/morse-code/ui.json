@@ -11,7 +11,11 @@
 		"trainerTitle": "Trener alfabetu Morse’a | First Calc",
 		"trainerDescription": "Ucz się międzynarodowych i rosyjskich znaków Morse’a ze słuchu, z natychmiastową informacją i lokalnym postępem.",
 		"practiceTitle": "Ćwiczenia alfabetu Morse’a | First Calc",
-		"practiceDescription": "Ćwicz litery, cyfry, grupy mieszane, słowa i frazy Morse’a z powtórką i lokalnymi statystykami sesji."
+		"practiceDescription": "Ćwicz litery, cyfry, grupy mieszane, słowa i frazy Morse’a z powtórką i lokalnymi statystykami sesji.",
+		"kochTitle": "Trener Morse’a metoda Kocha | First Calc",
+		"kochDescription": "Ćwicz Morse’a metodą Kocha: stopniowe znaki, regulowana prędkość i odblokowanie według dokładności.",
+		"farnsworthTitle": "Trener Morse’a Farnswortha | First Calc",
+		"farnsworthDescription": "Ćwicz Morse’a z niezależnym WPM znaku i efektywnym według odstępów Farnswortha ARRL PARIS."
 	},
 	"hub": {
 		"eyebrow": "Narzędzia alfabetu Morse’a",
@@ -27,7 +31,11 @@
 		"openTrainer": "Otwórz trener",
 		"openPractice": "Otwórz ćwiczenia",
 		"trainerBlurb": "Ucz się znaków ze słuchu, wybierając usłyszany symbol i zapisując lokalny postęp lekcji.",
-		"practiceBlurb": "Ćwicz litery, cyfry, grupy mieszane, słowa i sprawdzone frazy."
+		"practiceBlurb": "Ćwicz litery, cyfry, grupy mieszane, słowa i sprawdzone frazy.",
+		"openKoch": "Otwórz trenera Kocha",
+		"openFarnsworth": "Otwórz trenera Farnswortha",
+		"kochBlurb": "Stopniowo wprowadzaj znaki i odblokuj kolejny po dokładnych sesjach rozpoznawania.",
+		"farnsworthBlurb": "Zachowaj szybką prędkość znaku i wydłuż przerwy między literami i słowami dla czytelniejszego słuchu."
 	},
 	"promo": {
 		"title": "Trener Morse’a w RuStore",
@@ -44,7 +52,9 @@
 		"home": "Strona główna",
 		"breadcrumb": "Ścieżka nawigacji",
 		"trainer": "Trener",
-		"practice": "Ćwiczenia"
+		"practice": "Ćwiczenia",
+		"koch": "Trener Kocha",
+		"farnsworth": "Trener Farnswortha"
 	},
 	"translator": {
 		"h1": "Tłumacz alfabetu Morse’a",
@@ -124,8 +134,11 @@
 		"playError": "Nie udało się uruchomić odtwarzania w tej przeglądarce.",
 		"durationEmpty": "Szacowany czas pojawi się po wpisaniu Morse’a nadającego się do odtworzenia.",
 		"durationValue": "Szacowany czas: {duration}",
-		"timingNote": "Tempo znaków korzysta z międzynarodowego taktowania Morse’a. Ta wersja nie oferuje efektywnego WPM ani odstępów Farnswortha.",
-		"defaultsHint": "Domyślnie: {wpm} WPM i {hz} Hz."
+		"timingNote": "Prędkość znaku używa międzynarodowego timingu Morse’a. Dla niezależnego efektywnego WPM otwórz trenera Farnswortha.",
+		"defaultsHint": "Domyślnie: {wpm} WPM i {hz} Hz.",
+		"characterWpm": "Prędkość znaku",
+		"effectiveWpm": "Prędkość efektywna",
+		"timingNoteFarnsworth": "Elementy znaku zachowują WPM znaku. Przerwy liter i słów wynikają ze wzoru Farnswortha ARRL PARIS, aby ogólna prędkość odpowiadała efektywnej WPM."
 	},
 	"share": {
 		"share": "Udostępnij narzędzie",
@@ -199,5 +212,49 @@
 		"sessionComplete": "Ćwiczenie zakończone",
 		"accuracy": "Dokładność zadań: {percent}%",
 		"characterAccuracy": "Dokładność znaków: {percent}%"
+	},
+	"koch": {
+		"h1": "Trener Morse’a metoda Kocha",
+		"intro": "Zacznij od dwóch znaków, słuchaj, wybierz usłyszane i odblokuj kolejny po dobrej sesji. Postęp zostaje na tym urządzeniu.",
+		"explain": "Metoda Kocha utrzymuje dość wysoką prędkość treningu i dodaje znaki dopiero po dokładnym rozpoznaniu bieżącego zestawu.",
+		"order": "Łacina podąża za klasyczną kolejnością Kocha. Rosyjski podąża za zweryfikowaną sekwencją Morse’a trenera.",
+		"sessionNote": "Każda sesja odtwarza {count} znaków z odblokowanego zestawu. Osiągnij {percent}% dokładności, aby odblokować kolejny.",
+		"progressSaved": "Postęp Kocha jest przechowywany tylko w tej przeglądarce.",
+		"progressLoading": "Ładowanie lokalnego postępu Kocha.",
+		"level": "Poziom {current} z {total} znaków",
+		"symbols": "Odblokowane znaki: {symbols}",
+		"nextUnlock": "Następne odblokowanie: {symbol}",
+		"ready": "Wszystkie znaki tego alfabetu są odblokowane.",
+		"start": "Rozpocznij sesję Kocha",
+		"questionProgress": "Pytanie {current} z {total}",
+		"replay": "Powtórz",
+		"correct": "Poprawnie.",
+		"incorrect": "Niezupełnie. Znak to {answer}.",
+		"next": "Dalej",
+		"sessionComplete": "Sesja zakończona",
+		"accuracy": "Dokładność: {percent}%",
+		"promoted": "Odblokowano nowy znak: {symbol}",
+		"completed": "Odblokowałeś pełny zestaw Kocha dla tego alfabetu.",
+		"keepPracticing": "Ćwicz dalej. Odblokuj kolejny znak przy {percent}% lub wyżej.",
+		"back": "Wróć do ustawień Kocha"
+	},
+	"farnsworth": {
+		"h1": "Trener Morse’a Farnswortha",
+		"intro": "Ustaw prędkość znaku i wolniejszą efektywną. Przerwy wynikają ze wzoru ARRL PARIS; praktyka pozostaje lokalna.",
+		"explain": "Timing Farnswortha utrzymuje kropki i kreski przy WPM znaku i umieszcza dodatkowy czas w przerwach między literami i słowami.",
+		"methodNote": "To narzędzie używa standardu PARIS (31 jednostek znaku i 19 odstępu), a nie prostego mnożnika przerwy.",
+		"sessionLength": "Długość sesji",
+		"settingsSaved": "Ustawienia Farnswortha są przechowywane tylko w tej przeglądarce.",
+		"settingsLoading": "Ładowanie lokalnych ustawień Farnswortha.",
+		"gapSummary": "Przy {characterWpm} / {effectiveWpm} WPM przerwa litery to {letterGapMs} ms, a słowa {wordGapMs} ms.",
+		"start": "Rozpocznij praktykę Farnswortha",
+		"questionProgress": "Pytanie {current} z {total}",
+		"replay": "Powtórz",
+		"correct": "Poprawnie.",
+		"incorrect": "Niezupełnie. Znak to {answer}.",
+		"next": "Dalej",
+		"sessionComplete": "Ćwiczenie zakończone",
+		"accuracy": "Dokładność: {percent}%",
+		"back": "Wróć do ustawień Farnswortha"
 	}
 }

@@ -127,6 +127,34 @@ export default async function MorseHubPage ({ params }: PageProps) {
 							{t('morse-code.ui.hub.openPractice')}
 						</HardNavLink>
 					</section>
+					<section className="rounded-lg border border-slate-200 bg-white p-5">
+						<h2 className="text-xl font-semibold">
+							{t('morse-code.ui.nav.koch')}
+						</h2>
+						<p className="mt-2 text-sm text-slate-600">
+							{t('morse-code.ui.hub.kochBlurb')}
+						</p>
+						<HardNavLink
+							href={morseLocalePath(locale, 'kochTrainer')}
+							className="mt-4 inline-flex rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+						>
+							{t('morse-code.ui.hub.openKoch')}
+						</HardNavLink>
+					</section>
+					<section className="rounded-lg border border-slate-200 bg-white p-5">
+						<h2 className="text-xl font-semibold">
+							{t('morse-code.ui.nav.farnsworth')}
+						</h2>
+						<p className="mt-2 text-sm text-slate-600">
+							{t('morse-code.ui.hub.farnsworthBlurb')}
+						</p>
+						<HardNavLink
+							href={morseLocalePath(locale, 'farnsworthTrainer')}
+							className="mt-4 inline-flex rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+						>
+							{t('morse-code.ui.hub.openFarnsworth')}
+						</HardNavLink>
+					</section>
 				</div>
 
 				<div className="mt-6">

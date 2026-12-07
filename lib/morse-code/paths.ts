@@ -48,6 +48,8 @@ export const MORSE_PATHS = {
 	audioGenerator: '/morse-code/audio-generator',
 	trainer: '/morse-code/trainer',
 	practice: '/morse-code/practice',
+	kochTrainer: '/morse-code/koch-trainer',
+	farnsworthTrainer: '/morse-code/farnsworth-trainer',
 } as const
 
 export type MorsePageId = keyof typeof MORSE_PATHS

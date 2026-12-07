@@ -41,7 +41,7 @@ Ship a privacy-first Morse translator, alphabet, and audio generator on first-ca
 ## What this strategy does not authorize
 
 - Publishing English fallback copy as if it were localized.
-- Claiming standards-compliant effective WPM without W7 verification.
-- Early trainer/Koch work before the public release train.
+- Claiming standards-compliant effective WPM outside the ARRL PARIS W7 implementation.
+- Reopening simplified gap-multiplier claims for Farnsworth trainers.
 - Modifying the mobile repository as part of this web program.
 - Merge or production deploy from W1.

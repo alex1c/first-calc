@@ -11,7 +11,11 @@
 		"trainerTitle": "Mors kodu eğitmeni | First Calc",
 		"trainerDescription": "Uluslararası ve Rus Mors karakterlerini dinleyerek öğrenin; anında geri bildirim ve yerel ilerleme.",
 		"practiceTitle": "Mors kodu alıştırması | First Calc",
-		"practiceDescription": "Mors harfleri, rakamları, karışık grupları, sözcükleri ve ifadeleri tekrar ve yerel oturum istatistikleriyle çalışın."
+		"practiceDescription": "Mors harfleri, rakamları, karışık grupları, sözcükleri ve ifadeleri tekrar ve yerel oturum istatistikleriyle çalışın.",
+		"kochTitle": "Koch Mors eğitmeni | First Calc",
+		"kochDescription": "Koch yöntemiyle Mors çalışın: kademeli karakterler, ayarlanabilir hız ve doğruluğa göre açılma.",
+		"farnsworthTitle": "Farnsworth Mors eğitmeni | First Calc",
+		"farnsworthDescription": "ARRL PARIS Farnsworth aralığıyla bağımsız karakter ve etkili WPM kullanarak Mors çalışın."
 	},
 	"hub": {
 		"eyebrow": "Mors kodu araçları",
@@ -27,7 +31,11 @@
 		"openTrainer": "Eğitmeni aç",
 		"openPractice": "Alıştırmayı aç",
 		"trainerBlurb": "Karakterleri dinleyerek öğrenin, duyduğunuz simgeyi seçin ve ders ilerlemesini yerelde tutun.",
-		"practiceBlurb": "Harfler, rakamlar, karışık gruplar, sözcükler ve doğrulanmış ifadeler çalışın."
+		"practiceBlurb": "Harfler, rakamlar, karışık gruplar, sözcükler ve doğrulanmış ifadeler çalışın.",
+		"openKoch": "Koch eğitmenini aç",
+		"openFarnsworth": "Farnsworth eğitmenini aç",
+		"kochBlurb": "Karakterleri kademeli ekleyin ve doğru tanıma oturumlarından sonra sonrakini açın.",
+		"farnsworthBlurb": "Hızlı karakter hızını koruyun; daha net dinleme için harf ve sözcük aralarını uzatın."
 	},
 	"promo": {
 		"title": "RuStore’da Mors eğitmeni",
@@ -44,7 +52,9 @@
 		"home": "Ana Sayfa",
 		"breadcrumb": "Sayfa yolu",
 		"trainer": "Eğitmen",
-		"practice": "Alıştırma"
+		"practice": "Alıştırma",
+		"koch": "Koch eğitmeni",
+		"farnsworth": "Farnsworth eğitmeni"
 	},
 	"translator": {
 		"h1": "Mors kodu çevirici",
@@ -124,8 +134,11 @@
 		"playError": "Bu tarayıcıda ses çalma başlatılamadı.",
 		"durationEmpty": "Tahmini süre, çalınabilir Mors girdikten sonra görünür.",
 		"durationValue": "Tahmini süre: {duration}",
-		"timingNote": "Karakter hızı uluslararası Mors zamanlamasını kullanır. Bu sürümde etkin WPM ve Farnsworth aralığı sunulmaz.",
-		"defaultsHint": "Varsayılan: {wpm} WPM ve {hz} Hz."
+		"timingNote": "Karakter hızı Uluslararası Mors zamanlamasını kullanır. Bağımsız etkili WPM için Farnsworth eğitmenini açın.",
+		"defaultsHint": "Varsayılan: {wpm} WPM ve {hz} Hz.",
+		"characterWpm": "Karakter hızı",
+		"effectiveWpm": "Etkili hız",
+		"timingNoteFarnsworth": "Karakter öğeleri karakter WPM’de kalır. Harf ve sözcük araları ARRL PARIS Farnsworth formülünü izler; genel hız etkili WPM ile eşleşir."
 	},
 	"share": {
 		"share": "Aracı paylaş",
@@ -199,5 +212,49 @@
 		"sessionComplete": "Alıştırma bitti",
 		"accuracy": "Madde doğruluğu: %{percent}",
 		"characterAccuracy": "Karakter doğruluğu: %{percent}"
+	},
+	"koch": {
+		"h1": "Koch Mors eğitmeni",
+		"intro": "İki karakterle başlayın, dinleyin, duyduğunuzu seçin ve güçlü bir oturumdan sonra sonrakini açın. İlerleme bu cihazda kalır.",
+		"explain": "Koch yöntemi eğitim hızını oldukça yüksek tutar ve karakterleri yalnızca mevcut set doğru tanındığında ekler.",
+		"order": "Latin klasik Koch sırasını izler. Rusça, doğrulanmış eğitmen Mors dizisini izler.",
+		"sessionNote": "Her oturum açık setinizden {count} karakter çalar. Sonrakini açmak için %{percent} doğruluğa ulaşın.",
+		"progressSaved": "Koch ilerlemesi yalnızca bu tarayıcıda saklanır.",
+		"progressLoading": "Yerel Koch ilerlemesi yükleniyor.",
+		"level": "{total} karakterden {current}. düzey",
+		"symbols": "Açık karakterler: {symbols}",
+		"nextUnlock": "Sonraki açılış: {symbol}",
+		"ready": "Bu alfabenin tüm karakterleri açıldı.",
+		"start": "Koch oturumunu başlat",
+		"questionProgress": "Soru {current} / {total}",
+		"replay": "Yeniden çal",
+		"correct": "Doğru.",
+		"incorrect": "Tam değil. Karakter {answer} idi.",
+		"next": "Sonraki",
+		"sessionComplete": "Oturum tamamlandı",
+		"accuracy": "Doğruluk: %{percent}",
+		"promoted": "Yeni karakter açıldı: {symbol}",
+		"completed": "Bu alfabe için tam Koch setini açtınız.",
+		"keepPracticing": "Çalışmaya devam edin. Sonrakini %{percent} veya üzerinde açın.",
+		"back": "Koch ayarlarına dön"
+	},
+	"farnsworth": {
+		"h1": "Farnsworth Mors eğitmeni",
+		"intro": "Karakter hızını ve daha yavaş etkili hızı ayarlayın. Aralıklar ARRL PARIS formülünü izler; pratik yerel kalır.",
+		"explain": "Farnsworth zamanlaması nokta ve çizgileri karakter WPM’de tutar; ekstra süreyi harf ve sözcük aralarına koyar.",
+		"methodNote": "Bu araç basit bir aralık çarpanı yerine PARIS standardını (31 karakter ve 19 aralık birimi) kullanır.",
+		"sessionLength": "Oturum uzunluğu",
+		"settingsSaved": "Farnsworth ayarları yalnızca bu tarayıcıda saklanır.",
+		"settingsLoading": "Yerel Farnsworth ayarları yükleniyor.",
+		"gapSummary": "{characterWpm} / {effectiveWpm} WPM’de harf aralığı {letterGapMs} ms, sözcük aralığı {wordGapMs} ms.",
+		"start": "Farnsworth pratiğini başlat",
+		"questionProgress": "Soru {current} / {total}",
+		"replay": "Yeniden çal",
+		"correct": "Doğru.",
+		"incorrect": "Tam değil. Karakter {answer} idi.",
+		"next": "Sonraki",
+		"sessionComplete": "Pratik tamamlandı",
+		"accuracy": "Doğruluk: %{percent}",
+		"back": "Farnsworth ayarlarına dön"
 	}
 }
