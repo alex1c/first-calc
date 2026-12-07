@@ -98,13 +98,22 @@
 - **Summary:** Add FR, IT, PL, and ID as Morse market routing locales following the Shift Work pattern. Keep `siteLocales` unchanged. Ship genuine UI/SEO copy for EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, and ID so all 40 variants exist. Advertise those locales only on Morse hreflang. Keep Morse `noindex,nofollow` and sitemap/IndexNow exclusion until W5. LATIN/RU alphabet defaults stay independent of interface locale; only UI locale `ru` defaults to RU. Market-locale Home crumbs point at `/` because those locales have no site homepage.  
 - **Source:** Owner W4.1 brief 2026-12-07  
 
+### D-20261207-16 — W5A readiness does not open the public release
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W5A brief  
+- **Summary:** W5A verifies the 40 unpublished variants, privacy isolation, SEO gate wiring, and exact-SHA deploy/rollback procedure. Morse stays `implemented` / `noindex` / sitemap-excluded. Option B and ads stay off Morse pages. No store links are added. Merge, deploy, indexing, and IndexNow remain W5B owner gates. The production pipeline still requires main ancestry and a successful CI run before SHA dispatch.  
+- **Source:** Owner W5A brief 2026-12-07  
+
 ---
 
 ## Open questions
 
-1. Exact public indexing date after W5.  
+1. Exact public indexing date after W5B.  
 2. When Morse advertising may be considered (default: off).  
-3. Verified RuStore / Play listing URLs for later app promotion.  
+3. Whether to promote the verified RuStore listing `https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer`. Google Play listing for that package is unpublished (404).  
 4. Whether FR/IT/PL/ID later become site chrome locales after dedicated homepage dictionaries exist.  
 5. Pre-existing ES/TR/HI footer dictionaries remain missing; TR Morse chrome still falls back on shared site footer copy until that site gap is closed.  
+6. Whether Morse pages may later reuse Option B minimal Metrika. W5A keeps the vendor-free root.  
+
 

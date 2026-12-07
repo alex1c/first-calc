@@ -1,7 +1,8 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — READY FOR W5  
-**Live status:** [`STATUS.md`](./STATUS.md)
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — READY FOR W5B  
+**Live status:** [`STATUS.md`](./STATUS.md)  
+**W5A notes:** [`PHASE_W5A_RELEASE_READINESS.md`](./PHASE_W5A_RELEASE_READINESS.md)
 
 ---
 
@@ -15,7 +16,8 @@
 | **W3** | Audio generator, responsive UX, Share | **COMPLETE** |
 | **W4** | SEO/AEO/GEO, registry, localized content | **COMPLETE** |
 | **W4.1** | Complete localization EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID | **COMPLETE** |
-| **W5** | Release QA, privacy, deployment, search-engine notification | Pending — ready after W4.1 |
+| **W5A** | Release readiness: QA, privacy, SEO gate prep, deploy/rollback plan | **COMPLETE — READY FOR W5B** |
+| **W5B** | Owner-gated merge, exact-SHA deploy, indexing/sitemap, optional IndexNow | Pending |
 | **W6** | Trainer + Practice | Pending |
 | **W7** | Koch / Farnsworth (verified effective timing) | Pending |
 | **W8** | SEO cluster expansion based on demand | Pending |
@@ -36,7 +38,7 @@ Target **40 localized page variants**:
 
 across **EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID**.
 
-Shipped. Pages remain unpublished / `noindex,nofollow` until W5.
+Shipped. Pages remain unpublished / `noindex,nofollow` until W5B owner GO.
 
 English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru/...`, `/de/...`, `/pt-BR/...`, …). FR, IT, PL, and ID are Morse market routing locales, not site chrome locales.
 
@@ -48,8 +50,19 @@ English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru
 - 40 page variants return 200 with self-canonicals, reciprocal hreflang, language attributes, and localized JSON-LD.
 - Market locales stay off site homepage hreflang and unpublished non-Morse surfaces.
 - LATIN/RU alphabet selection stays independent of interface locale.
-- Morse pages stay `noindex,nofollow` and out of sitemap/IndexNow until W5.
+- Morse pages stay `noindex,nofollow` and out of sitemap/IndexNow until W5B.
 - English fallback does not masquerade as a translation.
+
+## W5A exit criteria
+
+- W4.1 SHA, localization coverage, and existing test evidence are confirmed.
+- All 40 localized routes pass SSR/canonical/hreflang/metadata/JSON-LD checks.
+- Translator, alphabet, playback, WAV, Share, and mobile smoke checks pass.
+- User-text privacy and vendor-free Morse HTML are verified.
+- Published store listings are recorded without linking unpublished apps.
+- Option B reuse is assessed; Morse analytics/ads stay off.
+- SEO release gate, exact-SHA deploy, and rollback are documented for W5B.
+- No merge, deploy, IndexNow, or indexing activation in W5A.
 
 ## W4 exit criteria
 

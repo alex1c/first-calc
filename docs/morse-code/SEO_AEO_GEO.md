@@ -1,6 +1,6 @@
 # Morse Code Tools — SEO, AEO & GEO Posture
 
-**Status:** W4.1 — ten-language registry, SSR metadata, and AEO/GEO content shipped; pages remain unpublished  
+**Status:** W5A — release readiness verified; pages remain unpublished pending W5B owner GO  
 **Site SEO:** [`docs/SEO.md`](../SEO.md)  
 **Code registry:** `lib/morse-code/seo/`
 
@@ -37,7 +37,7 @@
 | MC-AB | `/morse-code/alphabet` | Interactive alphabet |
 | MC-AU | `/morse-code/audio-generator` | Playback of encoded text |
 
-40 variants are implemented and remain unpublished / noindex until W5.
+40 variants are implemented and remain unpublished / noindex until W5B.
 
 ---
 
@@ -45,7 +45,7 @@
 
 | Surface | Indexing posture | Rationale |
 |---|---|---|
-| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio | **noindex,nofollow** | W4.1 implemented; W5 public release gate not passed |
+| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio | **noindex,nofollow** | W5A readiness passed; W5B indexing gate not opened |
 | `/hi/morse-code` | **404 / unpublished** | Hindi is a site chrome locale and is outside the W4.1 ten-language gate |
 | `/de`, `/pt-BR`, `/fr`, `/it`, `/pl`, `/id` non-Morse market URLs | **404** | Market locales route Morse pages only |
 | Sitemap / IndexNow | Morse URLs excluded | `releaseStatus` is `implemented`, not `release-approved` |

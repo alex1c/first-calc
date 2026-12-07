@@ -1,6 +1,6 @@
 # Morse Code Tools — Backlog
 
-**Status:** W4 complete. W4.1 and later items stay here until ROADMAP + owner promotion.
+**Status:** W5A complete. W5B and later items stay here until ROADMAP + owner promotion.
 
 ---
 
@@ -13,9 +13,10 @@
 | **MC-W3-SHARE** | Share control that copies the tool source URL only | W3 |
 | **MC-W3-UX** | Responsive layout, a11y, empty/error states | W3 |
 | **MC-W4** | SEO registry, SSR metadata, canonical, hreflang | W4 complete |
-| **MC-W4.1** | Genuine localization × 10 languages (40 variants) | W4.1 gate |
-| **MC-W4.1-LOCALES** | Add routing for FR, IT, PL, ID (not current routing locales) | Before W4.1 publish |
-| **MC-W5** | Release QA, privacy copy, SHA deploy, sitemap/IndexNow | W5 |
+| **MC-W4.1** | Genuine localization × 10 languages (40 variants) | W4.1 complete |
+| **MC-W4.1-LOCALES** | Add routing for FR, IT, PL, ID | W4.1 complete |
+| **MC-W5A** | Release readiness QA, privacy, SEO/deploy prep | W5A complete |
+| **MC-W5B** | Owner-gated merge, SHA deploy, sitemap/IndexNow | W5B |
 | **MC-W6** | Trainer + Practice | W6 |
 | **MC-W7** | Verified Koch / Farnsworth effective timing | W7 |
 | **MC-STORE** | Verified app-store links after URL confirmation | W3+ |
