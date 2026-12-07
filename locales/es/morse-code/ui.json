@@ -7,7 +7,11 @@
 		"alphabetTitle": "Alfabeto Morse | First Calc",
 		"alphabetDescription": "Tablas interactivas de letras latinas, rusas, cifras y signos con búsqueda y copia.",
 		"audioTitle": "Generador de audio Morse | First Calc",
-		"audioDescription": "Reproduzca texto o Morse como tonos temporizados y descargue un archivo WAV en el navegador."
+		"audioDescription": "Reproduzca texto o Morse como tonos temporizados y descargue un archivo WAV en el navegador.",
+		"trainerTitle": "Entrenador de código Morse | First Calc",
+		"trainerDescription": "Aprenda caracteres Morse internacionales y rusos con reconocimiento de audio, retroalimentación y progreso local.",
+		"practiceTitle": "Práctica de código Morse | First Calc",
+		"practiceDescription": "Practique letras, cifras, grupos mixtos, palabras y frases Morse con repetición y estadísticas locales de la sesión."
 	},
 	"hub": {
 		"eyebrow": "Herramientas de código Morse",
@@ -19,7 +23,11 @@
 		"openAudio": "Abrir generador de audio",
 		"translatorBlurb": "Texto a Morse y Morse a texto, con alfabeto latino o ruso elegido de forma explícita.",
 		"alphabetBlurb": "Latín, ruso, cifras y signos admitidos, con búsqueda y copia.",
-		"audioBlurb": "Reproduzca texto o Morse con velocidad de caracteres, tono y volumen ajustables."
+		"audioBlurb": "Reproduzca texto o Morse con velocidad de caracteres, tono y volumen ajustables.",
+		"openTrainer": "Abrir entrenador",
+		"openPractice": "Abrir práctica",
+		"trainerBlurb": "Aprenda caracteres escuchando, eligiendo el símbolo oído y guardando el progreso local de las lecciones.",
+		"practiceBlurb": "Practique letras, cifras, grupos mixtos, palabras y frases verificadas."
 	},
 	"promo": {
 		"title": "Entrenador Morse en RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alfabeto",
 		"audio": "Generador de audio",
 		"home": "Inicio",
-		"breadcrumb": "Miga de pan"
+		"breadcrumb": "Miga de pan",
+		"trainer": "Entrenador",
+		"practice": "Práctica"
 	},
 	"translator": {
 		"h1": "Traductor de código Morse",
@@ -142,5 +152,52 @@
 		"wordGap": "Pausa entre palabras",
 		"latin": "Latino",
 		"russian": "Ruso"
+	},
+	"trainer": {
+		"h1": "Entrenador de código Morse",
+		"intro": "Elija latino o ruso, empiece una lección e identifique el carácter que oye. El progreso permanece en este dispositivo.",
+		"lessonsHeading": "Lecciones de caracteres",
+		"progressSaved": "El progreso de las lecciones se guarda solo en este navegador.",
+		"progressLoading": "Cargando el progreso local de las lecciones.",
+		"completed": "Completada",
+		"available": "Disponible",
+		"locked": "Bloqueada",
+		"startRecognition": "Empezar reconocimiento de audio",
+		"introHeading": "Caracteres nuevos",
+		"playSymbol": "Reproducir carácter",
+		"continue": "Continuar",
+		"questionProgress": "Pregunta {current} de {total}",
+		"replay": "Repetir",
+		"correct": "Correcto.",
+		"incorrect": "Aún no. El carácter era {answer}.",
+		"next": "Siguiente",
+		"sessionComplete": "Sesión terminada",
+		"accuracy": "Precisión: {percent}%",
+		"passed": "Lección aprobada.",
+		"retry": "Puede repetir la lección para mejorar la puntuación.",
+		"backToLessons": "Volver a las lecciones"
+	},
+	"practice": {
+		"h1": "Práctica de código Morse",
+		"intro": "Escuche letras, cifras, grupos mixtos, palabras o frases verificadas y escriba lo que oyó. Las respuestas permanecen en este dispositivo.",
+		"modeLabel": "Material de práctica",
+		"modeLetters": "Letras",
+		"modeDigits": "Cifras",
+		"modeMixed": "Grupos mixtos",
+		"modeWords": "Palabras",
+		"modePhrases": "Frases",
+		"sessionLength": "Duración de la sesión",
+		"start": "Empezar práctica",
+		"blocked": "Este material aún no está disponible para el alfabeto seleccionado.",
+		"questionProgress": "Elemento {current} de {total}",
+		"replay": "Repetir",
+		"answerLabel": "Su respuesta",
+		"check": "Comprobar respuesta",
+		"correct": "Correcto.",
+		"incorrect": "Aún no. El elemento era {answer}.",
+		"next": "Siguiente",
+		"sessionComplete": "Práctica terminada",
+		"accuracy": "Precisión de elementos: {percent}%",
+		"characterAccuracy": "Precisión de caracteres: {percent}%"
 	}
 }

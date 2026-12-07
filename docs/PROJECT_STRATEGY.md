@@ -1,6 +1,6 @@
 # First Calc — Project Strategy (Canonical)
 
-**Status:** Updated 2026-12-07 — Post-W5 targeted SEO remediation deployed and production-verified; ready for W6  
+**Status:** Updated 2026-12-07 — Morse Phase W6 trainer and practice implemented; unpublished pending release review  
 **Authority:** Owner-approved strategic principles  
 **Scope:** Site-wide orientation for First Calc, with Shift Work as the active product program  
 **Freemium:** [`FREEMIUM_STRATEGY.md`](./FREEMIUM_STRATEGY.md)

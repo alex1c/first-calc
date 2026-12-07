@@ -7,7 +7,11 @@
 		"alphabetTitle": "Alphabet Morse | First Calc",
 		"alphabetDescription": "Tableaux interactifs des lettres latines, russes, chiffres et signes, avec recherche et copie.",
 		"audioTitle": "Générateur audio Morse | First Calc",
-		"audioDescription": "Écoutez du texte ou du Morse en tonalités cadencées et téléchargez un fichier WAV dans le navigateur."
+		"audioDescription": "Écoutez du texte ou du Morse en tonalités cadencées et téléchargez un fichier WAV dans le navigateur.",
+		"trainerTitle": "Entraîneur de code Morse | First Calc",
+		"trainerDescription": "Apprenez les caractères Morse internationaux et russes avec écoute, retour immédiat et progression locale.",
+		"practiceTitle": "Entraînement au code Morse | First Calc",
+		"practiceDescription": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases Morse avec relecture et statistiques locales."
 	},
 	"hub": {
 		"eyebrow": "Outils de code Morse",
@@ -19,7 +23,11 @@
 		"openAudio": "Ouvrir le générateur audio",
 		"translatorBlurb": "Texte vers Morse et Morse vers texte, avec alphabet latin ou russe choisi explicitement.",
 		"alphabetBlurb": "Latin, russe, chiffres et signes pris en charge, avec recherche et copie.",
-		"audioBlurb": "Écoutez du texte ou du Morse avec vitesse de caractères, tonalité et volume réglables."
+		"audioBlurb": "Écoutez du texte ou du Morse avec vitesse de caractères, tonalité et volume réglables.",
+		"openTrainer": "Ouvrir l’entraîneur",
+		"openPractice": "Ouvrir l’entraînement",
+		"trainerBlurb": "Apprenez les caractères en écoutant, en choisissant le symbole entendu et en gardant la progression locale.",
+		"practiceBlurb": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases vérifiées."
 	},
 	"promo": {
 		"title": "Entraîneur Morse sur RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alphabet",
 		"audio": "Générateur audio",
 		"home": "Accueil",
-		"breadcrumb": "Fil d’Ariane"
+		"breadcrumb": "Fil d’Ariane",
+		"trainer": "Entraîneur",
+		"practice": "Entraînement"
 	},
 	"translator": {
 		"h1": "Traducteur de code Morse",
@@ -142,5 +152,52 @@
 		"wordGap": "Pause entre mots",
 		"latin": "Latin",
 		"russian": "Russe"
+	},
+	"trainer": {
+		"h1": "Entraîneur de code Morse",
+		"intro": "Choisissez latin ou russe, commencez une leçon et identifiez le caractère entendu. La progression reste sur cet appareil.",
+		"lessonsHeading": "Leçons de caractères",
+		"progressSaved": "La progression des leçons est enregistrée uniquement dans ce navigateur.",
+		"progressLoading": "Chargement de la progression locale.",
+		"completed": "Terminée",
+		"available": "Disponible",
+		"locked": "Verrouillée",
+		"startRecognition": "Commencer la reconnaissance audio",
+		"introHeading": "Nouveaux caractères",
+		"playSymbol": "Écouter le caractère",
+		"continue": "Continuer",
+		"questionProgress": "Question {current} sur {total}",
+		"replay": "Réécouter",
+		"correct": "Correct.",
+		"incorrect": "Pas encore. Le caractère était {answer}.",
+		"next": "Suivant",
+		"sessionComplete": "Session terminée",
+		"accuracy": "Précision : {percent} %",
+		"passed": "Leçon réussie.",
+		"retry": "Vous pouvez refaire la leçon pour améliorer le score.",
+		"backToLessons": "Retour aux leçons"
+	},
+	"practice": {
+		"h1": "Entraînement au code Morse",
+		"intro": "Écoutez des lettres, chiffres, groupes mixtes, mots ou phrases vérifiées, puis saisissez ce que vous avez entendu. Les réponses restent sur cet appareil.",
+		"modeLabel": "Matériel d’entraînement",
+		"modeLetters": "Lettres",
+		"modeDigits": "Chiffres",
+		"modeMixed": "Groupes mixtes",
+		"modeWords": "Mots",
+		"modePhrases": "Phrases",
+		"sessionLength": "Longueur de session",
+		"start": "Commencer l’entraînement",
+		"blocked": "Ce matériel n’est pas encore disponible pour l’alphabet choisi.",
+		"questionProgress": "Élément {current} sur {total}",
+		"replay": "Réécouter",
+		"answerLabel": "Votre réponse",
+		"check": "Vérifier la réponse",
+		"correct": "Correct.",
+		"incorrect": "Pas encore. L’élément était {answer}.",
+		"next": "Suivant",
+		"sessionComplete": "Entraînement terminé",
+		"accuracy": "Précision des éléments : {percent} %",
+		"characterAccuracy": "Précision des caractères : {percent} %"
 	}
 }

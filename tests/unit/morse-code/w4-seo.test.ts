@@ -25,19 +25,21 @@ import enSeo from '@/locales/en/morse-code/seo.json'
 import ruSeo from '@/locales/ru/morse-code/seo.json'
 
 describe('Morse W4 SEO registry', () => {
-	it('registers the four reserved pages as release-approved and indexable', () => {
+	it('registers all shipped Morse pages as release-approved and indexable', () => {
 		expect(MORSE_SEO_PAGES.map((page) => page.id)).toEqual([
 			'MC-HUB',
 			'MC-TR',
 			'MC-AB',
 			'MC-AU',
+			'MC-TRN',
+			'MC-PR',
 		])
 		for (const page of MORSE_SEO_PAGES) {
 			expect(page.releaseStatus).toBe('release-approved')
 			expect(page.availableLocales).toEqual([...MORSE_UI_LOCALES])
 			expect(isMorseIndexable(page)).toBe(true)
 		}
-		expect(listSitemapEligibleMorsePages()).toHaveLength(4)
+		expect(listSitemapEligibleMorsePages()).toHaveLength(6)
 		expect(MORSE_INDEXNOW_REQUIREMENTS.productionIntegrationAuthorized).toBe(
 			true,
 		)
@@ -97,18 +99,22 @@ describe('Morse W4 SEO registry', () => {
 		expect(ruSeo.alphabet.faq).toHaveLength(3)
 	})
 
-	it('includes exactly 40 Morse URLs in the sitemap after release', async () => {
+	it('includes exactly 60 Morse URLs in the sitemap after W6 release', async () => {
 		const entries = await buildSitemapEntries()
 		const morseUrls = entries
 			.map((entry) => entry.url)
 			.filter((url) => url.includes('/morse-code'))
-		expect(morseUrls).toHaveLength(40)
+		expect(morseUrls).toHaveLength(60)
 		expect(morseUrls).toContain('https://first-calc.com/morse-code')
 		expect(morseUrls).toContain(
 			'https://first-calc.com/pt-BR/morse-code/translator',
 		)
 		expect(morseUrls).toContain(
 			'https://first-calc.com/id/morse-code/audio-generator',
+		)
+		expect(morseUrls).toContain('https://first-calc.com/morse-code/trainer')
+		expect(morseUrls).toContain(
+			'https://first-calc.com/id/morse-code/practice',
 		)
 		expect(morseUrls.some((url) => url.includes('/hi/morse-code'))).toBe(
 			false,

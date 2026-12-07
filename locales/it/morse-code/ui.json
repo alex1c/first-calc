@@ -7,7 +7,11 @@
 		"alphabetTitle": "Alfabeto Morse | First Calc",
 		"alphabetDescription": "Tabelle interattive di lettere latine, russe, cifre e segni con ricerca e copia.",
 		"audioTitle": "Generatore audio Morse | First Calc",
-		"audioDescription": "Riproduci testo o Morse come toni temporizzati e scarica un file WAV nel browser."
+		"audioDescription": "Riproduci testo o Morse come toni temporizzati e scarica un file WAV nel browser.",
+		"trainerTitle": "Allenatore di codice Morse | First Calc",
+		"trainerDescription": "Impara i caratteri Morse internazionali e russi con ascolto, feedback immediato e progressi locali.",
+		"practiceTitle": "Esercizi di codice Morse | First Calc",
+		"practiceDescription": "Esercitati su lettere, cifre, gruppi misti, parole e frasi Morse con replay e statistiche locali della sessione."
 	},
 	"hub": {
 		"eyebrow": "Strumenti del codice Morse",
@@ -19,7 +23,11 @@
 		"openAudio": "Apri generatore audio",
 		"translatorBlurb": "Testo in Morse e Morse in testo, con alfabeto latino o russo scelto in modo esplicito.",
 		"alphabetBlurb": "Latino, russo, cifre e segni supportati, con ricerca e copia.",
-		"audioBlurb": "Riproduci testo o Morse con velocità dei caratteri, tono e volume regolabili."
+		"audioBlurb": "Riproduci testo o Morse con velocità dei caratteri, tono e volume regolabili.",
+		"openTrainer": "Apri allenatore",
+		"openPractice": "Apri esercizi",
+		"trainerBlurb": "Impara i caratteri ascoltando, scegliendo il simbolo sentito e salvando i progressi locali delle lezioni.",
+		"practiceBlurb": "Esercitati su lettere, cifre, gruppi misti, parole e frasi verificate."
 	},
 	"promo": {
 		"title": "Trainer Morse su RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alfabeto",
 		"audio": "Generatore audio",
 		"home": "Home",
-		"breadcrumb": "Percorso di navigazione"
+		"breadcrumb": "Percorso di navigazione",
+		"trainer": "Allenatore",
+		"practice": "Esercizi"
 	},
 	"translator": {
 		"h1": "Traduttore di codice Morse",
@@ -142,5 +152,52 @@
 		"wordGap": "Pausa tra parole",
 		"latin": "Latino",
 		"russian": "Russo"
+	},
+	"trainer": {
+		"h1": "Allenatore di codice Morse",
+		"intro": "Scegli latino o russo, inizia una lezione e riconosci il carattere ascoltato. I progressi restano su questo dispositivo.",
+		"lessonsHeading": "Lezioni sui caratteri",
+		"progressSaved": "I progressi delle lezioni restano solo in questo browser.",
+		"progressLoading": "Caricamento dei progressi locali.",
+		"completed": "Completata",
+		"available": "Disponibile",
+		"locked": "Bloccata",
+		"startRecognition": "Avvia riconoscimento audio",
+		"introHeading": "Nuovi caratteri",
+		"playSymbol": "Riproduci carattere",
+		"continue": "Continua",
+		"questionProgress": "Domanda {current} di {total}",
+		"replay": "Riascolta",
+		"correct": "Corretto.",
+		"incorrect": "Non ancora. Il carattere era {answer}.",
+		"next": "Avanti",
+		"sessionComplete": "Sessione completata",
+		"accuracy": "Precisione: {percent}%",
+		"passed": "Lezione superata.",
+		"retry": "Puoi ripetere la lezione per alzare il punteggio.",
+		"backToLessons": "Torna alle lezioni"
+	},
+	"practice": {
+		"h1": "Esercizi di codice Morse",
+		"intro": "Ascolta lettere, cifre, gruppi misti, parole o frasi verificate e scrivi ciò che hai sentito. Le risposte restano su questo dispositivo.",
+		"modeLabel": "Materiale di esercizio",
+		"modeLetters": "Lettere",
+		"modeDigits": "Cifre",
+		"modeMixed": "Gruppi misti",
+		"modeWords": "Parole",
+		"modePhrases": "Frasi",
+		"sessionLength": "Lunghezza sessione",
+		"start": "Avvia esercizio",
+		"blocked": "Questo materiale non è ancora disponibile per l’alfabeto selezionato.",
+		"questionProgress": "Elemento {current} di {total}",
+		"replay": "Riascolta",
+		"answerLabel": "La tua risposta",
+		"check": "Controlla risposta",
+		"correct": "Corretto.",
+		"incorrect": "Non ancora. L’elemento era {answer}.",
+		"next": "Avanti",
+		"sessionComplete": "Esercizio completato",
+		"accuracy": "Precisione degli elementi: {percent}%",
+		"characterAccuracy": "Precisione dei caratteri: {percent}%"
 	}
 }

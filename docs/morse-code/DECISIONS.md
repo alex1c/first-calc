@@ -129,6 +129,15 @@
 
 ---
 
+### D-20261207-20 — W6 ships trainer and practice unpublished
+
+- **Status:** Approved  
+- **Authority:** Owner W6 brief  
+- **Summary:** Implement `/morse-code/trainer` and `/morse-code/practice` in all 10 Morse languages. Reuse verified learning, session, and practice algorithms from `alex1c/morseCodeRuStore` at SHA `c589522441a8b29bf3732a54c750f34899458d3a`. Keep LATIN/RU selection independent of interface language. Persist answers and progress locally only. Keep the 20 new routes `noindex` and outside sitemap/IndexNow until a later release approval. Koch/Farnsworth, adaptive learning, accounts, cloud sync, and multilingual corpus expansion stay out of scope. No merge or deploy in W6.  
+- **Source:** Owner W6 brief 2026-12-07  
+
+---
+
 ## Open questions
 
 1. Google Play listing for `com.calculatorplatform.morsecodetrainer` remains unpublished and unlinked.  

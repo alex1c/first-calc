@@ -36,6 +36,8 @@
 | MC-TR | `/morse-code/translator` | Text ↔ Morse |
 | MC-AB | `/morse-code/alphabet` | Interactive alphabet |
 | MC-AU | `/morse-code/audio-generator` | Playback of encoded text |
+| MC-TRN | `/morse-code/trainer` | Character learning and audio recognition |
+| MC-PR | `/morse-code/practice` | Letters, digits, mixed groups, words, and phrases |
 
 40 variants are implemented and remain unpublished / noindex until W5B.
 

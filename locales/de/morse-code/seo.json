@@ -154,5 +154,83 @@
 		"timingHeading": "Taktung für Audio",
 		"timingBody": "Punkt 1, Strich 3, Pause im Zeichen 1, zwischen Buchstaben 3, zwischen Wörtern 7. Bei {wpm} WPM beträgt die Einheit {unitMs} ms.",
 		"tablesHeading": "Taktverhältnisse"
+	},
+	"trainer": {
+		"title": "Morsecode-Trainer | First Calc",
+		"description": "Internationale und russische Morsezeichen mit Hörtraining, Rückmeldung und lokalem Fortschritt lernen.",
+		"definition": "Der Morsecode-Trainer vermittelt internationale und russische Zeichen nach Gehör. Das Alphabet bleibt unabhängig von der Seitensprache.",
+		"sections": [
+			{
+				"heading": "Zeichenlernen",
+				"body": "Lektionen führen neue Zeichen ein, spielen das Morsezeichen und stellen kurze Erkennungsfragen."
+			},
+			{
+				"heading": "Hörtraining und Rückmeldung",
+				"body": "Jede Frage spielt das Zeichen, nimmt eine Wahl entgegen und zeigt sofort, ob die Antwort stimmt."
+			},
+			{
+				"heading": "Lokaler Fortschritt",
+				"body": "Lektionsergebnisse bleiben in diesem Browser. Antworten stehen weder in der URL noch in der Analyse."
+			}
+		],
+		"faq": [
+			{
+				"question": "Wechselt das Alphabet mit der Seitensprache?",
+				"answer": "Nein. Seitensprache und Latein oder Russisch bleiben unabhängig."
+			},
+			{
+				"question": "Sind Koch oder Farnsworth enthalten?",
+				"answer": "Nein. Koch, Farnsworth und effektive WPM bleiben zurückgestellt."
+			},
+			{
+				"question": "Wo wird der Fortschritt gespeichert?",
+				"answer": "Nur im lokalen Browserspeicher dieses Geräts."
+			}
+		],
+		"relatedHeading": "Verwandte Morse-Werkzeuge",
+		"exampleHeading": "Beispiel",
+		"exampleBody": "SOS im lateinischen Morsecode ist {sos}. Der Trainer spielt jeweils ein Zeichen.",
+		"timingHeading": "Zeitverhältnisse für das Audio",
+		"timingBody": "Punkt 1, Strich 3, Pause im Zeichen 1, zwischen Buchstaben 3, zwischen Wörtern 7. Bei {wpm} WPM dauert die Einheit {unitMs} ms.",
+		"tablesHeading": "Referenztabellen der Engine"
+	},
+	"practice": {
+		"title": "Morsecode-Übung | First Calc",
+		"description": "Morse-Buchstaben, Ziffern, gemischte Gruppen, Wörter und Phrasen mit Wiederholung und lokaler Sitzungsstatistik üben.",
+		"definition": "Die Morsecode-Übung spielt geprüftes Hörmaterial und bittet darum, das Gehörte einzutippen.",
+		"sections": [
+			{
+				"heading": "Übungsmaterial",
+				"body": "Buchstabengruppen trainieren das Gehör. Zifferngruppen nutzen den gemeinsamen Ziffernsatz. Wörter und Phrasen stammen aus den geprüften Listen."
+			},
+			{
+				"heading": "Antwortprüfung",
+				"body": "Getippte Antworten werden mit dem gespielten Element verglichen. Die Zeichenausrichtung verhindert Folgfehler."
+			},
+			{
+				"heading": "Sitzungsstatistik",
+				"body": "Am Ende erscheinen Aufgaben- und Zeichengenauigkeit. Die letzte Übersicht bleibt lokal gespeichert."
+			}
+		],
+		"faq": [
+			{
+				"question": "Welche Wörter und Phrasen werden verwendet?",
+				"answer": "Die Übung nutzt die geprüften lateinischen und russischen Hörlisten des Trainers."
+			},
+			{
+				"question": "Kann ich ein Element wiederholen?",
+				"answer": "Ja. Wiederholen spielt dasselbe Element erneut ab."
+			},
+			{
+				"question": "Werden meine Antworten versendet?",
+				"answer": "Nein. Antworten und Statistik bleiben in diesem Browser."
+			}
+		],
+		"relatedHeading": "Verwandte Morse-Werkzeuge",
+		"exampleHeading": "Beispiel",
+		"exampleBody": "Ein kurzes lateinisches Wort wie CODE kann abgespielt, wiederholt und geprüft werden.",
+		"timingHeading": "Zeitverhältnisse für das Audio",
+		"timingBody": "Punkt 1, Strich 3, Pause im Zeichen 1, zwischen Buchstaben 3, zwischen Wörtern 7. Bei {wpm} WPM dauert die Einheit {unitMs} ms.",
+		"tablesHeading": "Referenztabellen der Engine"
 	}
 }

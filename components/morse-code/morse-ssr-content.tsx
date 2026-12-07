@@ -29,6 +29,8 @@ const SEO_PAGE_KEYS: Record<MorseSeoPageId, string> = {
 	'MC-TR': 'translator',
 	'MC-AB': 'alphabet',
 	'MC-AU': 'audio',
+	'MC-TRN': 'trainer',
+	'MC-PR': 'practice',
 }
 
 function interpolate (

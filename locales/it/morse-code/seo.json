@@ -154,5 +154,83 @@
 		"timingHeading": "Temporizzazione usata per l’audio",
 		"timingBody": "Punto 1, linea 3, pausa nel carattere 1, tra lettere 3, tra parole 7. A {wpm} WPM l’unità è {unitMs} ms.",
 		"tablesHeading": "Rapporti di durata"
+	},
+	"trainer": {
+		"title": "Allenatore di codice Morse | First Calc",
+		"description": "Impara i caratteri Morse internazionali e russi con ascolto, feedback immediato e progressi locali.",
+		"definition": "L’allenatore di codice Morse insegna i caratteri internazionali e russi a orecchio. L’alfabeto resta indipendente dalla lingua della pagina.",
+		"sections": [
+			{
+				"heading": "Apprendimento dei caratteri",
+				"body": "Le lezioni presentano nuovi caratteri, riproducono lo schema Morse e pongono brevi domande di riconoscimento."
+			},
+			{
+				"heading": "Riconoscimento audio e feedback",
+				"body": "Ogni domanda riproduce il carattere, accetta una scelta e mostra subito se la risposta è corretta."
+			},
+			{
+				"heading": "Progressi locali",
+				"body": "I punteggi restano in questo browser. Le risposte non finiscono nell’URL né nell’analisi."
+			}
+		],
+		"faq": [
+			{
+				"question": "L’alfabeto cambia con la lingua della pagina?",
+				"answer": "No. Lingua della pagina e Morse latino o russo restano indipendenti."
+			},
+			{
+				"question": "Sono inclusi i metodi Koch o Farnsworth?",
+				"answer": "No. Koch, Farnsworth e la velocità effettiva restano rinviati."
+			},
+			{
+				"question": "Dove vengono salvati i progressi?",
+				"answer": "Solo nella memoria locale di questo browser."
+			}
+		],
+		"relatedHeading": "Strumenti Morse correlati",
+		"exampleHeading": "Esempio",
+		"exampleBody": "SOS in Morse latino è {sos}. L’allenatore riproduce un carattere alla volta.",
+		"timingHeading": "Tempi usati per l’audio",
+		"timingBody": "Punto 1, linea 3, pausa interna 1, tra lettere 3, tra parole 7. A {wpm} WPM l’unità dura {unitMs} ms.",
+		"tablesHeading": "Tabelle di riferimento del motore"
+	},
+	"practice": {
+		"title": "Esercizi di codice Morse | First Calc",
+		"description": "Esercitati su lettere, cifre, gruppi misti, parole e frasi Morse con replay e statistiche locali della sessione.",
+		"definition": "Gli esercizi di codice Morse riproducono materiale di ascolto verificato e chiedono di scrivere ciò che si è sentito.",
+		"sections": [
+			{
+				"heading": "Materiali di esercizio",
+				"body": "I gruppi di lettere allenano l’orecchio. I gruppi di cifre usano l’insieme condiviso. Parole e frasi arrivano dagli elenchi verificati."
+			},
+			{
+				"heading": "Controllo della risposta",
+				"body": "La risposta digitata viene confrontata con l’elemento riprodotto. L’allineamento evita errori a cascata."
+			},
+			{
+				"heading": "Statistiche della sessione",
+				"body": "Alla fine compaiono la precisione degli elementi e dei caratteri. L’ultimo riepilogo resta nello spazio locale."
+			}
+		],
+		"faq": [
+			{
+				"question": "Quali parole e frasi vengono usate?",
+				"answer": "Gli esercizi usano gli elenchi latini e russi verificati dell’allenatore."
+			},
+			{
+				"question": "Posso riascoltare un elemento?",
+				"answer": "Sì. Riascolta riproduce di nuovo lo stesso elemento."
+			},
+			{
+				"question": "Le mie risposte vengono inviate?",
+				"answer": "No. Risposte e statistiche restano in questo browser."
+			}
+		],
+		"relatedHeading": "Strumenti Morse correlati",
+		"exampleHeading": "Esempio",
+		"exampleBody": "Una parola latina breve come CODE può essere riprodotta, riascoltata e controllata.",
+		"timingHeading": "Tempi usati per l’audio",
+		"timingBody": "Punto 1, linea 3, pausa interna 1, tra lettere 3, tra parole 7. A {wpm} WPM l’unità dura {unitMs} ms.",
+		"tablesHeading": "Tabelle di riferimento del motore"
 	}
 }

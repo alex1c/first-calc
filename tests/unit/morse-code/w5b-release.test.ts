@@ -57,10 +57,12 @@ describe('Morse W5B release', () => {
 		expect(enUi.promo.availabilityNote).toMatch(/Google Play/)
 	})
 
-	it('prepares exactly 40 IndexNow URLs and authorizes W5C submission', () => {
+	it('prepares exactly 60 IndexNow URLs for the released Morse set', () => {
 		const urls = listApprovedMorseCanonicalUrls()
 		assertApprovedMorseIndexNowSet(urls)
-		expect(urls).toHaveLength(40)
+		expect(urls).toHaveLength(60)
+		expect(urls.some((url) => url.includes('/trainer'))).toBe(true)
+		expect(urls.some((url) => url.includes('/practice'))).toBe(true)
 		expect(urls[0]).toMatch(/^https:\/\/first-calc\.com\//)
 		expect(urls.some((url) => url.includes('/hi/'))).toBe(false)
 		expect(urls.some((url) => url.includes('?') || url.includes('#'))).toBe(

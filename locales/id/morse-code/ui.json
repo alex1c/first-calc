@@ -7,7 +7,11 @@
 		"alphabetTitle": "Alfabet Morse | First Calc",
 		"alphabetDescription": "Tabel interaktif huruf Latin, Rusia, angka, dan tanda baca dengan pencarian dan salin.",
 		"audioTitle": "Generator audio Morse | First Calc",
-		"audioDescription": "Putar teks atau Morse sebagai nada berwaktu dan unduh berkas WAV di peramban."
+		"audioDescription": "Putar teks atau Morse sebagai nada berwaktu dan unduh berkas WAV di peramban.",
+		"trainerTitle": "Pelatih kode Morse | First Calc",
+		"trainerDescription": "Pelajari karakter Morse Internasional dan Rusia dengan pengenalan audio, umpan balik, dan kemajuan lokal.",
+		"practiceTitle": "Latihan kode Morse | First Calc",
+		"practiceDescription": "Latih huruf, angka, kelompok campuran, kata, dan frasa Morse dengan putar ulang dan statistik sesi lokal."
 	},
 	"hub": {
 		"eyebrow": "Alat kode Morse",
@@ -19,7 +23,11 @@
 		"openAudio": "Buka generator audio",
 		"translatorBlurb": "Teks ke Morse dan Morse ke teks, dengan alfabet Latin atau Rusia dipilih secara eksplisit.",
 		"alphabetBlurb": "Latin, Rusia, angka, dan tanda baca yang didukung, dengan pencarian dan salin.",
-		"audioBlurb": "Putar teks atau Morse dengan kecepatan karakter, nada, dan volume yang dapat diatur."
+		"audioBlurb": "Putar teks atau Morse dengan kecepatan karakter, nada, dan volume yang dapat diatur.",
+		"openTrainer": "Buka pelatih",
+		"openPractice": "Buka latihan",
+		"trainerBlurb": "Pelajari karakter dengan mendengarkan, memilih simbol yang terdengar, dan menyimpan kemajuan pelajaran secara lokal.",
+		"practiceBlurb": "Latih huruf, angka, kelompok campuran, kata, dan frasa yang terverifikasi."
 	},
 	"promo": {
 		"title": "Pelatih Morse di RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alfabet",
 		"audio": "Generator audio",
 		"home": "Beranda",
-		"breadcrumb": "Jejak navigasi"
+		"breadcrumb": "Jejak navigasi",
+		"trainer": "Pelatih",
+		"practice": "Latihan"
 	},
 	"translator": {
 		"h1": "Penerjemah kode Morse",
@@ -142,5 +152,52 @@
 		"wordGap": "Jeda antarkata",
 		"latin": "Latin",
 		"russian": "Rusia"
+	},
+	"trainer": {
+		"h1": "Pelatih kode Morse",
+		"intro": "Pilih Latin atau Rusia, mulai pelajaran, dan kenali karakter yang Anda dengar. Kemajuan tetap di perangkat ini.",
+		"lessonsHeading": "Pelajaran karakter",
+		"progressSaved": "Kemajuan pelajaran hanya disimpan di peramban ini.",
+		"progressLoading": "Memuat kemajuan pelajaran lokal.",
+		"completed": "Selesai",
+		"available": "Tersedia",
+		"locked": "Terkunci",
+		"startRecognition": "Mulai pengenalan audio",
+		"introHeading": "Karakter baru",
+		"playSymbol": "Putar karakter",
+		"continue": "Lanjut",
+		"questionProgress": "Soal {current} dari {total}",
+		"replay": "Putar ulang",
+		"correct": "Benar.",
+		"incorrect": "Belum tepat. Karakternya adalah {answer}.",
+		"next": "Berikutnya",
+		"sessionComplete": "Sesi selesai",
+		"accuracy": "Akurasi: {percent}%",
+		"passed": "Pelajaran lulus.",
+		"retry": "Anda dapat mengulang pelajaran untuk menaikkan skor.",
+		"backToLessons": "Kembali ke pelajaran"
+	},
+	"practice": {
+		"h1": "Latihan kode Morse",
+		"intro": "Dengarkan huruf, angka, kelompok campuran, kata, atau frasa terverifikasi, lalu ketik yang Anda dengar. Jawaban tetap di perangkat ini.",
+		"modeLabel": "Bahan latihan",
+		"modeLetters": "Huruf",
+		"modeDigits": "Angka",
+		"modeMixed": "Kelompok campuran",
+		"modeWords": "Kata",
+		"modePhrases": "Frasa",
+		"sessionLength": "Panjang sesi",
+		"start": "Mulai latihan",
+		"blocked": "Bahan ini belum tersedia untuk alfabet yang dipilih.",
+		"questionProgress": "Butir {current} dari {total}",
+		"replay": "Putar ulang",
+		"answerLabel": "Jawaban Anda",
+		"check": "Periksa jawaban",
+		"correct": "Benar.",
+		"incorrect": "Belum tepat. Butirnya adalah {answer}.",
+		"next": "Berikutnya",
+		"sessionComplete": "Latihan selesai",
+		"accuracy": "Akurasi butir: {percent}%",
+		"characterAccuracy": "Akurasi karakter: {percent}%"
 	}
 }

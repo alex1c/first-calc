@@ -154,5 +154,83 @@
 		"timingHeading": "Pewaktuan yang dipakai untuk audio",
 		"timingBody": "Titik 1, garis 3, jeda di dalam karakter 1, antarhuruf 3, antarkata 7. Pada {wpm} WPM satuannya {unitMs} md.",
 		"tablesHeading": "Rasio durasi"
+	},
+	"trainer": {
+		"title": "Pelatih kode Morse | First Calc",
+		"description": "Pelajari karakter Morse Internasional dan Rusia dengan pengenalan audio, umpan balik, dan kemajuan lokal.",
+		"definition": "Pelatih kode Morse mengajarkan karakter Internasional dan Rusia lewat pendengaran. Alfabet tetap terpisah dari bahasa halaman.",
+		"sections": [
+			{
+				"heading": "Pembelajaran karakter",
+				"body": "Pelajaran memperkenalkan karakter baru, memutar pola Morse, lalu memberi pertanyaan pengenalan singkat."
+			},
+			{
+				"heading": "Pengenalan audio dan umpan balik",
+				"body": "Setiap soal memutar karakter, menerima pilihan, dan langsung menunjukkan apakah jawaban benar."
+			},
+			{
+				"heading": "Kemajuan lokal",
+				"body": "Nilai pelajaran tetap di peramban ini. Jawaban tidak masuk ke URL atau analitik."
+			}
+		],
+		"faq": [
+			{
+				"question": "Apakah alfabet berubah mengikuti bahasa halaman?",
+				"answer": "Tidak. Bahasa halaman dan Morse Latin atau Rusia tetap terpisah."
+			},
+			{
+				"question": "Apakah metode Koch atau Farnsworth disertakan?",
+				"answer": "Tidak. Koch, Farnsworth, dan kecepatan efektif ditunda."
+			},
+			{
+				"question": "Di mana kemajuan disimpan?",
+				"answer": "Hanya di penyimpanan lokal peramban ini."
+			}
+		],
+		"relatedHeading": "Alat Morse terkait",
+		"exampleHeading": "Contoh",
+		"exampleBody": "SOS dalam Morse Latin adalah {sos}. Pelatih memutar satu karakter setiap kali.",
+		"timingHeading": "Durasi yang dipakai untuk audio",
+		"timingBody": "Titik 1, garis 3, jeda dalam karakter 1, antarhuruf 3, antarkata 7. Pada {wpm} WPM satuan berlangsung {unitMs} ms.",
+		"tablesHeading": "Tabel rujukan mesin"
+	},
+	"practice": {
+		"title": "Latihan kode Morse | First Calc",
+		"description": "Latih huruf, angka, kelompok campuran, kata, dan frasa Morse dengan putar ulang dan statistik sesi lokal.",
+		"definition": "Latihan kode Morse memutar bahan dengar yang terverifikasi dan meminta Anda mengetik yang didengar.",
+		"sections": [
+			{
+				"heading": "Bahan latihan",
+				"body": "Kelompok huruf melatih telinga. Kelompok angka memakai kumpulan angka bersama. Kata dan frasa berasal dari daftar terverifikasi."
+			},
+			{
+				"heading": "Pemeriksaan jawaban",
+				"body": "Jawaban yang diketik dibandingkan dengan butir yang diputar. Penyelarasan mencegah karakter yang terlewat merusak sisanya."
+			},
+			{
+				"heading": "Statistik sesi",
+				"body": "Di akhir sesi ditampilkan akurasi butir dan karakter. Ringkasan terakhir tetap di penyimpanan lokal."
+			}
+		],
+		"faq": [
+			{
+				"question": "Kata dan frasa mana yang dipakai?",
+				"answer": "Latihan memakai daftar Latin dan Rusia terverifikasi dari pelatih."
+			},
+			{
+				"question": "Bisakah saya memutar ulang sebuah butir?",
+				"answer": "Ya. Putar ulang memainkan butir yang sama lagi."
+			},
+			{
+				"question": "Apakah jawaban saya dikirim?",
+				"answer": "Tidak. Jawaban dan statistik tetap di peramban ini."
+			}
+		],
+		"relatedHeading": "Alat Morse terkait",
+		"exampleHeading": "Contoh",
+		"exampleBody": "Kata Latin pendek seperti CODE dapat diputar, diulang, dan diperiksa.",
+		"timingHeading": "Durasi yang dipakai untuk audio",
+		"timingBody": "Titik 1, garis 3, jeda dalam karakter 1, antarhuruf 3, antarkata 7. Pada {wpm} WPM satuan berlangsung {unitMs} ms.",
+		"tablesHeading": "Tabel rujukan mesin"
 	}
 }

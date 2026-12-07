@@ -1,6 +1,6 @@
 # Morse Code Tools — Architecture
 
-**Phase:** W4 SEO/AEO/GEO, registry, and EN/RU localized content  
+**Phase:** W6 Trainer + Practice  
 **Source pin:** `alex1c/morseCodeRuStore` `release/rustore-1.1.0` @ `c589522441a8b29bf3732a54c750f34899458d3a`
 
 ---
@@ -13,6 +13,8 @@
 | Translator | `/morse-code/translator` | `/{locale}/morse-code/translator` |
 | Alphabet | `/morse-code/alphabet` | `/{locale}/morse-code/alphabet` |
 | Audio generator | `/morse-code/audio-generator` | `/{locale}/morse-code/audio-generator` |
+| Trainer | `/morse-code/trainer` | `/{locale}/morse-code/trainer` |
+| Practice | `/morse-code/practice` | `/{locale}/morse-code/practice` |
 
 English URLs must not use `/en`. Existing middleware rewrite rules apply when pages ship.
 
@@ -25,10 +27,11 @@ Current First Calc routing locales: `en`, `ru`, `es`, `tr`, `hi`, plus Shift Wor
 | Layer | Location | W1 status |
 |---|---|---|
 | Domain engine | `lib/morse-code/domain/` | Ported |
-| UI / routes | `app/`, `components/` | W2–W3 EN/RU tools |
-| Localized copy | `locales/` | W2–W3 EN/RU UI dictionaries |
-| Audio | Web Audio adapter over the W1 timeline | W3 |
-| SEO registry | `lib/morse-code/seo/` following the Shift Work pattern | W4 EN/RU; indexing gated |
+| Learning / practice | `lib/morse-code/learning/`, `practice/`, `receive/` | W6 port from the same pin |
+| UI / routes | `app/`, `components/` | W2–W3 tools; W6 trainer and practice |
+| Localized copy | `locales/` | W4.1 ten-language UI/SEO; W6 trainer/practice copy |
+| Audio | Web Audio adapter over the W1 timeline | W3, reused by W6 |
+| SEO registry | `lib/morse-code/seo/` following the Shift Work pattern | W5B released the first 40 variants; W6 routes stay unpublished |
 
 Keep UI, domain logic, localized content, and registry data separate.
 
@@ -69,6 +72,8 @@ Domain functions are pure and synchronous. Callers must keep user text in memory
 - no API route that accepts translator input
 
 Share (W3) shares the **tool URL**, not the message.
+
+W6 trainer and practice keep answers and lesson progress in browser localStorage only. Analytics payloads must not include answers, scores, or lesson identifiers.
 
 ---
 

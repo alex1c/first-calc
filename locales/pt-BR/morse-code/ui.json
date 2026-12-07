@@ -7,7 +7,11 @@
 		"alphabetTitle": "Alfabeto Morse | First Calc",
 		"alphabetDescription": "Tabelas interativas de letras latinas, russas, dígitos e pontuação com busca e cópia.",
 		"audioTitle": "Gerador de áudio Morse | First Calc",
-		"audioDescription": "Reproduza texto ou Morse como tons temporizados e baixe um arquivo WAV no navegador."
+		"audioDescription": "Reproduza texto ou Morse como tons temporizados e baixe um arquivo WAV no navegador.",
+		"trainerTitle": "Treinador de código Morse | First Calc",
+		"trainerDescription": "Aprenda caracteres Morse internacionais e russos com reconhecimento de áudio, retorno imediato e progresso local.",
+		"practiceTitle": "Prática de código Morse | First Calc",
+		"practiceDescription": "Pratique letras, dígitos, grupos mistos, palavras e frases Morse com repetição e estatísticas locais da sessão."
 	},
 	"hub": {
 		"eyebrow": "Ferramentas de código Morse",
@@ -19,7 +23,11 @@
 		"openAudio": "Abrir gerador de áudio",
 		"translatorBlurb": "Texto para Morse e Morse para texto, com alfabeto latino ou russo escolhido de forma explícita.",
 		"alphabetBlurb": "Latim, russo, dígitos e pontuação suportada, com busca e cópia.",
-		"audioBlurb": "Reproduza texto ou Morse com velocidade de caracteres, tom e volume ajustáveis."
+		"audioBlurb": "Reproduza texto ou Morse com velocidade de caracteres, tom e volume ajustáveis.",
+		"openTrainer": "Abrir treinador",
+		"openPractice": "Abrir prática",
+		"trainerBlurb": "Aprenda caracteres ouvindo, escolhendo o símbolo ouvido e salvando o progresso local das lições.",
+		"practiceBlurb": "Pratique letras, dígitos, grupos mistos, palavras e frases verificadas."
 	},
 	"promo": {
 		"title": "Treinador Morse na RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alfabeto",
 		"audio": "Gerador de áudio",
 		"home": "Início",
-		"breadcrumb": "Trilha de navegação"
+		"breadcrumb": "Trilha de navegação",
+		"trainer": "Treinador",
+		"practice": "Prática"
 	},
 	"translator": {
 		"h1": "Tradutor de código Morse",
@@ -142,5 +152,52 @@
 		"wordGap": "Pausa entre palavras",
 		"latin": "Latino",
 		"russian": "Russo"
+	},
+	"trainer": {
+		"h1": "Treinador de código Morse",
+		"intro": "Escolha latino ou russo, comece uma lição e identifique o caractere ouvido. O progresso permanece neste dispositivo.",
+		"lessonsHeading": "Lições de caracteres",
+		"progressSaved": "O progresso das lições fica salvo apenas neste navegador.",
+		"progressLoading": "Carregando o progresso local das lições.",
+		"completed": "Concluída",
+		"available": "Disponível",
+		"locked": "Bloqueada",
+		"startRecognition": "Iniciar reconhecimento de áudio",
+		"introHeading": "Novos caracteres",
+		"playSymbol": "Reproduzir caractere",
+		"continue": "Continuar",
+		"questionProgress": "Pergunta {current} de {total}",
+		"replay": "Repetir",
+		"correct": "Correto.",
+		"incorrect": "Ainda não. O caractere era {answer}.",
+		"next": "Próxima",
+		"sessionComplete": "Sessão concluída",
+		"accuracy": "Precisão: {percent}%",
+		"passed": "Lição aprovada.",
+		"retry": "Você pode repetir a lição para melhorar a pontuação.",
+		"backToLessons": "Voltar às lições"
+	},
+	"practice": {
+		"h1": "Prática de código Morse",
+		"intro": "Ouça letras, dígitos, grupos mistos, palavras ou frases verificadas e digite o que ouviu. As respostas permanecem neste dispositivo.",
+		"modeLabel": "Material de prática",
+		"modeLetters": "Letras",
+		"modeDigits": "Dígitos",
+		"modeMixed": "Grupos mistos",
+		"modeWords": "Palavras",
+		"modePhrases": "Frases",
+		"sessionLength": "Tamanho da sessão",
+		"start": "Iniciar prática",
+		"blocked": "Este material ainda não está disponível para o alfabeto selecionado.",
+		"questionProgress": "Item {current} de {total}",
+		"replay": "Repetir",
+		"answerLabel": "Sua resposta",
+		"check": "Conferir resposta",
+		"correct": "Correto.",
+		"incorrect": "Ainda não. O item era {answer}.",
+		"next": "Próximo",
+		"sessionComplete": "Prática concluída",
+		"accuracy": "Precisão dos itens: {percent}%",
+		"characterAccuracy": "Precisão dos caracteres: {percent}%"
 	}
 }

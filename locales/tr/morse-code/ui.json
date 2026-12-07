@@ -7,7 +7,11 @@
 		"alphabetTitle": "Mors alfabesi | First Calc",
 		"alphabetDescription": "Latin, Rus, rakam ve noktalama için arama ve kopyalama özellikli etkileşimli tablolar.",
 		"audioTitle": "Mors kodu ses üretici | First Calc",
-		"audioDescription": "Metin veya Mors’u zamanlanmış tonlar olarak çalın ve tarayıcıda WAV dosyası indirin."
+		"audioDescription": "Metin veya Mors’u zamanlanmış tonlar olarak çalın ve tarayıcıda WAV dosyası indirin.",
+		"trainerTitle": "Mors kodu eğitmeni | First Calc",
+		"trainerDescription": "Uluslararası ve Rus Mors karakterlerini dinleyerek öğrenin; anında geri bildirim ve yerel ilerleme.",
+		"practiceTitle": "Mors kodu alıştırması | First Calc",
+		"practiceDescription": "Mors harfleri, rakamları, karışık grupları, sözcükleri ve ifadeleri tekrar ve yerel oturum istatistikleriyle çalışın."
 	},
 	"hub": {
 		"eyebrow": "Mors kodu araçları",
@@ -19,7 +23,11 @@
 		"openAudio": "Ses üreticiyi aç",
 		"translatorBlurb": "Metinden Mors’a ve Mors’tan metne, Latin veya Rus alfabe açıkça seçilerek.",
 		"alphabetBlurb": "Latin, Rus, rakamlar ve desteklenen noktalama; arama ve kopyalama ile.",
-		"audioBlurb": "Karakter hızı, ton ve ses düzeyi ayarlanarak metin veya Mors çalın."
+		"audioBlurb": "Karakter hızı, ton ve ses düzeyi ayarlanarak metin veya Mors çalın.",
+		"openTrainer": "Eğitmeni aç",
+		"openPractice": "Alıştırmayı aç",
+		"trainerBlurb": "Karakterleri dinleyerek öğrenin, duyduğunuz simgeyi seçin ve ders ilerlemesini yerelde tutun.",
+		"practiceBlurb": "Harfler, rakamlar, karışık gruplar, sözcükler ve doğrulanmış ifadeler çalışın."
 	},
 	"promo": {
 		"title": "RuStore’da Mors eğitmeni",
@@ -34,7 +42,9 @@
 		"alphabet": "Alfabe",
 		"audio": "Ses üretici",
 		"home": "Ana Sayfa",
-		"breadcrumb": "Sayfa yolu"
+		"breadcrumb": "Sayfa yolu",
+		"trainer": "Eğitmen",
+		"practice": "Alıştırma"
 	},
 	"translator": {
 		"h1": "Mors kodu çevirici",
@@ -142,5 +152,52 @@
 		"wordGap": "Sözcükler arası boşluk",
 		"latin": "Latin",
 		"russian": "Rus"
+	},
+	"trainer": {
+		"h1": "Mors kodu eğitmeni",
+		"intro": "Latin veya Rus alfabesini seçin, bir derse başlayın ve duyduğunuz karakteri tanıyın. İlerleme bu cihazda kalır.",
+		"lessonsHeading": "Karakter dersleri",
+		"progressSaved": "Ders ilerlemesi yalnızca bu tarayıcıda saklanır.",
+		"progressLoading": "Yerel ders ilerlemesi yükleniyor.",
+		"completed": "Tamamlandı",
+		"available": "Açık",
+		"locked": "Kilitli",
+		"startRecognition": "Ses tanımayı başlat",
+		"introHeading": "Yeni karakterler",
+		"playSymbol": "Karakteri çal",
+		"continue": "Devam",
+		"questionProgress": "Soru {current} / {total}",
+		"replay": "Tekrar çal",
+		"correct": "Doğru.",
+		"incorrect": "Henüz değil. Karakter {answer} idi.",
+		"next": "Sonraki",
+		"sessionComplete": "Oturum bitti",
+		"accuracy": "Doğruluk: %{percent}",
+		"passed": "Ders geçildi.",
+		"retry": "Puanı yükseltmek için dersi tekrarlayabilirsiniz.",
+		"backToLessons": "Derslere dön"
+	},
+	"practice": {
+		"h1": "Mors kodu alıştırması",
+		"intro": "Harfleri, rakamları, karışık grupları, sözcükleri veya doğrulanmış ifadeleri dinleyin ve duyduğunuzu yazın. Yanıtlar bu cihazda kalır.",
+		"modeLabel": "Alıştırma malzemesi",
+		"modeLetters": "Harfler",
+		"modeDigits": "Rakamlar",
+		"modeMixed": "Karışık gruplar",
+		"modeWords": "Sözcükler",
+		"modePhrases": "İfadeler",
+		"sessionLength": "Oturum uzunluğu",
+		"start": "Alıştırmayı başlat",
+		"blocked": "Bu malzeme seçilen alfabe için henüz kullanılamıyor.",
+		"questionProgress": "Madde {current} / {total}",
+		"replay": "Tekrar çal",
+		"answerLabel": "Yanıtınız",
+		"check": "Yanıtı denetle",
+		"correct": "Doğru.",
+		"incorrect": "Henüz değil. Madde {answer} idi.",
+		"next": "Sonraki",
+		"sessionComplete": "Alıştırma bitti",
+		"accuracy": "Madde doğruluğu: %{percent}",
+		"characterAccuracy": "Karakter doğruluğu: %{percent}"
 	}
 }

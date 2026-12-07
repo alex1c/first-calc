@@ -46,6 +46,8 @@ export const MORSE_PATHS = {
 	translator: '/morse-code/translator',
 	alphabet: '/morse-code/alphabet',
 	audioGenerator: '/morse-code/audio-generator',
+	trainer: '/morse-code/trainer',
+	practice: '/morse-code/practice',
 } as const
 
 export type MorsePageId = keyof typeof MORSE_PATHS
