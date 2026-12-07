@@ -8,7 +8,13 @@
 import type { MorsePageId, MorseUiLocale } from '@/lib/morse-code/paths'
 
 /** Stable registry IDs from the reserved SEO cluster. */
-export type MorseSeoPageId = 'MC-HUB' | 'MC-TR' | 'MC-AB' | 'MC-AU'
+export type MorseSeoPageId =
+	| 'MC-HUB'
+	| 'MC-TR'
+	| 'MC-AB'
+	| 'MC-AU'
+	| 'MC-TRN'
+	| 'MC-PR'
 
 export type MorseSeoPageType = 'hub' | 'tool'
 

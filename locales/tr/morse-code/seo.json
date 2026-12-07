@@ -154,5 +154,83 @@
 		"timingHeading": "Ses için kullanılan zamanlama",
 		"timingBody": "Nokta 1, çizgi 3, karakter içi boşluk 1, harfler arası 3, sözcükler arası 7. {wpm} WPM’de birim {unitMs} ms’dir.",
 		"tablesHeading": "Süre oranları"
+	},
+	"trainer": {
+		"title": "Mors kodu eğitmeni | First Calc",
+		"description": "Uluslararası ve Rus Mors karakterlerini dinleyerek öğrenin; anında geri bildirim ve yerel ilerleme.",
+		"definition": "Mors kodu eğitmeni uluslararası ve Rus karakterleri dinleyerek öğretir. Alfabe sayfa dilinden bağımsızdır.",
+		"sections": [
+			{
+				"heading": "Karakter öğrenimi",
+				"body": "Dersler yeni karakterleri tanıtır, Mors desenini çalar ve kısa tanıma soruları sorar."
+			},
+			{
+				"heading": "Ses tanıma ve geri bildirim",
+				"body": "Her soru karakteri çalar, bir seçim alır ve yanıtın doğru olup olmadığını hemen gösterir."
+			},
+			{
+				"heading": "Yerel ilerleme",
+				"body": "Ders puanları bu tarayıcıda kalır. Yanıtlar URL’ye veya analitiğe yazılmaz."
+			}
+		],
+		"faq": [
+			{
+				"question": "Alfabe sayfa diliyle değişir mi?",
+				"answer": "Hayır. Sayfa dili ile Latin veya Rus Mors bağımsızdır."
+			},
+			{
+				"question": "Koch veya Farnsworth yöntemleri var mı?",
+				"answer": "Hayır. Koch, Farnsworth ve etkin hız ertelenmiştir."
+			},
+			{
+				"question": "İlerleme nerede saklanır?",
+				"answer": "Yalnızca bu tarayıcının yerel deposunda."
+			}
+		],
+		"relatedHeading": "İlgili Mors araçları",
+		"exampleHeading": "Örnek",
+		"exampleBody": "Latin Mors’ta SOS {sos} biçimindedir. Eğitmen her seferinde bir karakter çalar.",
+		"timingHeading": "Ses için kullanılan süreler",
+		"timingBody": "Nokta 1, çizgi 3, karakter içi boşluk 1, harfler arası 3, sözcükler arası 7. {wpm} WPM’de birim {unitMs} ms sürer.",
+		"tablesHeading": "Motor referans tabloları"
+	},
+	"practice": {
+		"title": "Mors kodu alıştırması | First Calc",
+		"description": "Mors harfleri, rakamları, karışık grupları, sözcükleri ve ifadeleri tekrar ve yerel oturum istatistikleriyle çalışın.",
+		"definition": "Mors kodu alıştırması doğrulanmış dinleme malzemesini çalar ve duyulanı yazmanızı ister.",
+		"sections": [
+			{
+				"heading": "Alıştırma malzemeleri",
+				"body": "Harf grupları kulağı çalıştırır. Rakam grupları ortak rakam kümesini kullanır. Sözcük ve ifadeler doğrulanmış listelerden gelir."
+			},
+			{
+				"heading": "Yanıt denetimi",
+				"body": "Yazılan yanıt çalınan maddeyle karşılaştırılır. Hizalama, atlanan bir karakterin sonrakileri bozmasını önler."
+			},
+			{
+				"heading": "Oturum istatistikleri",
+				"body": "Sonda madde ve karakter doğruluğu gösterilir. Son özet yerel depolamada kalır."
+			}
+		],
+		"faq": [
+			{
+				"question": "Hangi sözcükler ve ifadeler kullanılır?",
+				"answer": "Alıştırma, eğitmenin doğrulanmış Latin ve Rus listelerini kullanır."
+			},
+			{
+				"question": "Bir maddeyi tekrar çalabilir miyim?",
+				"answer": "Evet. Tekrar, aynı maddeyi yeniden çalar."
+			},
+			{
+				"question": "Yanıtlarım bir yere gönderilir mi?",
+				"answer": "Hayır. Yanıtlar ve istatistikler bu tarayıcıda kalır."
+			}
+		],
+		"relatedHeading": "İlgili Mors araçları",
+		"exampleHeading": "Örnek",
+		"exampleBody": "CODE gibi kısa bir Latin sözcük çalınabilir, tekrarlanabilir ve denetlenebilir.",
+		"timingHeading": "Ses için kullanılan süreler",
+		"timingBody": "Nokta 1, çizgi 3, karakter içi boşluk 1, harfler arası 3, sözcükler arası 7. {wpm} WPM’de birim {unitMs} ms sürer.",
+		"tablesHeading": "Motor referans tabloları"
 	}
 }

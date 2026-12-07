@@ -19,7 +19,7 @@
 | **MC-W5B** | Owner-gated merge, SHA deploy, sitemap | W5B complete |
 | **MC-W5B-INDEXNOW** | Submit the prepared 40 Morse URLs after separate owner GO | W5C complete |
 | **MC-W5C** | Platform-default Option B Metrika and consent-gated ads | W5C complete |
-| **MC-W6** | Trainer + Practice | W6 |
+| **MC-W6** | Trainer + Practice | W6 complete; unpublished pending release review |
 | **MC-W7** | Verified Koch / Farnsworth effective timing | W7 |
 | **MC-STORE** | Verified RuStore links shipped; Play remains unpublished | W5B RuStore complete |
 | **MC-ADS** | Safe monetization under existing consent | W5C complete; platform default |

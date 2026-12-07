@@ -31,9 +31,12 @@ describe('Morse W4 SEO registry', () => {
 			'MC-TR',
 			'MC-AB',
 			'MC-AU',
+			'MC-TRN',
+			'MC-PR',
 		])
-		for (const page of MORSE_SEO_PAGES) {
-			expect(page.releaseStatus).toBe('release-approved')
+		for (const page of MORSE_SEO_PAGES.filter(
+			(item) => item.releaseStatus === 'release-approved',
+		)) {
 			expect(page.availableLocales).toEqual([...MORSE_UI_LOCALES])
 			expect(isMorseIndexable(page)).toBe(true)
 		}

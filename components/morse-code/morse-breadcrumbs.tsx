@@ -51,6 +51,18 @@ export function MorseBreadcrumbs ({
 			label: t('morse-code.ui.nav.audio'),
 		})
 	}
+	if (page === 'trainer') {
+		items.push({
+			href: morseLocalePath(locale, 'trainer'),
+			label: t('morse-code.ui.nav.trainer'),
+		})
+	}
+	if (page === 'practice') {
+		items.push({
+			href: morseLocalePath(locale, 'practice'),
+			label: t('morse-code.ui.nav.practice'),
+		})
+	}
 
 	return (
 		<nav

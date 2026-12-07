@@ -7,7 +7,11 @@
 		"alphabetTitle": "Morse Code Alphabet | First Calc",
 		"alphabetDescription": "Interactive Latin, Russian, digit, and punctuation Morse tables with search and copy.",
 		"audioTitle": "Morse Code Audio Generator | First Calc",
-		"audioDescription": "Play text or Morse as timed tones and download a WAV file in the browser."
+		"audioDescription": "Play text or Morse as timed tones and download a WAV file in the browser.",
+		"trainerTitle": "Morse Code Trainer | First Calc",
+		"trainerDescription": "Learn International and Russian Morse characters with audio recognition, feedback, and local progress.",
+		"practiceTitle": "Morse Code Practice | First Calc",
+		"practiceDescription": "Practice Morse letters, digits, mixed groups, words, and phrases with replay and local session stats."
 	},
 	"hub": {
 		"eyebrow": "Morse Code Tools",
@@ -19,7 +23,11 @@
 		"openAudio": "Open audio generator",
 		"translatorBlurb": "Text to Morse and Morse to text, with Latin or Russian selected explicitly.",
 		"alphabetBlurb": "Latin, Russian, digits, and supported punctuation with search and copy.",
-		"audioBlurb": "Play text or Morse with adjustable character speed, tone, and volume."
+		"audioBlurb": "Play text or Morse with adjustable character speed, tone, and volume.",
+		"openTrainer": "Open trainer",
+		"openPractice": "Open practice",
+		"trainerBlurb": "Learn characters by listening, choosing the heard symbol, and tracking local lesson progress.",
+		"practiceBlurb": "Practice letters, digits, mixed groups, words, and verified phrases."
 	},
 	"promo": {
 		"title": "Morse trainer on RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alphabet",
 		"audio": "Audio generator",
 		"home": "Home",
-		"breadcrumb": "Breadcrumb"
+		"breadcrumb": "Breadcrumb",
+		"trainer": "Trainer",
+		"practice": "Practice"
 	},
 	"translator": {
 		"h1": "Morse Code Translator",
@@ -142,5 +152,52 @@
 		"wordGap": "Word gap",
 		"latin": "Latin",
 		"russian": "Russian"
+	},
+	"trainer": {
+		"h1": "Morse Code Trainer",
+		"intro": "Choose Latin or Russian, start a lesson, and identify the character you hear. Progress stays on this device.",
+		"lessonsHeading": "Character lessons",
+		"progressSaved": "Lesson progress is stored in this browser only.",
+		"progressLoading": "Loading local lesson progress.",
+		"completed": "Completed",
+		"available": "Available",
+		"locked": "Locked",
+		"startRecognition": "Start audio recognition",
+		"introHeading": "New characters",
+		"playSymbol": "Play character",
+		"continue": "Continue",
+		"questionProgress": "Question {current} of {total}",
+		"replay": "Replay",
+		"correct": "Correct.",
+		"incorrect": "Not quite. The character was {answer}.",
+		"next": "Next",
+		"sessionComplete": "Session complete",
+		"accuracy": "Accuracy: {percent}%",
+		"passed": "Lesson passed.",
+		"retry": "You can repeat this lesson to raise the score.",
+		"backToLessons": "Back to lessons"
+	},
+	"practice": {
+		"h1": "Morse Code Practice",
+		"intro": "Listen to letters, digits, mixed groups, words, or verified phrases, then type what you heard. Answers stay on this device.",
+		"modeLabel": "Practice material",
+		"modeLetters": "Letters",
+		"modeDigits": "Digits",
+		"modeMixed": "Mixed groups",
+		"modeWords": "Words",
+		"modePhrases": "Phrases",
+		"sessionLength": "Session length",
+		"start": "Start practice",
+		"blocked": "This material is not available for the selected alphabet yet.",
+		"questionProgress": "Item {current} of {total}",
+		"replay": "Replay",
+		"answerLabel": "Your answer",
+		"check": "Check answer",
+		"correct": "Correct.",
+		"incorrect": "Not quite. The item was {answer}.",
+		"next": "Next",
+		"sessionComplete": "Practice complete",
+		"accuracy": "Item accuracy: {percent}%",
+		"characterAccuracy": "Character accuracy: {percent}%"
 	}
 }

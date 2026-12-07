@@ -7,7 +7,11 @@
 		"alphabetTitle": "Alfabet Morse’a | First Calc",
 		"alphabetDescription": "Interaktywne tabele liter łacińskich, rosyjskich, cyfr i znaków z wyszukiwaniem i kopiowaniem.",
 		"audioTitle": "Generator dźwięku Morse’a | First Calc",
-		"audioDescription": "Odtwarzaj tekst lub Morse’a jako rytmiczne tony i pobieraj plik WAV w przeglądarce."
+		"audioDescription": "Odtwarzaj tekst lub Morse’a jako rytmiczne tony i pobieraj plik WAV w przeglądarce.",
+		"trainerTitle": "Trener alfabetu Morse’a | First Calc",
+		"trainerDescription": "Ucz się międzynarodowych i rosyjskich znaków Morse’a ze słuchu, z natychmiastową informacją i lokalnym postępem.",
+		"practiceTitle": "Ćwiczenia alfabetu Morse’a | First Calc",
+		"practiceDescription": "Ćwicz litery, cyfry, grupy mieszane, słowa i frazy Morse’a z powtórką i lokalnymi statystykami sesji."
 	},
 	"hub": {
 		"eyebrow": "Narzędzia alfabetu Morse’a",
@@ -19,7 +23,11 @@
 		"openAudio": "Otwórz generator dźwięku",
 		"translatorBlurb": "Tekst na Morse’a i Morse na tekst, z jawnie wybranym alfabetem łacińskim lub rosyjskim.",
 		"alphabetBlurb": "Łacinka, cyrylica, cyfry i obsługiwane znaki z wyszukiwaniem i kopiowaniem.",
-		"audioBlurb": "Odtwarzaj tekst lub Morse’a z regulacją tempa znaków, wysokości tonu i głośności."
+		"audioBlurb": "Odtwarzaj tekst lub Morse’a z regulacją tempa znaków, wysokości tonu i głośności.",
+		"openTrainer": "Otwórz trener",
+		"openPractice": "Otwórz ćwiczenia",
+		"trainerBlurb": "Ucz się znaków ze słuchu, wybierając usłyszany symbol i zapisując lokalny postęp lekcji.",
+		"practiceBlurb": "Ćwicz litery, cyfry, grupy mieszane, słowa i sprawdzone frazy."
 	},
 	"promo": {
 		"title": "Trener Morse’a w RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alfabet",
 		"audio": "Generator dźwięku",
 		"home": "Strona główna",
-		"breadcrumb": "Ścieżka nawigacji"
+		"breadcrumb": "Ścieżka nawigacji",
+		"trainer": "Trener",
+		"practice": "Ćwiczenia"
 	},
 	"translator": {
 		"h1": "Tłumacz alfabetu Morse’a",
@@ -142,5 +152,52 @@
 		"wordGap": "Przerwa między słowami",
 		"latin": "Łaciński",
 		"russian": "Rosyjski"
+	},
+	"trainer": {
+		"h1": "Trener alfabetu Morse’a",
+		"intro": "Wybierz alfabet łaciński lub rosyjski, rozpocznij lekcję i rozpoznaj usłyszany znak. Postęp zostaje na tym urządzeniu.",
+		"lessonsHeading": "Lekcje znaków",
+		"progressSaved": "Postęp lekcji jest zapisywany tylko w tej przeglądarce.",
+		"progressLoading": "Wczytywanie lokalnego postępu lekcji.",
+		"completed": "Ukończona",
+		"available": "Dostępna",
+		"locked": "Zablokowana",
+		"startRecognition": "Rozpocznij rozpoznawanie dźwięku",
+		"introHeading": "Nowe znaki",
+		"playSymbol": "Odtwórz znak",
+		"continue": "Dalej",
+		"questionProgress": "Pytanie {current} z {total}",
+		"replay": "Powtórz",
+		"correct": "Poprawnie.",
+		"incorrect": "Jeszcze nie. Znakiem było {answer}.",
+		"next": "Następne",
+		"sessionComplete": "Sesja zakończona",
+		"accuracy": "Dokładność: {percent}%",
+		"passed": "Lekcja zaliczona.",
+		"retry": "Możesz powtórzyć lekcję, aby poprawić wynik.",
+		"backToLessons": "Wróć do lekcji"
+	},
+	"practice": {
+		"h1": "Ćwiczenia alfabetu Morse’a",
+		"intro": "Słuchaj liter, cyfr, grup mieszanych, słów lub sprawdzonych fraz i wpisz to, co usłyszałeś. Odpowiedzi zostają na tym urządzeniu.",
+		"modeLabel": "Materiał ćwiczeń",
+		"modeLetters": "Litery",
+		"modeDigits": "Cyfry",
+		"modeMixed": "Grupy mieszane",
+		"modeWords": "Słowa",
+		"modePhrases": "Frazy",
+		"sessionLength": "Długość sesji",
+		"start": "Rozpocznij ćwiczenie",
+		"blocked": "Ten materiał nie jest jeszcze dostępny dla wybranego alfabetu.",
+		"questionProgress": "Zadanie {current} z {total}",
+		"replay": "Powtórz",
+		"answerLabel": "Twoja odpowiedź",
+		"check": "Sprawdź odpowiedź",
+		"correct": "Poprawnie.",
+		"incorrect": "Jeszcze nie. Zadanie brzmiało {answer}.",
+		"next": "Następne",
+		"sessionComplete": "Ćwiczenie zakończone",
+		"accuracy": "Dokładność zadań: {percent}%",
+		"characterAccuracy": "Dokładność znaków: {percent}%"
 	}
 }

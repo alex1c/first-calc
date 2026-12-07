@@ -1,6 +1,6 @@
 # Morse Code Tools — Live Status
 
-**Last updated:** 2026-12-07 (Post-W5 SEO remediation deployed and production-verified; ready for W6)  
+**Last updated:** 2026-12-07 (Phase W6 trainer and practice implemented; unpublished pending release review)  
 **Update rule:** Refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -9,9 +9,10 @@
 
 | Field | Value |
 |---|---|
-| **Phase** | **PHASE W5 COMPLETE — READY FOR W6** |
-| **Next** | W6 Trainer + Practice |
-| **Branch** | `main` (merged from `feature/post-w5-seo-remediation`) |
+| **Phase** | **PHASE W6 COMPLETE — READY FOR RELEASE REVIEW** |
+| **Next** | Owner release review for W6 trainer/practice |
+| **Branch** | `feature/morse-w6-trainer-practice` |
+| **Production baseline** | `204bbb53d6857fc6a7026255cd2b41dba190951d` |
 | **Deployed SHA** | `204bbb53d6857fc6a7026255cd2b41dba190951d` |
 | **CI** | `47850977186` success on the deployed SHA |
 | **Deploy** | `47853409890` success after one pre-checkout GitHub fetch failure (`47852774986`) |
@@ -19,7 +20,9 @@
 | **W5C baseline** | Deployed SHA `7e231a07d85aaafb624f2a242a3b892d794f8073`; CI `47821856664`; deploy `47823737999`; prior rollback image `sha256:f2c46d9df857711079e0cb195c323b9b0a12c608fc126253b365b57bc2ed59d9` |
 | **W5B baseline** | Deployed SHA `4a62237596a7b8d913f59f614a2005b83781f4be`; CI `47816689775`; deploy `47818276589`; prior rollback HEAD `3f67285800f47d223d6c5703145fc905a53d4337` |
 | **Mobile source SHA** | `c589522441a8b29bf3732a54c750f34899458d3a` (`release/rustore-1.1.0`) |
-| **Public routes** | 40 indexed variants: hub, translator, alphabet, audio generator × EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID |
+| **Public routes** | 40 indexed variants remain live. W6 adds 20 unpublished trainer/practice variants |
+| **W6 source pin** | `alex1c/morseCodeRuStore` @ `c589522441a8b29bf3732a54c750f34899458d3a` |
+| **W6 indexing** | Trainer and practice stay `noindex` and outside sitemap/IndexNow until a later release approval |
 | **Indexing** | Morse pages `index,follow`; exactly 40 Morse URLs in the sitemap |
 | **IndexNow** | 40 URLs submitted; HTTP 200 accepted. Acceptance is not indexing |
 | **User-text privacy** | Conversion, playback, WAV export, and Share keep user text in client memory |
@@ -42,6 +45,16 @@
 - Merged, exact-SHA deployed, and production-verified Morse analytics/ads
 
 ---
+
+## W6 delivered
+
+- Ported verified learning, receive-session, and practice-content algorithms from the pinned RuStore SHA
+- Shipped `/morse-code/trainer` and `/morse-code/practice` in all 10 Morse languages
+- Kept LATIN/RU alphabet selection independent of interface language
+- Reused Web Audio, Share, Option B analytics, consent-gated ads, and verified RuStore promotion
+- Kept answers and lesson progress in local browser storage only
+- Left the 20 new routes noindex and out of sitemap pending release review
+- Koch/Farnsworth, adaptive learning, accounts, cloud sync, and multilingual corpus expansion stay out of scope
 
 ## Agent operating reminder
 

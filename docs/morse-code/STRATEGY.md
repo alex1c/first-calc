@@ -1,6 +1,6 @@
 # Morse Code Tools — Strategy (Canonical)
 
-**Status:** W5C search notification and platform-default monetization — 2026-12-07  
+**Status:** W6 trainer and practice implemented; unpublished pending release review — 2026-12-07  
 **Parent:** [`docs/PROJECT_STRATEGY.md`](../PROJECT_STRATEGY.md)  
 **DevTools:** ForestMusic DevTools v1.6.0 @ `a17760fd4b48d7e22fdc09b2893ba71dccd3e46a`  
 **Decisions:** [`DECISIONS.md`](./DECISIONS.md)  

@@ -154,5 +154,83 @@
 		"timingHeading": "Taktowanie używane w dźwięku",
 		"timingBody": "Kropka 1, kreska 3, przerwa w znaku 1, między literami 3, między słowami 7. Przy {wpm} WPM jednostka wynosi {unitMs} ms.",
 		"tablesHeading": "Proporcje czasu"
+	},
+	"trainer": {
+		"title": "Trener alfabetu Morse’a | First Calc",
+		"description": "Ucz się międzynarodowych i rosyjskich znaków Morse’a ze słuchu, z natychmiastową informacją i lokalnym postępem.",
+		"definition": "Trener alfabetu Morse’a uczy międzynarodowych i rosyjskich znaków ze słuchu. Alfabet pozostaje niezależny od języka strony.",
+		"sections": [
+			{
+				"heading": "Nauka znaków",
+				"body": "Lekcje wprowadzają nowe znaki, odtwarzają kod Morse’a i zadają krótkie pytania rozpoznawania."
+			},
+			{
+				"heading": "Rozpoznawanie dźwięku i informacja zwrotna",
+				"body": "Każde pytanie odtwarza znak, przyjmuje wybór i od razu pokazuje, czy odpowiedź jest poprawna."
+			},
+			{
+				"heading": "Lokalny postęp",
+				"body": "Wyniki zostają w tej przeglądarce. Odpowiedzi nie trafiają do adresu URL ani do analityki."
+			}
+		],
+		"faq": [
+			{
+				"question": "Czy alfabet zmienia się wraz z językiem strony?",
+				"answer": "Nie. Język strony oraz Morse łaciński lub rosyjski są niezależne."
+			},
+			{
+				"question": "Czy są metody Kocha lub Farnswortha?",
+				"answer": "Nie. Koch, Farnsworth i efektywna prędkość pozostają odroczone."
+			},
+			{
+				"question": "Gdzie zapisywany jest postęp?",
+				"answer": "Tylko w lokalnej pamięci tej przeglądarki."
+			}
+		],
+		"relatedHeading": "Powiązane narzędzia Morse’a",
+		"exampleHeading": "Przykład",
+		"exampleBody": "SOS w łacińskim kodzie Morse’a to {sos}. Trener odtwarza jeden znak naraz.",
+		"timingHeading": "Czasy używane w dźwięku",
+		"timingBody": "Kropka 1, kreska 3, przerwa w znaku 1, między literami 3, między słowami 7. Przy {wpm} WPM jednostka trwa {unitMs} ms.",
+		"tablesHeading": "Tabele referencyjne silnika"
+	},
+	"practice": {
+		"title": "Ćwiczenia alfabetu Morse’a | First Calc",
+		"description": "Ćwicz litery, cyfry, grupy mieszane, słowa i frazy Morse’a z powtórką i lokalnymi statystykami sesji.",
+		"definition": "Ćwiczenia alfabetu Morse’a odtwarzają sprawdzony materiał słuchowy i proszą o wpisanie tego, co usłyszano.",
+		"sections": [
+			{
+				"heading": "Materiały ćwiczeń",
+				"body": "Grupy liter ćwiczą słuch. Grupy cyfr używają wspólnego zestawu. Słowa i frazy pochodzą ze sprawdzonych list."
+			},
+			{
+				"heading": "Sprawdzanie odpowiedzi",
+				"body": "Wpisana odpowiedź jest porównywana z odtworzonym zadaniem. Wyrównanie znaków ogranicza błędy kaskadowe."
+			},
+			{
+				"heading": "Statystyki sesji",
+				"body": "Na końcu widać dokładność zadań i znaków. Ostatnie podsumowanie zostaje w lokalnej pamięci."
+			}
+		],
+		"faq": [
+			{
+				"question": "Jakie słowa i frazy są używane?",
+				"answer": "Ćwiczenia korzystają ze sprawdzonych list łacińskich i rosyjskich trenera."
+			},
+			{
+				"question": "Czy mogę powtórzyć zadanie?",
+				"answer": "Tak. Powtórka odtwarza to samo zadanie jeszcze raz."
+			},
+			{
+				"question": "Czy moje odpowiedzi są wysyłane?",
+				"answer": "Nie. Odpowiedzi i statystyki zostają w tej przeglądarce."
+			}
+		],
+		"relatedHeading": "Powiązane narzędzia Morse’a",
+		"exampleHeading": "Przykład",
+		"exampleBody": "Krótkie łacińskie słowo, na przykład CODE, można odtworzyć, powtórzyć i sprawdzić.",
+		"timingHeading": "Czasy używane w dźwięku",
+		"timingBody": "Kropka 1, kreska 3, przerwa w znaku 1, między literami 3, między słowami 7. Przy {wpm} WPM jednostka trwa {unitMs} ms.",
+		"tablesHeading": "Tabele referencyjne silnika"
 	}
 }

@@ -7,7 +7,11 @@
 		"alphabetTitle": "Morsealphabet | First Calc",
 		"alphabetDescription": "Interaktive Tabellen für lateinische und russische Zeichen, Ziffern und Satzzeichen mit Suche und Kopieren.",
 		"audioTitle": "Morsecode-Audiogenerator | First Calc",
-		"audioDescription": "Text oder Morse als getaktete Töne abspielen und eine WAV-Datei im Browser speichern."
+		"audioDescription": "Text oder Morse als getaktete Töne abspielen und eine WAV-Datei im Browser speichern.",
+		"trainerTitle": "Morsecode-Trainer | First Calc",
+		"trainerDescription": "Internationale und russische Morsezeichen mit Hörtraining, Rückmeldung und lokalem Fortschritt lernen.",
+		"practiceTitle": "Morsecode-Übung | First Calc",
+		"practiceDescription": "Morse-Buchstaben, Ziffern, gemischte Gruppen, Wörter und Phrasen mit Wiederholung und lokaler Sitzungsstatistik üben."
 	},
 	"hub": {
 		"eyebrow": "Morsecode-Werkzeuge",
@@ -19,7 +23,11 @@
 		"openAudio": "Audiogenerator öffnen",
 		"translatorBlurb": "Text zu Morse und Morse zu Text, mit ausdrücklich gewähltem lateinischem oder russischem Alphabet.",
 		"alphabetBlurb": "Latein, Russisch, Ziffern und unterstützte Satzzeichen mit Suche und Kopieren.",
-		"audioBlurb": "Text oder Morse mit einstellbarer Zeichengeschwindigkeit, Tonhöhe und Lautstärke abspielen."
+		"audioBlurb": "Text oder Morse mit einstellbarer Zeichengeschwindigkeit, Tonhöhe und Lautstärke abspielen.",
+		"openTrainer": "Trainer öffnen",
+		"openPractice": "Übung öffnen",
+		"trainerBlurb": "Zeichen hören, das gehörte Symbol wählen und den Lektionsfortschritt lokal speichern.",
+		"practiceBlurb": "Buchstaben, Ziffern, gemischte Gruppen, Wörter und geprüfte Phrasen üben."
 	},
 	"promo": {
 		"title": "Morse-Trainer im RuStore",
@@ -34,7 +42,9 @@
 		"alphabet": "Alphabet",
 		"audio": "Audiogenerator",
 		"home": "Start",
-		"breadcrumb": "Brotkrumen-Navigation"
+		"breadcrumb": "Brotkrumen-Navigation",
+		"trainer": "Trainer",
+		"practice": "Übung"
 	},
 	"translator": {
 		"h1": "Morsecode-Übersetzer",
@@ -142,5 +152,52 @@
 		"wordGap": "Pause zwischen Wörtern",
 		"latin": "Latein",
 		"russian": "Russisch"
+	},
+	"trainer": {
+		"h1": "Morsecode-Trainer",
+		"intro": "Wählen Sie Latein oder Russisch, starten Sie eine Lektion und erkennen Sie das gehörte Zeichen. Der Fortschritt bleibt auf diesem Gerät.",
+		"lessonsHeading": "Zeichenlektionen",
+		"progressSaved": "Der Lektionsfortschritt wird nur in diesem Browser gespeichert.",
+		"progressLoading": "Lokaler Lektionsfortschritt wird geladen.",
+		"completed": "Abgeschlossen",
+		"available": "Verfügbar",
+		"locked": "Gesperrt",
+		"startRecognition": "Hörtraining starten",
+		"introHeading": "Neue Zeichen",
+		"playSymbol": "Zeichen abspielen",
+		"continue": "Weiter",
+		"questionProgress": "Frage {current} von {total}",
+		"replay": "Wiederholen",
+		"correct": "Richtig.",
+		"incorrect": "Noch nicht. Das Zeichen war {answer}.",
+		"next": "Weiter",
+		"sessionComplete": "Sitzung abgeschlossen",
+		"accuracy": "Genauigkeit: {percent}%",
+		"passed": "Lektion bestanden.",
+		"retry": "Sie können die Lektion wiederholen, um das Ergebnis zu verbessern.",
+		"backToLessons": "Zurück zu den Lektionen"
+	},
+	"practice": {
+		"h1": "Morsecode-Übung",
+		"intro": "Hören Sie Buchstaben, Ziffern, gemischte Gruppen, Wörter oder geprüfte Phrasen und tippen Sie das Gehörte. Antworten bleiben auf diesem Gerät.",
+		"modeLabel": "Übungsmaterial",
+		"modeLetters": "Buchstaben",
+		"modeDigits": "Ziffern",
+		"modeMixed": "Gemischte Gruppen",
+		"modeWords": "Wörter",
+		"modePhrases": "Phrasen",
+		"sessionLength": "Sitzungslänge",
+		"start": "Übung starten",
+		"blocked": "Dieses Material ist für das gewählte Alphabet noch nicht verfügbar.",
+		"questionProgress": "Aufgabe {current} von {total}",
+		"replay": "Wiederholen",
+		"answerLabel": "Ihre Antwort",
+		"check": "Antwort prüfen",
+		"correct": "Richtig.",
+		"incorrect": "Noch nicht. Die Aufgabe war {answer}.",
+		"next": "Weiter",
+		"sessionComplete": "Übung abgeschlossen",
+		"accuracy": "Aufgabengenauigkeit: {percent}%",
+		"characterAccuracy": "Zeichengenauigkeit: {percent}%"
 	}
 }

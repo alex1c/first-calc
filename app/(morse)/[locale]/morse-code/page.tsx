@@ -99,6 +99,34 @@ export default async function MorseHubPage ({ params }: PageProps) {
 							{t('morse-code.ui.hub.openAudio')}
 						</HardNavLink>
 					</section>
+					<section className="rounded-lg border border-slate-200 bg-white p-5">
+						<h2 className="text-xl font-semibold">
+							{t('morse-code.ui.nav.trainer')}
+						</h2>
+						<p className="mt-2 text-sm text-slate-600">
+							{t('morse-code.ui.hub.trainerBlurb')}
+						</p>
+						<HardNavLink
+							href={morseLocalePath(locale, 'trainer')}
+							className="mt-4 inline-flex rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+						>
+							{t('morse-code.ui.hub.openTrainer')}
+						</HardNavLink>
+					</section>
+					<section className="rounded-lg border border-slate-200 bg-white p-5">
+						<h2 className="text-xl font-semibold">
+							{t('morse-code.ui.nav.practice')}
+						</h2>
+						<p className="mt-2 text-sm text-slate-600">
+							{t('morse-code.ui.hub.practiceBlurb')}
+						</p>
+						<HardNavLink
+							href={morseLocalePath(locale, 'practice')}
+							className="mt-4 inline-flex rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+						>
+							{t('morse-code.ui.hub.openPractice')}
+						</HardNavLink>
+					</section>
 				</div>
 
 				<div className="mt-6">

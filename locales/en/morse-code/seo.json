@@ -154,5 +154,83 @@
 		"timingHeading": "Timing used for audio",
 		"timingBody": "Dot 1, dash 3, intra-character gap 1, letter gap 3, word gap 7. At {wpm} WPM the unit is {unitMs} ms.",
 		"tablesHeading": "Timing ratios"
+	},
+	"trainer": {
+		"title": "Morse Code Trainer | First Calc",
+		"description": "Learn International and Russian Morse characters with audio recognition, feedback, and local progress.",
+		"definition": "The Morse Code Trainer teaches International and Russian characters by ear. Choose the alphabet independently of the page language, hear a character, and select the matching symbol.",
+		"sections": [
+			{
+				"heading": "Character learning",
+				"body": "Lessons introduce new characters, play the Morse pattern, then ask short recognition questions. Completed lessons unlock the next lesson in the same alphabet course."
+			},
+			{
+				"heading": "Audio recognition and feedback",
+				"body": "Each question plays the character, accepts a choice, and shows whether the answer was correct. Replay is available before you continue."
+			},
+			{
+				"heading": "Local progress",
+				"body": "Lesson scores and unlocked lessons stay in this browser. Answers are not placed in the URL or analytics."
+			}
+		],
+		"faq": [
+			{
+				"question": "Does the trainer change alphabet with page language?",
+				"answer": "No. Page language and Latin or Russian Morse remain independent. Russian pages default to Russian; other pages default to Latin."
+			},
+			{
+				"question": "Are Koch or Farnsworth methods included?",
+				"answer": "No. This trainer uses character lessons and audio recognition. Koch, Farnsworth, and effective WPM stay deferred."
+			},
+			{
+				"question": "Where is my progress stored?",
+				"answer": "Progress stays in local browser storage on this device. It is not sent to the server."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "SOS in Latin Morse is {sos}. The trainer plays one character at a time so you can match the sound to the letter.",
+		"timingHeading": "Timing used for trainer audio",
+		"timingBody": "Dot 1, dash 3, intra-character gap 1, letter gap 3, word gap 7. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
+	},
+	"practice": {
+		"title": "Morse Code Practice | First Calc",
+		"description": "Practice Morse letters, digits, mixed groups, words, and phrases with replay and local session stats.",
+		"definition": "Morse Code Practice plays verified listening material and asks you to type what you heard. Letters, digits, mixed groups, words, and phrases come from the pinned trainer corpora.",
+		"sections": [
+			{
+				"heading": "Practice materials",
+				"body": "Letter groups are ear-training sequences. Digit groups use the shared digit set. Words and phrases come from the verified Latin and Russian listening lists."
+			},
+			{
+				"heading": "Answer checking",
+				"body": "Typed answers are compared with the played item. Character alignment keeps a skipped or extra character from cascading into later letters."
+			},
+			{
+				"heading": "Session statistics",
+				"body": "Accuracy and character accuracy are shown at the end of a session. The last summary stays in local storage."
+			}
+		],
+		"faq": [
+			{
+				"question": "Which words and phrases are used?",
+				"answer": "Practice uses the verified Latin and Russian listening corpora from the pinned Morse trainer. No new multilingual corpus is added in this release."
+			},
+			{
+				"question": "Can I replay an item?",
+				"answer": "Yes. Replay plays the same item again before you submit or after feedback."
+			},
+			{
+				"question": "Are my answers sent anywhere?",
+				"answer": "No. Answers and session statistics stay in this browser."
+			}
+		],
+		"relatedHeading": "Related Morse tools",
+		"exampleHeading": "Worked example",
+		"exampleBody": "A short Latin word such as CODE can be played, replayed, and checked against what you type.",
+		"timingHeading": "Timing used for practice audio",
+		"timingBody": "Practice uses the same International ratios. At {wpm} WPM the unit is {unitMs} ms.",
+		"tablesHeading": "Engine-backed reference tables"
 	}
 }

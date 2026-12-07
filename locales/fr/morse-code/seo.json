@@ -154,5 +154,83 @@
 		"timingHeading": "Cadencement utilisé pour l’audio",
 		"timingBody": "Point 1, trait 3, pause dans le caractère 1, entre lettres 3, entre mots 7. À {wpm} WPM, l’unité vaut {unitMs} ms.",
 		"tablesHeading": "Rapports de durée"
+	},
+	"trainer": {
+		"title": "Entraîneur de code Morse | First Calc",
+		"description": "Apprenez les caractères Morse internationaux et russes avec écoute, retour immédiat et progression locale.",
+		"definition": "L’entraîneur de code Morse enseigne les caractères internationaux et russes à l’oreille. L’alphabet reste indépendant de la langue de la page.",
+		"sections": [
+			{
+				"heading": "Apprentissage des caractères",
+				"body": "Les leçons présentent de nouveaux caractères, jouent le motif Morse, puis posent de courtes questions de reconnaissance."
+			},
+			{
+				"heading": "Reconnaissance audio et retour",
+				"body": "Chaque question joue le caractère, accepte un choix et indique tout de suite si la réponse est juste."
+			},
+			{
+				"heading": "Progression locale",
+				"body": "Les scores restent dans ce navigateur. Les réponses n’apparaissent ni dans l’URL ni dans l’analyse."
+			}
+		],
+		"faq": [
+			{
+				"question": "L’alphabet change-t-il avec la langue de la page ?",
+				"answer": "Non. La langue de la page et le Morse latin ou russe restent indépendants."
+			},
+			{
+				"question": "Les méthodes Koch ou Farnsworth sont-elles incluses ?",
+				"answer": "Non. Koch, Farnsworth et la vitesse effective restent reportés."
+			},
+			{
+				"question": "Où la progression est-elle stockée ?",
+				"answer": "Uniquement dans le stockage local de ce navigateur."
+			}
+		],
+		"relatedHeading": "Outils Morse associés",
+		"exampleHeading": "Exemple",
+		"exampleBody": "SOS en Morse latin est {sos}. L’entraîneur joue un caractère à la fois.",
+		"timingHeading": "Durées utilisées pour l’audio",
+		"timingBody": "Point 1, trait 3, pause interne 1, entre lettres 3, entre mots 7. À {wpm} WPM l’unité dure {unitMs} ms.",
+		"tablesHeading": "Tables de référence du moteur"
+	},
+	"practice": {
+		"title": "Entraînement au code Morse | First Calc",
+		"description": "Entraînez-vous aux lettres, chiffres, groupes mixtes, mots et phrases Morse avec relecture et statistiques locales.",
+		"definition": "L’entraînement au code Morse lit un matériel d’écoute vérifié et demande de saisir ce qui a été entendu.",
+		"sections": [
+			{
+				"heading": "Matériel d’entraînement",
+				"body": "Les groupes de lettres entraînent l’oreille. Les groupes de chiffres utilisent le jeu partagé. Les mots et phrases viennent des listes vérifiées."
+			},
+			{
+				"heading": "Vérification de la réponse",
+				"body": "La réponse saisie est comparée à l’élément joué. L’alignement évite qu’un caractère oublié fausse la suite."
+			},
+			{
+				"heading": "Statistiques de session",
+				"body": "À la fin, la précision des éléments et des caractères s’affiche. Le dernier résumé reste en stockage local."
+			}
+		],
+		"faq": [
+			{
+				"question": "Quels mots et phrases sont utilisés ?",
+				"answer": "L’entraînement utilise les listes latines et russes vérifiées de l’entraîneur."
+			},
+			{
+				"question": "Puis-je réécouter un élément ?",
+				"answer": "Oui. Réécouter joue à nouveau le même élément."
+			},
+			{
+				"question": "Mes réponses sont-elles envoyées ?",
+				"answer": "Non. Les réponses et les statistiques restent dans ce navigateur."
+			}
+		],
+		"relatedHeading": "Outils Morse associés",
+		"exampleHeading": "Exemple",
+		"exampleBody": "Un mot latin court comme CODE peut être joué, réécouté et vérifié.",
+		"timingHeading": "Durées utilisées pour l’audio",
+		"timingBody": "Point 1, trait 3, pause interne 1, entre lettres 3, entre mots 7. À {wpm} WPM l’unité dure {unitMs} ms.",
+		"tablesHeading": "Tables de référence du moteur"
 	}
 }
