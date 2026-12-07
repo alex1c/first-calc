@@ -105,15 +105,22 @@
 - **Summary:** W5A verifies the 40 unpublished variants, privacy isolation, SEO gate wiring, and exact-SHA deploy/rollback procedure. Morse stays `implemented` / `noindex` / sitemap-excluded. Option B and ads stay off Morse pages. No store links are added. Merge, deploy, indexing, and IndexNow remain W5B owner gates. The production pipeline still requires main ancestry and a successful CI run before SHA dispatch.  
 - **Source:** Owner W5A brief 2026-12-07  
 
+### D-20261207-17 — W5B production release opens indexing and RuStore promotion
+
+- **Status:** Approved  
+- **Authority:** Owner W5B brief  
+- **Summary:** Merge Morse Code Tools to `main`, deploy exact SHA `4a62237596a7b8d913f59f614a2005b83781f4be`, and open indexing plus sitemap inclusion for exactly 40 validated variants. Promote the verified RuStore listing on shipped Morse locales. Keep unpublished Google Play listings unlinked. Preserve vendor-free Morse routing; do not activate Morse analytics or ads. Prepare IndexNow for the 40 URLs and wait for a separate owner GO before submission.  
+- **Source:** Owner W5B brief 2026-12-07  
+
 ---
 
 ## Open questions
 
-1. Exact public indexing date after W5B.  
+1. Separate owner GO for IndexNow submission of the 40 prepared Morse URLs.  
 2. When Morse advertising may be considered (default: off).  
-3. Whether to promote the verified RuStore listing `https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer`. Google Play listing for that package is unpublished (404).  
+3. Google Play listing for `com.calculatorplatform.morsecodetrainer` remains unpublished and unlinked.  
 4. Whether FR/IT/PL/ID later become site chrome locales after dedicated homepage dictionaries exist.  
 5. Pre-existing ES/TR/HI footer dictionaries remain missing; TR Morse chrome still falls back on shared site footer copy until that site gap is closed.  
-6. Whether Morse pages may later reuse Option B minimal Metrika. W5A keeps the vendor-free root.  
+6. Whether Morse pages may later reuse Option B minimal Metrika. W5B keeps the vendor-free root.  
 
 
