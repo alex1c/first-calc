@@ -1,6 +1,6 @@
 # Morse Code Tools — Strategy (Canonical)
 
-**Status:** W6 trainer and practice deployed and production-verified — 2026-12-07  
+**Status:** W7 Koch and Farnsworth deployed and production-verified — 2026-12-07 — Morse core product complete  
 **Parent:** [`docs/PROJECT_STRATEGY.md`](../PROJECT_STRATEGY.md)  
 **DevTools:** ForestMusic DevTools v1.6.0 @ `a17760fd4b48d7e22fdc09b2893ba71dccd3e46a`  
 **Decisions:** [`DECISIONS.md`](./DECISIONS.md)  

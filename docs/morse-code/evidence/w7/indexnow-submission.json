@@ -1,0 +1,48 @@
+{
+  "submittedAt": "2026-12-07T19:07:59.244Z",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "dryRun": false,
+  "host": "first-calc.com",
+  "keyLocation": "https://first-calc.com/ccec5f8107f847f5ff76b6e34b597b0e.txt",
+  "urlCount": 20,
+  "keyLocationCheck": {
+    "ok": true,
+    "status": 200,
+    "bodyPreview": "ccec5f8107f847f5ff76b6e34b597b0e"
+  },
+  "request": {
+    "host": "first-calc.com",
+    "key": "ccec5f8107f847f5ff76b6e34b597b0e",
+    "keyLocation": "https://first-calc.com/ccec5f8107f847f5ff76b6e34b597b0e.txt",
+    "urlList": [
+      "https://first-calc.com/de/morse-code/farnsworth-trainer",
+      "https://first-calc.com/de/morse-code/koch-trainer",
+      "https://first-calc.com/es/morse-code/farnsworth-trainer",
+      "https://first-calc.com/es/morse-code/koch-trainer",
+      "https://first-calc.com/fr/morse-code/farnsworth-trainer",
+      "https://first-calc.com/fr/morse-code/koch-trainer",
+      "https://first-calc.com/id/morse-code/farnsworth-trainer",
+      "https://first-calc.com/id/morse-code/koch-trainer",
+      "https://first-calc.com/it/morse-code/farnsworth-trainer",
+      "https://first-calc.com/it/morse-code/koch-trainer",
+      "https://first-calc.com/morse-code/farnsworth-trainer",
+      "https://first-calc.com/morse-code/koch-trainer",
+      "https://first-calc.com/pl/morse-code/farnsworth-trainer",
+      "https://first-calc.com/pl/morse-code/koch-trainer",
+      "https://first-calc.com/pt-BR/morse-code/farnsworth-trainer",
+      "https://first-calc.com/pt-BR/morse-code/koch-trainer",
+      "https://first-calc.com/ru/morse-code/farnsworth-trainer",
+      "https://first-calc.com/ru/morse-code/koch-trainer",
+      "https://first-calc.com/tr/morse-code/farnsworth-trainer",
+      "https://first-calc.com/tr/morse-code/koch-trainer"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "body": "",
+    "ok": true
+  },
+  "error": null,
+  "note": "HTTP 200/202 means IndexNow accepted the notification. It does not mean pages are indexed."
+}

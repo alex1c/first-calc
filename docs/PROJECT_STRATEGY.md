@@ -1,6 +1,6 @@
 # First Calc — Project Strategy (Canonical)
 
-**Status:** Updated 2026-12-07 — Morse Phase W6 trainer and practice deployed and production-verified  
+**Status:** Updated 2026-12-07 — Morse Phase W7 Koch and Farnsworth deployed and production-verified; Morse core product complete  
 **Authority:** Owner-approved strategic principles  
 **Scope:** Site-wide orientation for First Calc, with Shift Work as the active product program  
 **Freemium:** [`FREEMIUM_STRATEGY.md`](./FREEMIUM_STRATEGY.md)
@@ -59,7 +59,7 @@ Conflicts → stop and request owner approval. Do not “pick a favorite” sile
 | Program | Location | Current gate |
 |---|---|---|
 | Shift Work Tools | `docs/shift-work/*`, `SHIFT_WORK_PHASE0C_*.md` | Phase 6 complete (Checkpoint #21); Phase 7 planning (freemium / ads) — see STATUS |
-| Morse Code Tools | `docs/morse-code/*` | PHASE W5 COMPLETE — READY FOR W6 |
+| Morse Code Tools | `docs/morse-code/*` | PHASE W7 DEPLOYED — PRODUCTION VERIFIED — MORSE CORE PRODUCT COMPLETE — READY FOR W8 |
 | Site calculators / i18n / SEO | `docs/ARCHITECTURE.md`, `docs/SEO.md`, `docs/I18N.md`, `docs/ROADMAP.md` | Ongoing site maintenance |
 
 ---
