@@ -29,7 +29,7 @@ import { TagsFilter } from '@/components/navigation/tags-filter'
 import { categories as categoryConfigs } from '@/lib/navigation/categories'
 import { getTopUsedTags } from '@/lib/tags/usage'
 import type { Metadata } from 'next'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { incompleteHubMetadata } from '@/lib/seo/incomplete-locale'
 import { filterLocalizedCalculators } from '@/lib/i18n/content-availability'
 
 /**
@@ -44,10 +44,8 @@ export function generateMetadata({ params }: { params: { locale: Locale } }): Me
 	return {
 		title: 'Online Calculators',
 		description: 'Browse free online calculators by category.',
-		alternates: {
-			canonical: localeUrl(params.locale, '/calculators'),
-			languages: languageAlternates('/calculators'),
-		},
+		// Incomplete ES/TR/HI hubs keep a self-canonical but stay noindex.
+		...incompleteHubMetadata(params.locale, '/calculators'),
 	}
 }
 

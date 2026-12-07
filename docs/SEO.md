@@ -22,3 +22,9 @@
 ## URL stability
 - Preserve existing calculator and tool slugs; when retiring content, redirect rather than delete to maintain search equity.
 - Legacy tool URLs should remain stable even if new calculator alternatives are promoted in-page.
+- Preferred indexable percentage URL: `/percentage-of-a-number` and `/ru/percentage-of-a-number`. The categorized calculator remains reachable for catalog navigation, but it canonicalizes to the same-locale legacy URL and stays `noindex,follow`.
+
+## Incomplete locale publication
+- EN/RU are the current genuine site-hub and legacy locales.
+- ES/TR/HI fallback landings that render English copy stay `noindex,follow` with an English canonical.
+- Incomplete ES/TR/HI hubs stay reachable with `noindex,follow` and a self-canonical until the hub body is genuinely localized. They are omitted from the sitemap and from indexable hreflang sets.

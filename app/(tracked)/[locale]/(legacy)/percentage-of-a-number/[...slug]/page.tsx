@@ -21,6 +21,7 @@ import {
 	getLegacyOgDescription,
 	getLegacyContent,
 } from '@/lib/legacy/content'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 interface PercentageOfANumberPageProps {
 	params: {
@@ -77,16 +78,11 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: {
-				en: `/en/percentage-of-a-number/${slug.join('/')}`,
-				ru: `/ru/percentage-of-a-number/${slug.join('/')}`,
-				es: `/es/percentage-of-a-number/${slug.join('/')}`,
-				tr: `/tr/percentage-of-a-number/${slug.join('/')}`,
-				hi: `/hi/percentage-of-a-number/${slug.join('/')}`,
-			},
-			canonical: `/${locale}/percentage-of-a-number/${slug.join('/')}`,
-		},
+		...equivalentFallbackMetadata(
+			locale,
+			`/percentage-of-a-number/${slug.join('/')}`,
+			{ forceNoindex: !isLandingPage },
+		),
 	}
 }
 

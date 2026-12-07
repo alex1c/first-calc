@@ -9,6 +9,7 @@ import { RootCalculatorForm } from '@/components/legacy/root-calculator-form'
 import { loadNamespaces, createT } from '@/lib/i18n'
 import { getLegacyBreadcrumbs } from '@/lib/navigation/breadcrumbs'
 import { getFaqForLegacyTool } from '@/lib/legacy/faqExamples'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 // Helper to decode URL segments
 function decodeURIComponentSafe(str: string): string {
@@ -92,16 +93,11 @@ export async function generateMetadata({
 		title: `${title} - First Calc`,
 		description,
 		robots,
-		alternates: {
-			languages: {
-				en: `/root-calculator/${slug.join('/')}`,
-				ru: `/ru/root-calculator/${slug.join('/')}`,
-				es: `/es/root-calculator/${slug.join('/')}`,
-				tr: `/tr/root-calculator/${slug.join('/')}`,
-				hi: `/hi/root-calculator/${slug.join('/')}`,
-			},
-			canonical: `/${locale}/root-calculator/${slug.join('/')}`,
-		},
+		...equivalentFallbackMetadata(
+			locale,
+			`/root-calculator/${slug.join('/')}`,
+			{ forceNoindex: !isLandingPage },
+		),
 	}
 }
 

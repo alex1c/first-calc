@@ -3,13 +3,12 @@
  */
 
 import type { Metadata } from 'next'
-import { createT } from '@/lib/i18n'
 import { requireImplementedShiftWorkLocale } from '@/lib/shift-work/i18n/access'
-import { loadShiftWorkSeoDictionary } from '@/lib/shift-work/load-shift-work-ui-dict'
 import {
 	buildShiftWorkMetadataById,
 	requireShiftWorkSeoPage,
 } from '@/lib/shift-work/seo'
+import { resolveShiftWorkSeoCopy } from '@/lib/shift-work/seo/resolve-page-copy'
 import type { ShiftWorkPageId } from '@/lib/shift-work/seo/types'
 
 /**
@@ -28,22 +27,10 @@ export async function generateShiftWorkPageMetadata (
 	}
 
 	const page = requireShiftWorkSeoPage(pageId)
-	const seoDict = await loadShiftWorkSeoDictionary(locale)
-	const t = createT(seoDict)
-	const titleKey = page.titleKey.replace(/^shift-work\//, 'shift-work/')
-	// Keys in dict are nested under shift-work.seo after loadNamespaces merge.
-	const titleFromDict = t(titleKey.replace('shift-work/seo.', 'shift-work.seo.'))
-	const descFromDict = t(
-		page.descriptionKey.replace('shift-work/seo.', 'shift-work.seo.'),
-	)
-	const title =
-		titleFromDict && !titleFromDict.includes('shift-work.seo.')
-			? titleFromDict
-			: undefined
-	const description =
-		descFromDict && !descFromDict.includes('shift-work.seo.')
-			? descFromDict
-			: undefined
+	const copy = await resolveShiftWorkSeoCopy(page, locale)
 
-	return buildShiftWorkMetadataById(locale, pageId, { title, description })
+	return buildShiftWorkMetadataById(locale, pageId, {
+		title: copy.title,
+		description: copy.description,
+	})
 }

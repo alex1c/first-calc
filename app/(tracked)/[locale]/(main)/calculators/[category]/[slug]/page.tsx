@@ -18,6 +18,7 @@ import { RelatedArticlesBlock } from '@/components/calculators/related-articles-
 import { EngineeringContextBlock } from '@/components/calculators/engineering-context-block'
 import { calculatorContentLocales } from '@/lib/i18n/content-availability'
 import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { categorizedPercentageMetadata, CATEGORIZED_PERCENTAGE_SLUG } from '@/lib/seo/percentage-canonical'
 
 // Declare required namespaces for this page
 const namespaces = ['common', 'errors', 'navigation'] as const
@@ -75,6 +76,22 @@ export async function generateMetadata({
 	const availableLocales = calculatorContentLocales(slug)
 	const hasLocalizedContent = availableLocales.includes(locale)
 	const canonicalLocale = hasLocalizedContent ? locale : 'en'
+
+	// Categorized percentage duplicates the established legacy landing.
+	if (slug === CATEGORIZED_PERCENTAGE_SLUG) {
+		return {
+			title: seoTitle,
+			description: seoDescription,
+			keywords: keywordsString,
+			...categorizedPercentageMetadata(locale),
+			openGraph: {
+				title: calculator.title,
+				description: calculator.longDescription || calculator.shortDescription,
+				type: 'website',
+				locale: locale,
+			},
+		}
+	}
 
 	return {
 		title: seoTitle,

@@ -21,6 +21,7 @@ import {
 	getLegacyOgDescription,
 	getLegacyContent,
 } from '@/lib/legacy/content'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 interface AddSubtractPercentagePageProps {
 	params: {
@@ -76,16 +77,11 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: {
-				en: `/en/add-subtract-percentage/${slug.join('/')}`,
-				ru: `/ru/add-subtract-percentage/${slug.join('/')}`,
-				es: `/es/add-subtract-percentage/${slug.join('/')}`,
-				tr: `/tr/add-subtract-percentage/${slug.join('/')}`,
-				hi: `/hi/add-subtract-percentage/${slug.join('/')}`,
-			},
-			canonical: `/${locale}/add-subtract-percentage/${slug.join('/')}`,
-		},
+		...equivalentFallbackMetadata(
+			locale,
+			`/add-subtract-percentage/${slug.join('/')}`,
+			{ forceNoindex: !isLandingPage },
+		),
 	}
 }
 

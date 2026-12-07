@@ -7,7 +7,7 @@ import { BreadcrumbsBar } from '@/components/layout/breadcrumbs-bar'
 import { getToolsBreadcrumbs } from '@/lib/navigation/breadcrumbs'
 import { toolGroups, legacyTools } from '@/lib/tools/registry'
 import type { Metadata } from 'next'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { incompleteHubMetadata } from '@/lib/seo/incomplete-locale'
 
 interface ToolsPageProps {
 	params: {
@@ -21,10 +21,8 @@ export function generateMetadata({ params }: ToolsPageProps): Metadata {
 	return {
 		title: 'Online Tools and Converters',
 		description: 'Browse number, percentage, conversion, and utility tools.',
-		alternates: {
-			canonical: localeUrl(params.locale, '/tools'),
-			languages: languageAlternates('/tools'),
-		},
+		// ES/TR/HI tools hubs still list English fallback tool titles.
+		...incompleteHubMetadata(params.locale, '/tools'),
 	}
 }
 

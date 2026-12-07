@@ -1,6 +1,6 @@
 # Shift Work Tools — Live Status
 
-**Last updated:** 2026-12-04 (Phase 9A.2 Option B production activation verified)  
+**Last updated:** 2026-12-07 (Post-W5 SEO remediation ready for owner review; production SHA unchanged)  
 **Update rule:** Agents must refresh this file after each implementation or governance phase before handoff.
 
 ---
@@ -24,6 +24,14 @@
 **Evidence / reports:**  
 - [`PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`](./PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md)  
 - [`PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`](./PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md)
+
+### Post-W5 SEO remediation (not deployed)
+
+- Branch: `feature/post-w5-seo-remediation`
+- Production baseline remains `7e231a07d85aaafb624f2a242a3b892d794f8073`
+- Shift Work schema names/descriptions/`inLanguage` localized; methodology sources published
+- 59 Shift Work sitemap variants preserved
+- Merge/deploy wait for owner review
 
 ---
 

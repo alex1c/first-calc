@@ -14,7 +14,7 @@ import {
 } from '@/lib/legacy/content'
 import { getLegacyBreadcrumbs } from '@/lib/navigation/breadcrumbs'
 import { getFaqForLegacyTool } from '@/lib/legacy/faqExamples'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 // Declare required namespaces for this page
 const namespaces = ['common', 'navigation', 'legacy/notices'] as const
@@ -48,10 +48,7 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: languageAlternates('/numbers-to-words', ['en', 'ru']),
-			canonical: localeUrl(locale, '/numbers-to-words'),
-		},
+		...equivalentFallbackMetadata(locale, '/numbers-to-words'),
 	}
 }
 

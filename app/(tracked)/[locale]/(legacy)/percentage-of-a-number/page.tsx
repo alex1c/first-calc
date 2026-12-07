@@ -14,7 +14,7 @@ import {
 } from '@/lib/legacy/content'
 import { getLegacyBreadcrumbs } from '@/lib/navigation/breadcrumbs'
 import { getFaqForLegacyTool } from '@/lib/legacy/faqExamples'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 // Declare required namespaces for this page
 const namespaces = ['common', 'navigation'] as const
@@ -48,10 +48,8 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: languageAlternates('/percentage-of-a-number', ['en', 'ru']),
-			canonical: localeUrl(locale, '/percentage-of-a-number'),
-		},
+		// ES/TR/HI render the English landing body, so they are noindex + EN canonical.
+		...equivalentFallbackMetadata(locale, '/percentage-of-a-number'),
 	}
 }
 

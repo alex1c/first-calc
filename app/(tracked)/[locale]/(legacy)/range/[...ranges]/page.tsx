@@ -18,6 +18,7 @@ import {
 	findChunkIndex,
 } from '@/lib/legacy/rangeChunks'
 import { rangeCache } from '@/lib/legacy/rangeCache'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 interface RangePageProps {
 	params: {
@@ -47,10 +48,6 @@ export async function generateMetadata({
 	const rangeSize = parsed ? parsed.end - parsed.start + 1 : 0
 	const isLargeRange = rangeSize > 500
 
-	// Build canonical URL (without /en prefix for default locale)
-	// For old format URLs (without /range/), use the same format
-	const canonicalPath = locale === 'en' ? `/${rangeString}` : `/${locale}/${rangeString}`
-
 	// Legacy dynamic range pages should NOT be indexed
 	// Only the landing pages should be indexed
 	// This prevents infinite URL generation from being indexed
@@ -61,16 +58,9 @@ export async function generateMetadata({
 		description,
 		keywords: 'range, calculator, numbers, words, russian, english',
 		robots,
-		alternates: {
-			languages: {
-				en: `/${rangeString}`,
-				ru: `/ru/${rangeString}`,
-				es: `/es/${rangeString}`,
-				tr: `/tr/${rangeString}`,
-				hi: `/hi/${rangeString}`,
-			},
-			canonical: canonicalPath,
-		},
+		...equivalentFallbackMetadata(locale, `/${rangeString}`, {
+			forceNoindex: true,
+		}),
 	}
 }
 

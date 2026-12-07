@@ -2,10 +2,13 @@ import type { MetadataRoute } from 'next'
 import { articles } from '@/data/articles'
 import { standards } from '@/data/standards'
 import { calculatorRegistry } from '@/lib/registry/loader'
+import { getCalculatorBySlug } from '@/lib/calculators/loader'
 import { legacyTools } from '@/lib/tools/registry'
 import { siteLocales, type Locale, type RoutingLocale } from '@/lib/i18n'
 import { isIndexingDisabled, localeUrl } from '@/lib/site-url'
 import { hasLocalizedCalculatorContent } from '@/lib/i18n/content-availability'
+import { PRIMARY_SITE_CONTENT_LOCALES } from '@/lib/seo/incomplete-locale'
+import { CATEGORIZED_PERCENTAGE_SLUG } from '@/lib/seo/percentage-canonical'
 import { DECADE_HUBS } from '@/lib/propisyu/decades'
 import { resolveShiftWorkPathname } from '@/lib/shift-work/i18n/routes'
 import {
@@ -92,9 +95,12 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 
 	// Site chrome locales only — Shift Work market locales (pt-BR, de) must
 	// not auto-enter the general sitemap for `/`, `/calculators`, `/tools`.
+	// ES/TR/HI hubs stay reachable but incomplete, so they are omitted here.
 	for (const locale of siteLocales) {
-		for (const pathname of publicPages) {
-			addEntry(entries, seen, locale, pathname, 'pages')
+		if ((PRIMARY_SITE_CONTENT_LOCALES as readonly Locale[]).includes(locale)) {
+			for (const pathname of publicPages) {
+				addEntry(entries, seen, locale, pathname, 'pages')
+			}
 		}
 		if (locale === 'en') {
 			for (const pathname of englishInformationalPages) {
@@ -121,6 +127,18 @@ export async function buildSitemapEntries(): Promise<ClassifiedSitemapEntry[]> {
 			addEntry(entries, seen, locale, `/calculators/${category}`, 'categories')
 		}
 		for (const calculator of calculators) {
+			// Prefer the established legacy percentage URL over the duplicate
+			// categorized calculator surface.
+			if (calculator.slug === CATEGORIZED_PERCENTAGE_SLUG) continue
+			// Only emit categorized URLs that the App Router can actually resolve.
+			// The numbers-to-words schema filename does not match its public slug,
+			// so `/calculators/everyday/numbers-to-words` currently 404s.
+			const routed = await getCalculatorBySlug(
+				calculator.category,
+				calculator.slug,
+				locale,
+			)
+			if (!routed) continue
 			addEntry(
 				entries,
 				seen,
