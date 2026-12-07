@@ -91,11 +91,20 @@
 - **Summary:** Ship a Morse SEO registry, canonical/hreflang metadata, SSR AEO/GEO content, and JSON-LD for implemented EN/RU pages. Keep `releaseStatus` at `implemented`, `noindex,nofollow`, and sitemap/IndexNow exclusion until W4.1 genuine localization and the W5 public release gate. Planned W4.1 locales are recorded and not advertised.  
 - **Source:** Owner W4 resume brief 2026-12-07  
 
+### D-20261207-15 — W4.1 ships ten Morse locales as market routes, still unpublished
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W4.1 brief  
+- **Summary:** Add FR, IT, PL, and ID as Morse market routing locales following the Shift Work pattern. Keep `siteLocales` unchanged. Ship genuine UI/SEO copy for EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, and ID so all 40 variants exist. Advertise those locales only on Morse hreflang. Keep Morse `noindex,nofollow` and sitemap/IndexNow exclusion until W5. LATIN/RU alphabet defaults stay independent of interface locale; only UI locale `ru` defaults to RU. Market-locale Home crumbs point at `/` because those locales have no site homepage.  
+- **Source:** Owner W4.1 brief 2026-12-07  
+
 ---
 
 ## Open questions
 
-1. Exact public indexing date after W4.1/W5.  
+1. Exact public indexing date after W5.  
 2. When Morse advertising may be considered (default: off).  
 3. Verified RuStore / Play listing URLs for later app promotion.  
-4. Whether FR/IT/PL/ID routing is added as Morse market locales (Shift Work pattern) or site locales.
+4. Whether FR/IT/PL/ID later become site chrome locales after dedicated homepage dictionaries exist.  
+5. Pre-existing ES/TR/HI footer dictionaries remain missing; TR Morse chrome still falls back on shared site footer copy until that site gap is closed.  
+

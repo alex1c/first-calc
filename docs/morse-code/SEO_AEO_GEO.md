@@ -1,6 +1,6 @@
 # Morse Code Tools — SEO, AEO & GEO Posture
 
-**Status:** W4 — registry, SSR metadata, and EN/RU AEO/GEO content shipped; pages remain unpublished  
+**Status:** W4.1 — ten-language registry, SSR metadata, and AEO/GEO content shipped; pages remain unpublished  
 **Site SEO:** [`docs/SEO.md`](../SEO.md)  
 **Code registry:** `lib/morse-code/seo/`
 
@@ -37,7 +37,7 @@
 | MC-AB | `/morse-code/alphabet` | Interactive alphabet |
 | MC-AU | `/morse-code/audio-generator` | Playback of encoded text |
 
-Pages stay unpublished / noindex until W5 after W4.1.
+40 variants are implemented and remain unpublished / noindex until W5.
 
 ---
 
@@ -45,12 +45,13 @@ Pages stay unpublished / noindex until W5 after W4.1.
 
 | Surface | Indexing posture | Rationale |
 |---|---|---|
-| EN/RU hub, translator, alphabet, audio | **noindex,nofollow** | W4 implemented; W4.1/W5 gates not passed |
-| `/de`, `/es`, `/fr`, `/pt-BR`, `/it`, `/pl`, `/tr`, `/id` Morse URLs | **404 / unpublished** | W4.1 localization and FR/IT/PL/ID routing still required |
+| EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID hub / translator / alphabet / audio | **noindex,nofollow** | W4.1 implemented; W5 public release gate not passed |
+| `/hi/morse-code` | **404 / unpublished** | Hindi is a site chrome locale and is outside the W4.1 ten-language gate |
+| `/de`, `/pt-BR`, `/fr`, `/it`, `/pl`, `/id` non-Morse market URLs | **404** | Market locales route Morse pages only |
 | Sitemap / IndexNow | Morse URLs excluded | `releaseStatus` is `implemented`, not `release-approved` |
 
-Hreflang lists only EN and RU. Planned W4.1 locales are recorded on the registry and are not advertised.
+Hreflang lists the ten shipped Morse locales plus `x-default`. Planned locales are empty. Site homepage hreflang stays on `siteLocales` and does not advertise Morse-only markets.
 
 SSR owns H1, definitions, methodology, FAQ, engine tables, breadcrumbs, internal links, and JSON-LD. Interactive conversion and playback remain client islands. Tables are generated from the W1 catalog, not a second mapping.
 
-Open Graph and Twitter cards reuse the same localized title/description as the document metadata.
+Open Graph and Twitter cards reuse the same localized title/description as the document metadata. JSON-LD includes `inLanguage` matching the page locale.
