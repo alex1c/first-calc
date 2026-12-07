@@ -5,13 +5,20 @@
 
 import { expect, test } from '@playwright/test'
 
-async function assertNoVendorScripts (page: import('@playwright/test').Page) {
+async function assertPlatformVendorDefaults (
+	page: import('@playwright/test').Page,
+) {
 	await expect(page.locator('html')).toHaveAttribute(
 		'data-privacy-surface',
 		'morse-code',
 	)
+	await expect(page.locator('html')).toHaveAttribute(
+		'data-analytics-policy',
+		/option-b|prior-opt-in/,
+	)
 	await expect(page.locator('#yandex-metrika')).toHaveCount(0)
 	await expect(page.locator('script[src*="mc.yandex.ru"]')).toHaveCount(0)
+	await expect(page.locator('script[src*="yandex.ru/ads"]')).toHaveCount(0)
 }
 
 test.describe('Morse Code W3', () => {
@@ -22,7 +29,7 @@ test.describe('Morse Code W3', () => {
 		await expect(
 			page.getByRole('heading', { level: 1, name: 'Morse Code Tools' }),
 		).toBeVisible()
-		await assertNoVendorScripts(page)
+		await assertPlatformVendorDefaults(page)
 		await page.getByRole('link', { name: 'Open audio generator' }).click()
 		await expect(page).toHaveURL(/\/morse-code\/audio-generator\/?$/)
 		await expect(
@@ -92,7 +99,7 @@ test.describe('Morse Code W3', () => {
 				name: 'Генератор звука азбуки Морзе',
 			}),
 		).toBeVisible()
-		await assertNoVendorScripts(page)
+		await assertPlatformVendorDefaults(page)
 		await expect(async () => {
 			await page.getByRole('button', { name: 'ПРИВЕТ' }).click()
 			await expect(page.locator('#morse-audio-input')).toHaveValue('ПРИВЕТ')

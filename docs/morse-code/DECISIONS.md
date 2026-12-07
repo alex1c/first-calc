@@ -112,15 +112,27 @@
 - **Summary:** Merge Morse Code Tools to `main`, deploy exact SHA `4a62237596a7b8d913f59f614a2005b83781f4be`, and open indexing plus sitemap inclusion for exactly 40 validated variants. Promote the verified RuStore listing on shipped Morse locales. Keep unpublished Google Play listings unlinked. Preserve vendor-free Morse routing; do not activate Morse analytics or ads. Prepare IndexNow for the 40 URLs and wait for a separate owner GO before submission.  
 - **Source:** Owner W5B brief 2026-12-07  
 
+### D-20261207-18 — Analytics and monetization are platform defaults
+
+- **Status:** Approved  
+- **Authority:** Owner W5C brief  
+- **Summary:** Morse Code Tools reuse the existing sitewide Option B Metrika integration and the existing consent-gated advertising policy. Webvisor and click maps stay disabled. User-entered Morse text is never sent as analytics data. No Morse-specific analytics architecture or additional consent mechanism is introduced. Analytics and monetization are platform defaults; exceptions require concrete justification. Shift Work advertising remains a documented platform exception. W5B vendor-free Morse isolation is superseded for analytics/ads by this decision; user-text privacy remains in force.  
+- **Source:** Owner W5C brief 2026-12-07  
+- **Supersedes:** Morse vendor-free analytics/ads posture in D-20261206-08 and D-20261207-17 for the public Morse surface only  
+
+### D-20261207-19 — W5C IndexNow submission for 40 Morse URLs
+
+- **Status:** Approved  
+- **Authority:** Owner W5C brief  
+- **Summary:** After confirming the live sitemap contains exactly 40 indexable Morse URLs, submit those URLs through the existing IndexNow integration. Save the submission result. IndexNow acceptance is not the same as indexing.  
+- **Source:** Owner W5C brief 2026-12-07  
+
 ---
 
 ## Open questions
 
-1. Separate owner GO for IndexNow submission of the 40 prepared Morse URLs.  
-2. When Morse advertising may be considered (default: off).  
-3. Google Play listing for `com.calculatorplatform.morsecodetrainer` remains unpublished and unlinked.  
-4. Whether FR/IT/PL/ID later become site chrome locales after dedicated homepage dictionaries exist.  
-5. Pre-existing ES/TR/HI footer dictionaries remain missing; TR Morse chrome still falls back on shared site footer copy until that site gap is closed.  
-6. Whether Morse pages may later reuse Option B minimal Metrika. W5B keeps the vendor-free root.  
+1. Google Play listing for `com.calculatorplatform.morsecodetrainer` remains unpublished and unlinked.  
+2. Whether FR/IT/PL/ID later become site chrome locales after dedicated homepage dictionaries exist.  
+3. Pre-existing ES/TR/HI footer dictionaries remain missing; TR Morse chrome still falls back on shared site footer copy until that site gap is closed.  
 
 

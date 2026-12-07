@@ -1,10 +1,11 @@
 /**
- * Morse Code Tools root layout (Phase W2).
+ * Morse Code Tools root layout (Phase W2 / W5C).
  *
- * Vendor-free: no Metrika, Webvisor, clickmap, Ads, or Autoplacement.
- * Privacy requirements for third-party scripts on these interactive pages
- * are not verified yet, so this root must not mount vendor gates.
- * Global analytics and advertising policy on other surfaces is unchanged.
+ * W5C reuses the existing tracked-root vendor gates: Option B minimal
+ * Metrika and consent-gated advertising. Webvisor and click maps stay off
+ * in the shared bootstrap. User-entered Morse text is never sent as
+ * analytics parameters. Hard navigation remains when entering or leaving
+ * this tree so mixed vendor runtimes cannot linger across roots.
  */
 
 import type { Metadata } from 'next'
@@ -16,6 +17,8 @@ import { HtmlLangSync } from '@/components/html-lang-sync'
 import { SearchProvider } from '@/components/search/search-provider'
 import { ConsentProvider } from '@/components/consent/consent-provider'
 import { ConsentManager } from '@/components/consent/consent-manager'
+import { TrackedVendorGate } from '@/components/consent/tracked-vendor-gate'
+import { isSitewideMinimalAnalyticsEnabled } from '@/lib/analytics/policy'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
 import {
 	isMorseMarketLocale,
@@ -53,7 +56,7 @@ export const metadata: Metadata = {
 	/*
 	 * Indexability is owned by per-page registry metadata.
 	 * Staging/test still force noindex via the environment kill-switch.
-	 * Vendor isolation remains independent of search indexing.
+	 * Analytics and advertising follow the sitewide platform defaults.
 	 */
 	...(indexingDisabled
 		? {
@@ -109,18 +112,25 @@ export default async function MorsePrivacyLayout ({
 		: 'en'
 	const marketOverride =
 		!isSiteLocale(chromeLocale) ? chromeLocale : undefined
+	const analyticsPolicy = isSitewideMinimalAnalyticsEnabled()
+		? 'option-b'
+		: 'prior-opt-in'
 
 	return (
 		<html
 			lang={htmlLang}
 			data-privacy-surface="morse-code"
-			data-analytics-policy="disabled"
+			data-analytics-policy={analyticsPolicy}
 		>
 			<head>
-				<meta name="first-calc-tracking" content="disabled" />
+				{/*
+				 * Same client vendor gates as the tracked root. No vendor tags
+				 * in SSR head. Metrika hits stay path-only.
+				 */}
 			</head>
 			<body>
 				<ConsentProvider>
+					<TrackedVendorGate />
 					<SearchProvider>
 						<HtmlLangSync />
 						<Header

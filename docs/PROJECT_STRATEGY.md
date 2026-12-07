@@ -1,6 +1,6 @@
 # First Calc — Project Strategy (Canonical)
 
-**Status:** Updated 2026-12-02 — freemium direction recorded (D-20261202-01)  
+**Status:** Updated 2026-12-07 — Morse W5C platform-default analytics and monetization recorded  
 **Authority:** Owner-approved strategic principles  
 **Scope:** Site-wide orientation for First Calc, with Shift Work as the active product program  
 **Freemium:** [`FREEMIUM_STRATEGY.md`](./FREEMIUM_STRATEGY.md)
@@ -29,7 +29,7 @@ Do **not** invent market volumes, competitive rankings, or revenue claims here. 
 | **Verified Calculations** | Domain engine and releasable presets are source of truth; do not invent named rotations (Panama/Pitman/etc.) without verification. |
 | **App Ecosystem** | Promote verified mobile listings from the free web product. Unified accounts and sync are post-release, not a launch dependency. **PWA / TWA** (“First Calc Mobile Web”) is an owner-approved **post-release Phase 9 research** direction — not a release blocker and not an implementation authorization (D-20261202-07). Specialized React Native apps remain independent products. |
 | **Sustainable Growth** | Prefer compounding SEO, share, and localization over paid acquisition spikes that fight privacy. |
-| **Safe Monetization** | Advertising is the near-term revenue path (free, ad-supported). Interactive tools are **not** permanently excluded, but ads stay off until provider capabilities (including Yandex Autoplacement / input handling) are verified. Paid ad-free access is a later freemium direction — no prices or tiers yet. |
+| **Safe Monetization** | Advertising is the near-term revenue path (free, ad-supported). Interactive tools are **not** permanently excluded, but ads stay off until provider capabilities (including Yandex Autoplacement / input handling) are verified. Paid ad-free access is a later freemium direction — no prices or tiers yet. Analytics and monetization are platform defaults. Product-specific exceptions require concrete justification. Morse Code Tools reuse the existing Option B Metrika profile and consent-gated advertising (Morse D-20261207-18). Shift Work advertising remains a documented exception (`SHIFT_WORK_ADVERTISING_ENABLED=false`). |
 | **Quality Gates** | STOP gates (G0–G5, G-privacy, Codex checkpoints) block progression; do not skip for convenience. |
 
 ---
@@ -59,6 +59,7 @@ Conflicts → stop and request owner approval. Do not “pick a favorite” sile
 | Program | Location | Current gate |
 |---|---|---|
 | Shift Work Tools | `docs/shift-work/*`, `SHIFT_WORK_PHASE0C_*.md` | Phase 6 complete (Checkpoint #21); Phase 7 planning (freemium / ads) — see STATUS |
+| Morse Code Tools | `docs/morse-code/*` | W5 public release; W5C IndexNow and platform-default analytics/ads |
 | Site calculators / i18n / SEO | `docs/ARCHITECTURE.md`, `docs/SEO.md`, `docs/I18N.md`, `docs/ROADMAP.md` | Ongoing site maintenance |
 
 ---
