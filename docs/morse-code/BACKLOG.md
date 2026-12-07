@@ -1,6 +1,6 @@
 # Morse Code Tools — Backlog
 
-**Status:** W5B production release complete. IndexNow submission and later items stay here until ROADMAP + owner promotion.
+**Status:** W5 complete. Later items stay here until ROADMAP + owner promotion.
 
 ---
 
@@ -17,11 +17,12 @@
 | **MC-W4.1-LOCALES** | Add routing for FR, IT, PL, ID | W4.1 complete |
 | **MC-W5A** | Release readiness QA, privacy, SEO/deploy prep | W5A complete |
 | **MC-W5B** | Owner-gated merge, SHA deploy, sitemap | W5B complete |
-| **MC-W5B-INDEXNOW** | Submit the prepared 40 Morse URLs after separate owner GO | W5B waiting |
+| **MC-W5B-INDEXNOW** | Submit the prepared 40 Morse URLs after separate owner GO | W5C complete |
+| **MC-W5C** | Platform-default Option B Metrika and consent-gated ads | W5C complete |
 | **MC-W6** | Trainer + Practice | W6 |
 | **MC-W7** | Verified Koch / Farnsworth effective timing | W7 |
 | **MC-STORE** | Verified RuStore links shipped; Play remains unpublished | W5B RuStore complete |
-| **MC-ADS** | Safe monetization under existing consent; default off | Owner-gated |
+| **MC-ADS** | Safe monetization under existing consent | W5C complete; platform default |
 
 ---
 

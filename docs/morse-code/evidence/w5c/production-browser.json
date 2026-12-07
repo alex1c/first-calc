@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-07T12:54:00.000Z",
+  "origin": "https://first-calc.com",
+  "notes": [
+    "The verification browser already stored an explicit analytics=false, advertising=false consent record before W5C smoke. Option B correctly kept Metrika unloaded until analytics consent was granted again.",
+    "After analytics consent and before advertising consent, Metrika loaded and advertising scripts stayed off.",
+    "After advertising consent, Morse pages loaded the existing tracked-root Autoplacement scripts. Shift Work advertising remained off."
+  ],
+  "pages": [
+    {
+      "url": "https://first-calc.com/morse-code/translator",
+      "policy": "option-b",
+      "surface": "morse-code",
+      "sos": "SOS -> ... --- ...",
+      "urlUnchanged": true,
+      "playbackStarted": true,
+      "metrikaAfterAnalyticsConsent": true,
+      "webvisor": false,
+      "clickmap": false,
+      "sendTitle": false,
+      "hitUrl": "https://first-calc.com/morse-code/translator",
+      "hitContainsUserText": false,
+      "adsBeforeAdvertisingConsent": 0,
+      "adsAfterAdvertisingConsent": [
+        "https://yandex.ru/ads/system/context.js",
+        "https://yandex.ru/ads/system/ap-loader.js"
+      ]
+    },
+    {
+      "url": "https://first-calc.com/morse-code",
+      "policy": "option-b",
+      "surface": "morse-code",
+      "metrika": true,
+      "webvisor": false,
+      "clickmap": false,
+      "adsAfterAdvertisingConsent": 2
+    },
+    {
+      "url": "https://first-calc.com/morse-code/alphabet",
+      "search": "-..-",
+      "filteredInteractiveRows": ["X", "Ь"],
+      "urlUnchanged": true,
+      "policy": "option-b",
+      "metrika": true,
+      "webvisor": false,
+      "adsAfterAdvertisingConsent": 2
+    },
+    {
+      "url": "https://first-calc.com/morse-code/audio-generator",
+      "sosEnabledPlayAndWav": true,
+      "urlUnchanged": true,
+      "hitUrl": "https://first-calc.com/morse-code/audio-generator",
+      "hitContainsUserText": false,
+      "policy": "option-b",
+      "metrika": true,
+      "webvisor": false,
+      "adsAfterAdvertisingConsent": 2
+    },
+    {
+      "url": "https://first-calc.com/ru/morse-code/translator",
+      "privet": "ПРИВЕТ -> .--. .-. .. .-- . -",
+      "urlUnchanged": true,
+      "hitUrl": "https://first-calc.com/ru/morse-code/translator",
+      "hitContainsUserText": false,
+      "policy": "option-b",
+      "metrika": true,
+      "webvisor": false,
+      "adsAfterAdvertisingConsent": 2
+    },
+    {
+      "url": "https://first-calc.com/",
+      "h1": "Free Online Calculators & Tools",
+      "localeSwitcher": ["en", "ru", "es", "tr", "hi"],
+      "policy": "option-b",
+      "metrika": true,
+      "adsAfterAdvertisingConsent": 2
+    },
+    {
+      "url": "https://first-calc.com/shift-work",
+      "h1": "Shift Work Tools",
+      "policy": "option-b",
+      "surface": "shift-work",
+      "metrika": true,
+      "webvisor": false,
+      "clickmap": false,
+      "adsAfterAdvertisingConsent": 0
+    }
+  ]
+}

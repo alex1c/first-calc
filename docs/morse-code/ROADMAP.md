@@ -1,9 +1,10 @@
 # Morse Code Tools — Roadmap
 
-**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — PRODUCTION VERIFIED — READY FOR INDEXNOW  
+**Status:** W0 CLOSED — W1 COMPLETE — W2 COMPLETE — W3 COMPLETE — W4 COMPLETE — W4.1 COMPLETE — W5A COMPLETE — W5B COMPLETE — W5C COMPLETE — PHASE W5 COMPLETE — READY FOR W6  
 **Live status:** [`STATUS.md`](./STATUS.md)  
 **W5A notes:** [`PHASE_W5A_RELEASE_READINESS.md`](./PHASE_W5A_RELEASE_READINESS.md)  
-**W5B notes:** [`PHASE_W5B_PRODUCTION_RELEASE.md`](./PHASE_W5B_PRODUCTION_RELEASE.md)
+**W5B notes:** [`PHASE_W5B_PRODUCTION_RELEASE.md`](./PHASE_W5B_PRODUCTION_RELEASE.md)  
+**W5C notes:** [`PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md`](./PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md)
 
 ---
 
@@ -18,7 +19,8 @@
 | **W4** | SEO/AEO/GEO, registry, localized content | **COMPLETE** |
 | **W4.1** | Complete localization EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID | **COMPLETE** |
 | **W5A** | Release readiness: QA, privacy, SEO gate prep, deploy/rollback plan | **COMPLETE — READY FOR W5B** |
-| **W5B** | Owner-gated merge, exact-SHA deploy, indexing/sitemap, IndexNow prepared | **COMPLETE — READY FOR INDEXNOW** |
+| **W5B** | Owner-gated merge, exact-SHA deploy, indexing/sitemap, IndexNow prepared | **COMPLETE — PRODUCTION VERIFIED** |
+| **W5C** | IndexNow submission and platform-default analytics/ads | **COMPLETE — READY FOR W6** |
 | **W6** | Trainer + Practice | Pending |
 | **W7** | Koch / Farnsworth (verified effective timing) | Pending |
 | **W8** | SEO cluster expansion based on demand | Pending |
@@ -39,7 +41,7 @@ Target **40 localized page variants**:
 
 across **EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID**.
 
-Shipped. W5B opened indexing and sitemap inclusion for the 40 validated variants. IndexNow remains prepared and unsubmitted until a separate owner GO.
+Shipped. W5B opened indexing and sitemap inclusion for the 40 validated variants. W5C submitted those 40 URLs through IndexNow and reused platform-default analytics and advertising.
 
 English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru/...`, `/de/...`, `/pt-BR/...`, …). FR, IT, PL, and ID are Morse market routing locales, not site chrome locales.
 
@@ -54,15 +56,24 @@ English public URLs omit `/en`. Other locales use existing locale prefixes (`/ru
 - Morse pages stayed `noindex,nofollow` and out of sitemap/IndexNow until W5B.
 - English fallback does not masquerade as a translation.
 
+## W5C exit criteria
+
+- W5B SHA, CI/deploy IDs, and rollback reference recorded.
+- Live sitemap still contains exactly 40 indexable Morse URLs.
+- The 40 URLs are submitted through the existing IndexNow integration and the result is saved.
+- Morse pages reuse Option B Metrika and consent-gated advertising.
+- Webvisor and click maps stay disabled; user-entered text is not analytics data.
+- Platform-default analytics/monetization decision is recorded; exceptions require concrete justification.
+- Exact-SHA deploy is production-verified; STATUS and ROADMAP are updated.
+
 ## W5B exit criteria
 
 - Merge to `main`, green CI on the exact SHA, and exact-SHA production deploy completed.
 - Exactly 40 validated Morse variants are `release-approved`, indexable, and sitemap-included.
 - Canonical, reciprocal hreflang, robots, and sitemap release gates passed on HTTPS.
 - Verified RuStore promotion is live; unpublished Google Play listings stay unlinked.
-- Morse routing remains vendor-free; analytics and ads stay off.
 - Production smoke covered HTTPS, 40 routes, metadata, functional tools, and existing site sections.
-- IndexNow payload for the 40 URLs is prepared and unsubmitted pending separate owner GO.
+- IndexNow payload for the 40 URLs was prepared in W5B and submitted in W5C.
 
 ## W5A exit criteria
 

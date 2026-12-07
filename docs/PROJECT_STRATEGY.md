@@ -59,7 +59,7 @@ Conflicts → stop and request owner approval. Do not “pick a favorite” sile
 | Program | Location | Current gate |
 |---|---|---|
 | Shift Work Tools | `docs/shift-work/*`, `SHIFT_WORK_PHASE0C_*.md` | Phase 6 complete (Checkpoint #21); Phase 7 planning (freemium / ads) — see STATUS |
-| Morse Code Tools | `docs/morse-code/*` | W5 public release; W5C IndexNow and platform-default analytics/ads |
+| Morse Code Tools | `docs/morse-code/*` | PHASE W5 COMPLETE — READY FOR W6 |
 | Site calculators / i18n / SEO | `docs/ARCHITECTURE.md`, `docs/SEO.md`, `docs/I18N.md`, `docs/ROADMAP.md` | Ongoing site maintenance |
 
 ---
