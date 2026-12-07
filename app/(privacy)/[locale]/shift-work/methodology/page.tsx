@@ -15,6 +15,10 @@ import {
 	DE_METHODOLOGY_INTRO,
 	DE_METHODOLOGY_SECTIONS,
 } from '@/lib/shift-work/seo/page-copy-de'
+import {
+	methodologyReferencesHeading,
+	SHIFT_WORK_METHODOLOGY_REFERENCES,
+} from '@/lib/shift-work/seo/methodology-references'
 
 type PageProps = {
 	params: { locale: string }
@@ -116,6 +120,7 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 		: isDe
 			? DE_METHODOLOGY_INTRO.intro
 			: 'How First Calc models rotating shifts. This page describes the implemented calculation contracts — not marketing accuracy guarantees or professional certifications.'
+	const referenceLocale = isPt ? 'pt-BR' : isDe ? 'de' : 'en'
 
 	return (
 		<>
@@ -146,6 +151,28 @@ export default function ShiftWorkMethodologyPage ({ params }: PageProps) {
 						) : null}
 					</section>
 				))}
+
+				<section className="space-y-2">
+					<h2 className="text-xl font-semibold text-slate-900">
+						{methodologyReferencesHeading(referenceLocale)}
+					</h2>
+					<ul className="list-disc space-y-2 pl-5 text-sm text-slate-700">
+						{SHIFT_WORK_METHODOLOGY_REFERENCES.map((reference) => (
+							<li key={reference.id}>
+								<a
+									href={reference.href}
+									className="font-medium text-slate-900 underline"
+									rel="noreferrer"
+									target="_blank"
+								>
+									{reference.title[referenceLocale]}
+								</a>
+								{' — '}
+								{reference.note[referenceLocale]}
+							</li>
+						))}
+					</ul>
+				</section>
 
 				<ImplementedShiftWorkLinks
 					locale={locale}

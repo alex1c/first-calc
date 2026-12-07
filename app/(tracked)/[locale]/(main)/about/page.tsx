@@ -5,24 +5,37 @@ import { locales, type Locale } from '@/lib/i18n'
 import { PageContainer } from '@/components/layout/page-container'
 import { BreadcrumbsBar } from '@/components/layout/breadcrumbs-bar'
 import { getTelegramContactLink } from '@/lib/contact'
+import {
+	buildOrganizationJsonLd,
+	buildWebSiteJsonLd,
+	serializeSiteJsonLd,
+} from '@/lib/seo/site-jsonld'
+import { languageAlternates, localeUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
-	title: 'About First Calc – Free Online Calculators',
-	description:
-		'Learn about First Calc, how our calculators work, and how to use them responsibly.',
-}
+const aboutTitle = 'About First Calc – Free Online Calculators'
+const aboutDescription =
+	'Learn about First Calc, how our calculators work, and how to use them responsibly.'
 
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'AboutPage',
-	name: 'About First Calc',
-	description:
-		'Learn about First Calc, how our calculators work, and how to use them responsibly.',
-	isPartOf: {
-		'@type': 'WebSite',
-		name: 'First Calc',
-		url: 'https://first-calc.com',
-	},
+/**
+ * About copy is currently English on every locale URL.
+ * Non-English About URLs are therefore English-equivalent duplicates:
+ * noindex,follow + EN canonical, omitted from indexable hreflang.
+ */
+export function generateMetadata ({
+	params,
+}: {
+	params: { locale: Locale }
+}): Metadata {
+	const isEnglish = params.locale === 'en'
+	return {
+		title: aboutTitle,
+		description: aboutDescription,
+		alternates: {
+			canonical: localeUrl('en', '/about'),
+			languages: languageAlternates('/about', ['en']),
+		},
+		...(!isEnglish && { robots: { index: false, follow: true } }),
+	}
 }
 
 interface AboutPageProps {
@@ -43,12 +56,30 @@ export default function AboutPage({ params }: AboutPageProps) {
 	]
 
 	const telegramLink = getTelegramContactLink()
+	const aboutJsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'AboutPage',
+		name: 'About First Calc',
+		description: aboutDescription,
+		url: localeUrl('en', '/about'),
+		inLanguage: 'en',
+		isPartOf: buildWebSiteJsonLd('en'),
+		publisher: buildOrganizationJsonLd(),
+	}
 
 	return (
 		<>
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+				dangerouslySetInnerHTML={{
+					__html: serializeSiteJsonLd(aboutJsonLd),
+				}}
+			/>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: serializeSiteJsonLd(buildOrganizationJsonLd()),
+				}}
 			/>
 			<BreadcrumbsBar items={breadcrumbs} />
 			<PageContainer>

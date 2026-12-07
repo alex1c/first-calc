@@ -24,6 +24,7 @@ import {
 	getLegacyOgDescription,
 	getLegacyContent,
 } from '@/lib/legacy/content'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 interface NumbersToWordsPageProps {
 	params: {
@@ -99,16 +100,11 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: {
-				en: `/en/numbers-to-words/${slug.join('/')}`,
-				ru: `/ru/numbers-to-words/${slug.join('/')}`,
-				es: `/es/numbers-to-words/${slug.join('/')}`,
-				tr: `/tr/numbers-to-words/${slug.join('/')}`,
-				hi: `/hi/numbers-to-words/${slug.join('/')}`,
-			},
-			canonical: `/${locale}/numbers-to-words/${slug.join('/')}`,
-		},
+		...equivalentFallbackMetadata(
+			locale,
+			`/numbers-to-words/${slug.join('/')}`,
+			{ forceNoindex: !isLandingPage },
+		),
 	}
 }
 

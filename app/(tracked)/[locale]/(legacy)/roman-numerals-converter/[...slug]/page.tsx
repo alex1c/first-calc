@@ -20,6 +20,7 @@ import {
 	getLegacyOgDescription,
 	getLegacyContent,
 } from '@/lib/legacy/content'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 interface RomanNumeralsConverterPageProps {
 	params: {
@@ -93,16 +94,11 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: {
-				en: `/en/roman-numerals-converter/${slug.join('/')}`,
-				ru: `/ru/roman-numerals-converter/${slug.join('/')}`,
-				es: `/es/roman-numerals-converter/${slug.join('/')}`,
-				tr: `/tr/roman-numerals-converter/${slug.join('/')}`,
-				hi: `/hi/roman-numerals-converter/${slug.join('/')}`,
-			},
-			canonical: `/${locale}/roman-numerals-converter/${slug.join('/')}`,
-		},
+		...equivalentFallbackMetadata(
+			locale,
+			`/roman-numerals-converter/${slug.join('/')}`,
+			{ forceNoindex: !isLandingPage },
+		),
 	}
 }
 

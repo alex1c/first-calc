@@ -38,6 +38,7 @@ export function buildWebApplicationJsonLd (input: {
 	name: string
 	description: string
 	canonicalUrl: string
+	inLanguage?: string
 }): JsonLdRecord | null {
 	if (
 		input.page.pageType !== 'tool' &&
@@ -55,6 +56,7 @@ export function buildWebApplicationJsonLd (input: {
 		name: input.name,
 		description: input.description,
 		url: input.canonicalUrl,
+		...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
 		applicationCategory: 'LifestyleApplication',
 		operatingSystem: 'Web',
 		offers: {
@@ -73,6 +75,7 @@ export function buildArticleJsonLd (input: {
 	headline: string
 	description: string
 	canonicalUrl: string
+	inLanguage?: string
 	dateModified?: string
 }): JsonLdRecord | null {
 	if (
@@ -94,6 +97,7 @@ export function buildArticleJsonLd (input: {
 		description: input.description,
 		mainEntityOfPage: input.canonicalUrl,
 		url: input.canonicalUrl,
+		...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
 		...(input.dateModified
 			? { dateModified: input.dateModified }
 			: {}),

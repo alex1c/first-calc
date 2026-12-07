@@ -2,6 +2,8 @@
 
 **Status:** PHASE 8 COMPLETE — SHIFT WORK TOOLS PUBLIC SEO LAUNCH VERIFIED — READY FOR PHASE 9  
 
+Post-W5 targeted SEO remediation is implemented on `feature/post-w5-seo-remediation` and awaits owner review. Phase order is unchanged.  
+
 
 
 **Normative phase contracts:** `SHIFT_WORK_PHASE0C_IMPLEMENTATION_PLAN.md` (do not silently reorder)  

@@ -15,7 +15,7 @@ import { EverydayClustersBlock } from '@/components/calculators/everyday-cluster
 import { ConstructionClustersBlock } from '@/components/calculators/construction-clusters-block'
 import { compatibilityClusters } from '@/lib/navigation/compatibility-clusters'
 import type { Metadata } from 'next'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { incompleteHubMetadata } from '@/lib/seo/incomplete-locale'
 import { filterLocalizedCalculators } from '@/lib/i18n/content-availability'
 import { getCategoryMeta } from '@/lib/navigation/categories'
 
@@ -31,10 +31,8 @@ export async function generateMetadata({
 	return {
 		title: `${category.name} Calculators | First Calc`,
 		description: category.description,
-		alternates: {
-			canonical: localeUrl(params.locale, pathname),
-			languages: languageAlternates(pathname),
-		},
+		// Category hubs follow the same incomplete-locale policy as /calculators.
+		...incompleteHubMetadata(params.locale, pathname),
 	}
 }
 

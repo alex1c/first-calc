@@ -608,6 +608,13 @@
 - **Does not supersede:** advertising prior opt-in; Scenario B advertising posture; training-crawler policy  
 - **Source:** `PHASE_9A1_SITEWIDE_MINIMAL_ANALYTICS.md`; `PHASE_9A2_SITEWIDE_MINIMAL_ANALYTICS_ACTIVATION.md`; owner Option B decision 2026-12-04  
 
+### D-20261207-20 — Post-W5 Shift Work schema localization and methodology sources
+
+- **Status:** Approved for implementation; merge/deploy remain owner-gated  
+- **Authority:** Owner Post-W5 Targeted SEO Remediation brief  
+- **Summary:** Localize Shift Work WebApplication `name`/`description` from the existing locale SEO dictionaries and emit `inLanguage`. Publish methodology references already required by the Architecture/export contracts: IANA Time Zone Database, ECMA-402/`Intl.DateTimeFormat`, ISO 8601, and RFC 5545. Do not invent ratings, credentials, or additional bibliographic claims. Preserve all 59 Shift Work sitemap variants, privacy isolation, and Shift Work advertising off.  
+- **Source:** Owner Post-W5 SEO remediation brief 2026-12-07; `docs/audits/2026-12-07-POST-W5-SEO-REVIEW.md`
+
 ---
 
 ## Open questions (not decisions)

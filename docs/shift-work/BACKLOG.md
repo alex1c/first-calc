@@ -225,3 +225,27 @@ Addressed in Phase 5B / Checkpoint #14 (expandable Export panel + collapsible sa
 - 2027 → 2028 year-page lifecycle  
 - Indexability flip timing / first indexed subset  
 - FAQPage JSON-LD for pattern Q&A  
+
+---
+
+## Deferred SEO opportunities (2026-12-07 verification)
+
+Recorded from [`docs/audits/2026-12-07-SEO-FINDINGS-VERIFICATION.md`](../audits/2026-12-07-SEO-FINDINGS-VERIFICATION.md) and rechecked after Morse W5 in [`docs/audits/2026-12-07-POST-W5-SEO-REVIEW.md`](../audits/2026-12-07-POST-W5-SEO-REVIEW.md). These are **not** approved implementation scope.
+
+Post-W5 remediation is implemented on `feature/post-w5-seo-remediation` and is waiting for owner review. Merge/deploy remain gated.
+
+| Item | Class | Notes |
+|---|---|---|
+| Site-chrome hreflang must not advertise 404 `/pt-BR` and `/de` homepage/calculator hubs | Resolved on current production | Rechecked 2026-12-07 after W5; market locales remain valid on Shift Work pages only |
+| Remove sitemap 404 `/calculators/everyday/numbers-to-words` | Fixed on remediation branch | Live tool stays `/numbers-to-words`; categorized 404 URL is no longer emitted |
+| ES/TR/HI legacy fallback landings should be noindex + EN canonical | Fixed on remediation branch | English fallback is not published as a translation |
+| Legacy vs categorized percentage URL canonical conflict | Fixed on remediation branch | Preferred indexable URL is the legacy landing; categorized page stays live, noindex, and canonical to the same-locale legacy URL |
+| Localize Shift Work WebApplication JSON-LD | Fixed on remediation branch | Uses existing locale SEO dictionaries; no ratings |
+| Sitewide Organization/WebSite schema | Fixed on remediation branch | Homepage + About only; no invented claims |
+| Methodology published source list | Fixed on remediation branch | IANA, ECMA-402, ISO 8601, RFC 5545 |
+| RU categorized percentage indexing | Deferred | Russian hardcoded copy exists, but item-file provenance is missing and the URL duplicates the RU legacy landing |
+| Genuine ES/TR/HI calculator localization | Deferred growth | Hubs stay incomplete until item files exist |
+| Additional Shift Work locales | Phase 9 | Already listed above; do not publish fallback pages |
+| Google Play CTA | Blocked | Unpublished listing; do not invent a Play URL |
+| RuStore on international Shift Work pages | Intentional off | Revisit only for an approved Russian Shift Work surface |
+| Crawler / AI-search readiness review | Deferred | After P0/P1 technical SEO fixes |

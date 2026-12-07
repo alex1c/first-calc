@@ -3,7 +3,7 @@
  */
 
 import { Breadcrumbs } from '@/components/navigation/breadcrumbs'
-import type { RoutingLocale } from '@/lib/i18n'
+import { toBcp47LanguageTag, type RoutingLocale } from '@/lib/i18n'
 import {
 	buildArticleJsonLd,
 	buildBreadcrumbListJsonLd,
@@ -16,6 +16,7 @@ import {
 } from '@/lib/shift-work/seo'
 import { resolveShiftWorkLocaleUrl } from '@/lib/shift-work/i18n/routes'
 import { resolveArticleDateModified } from '@/lib/shift-work/seo/iso-date'
+import { resolveShiftWorkSeoCopy } from '@/lib/shift-work/seo/resolve-page-copy'
 
 export function ShiftWorkBreadcrumbs ({
 	pageId,
@@ -32,7 +33,7 @@ export function ShiftWorkBreadcrumbs ({
 	)
 }
 
-export function ShiftWorkJsonLd ({
+export async function ShiftWorkJsonLd ({
 	pageId,
 	variant,
 	locale = 'en',
@@ -44,24 +45,26 @@ export function ShiftWorkJsonLd ({
 	const page = requireShiftWorkSeoPage(pageId)
 	const crumbs = getShiftWorkBreadcrumbs(locale, pageId)
 	const canonical = resolveShiftWorkLocaleUrl(page, locale)
-	const name =
-		page.localizedTitleFallback?.[locale] || page.titleFallback
-	const description =
-		page.localizedDescriptionFallback?.[locale] || page.descriptionFallback
+	// Use the same locale SEO dictionary as generateMetadata so pt-BR/de
+	// schema names are not left on the English registry fallback.
+	const copy = await resolveShiftWorkSeoCopy(page, locale)
+	const inLanguage = toBcp47LanguageTag(locale)
 	const breadcrumb = buildBreadcrumbListJsonLd(crumbs)
 	const primary =
 		variant === 'tool'
 			? buildWebApplicationJsonLd({
 					page,
-					name,
-					description,
+					name: copy.title,
+					description: copy.description,
 					canonicalUrl: canonical,
+					inLanguage,
 				})
 			: buildArticleJsonLd({
 					page,
 					headline: resolveShiftWorkBreadcrumbLabel(page, locale),
-					description,
+					description: copy.description,
 					canonicalUrl: canonical,
+					inLanguage,
 					// contentRevision is governance-only — never emit as dateModified.
 					dateModified: resolveArticleDateModified(page.contentModifiedAt),
 				})

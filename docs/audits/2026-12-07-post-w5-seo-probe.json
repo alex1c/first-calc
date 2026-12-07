@@ -1,0 +1,2293 @@
+{
+  "checkedAt": "2026-12-07T13:06:34.388Z",
+  "sitemapStatus": 200,
+  "sitemapCount": 428,
+  "sitemapHas": {
+    "percentageLegacy": true,
+    "percentageCategorized": true,
+    "numbersToWordsLegacy": true,
+    "numbersToWordsCategorized": true,
+    "morseCount": 40,
+    "shiftWorkCount": 59
+  },
+  "pages": [
+    {
+      "path": "/",
+      "url": "https://first-calc.com/",
+      "status": 200,
+      "location": null,
+      "title": "First Calc - Free Online Calculators and Tools",
+      "h1": "Free Online Calculators &amp; Tools",
+      "robots": null,
+      "canonical": "https://first-calc.com",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Free Online Calculators &amp; Tools",
+          "Browse by Category",
+          "Mathematics",
+          "Finance",
+          "Construction",
+          "Health",
+          "Everyday",
+          "Compatibility",
+          "Tools",
+          "Popular Calculators",
+          "Percentage of a Number",
+          "Loan Payment Calculator",
+          "Add Percentage to Number",
+          "Subtract Percentage from Number",
+          "Compound Interest Calculator",
+          "Love Compatibility by Birth Date",
+          "Zodiac Compatibility Checker",
+          "Numerology Compatibility (Life Path Numbers)",
+          "Friendship Compatibility Calculator",
+          "Work &amp; Team Compatibility Calculator"
+        ]
+      }
+    },
+    {
+      "path": "/es",
+      "url": "https://first-calc.com/es",
+      "status": 200,
+      "location": null,
+      "title": "Portal de Calculadoras - Calculadoras y Herramientas Online Gratis",
+      "h1": "Free Online Calculators &amp; Tools",
+      "robots": null,
+      "canonical": "https://first-calc.com/es",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Free Online Calculators &amp; Tools",
+          "Browse by Category",
+          "Herramientas",
+          "Classic Utilities",
+          "Numbers to Words Converter - English Number to Text",
+          "Roman Numerals Converter - Arabic to Roman Number Converter",
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Add/Subtract Percentage Calculator - Increase or Decrease by Percent",
+          "Engineering Standards",
+          "United States"
+        ]
+      }
+    },
+    {
+      "path": "/tr",
+      "url": "https://first-calc.com/tr",
+      "status": 200,
+      "location": null,
+      "title": "Hesap Makinesi Portalı - Ücretsiz Çevrimiçi Hesap Makineleri ve Araçlar",
+      "h1": "Free Online Calculators &amp; Tools",
+      "robots": null,
+      "canonical": "https://first-calc.com/tr",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Free Online Calculators &amp; Tools",
+          "Browse by Category",
+          "Araçlar",
+          "Classic Utilities",
+          "Numbers to Words Converter - English Number to Text",
+          "Roman Numerals Converter - Arabic to Roman Number Converter",
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Add/Subtract Percentage Calculator - Increase or Decrease by Percent",
+          "Engineering Standards",
+          "United States"
+        ]
+      }
+    },
+    {
+      "path": "/hi",
+      "url": "https://first-calc.com/hi",
+      "status": 200,
+      "location": null,
+      "title": "कैलकुलेटर पोर्टल - मुफ्त ऑनलाइन कैलकुलेटर और उपकरण",
+      "h1": "Free Online Calculators &amp; Tools",
+      "robots": null,
+      "canonical": "https://first-calc.com/hi",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Free Online Calculators &amp; Tools",
+          "Browse by Category",
+          "उपकरण",
+          "Classic Utilities",
+          "Numbers to Words Converter - English Number to Text",
+          "Roman Numerals Converter - Arabic to Roman Number Converter",
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Add/Subtract Percentage Calculator - Increase or Decrease by Percent",
+          "Engineering Standards",
+          "United States"
+        ]
+      }
+    },
+    {
+      "path": "/ru",
+      "url": "https://first-calc.com/ru",
+      "status": 200,
+      "location": null,
+      "title": "Портал калькуляторов - Бесплатные онлайн калькуляторы и инструменты",
+      "h1": "Бесплатные онлайн калькуляторы и инструменты",
+      "robots": null,
+      "canonical": "https://first-calc.com/ru",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Бесплатные онлайн калькуляторы и инструменты",
+          "По категориям",
+          "Математика",
+          "Финансы",
+          "Строительство",
+          "Инструменты",
+          "Популярные калькуляторы",
+          "Калькулятор цемента – Сколько цемента нужно?",
+          "Калькулятор объёма бетона – Сколько бетона нужно?",
+          "Калькулятор ROI - Доходность инвестиций",
+          "Калькулятор песка – Оценка песка для бетона и кладки",
+          "Калькулятор квадратного корня",
+          "Классические утилиты",
+          "Конвертер чисел в слова - Английский",
+          "Конвертер римских цифр - Арабские в римские",
+          "Калькулятор процента от числа - Вычислить процент",
+          "Калькулятор прибавления/вычитания процента - Увеличить или уменьшить",
+          "Инженерные стандарты",
+          "Еврокод 1: Воздействия на конструкции",
+          "Еврокод 2: Проектирование бетонных конструкций"
+        ]
+      }
+    },
+    {
+      "path": "/calculators",
+      "url": "https://first-calc.com/calculators",
+      "status": 200,
+      "location": null,
+      "title": "Online Calculators",
+      "h1": "Calculators",
+      "robots": null,
+      "canonical": "https://first-calc.com/calculators",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/calculators"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/calculators"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/calculators"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi/calculators"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Calculators",
+          "Finance",
+          "Mathematics",
+          "Construction",
+          "Auto",
+          "Health",
+          "Everyday",
+          "Compatibility",
+          "calculators/ui.sections.tags",
+          "Popular Calculators",
+          "Percentage of a Number",
+          "Loan Payment Calculator",
+          "Add Percentage to Number",
+          "Subtract Percentage from Number",
+          "Compound Interest Calculator",
+          "New Calculators",
+          "Zodiac Compatibility Checker",
+          "Work &amp; Team Compatibility Calculator",
+          "Water Intake Calculator – How Much Water Should You Drink Daily?",
+          "Wall Area Calculator – Calculate Wall Surface Area (Net &amp; Gross)"
+        ]
+      }
+    },
+    {
+      "path": "/es/calculators",
+      "url": "https://first-calc.com/es/calculators",
+      "status": 200,
+      "location": null,
+      "title": "Online Calculators",
+      "h1": "Calculadoras",
+      "robots": null,
+      "canonical": "https://first-calc.com/es/calculators",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/calculators"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/calculators"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/calculators"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi/calculators"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Calculadoras",
+          "calculators/ui.sections.tags"
+        ]
+      }
+    },
+    {
+      "path": "/tr/calculators",
+      "url": "https://first-calc.com/tr/calculators",
+      "status": 200,
+      "location": null,
+      "title": "Online Calculators",
+      "h1": "Hesaplayıcılar",
+      "robots": null,
+      "canonical": "https://first-calc.com/tr/calculators",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/calculators"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/calculators"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/calculators"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi/calculators"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Hesaplayıcılar",
+          "calculators/ui.sections.tags"
+        ]
+      }
+    },
+    {
+      "path": "/hi/calculators",
+      "url": "https://first-calc.com/hi/calculators",
+      "status": 200,
+      "location": null,
+      "title": "Online Calculators",
+      "h1": "कैलकुलेटर",
+      "robots": null,
+      "canonical": "https://first-calc.com/hi/calculators",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/calculators"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/calculators"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/calculators"
+        },
+        {
+          "lang": "hi",
+          "href": "https://first-calc.com/hi/calculators"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "कैलकुलेटर",
+          "calculators/ui.sections.tags"
+        ]
+      }
+    },
+    {
+      "path": "/pt-BR",
+      "url": "https://first-calc.com/pt-BR",
+      "status": 404,
+      "location": null,
+      "title": "First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/de",
+      "url": "https://first-calc.com/de",
+      "status": 404,
+      "location": null,
+      "title": "First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/pt-BR/calculators",
+      "url": "https://first-calc.com/pt-BR/calculators",
+      "status": 404,
+      "location": null,
+      "title": "First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/de/calculators",
+      "url": "https://first-calc.com/de/calculators",
+      "status": 404,
+      "location": null,
+      "title": "First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/shift-work",
+      "url": "https://first-calc.com/shift-work",
+      "status": 200,
+      "location": null,
+      "title": "Shift Work Tools | First Calc",
+      "h1": "Shift Work Tools",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/shift-work",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Shift Work Tools | First Calc",
+          "description": "Plan your life around your shifts with private, browser-first shift calendars and verified rotating patterns."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Shift Work Tools",
+          "Open shift calendar",
+          "Shift Work Calendar 2027",
+          "Firefighter shift calendar",
+          "Nurse shift calendar",
+          "FIFO roster calendar",
+          "Popular shift schedules",
+          "Schedule catalog",
+          "Methodology and privacy",
+          "How to use these tools"
+        ]
+      }
+    },
+    {
+      "path": "/pt-BR/shift-work",
+      "url": "https://first-calc.com/pt-BR/shift-work",
+      "status": 200,
+      "location": null,
+      "title": "Ferramentas de Escala de Trabalho | First Calc",
+      "h1": "Ferramentas de Escala de Trabalho",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/pt-BR/shift-work",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Shift Work Tools | First Calc",
+          "description": "Plan your life around your shifts with private, browser-first shift calendars and verified rotating patterns."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Ferramentas de Escala de Trabalho",
+          "Abrir calendário de escalas",
+          "Calendário de Escalas 2027",
+          "Calendário de plantão para bombeiros",
+          "Calendário de escala para enfermagem",
+          "Escalas populares",
+          "Catálogo de escalas",
+          "Metodologia",
+          "Como usar estas ferramentas"
+        ]
+      }
+    },
+    {
+      "path": "/de/shift-work",
+      "url": "https://first-calc.com/de/shift-work",
+      "status": 200,
+      "location": null,
+      "title": "Schichtarbeit-Tools | First Calc",
+      "h1": "Schichtarbeit-Tools",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/de/shift-work",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Shift Work Tools | First Calc",
+          "description": "Plan your life around your shifts with private, browser-first shift calendars and verified rotating patterns."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Schichtarbeit-Tools",
+          "Schichtkalender öffnen",
+          "Schichtkalender 2027",
+          "Feuerwehr-Schichtkalender",
+          "Pflege-Schichtkalender",
+          "Beliebte Schichtpläne",
+          "Katalog der Schichtpläne",
+          "Methodik",
+          "So nutzen Sie diese Tools"
+        ]
+      }
+    },
+    {
+      "path": "/shift-work/calendar",
+      "url": "https://first-calc.com/shift-work/calendar",
+      "status": 200,
+      "location": null,
+      "title": "Shift Schedule Calendar | First Calc",
+      "h1": "Shift Work Calendar",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/shift-work/calendar",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work/calendar"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work/calendario"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work/schichtkalender"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work/calendar"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Shift Schedule Calendar | First Calc",
+          "description": "Private browser-first shift schedule calendar with custom patterns, overrides, and date lookup."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Shift Work Calendar",
+          "Am I working that day?",
+          "Period summary",
+          "Related pages"
+        ]
+      }
+    },
+    {
+      "path": "/pt-BR/shift-work/calendar",
+      "url": "https://first-calc.com/pt-BR/shift-work/calendar",
+      "status": 200,
+      "location": null,
+      "title": "Calendário de Escalas | First Calc",
+      "h1": "Calendário de Escalas",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/pt-BR/shift-work/calendario",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work/calendar"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work/calendario"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work/schichtkalender"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work/calendar"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Shift Schedule Calendar | First Calc",
+          "description": "Private browser-first shift schedule calendar with custom patterns, overrides, and date lookup."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Calendário de Escalas",
+          "Estou de plantão nesse dia?",
+          "Resumo do período",
+          "Páginas relacionadas"
+        ]
+      }
+    },
+    {
+      "path": "/de/shift-work/calendar",
+      "url": "https://first-calc.com/de/shift-work/calendar",
+      "status": 200,
+      "location": null,
+      "title": "Schichtkalender | First Calc",
+      "h1": "Schichtkalender",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/de/shift-work/schichtkalender",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work/calendar"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work/calendario"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work/schichtkalender"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work/calendar"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Shift Schedule Calendar | First Calc",
+          "description": "Private browser-first shift schedule calendar with custom patterns, overrides, and date lookup."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Schichtkalender",
+          "Arbeite ich an diesem Tag?",
+          "Zeitraumübersicht",
+          "Verwandte Seiten"
+        ]
+      }
+    },
+    {
+      "path": "/shift-work/schedules/48-96",
+      "url": "https://first-calc.com/shift-work/schedules/48-96",
+      "status": 200,
+      "location": null,
+      "title": "48/96 Shift Schedule | First Calc",
+      "h1": "48/96 shift schedule calendar",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/shift-work/schedules/48-96",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work/schedules/48-96"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work/schichtplaene/48-96"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work/schedules/48-96"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "48/96 Shift Schedule | First Calc",
+          "description": "48/96 rotating shift calendar with verified cycle assumptions and example schedule statistics."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "48/96 shift schedule calendar",
+          "Key facts",
+          "Interactive calendar",
+          "Period summary",
+          "How the cycle is built",
+          "Example schedule statistics for 2027",
+          "Assignment starts, days with work, and hours",
+          "Practical use cases",
+          "Assumptions and limitations",
+          "Questions and answers",
+          "Is every agency’s 48/96 identical?",
+          "Are the five “off” cycle positions always full days off?",
+          "Related pages"
+        ]
+      }
+    },
+    {
+      "path": "/de/shift-work/schedules/48-96",
+      "url": "https://first-calc.com/de/shift-work/schedules/48-96",
+      "status": 200,
+      "location": null,
+      "title": "Schichtplan 48/96 | First Calc",
+      "h1": "Schichtkalender 48/96",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/de/shift-work/schichtplaene/48-96",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work/schedules/48-96"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work/schichtplaene/48-96"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work/schedules/48-96"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "48/96 Shift Schedule | First Calc",
+          "description": "48/96 rotating shift calendar with verified cycle assumptions and example schedule statistics."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Schichtkalender 48/96",
+          "Key facts",
+          "Interaktiver Kalender",
+          "Zeitraumübersicht",
+          "How the cycle is built",
+          "Example schedule statistics for 2027",
+          "Schichtbeginne, besetzte Tage und Stunden",
+          "Praktische Anwendungsfälle",
+          "Annahmen und Grenzen",
+          "Fragen und Antworten",
+          "Ist jeder 48/96-Plan identisch?",
+          "Verwandte Seiten"
+        ]
+      }
+    },
+    {
+      "path": "/pt-BR/shift-work/schedules/48-96",
+      "url": "https://first-calc.com/pt-BR/shift-work/schedules/48-96",
+      "status": 404,
+      "location": null,
+      "title": "Shift Work Tools | First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/percentage-of-a-number",
+      "url": "https://first-calc.com/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Percentage of a Number Calculator - Calculate Percent - First Calc",
+      "h1": "Percentage of a Number Calculator - Calculate Percent",
+      "robots": null,
+      "canonical": "https://first-calc.com/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Frequently Asked Questions",
+          "Вас может заинтересовать",
+          "Legacy Tools",
+          "New Calculators",
+          "Just for fun, you can also check:"
+        ]
+      }
+    },
+    {
+      "path": "/es/percentage-of-a-number",
+      "url": "https://first-calc.com/es/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Percentage of a Number Calculator - Calculate Percent - First Calc",
+      "h1": "Percentage of a Number Calculator - Calculate Percent",
+      "robots": null,
+      "canonical": "https://first-calc.com/es/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Frequently Asked Questions",
+          "Вас может заинтересовать",
+          "Legacy Tools",
+          "Just for fun, you can also check:"
+        ]
+      }
+    },
+    {
+      "path": "/tr/percentage-of-a-number",
+      "url": "https://first-calc.com/tr/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Percentage of a Number Calculator - Calculate Percent - First Calc",
+      "h1": "Percentage of a Number Calculator - Calculate Percent",
+      "robots": null,
+      "canonical": "https://first-calc.com/tr/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Frequently Asked Questions",
+          "Вас может заинтересовать",
+          "Legacy Tools",
+          "Just for fun, you can also check:"
+        ]
+      }
+    },
+    {
+      "path": "/hi/percentage-of-a-number",
+      "url": "https://first-calc.com/hi/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Percentage of a Number Calculator - Calculate Percent - First Calc",
+      "h1": "Percentage of a Number Calculator - Calculate Percent",
+      "robots": null,
+      "canonical": "https://first-calc.com/hi/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Percentage of a Number Calculator - Calculate Percent",
+          "Frequently Asked Questions",
+          "Вас может заинтересовать",
+          "Legacy Tools",
+          "Just for fun, you can also check:"
+        ]
+      }
+    },
+    {
+      "path": "/ru/percentage-of-a-number",
+      "url": "https://first-calc.com/ru/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Калькулятор процента от числа - Вычислить процент - First Calc",
+      "h1": "Калькулятор процента от числа - Вычислить процент",
+      "robots": null,
+      "canonical": "https://first-calc.com/ru/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Калькулятор процента от числа - Вычислить процент",
+          "Frequently Asked Questions",
+          "Вас может заинтересовать",
+          "Legacy Tools",
+          "New Calculators",
+          "Just for fun, you can also check:"
+        ]
+      }
+    },
+    {
+      "path": "/calculators/math/percentage-of-a-number",
+      "url": "https://first-calc.com/calculators/math/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Percentage of a Number",
+      "h1": "Percentage of a Number",
+      "robots": null,
+      "canonical": "https://first-calc.com/calculators/math/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators/math/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators/math/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [
+        "SoftwareApplication",
+        "Offer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "webApplication": [
+        {
+          "type": "SoftwareApplication",
+          "name": "Percentage of a Number",
+          "description": "Calculate what a certain percentage of a number is. Useful for discounts, tips, taxes, and other percentage-based calculations."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Percentage of a Number",
+          "Calculator",
+          "How to Calculate",
+          "Examples",
+          "Example 1: Calculate 20% of 100",
+          "Example 2: Calculate 15% tip",
+          "Example 3: Calculate discount",
+          "Frequently Asked Questions",
+          "Related Math Calculators",
+          "Legacy Tools",
+          "Learn More",
+          "What is Percentage of a Number",
+          "Guide: Percentage Calculations for Beginners"
+        ]
+      }
+    },
+    {
+      "path": "/ru/calculators/math/percentage-of-a-number",
+      "url": "https://first-calc.com/ru/calculators/math/percentage-of-a-number",
+      "status": 200,
+      "location": null,
+      "title": "Процент от числа",
+      "h1": "Процент от числа",
+      "robots": "noindex, follow",
+      "canonical": "https://first-calc.com/calculators/math/percentage-of-a-number",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators/math/percentage-of-a-number"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators/math/percentage-of-a-number"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [
+        "SoftwareApplication",
+        "Offer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "webApplication": [
+        {
+          "type": "SoftwareApplication",
+          "name": "Процент от числа",
+          "description": "Рассчитайте, сколько составляет определенный процент от числа. Полезно для расчета скидок, чаевых, налогов и других процентных вычислений."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Процент от числа",
+          "Calculator",
+          "How to Calculate",
+          "Examples",
+          "Пример 1: Рассчитать 20% от 100",
+          "Пример 2: Рассчитать 15% чаевых",
+          "Frequently Asked Questions",
+          "Похожие математические калькуляторы",
+          "Классические инструменты"
+        ]
+      }
+    },
+    {
+      "path": "/es/calculators/math/percentage-of-a-number",
+      "url": "https://first-calc.com/es/calculators/math/percentage-of-a-number",
+      "status": 404,
+      "location": null,
+      "title": "First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/es/calculators/construction/cement-calculator",
+      "url": "https://first-calc.com/es/calculators/construction/cement-calculator",
+      "status": 200,
+      "location": null,
+      "title": "Cement Calculator – How Much Cement Do You Need?",
+      "h1": "Cement Calculator – How Much Cement Do You Need?",
+      "robots": "noindex, follow",
+      "canonical": "https://first-calc.com/calculators/construction/cement-calculator",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/calculators/construction/cement-calculator"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/calculators/construction/cement-calculator"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/calculators/construction/cement-calculator"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [
+        "SoftwareApplication",
+        "Offer",
+        "BreadcrumbList",
+        "ListItem",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "webApplication": [
+        {
+          "type": "SoftwareApplication",
+          "name": "Cement Calculator – How Much Cement Do You Need?",
+          "description": "Calculate the amount of cement needed for concrete based on volume and mix ratio. Estimate cement bags and weight easily."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Cement Calculator – How Much Cement Do You Need?",
+          "Calculator",
+          "How to Calculate",
+          "Examples",
+          "Small Slab with 1:2:4 Mix",
+          "Foundation Footing",
+          "Different Mix Ratio Comparison",
+          "With Waste Margin",
+          "Imperial Units Example",
+          "Frequently Asked Questions"
+        ]
+      }
+    },
+    {
+      "path": "/numbers-to-words",
+      "url": "https://first-calc.com/numbers-to-words",
+      "status": 200,
+      "location": null,
+      "title": "Numbers to Words Converter - English Number to Text - First Calc",
+      "h1": "Numbers to Words Converter - English Number to Text",
+      "robots": null,
+      "canonical": "https://first-calc.com/numbers-to-words",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/numbers-to-words"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/numbers-to-words"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/numbers-to-words"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Numbers to Words Converter - English Number to Text",
+          "Frequently Asked Questions",
+          "Вас может заинтересовать",
+          "Legacy Tools",
+          "Just for fun, you can also check:"
+        ]
+      }
+    },
+    {
+      "path": "/calculators/everyday/numbers-to-words",
+      "url": "https://first-calc.com/calculators/everyday/numbers-to-words",
+      "status": 404,
+      "location": null,
+      "title": "First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    },
+    {
+      "path": "/about",
+      "url": "https://first-calc.com/about",
+      "status": 200,
+      "location": null,
+      "title": "About First Calc – Free Online Calculators",
+      "h1": "About First Calc",
+      "robots": null,
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [
+        "AboutPage",
+        "WebSite"
+      ],
+      "webApplication": [],
+      "organization": 0,
+      "website": 1,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "About First Calc",
+          "What First Calc Is",
+          "How Calculations Work",
+          "Standards &amp; Learn",
+          "Who This Site Is For",
+          "Important Disclaimer",
+          "Contact"
+        ]
+      }
+    },
+    {
+      "path": "/ru/about",
+      "url": "https://first-calc.com/ru/about",
+      "status": 200,
+      "location": null,
+      "title": "About First Calc – Free Online Calculators",
+      "h1": "About First Calc",
+      "robots": null,
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": "option-b",
+      "privacySurface": null,
+      "jsonLdTypes": [
+        "AboutPage",
+        "WebSite"
+      ],
+      "webApplication": [],
+      "organization": 0,
+      "website": 1,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "About First Calc",
+          "What First Calc Is",
+          "How Calculations Work",
+          "Standards &amp; Learn",
+          "Who This Site Is For",
+          "Important Disclaimer",
+          "Contact"
+        ]
+      }
+    },
+    {
+      "path": "/shift-work/methodology",
+      "url": "https://first-calc.com/shift-work/methodology",
+      "status": 200,
+      "location": null,
+      "title": "Shift Work Methodology | First Calc",
+      "h1": "Shift Work calculation methodology",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/shift-work/methodology",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/shift-work/methodology"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/shift-work/metodologia"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/shift-work/methodik"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/shift-work/methodology"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "shift-work",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article"
+      ],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Shift Work calculation methodology",
+          "Cycle arithmetic",
+          "First day of cycle (anchor)",
+          "Assignment starts versus days with work",
+          "Continuous elapsed rest versus nominal civil spacing",
+          "Nominal versus elapsed hours",
+          "Overnight and multi-day shifts",
+          "Timezone and DST handling",
+          "Reporting boundaries",
+          "Which patterns appear in the tools",
+          "Calculation limitations",
+          "How definitions are kept honest",
+          "Related pages"
+        ]
+      }
+    },
+    {
+      "path": "/morse-code",
+      "url": "https://first-calc.com/morse-code",
+      "status": 200,
+      "location": null,
+      "title": "Morse Code Tools | First Calc",
+      "h1": "Morse Code Tools",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/morse-code",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/morse-code"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/morse-code"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/morse-code"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/morse-code"
+        },
+        {
+          "lang": "fr",
+          "href": "https://first-calc.com/fr/morse-code"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/morse-code"
+        },
+        {
+          "lang": "it",
+          "href": "https://first-calc.com/it/morse-code"
+        },
+        {
+          "lang": "pl",
+          "href": "https://first-calc.com/pl/morse-code"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/morse-code"
+        },
+        {
+          "lang": "id",
+          "href": "https://first-calc.com/id/morse-code"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/morse-code"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "morse-code",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Morse Code Tools | First Calc",
+          "description": "Translate text and Morse code, browse alphabets, and play Morse audio in your browser."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [
+        "https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer",
+        "https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer\\"
+      ],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Morse Code Tools",
+          "Translator",
+          "Alphabet",
+          "Audio generator",
+          "How the tools work",
+          "Alphabet choice is independent of page language",
+          "Privacy",
+          "Worked example",
+          "Timing ratios",
+          "Engine-backed reference tables",
+          "Frequently asked questions",
+          "Related Morse tools"
+        ]
+      }
+    },
+    {
+      "path": "/es/morse-code",
+      "url": "https://first-calc.com/es/morse-code",
+      "status": 200,
+      "location": null,
+      "title": "Herramientas de código Morse | First Calc",
+      "h1": "Herramientas de código Morse",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/es/morse-code",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/morse-code"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/morse-code"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/morse-code"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/morse-code"
+        },
+        {
+          "lang": "fr",
+          "href": "https://first-calc.com/fr/morse-code"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/morse-code"
+        },
+        {
+          "lang": "it",
+          "href": "https://first-calc.com/it/morse-code"
+        },
+        {
+          "lang": "pl",
+          "href": "https://first-calc.com/pl/morse-code"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/morse-code"
+        },
+        {
+          "lang": "id",
+          "href": "https://first-calc.com/id/morse-code"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/morse-code"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "morse-code",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Herramientas de código Morse | First Calc",
+          "description": "Convierta texto y código Morse, consulte alfabetos y reproduzca audio Morse en el navegador."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [
+        "https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer",
+        "https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer\\"
+      ],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Herramientas de código Morse",
+          "Traductor",
+          "Alfabeto",
+          "Generador de audio",
+          "Cómo funcionan las herramientas",
+          "La elección del alfabeto es independiente del idioma de la página",
+          "Privacidad",
+          "Ejemplo resuelto",
+          "Relaciones de duración",
+          "Tablas de referencia del catálogo",
+          "Preguntas frecuentes",
+          "Herramientas Morse relacionadas"
+        ]
+      }
+    },
+    {
+      "path": "/tr/morse-code",
+      "url": "https://first-calc.com/tr/morse-code",
+      "status": 200,
+      "location": null,
+      "title": "Mors kodu araçları | First Calc",
+      "h1": "Mors kodu araçları",
+      "robots": "index, follow",
+      "canonical": "https://first-calc.com/tr/morse-code",
+      "hreflang": [
+        {
+          "lang": "en",
+          "href": "https://first-calc.com/morse-code"
+        },
+        {
+          "lang": "ru",
+          "href": "https://first-calc.com/ru/morse-code"
+        },
+        {
+          "lang": "de",
+          "href": "https://first-calc.com/de/morse-code"
+        },
+        {
+          "lang": "es",
+          "href": "https://first-calc.com/es/morse-code"
+        },
+        {
+          "lang": "fr",
+          "href": "https://first-calc.com/fr/morse-code"
+        },
+        {
+          "lang": "pt-BR",
+          "href": "https://first-calc.com/pt-BR/morse-code"
+        },
+        {
+          "lang": "it",
+          "href": "https://first-calc.com/it/morse-code"
+        },
+        {
+          "lang": "pl",
+          "href": "https://first-calc.com/pl/morse-code"
+        },
+        {
+          "lang": "tr",
+          "href": "https://first-calc.com/tr/morse-code"
+        },
+        {
+          "lang": "id",
+          "href": "https://first-calc.com/id/morse-code"
+        },
+        {
+          "lang": "x-default",
+          "href": "https://first-calc.com/morse-code"
+        }
+      ],
+      "analyticsPolicy": "option-b",
+      "privacySurface": "morse-code",
+      "jsonLdTypes": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ],
+      "webApplication": [
+        {
+          "type": "WebApplication",
+          "name": "Mors kodu araçları | First Calc",
+          "description": "Metin ve Mors kodunu çevirin, alfabelere bakın ve tarayıcıda Mors sesi çalın."
+        }
+      ],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [
+        "https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer",
+        "https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer\\"
+      ],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": [
+          "Mors kodu araçları",
+          "Çevirici",
+          "Alfabe",
+          "Ses üretici",
+          "Araçlar nasıl çalışır",
+          "Alfabe seçimi sayfa dilinden bağımsızdır",
+          "Gizlilik",
+          "Çözümlü örnek",
+          "Süre oranları",
+          "Katalogdan başvuru tabloları",
+          "Sık sorulan sorular",
+          "İlgili Mors araçları"
+        ]
+      }
+    },
+    {
+      "path": "/hi/morse-code",
+      "url": "https://first-calc.com/hi/morse-code",
+      "status": 404,
+      "location": null,
+      "title": "Morse Code Tools | First Calc",
+      "h1": null,
+      "robots": "noindex",
+      "canonical": null,
+      "hreflang": [],
+      "analyticsPolicy": null,
+      "privacySurface": null,
+      "jsonLdTypes": [],
+      "webApplication": [],
+      "organization": 0,
+      "website": 0,
+      "storeLinks": [],
+      "hasIcsLanguage": true,
+      "hasShareLanguage": true,
+      "methodologyHints": {
+        "sources": true,
+        "headings": []
+      }
+    }
+  ],
+  "advertisedHreflang404": [],
+  "advertisedStatus": [
+    {
+      "href": "https://first-calc.com",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/calculators",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/calculators/construction/cement-calculator",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/calculators/math/percentage-of-a-number",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/de/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/de/shift-work",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/de/shift-work/methodik",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/de/shift-work/schichtkalender",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/de/shift-work/schichtplaene/48-96",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/es",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/es/calculators",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/es/morse-code",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/fr/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/hi",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/hi/calculators",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/id/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/it/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/morse-code",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/numbers-to-words",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/percentage-of-a-number",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/pl/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/pt-BR/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/pt-BR/shift-work",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/pt-BR/shift-work/calendario",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/pt-BR/shift-work/metodologia",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/ru",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/ru/calculators",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/ru/calculators/construction/cement-calculator",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/ru/morse-code",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/ru/numbers-to-words",
+      "status": 200,
+      "fromSample": false
+    },
+    {
+      "href": "https://first-calc.com/ru/percentage-of-a-number",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/shift-work",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/shift-work/calendar",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/shift-work/methodology",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/shift-work/schedules/48-96",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/tr",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/tr/calculators",
+      "status": 200,
+      "fromSample": true
+    },
+    {
+      "href": "https://first-calc.com/tr/morse-code",
+      "status": 200,
+      "fromSample": true
+    }
+  ]
+}

@@ -12,7 +12,12 @@ import { getLegacyTitle } from '@/lib/legacy/content'
 import { CalculatorCard } from '@/components/calculators/calculator-card'
 import { SearchInput } from '@/components/home/search-input'
 import { PageContainer } from '@/components/layout/page-container'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { incompleteHubMetadata } from '@/lib/seo/incomplete-locale'
+import {
+	buildOrganizationJsonLd,
+	buildWebSiteJsonLd,
+	serializeSiteJsonLd,
+} from '@/lib/seo/site-jsonld'
 import { filterLocalizedCalculators } from '@/lib/i18n/content-availability'
 
 const namespaces = ['common', 'navigation', 'home'] as const
@@ -47,10 +52,9 @@ export async function generateMetadata({
 	return {
 		title: titles[locale],
 		description: descriptions[locale],
-		alternates: {
-			languages: languageAlternates('/'),
-			canonical: localeUrl(locale, '/'),
-		},
+		// ES/TR/HI homepages mix localized titles with English fallback body
+		// copy, so they stay noindex and out of the indexable hreflang set.
+		...incompleteHubMetadata(locale, '/'),
 		openGraph: {
 			title: titles[locale],
 			description: descriptions[locale],
@@ -146,8 +150,23 @@ export default async function HomePage({ params }: HomePageProps) {
 	const nationalEntries = getNationalLandingList(locale)
 	const featuredStandards = [...standards.slice(0, 2), ...nationalEntries.slice(0, 1)].slice(0, 3)
 
+	const organizationJsonLd = buildOrganizationJsonLd()
+	const websiteJsonLd = buildWebSiteJsonLd(locale)
+
 	return (
 		<PageContainer>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: serializeSiteJsonLd(organizationJsonLd),
+				}}
+			/>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: serializeSiteJsonLd(websiteJsonLd),
+				}}
+			/>
 			{/* Fallback badge for ES/TR/HI */}
 			{showFallbackBadge && (
 				<div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-center text-sm text-blue-800">

@@ -16,7 +16,7 @@ import {
 	getLegacyOgDescription,
 	getLegacyContent,
 } from '@/lib/legacy/content'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { equivalentFallbackMetadata } from '@/lib/seo/incomplete-locale'
 
 interface NumberFormatInPageProps {
 	params: {
@@ -38,7 +38,6 @@ export async function generateMetadata({
 	const contentLocale: 'en' | 'ru' = locale === 'ru' ? 'ru' : 'en'
 
 	return {
-		robots: { index: false, follow: true },
 		title: `Indian Number Format - ${number} – calculator`,
 		description: `Convert ${number} to Indian number format (lakhs and crores). Compare with US format.`,
 		keywords: content?.keywords[contentLocale]?.join(', ') || 'indian number format, lakh, crore, number formatting',
@@ -52,10 +51,9 @@ export async function generateMetadata({
 			title: ogTitle,
 			description: ogDescription,
 		},
-		alternates: {
-			languages: languageAlternates(`/number-format/in/${number}`, ['en', 'ru']),
-			canonical: localeUrl(locale, `/number-format/in/${number}`),
-		},
+		...equivalentFallbackMetadata(locale, `/number-format/in/${number}`, {
+			forceNoindex: true,
+		}),
 	}
 }
 

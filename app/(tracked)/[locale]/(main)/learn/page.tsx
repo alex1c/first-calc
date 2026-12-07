@@ -6,7 +6,7 @@ import { BreadcrumbsBar } from '@/components/layout/breadcrumbs-bar'
 import { PageContainer } from '@/components/layout/page-container'
 import { getLearnBreadcrumbs } from '@/lib/navigation/breadcrumbs'
 import type { Metadata } from 'next'
-import { languageAlternates, localeUrl } from '@/lib/site-url'
+import { incompleteHubMetadata } from '@/lib/seo/incomplete-locale'
 
 const namespaces = ['common', 'navigation'] as const
 
@@ -14,10 +14,7 @@ export function generateMetadata({ params }: LearnPageProps): Metadata {
 	return {
 		title: 'Calculation Guides and Articles',
 		description: 'Educational guides about calculations, formulas, and standards.',
-		alternates: {
-			canonical: localeUrl(params.locale, '/learn'),
-			languages: languageAlternates('/learn'),
-		},
+		...incompleteHubMetadata(params.locale, '/learn'),
 	}
 }
 
