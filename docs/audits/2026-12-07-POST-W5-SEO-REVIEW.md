@@ -42,7 +42,7 @@ This review re-checked the actionable SEO checklist against current production a
 
 ## Remediation (2026-12-07, branch `feature/post-w5-seo-remediation`)
 
-Owner GO covered branch, commit, and push only. Merge and deployment remain owner-gated.
+Owner GO covered branch, commit, and push only. Merge and deployment remain owner-gated. Remediation commit: `9682ddc74e7a88f90c5b5848233a080b9ce4d65a`.
 
 | ID | Result | Decision / evidence |
 |---|---|---|

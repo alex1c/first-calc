@@ -25,7 +25,7 @@
 | **Ads / Metrika on Morse** | Platform defaults: Option B Metrika; advertising consent-gated. Webvisor and click maps off |
 | **Store promotion** | Verified RuStore listing only; Google Play unpublished and unlinked |
 | **Release notes** | [`PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md`](./PHASE_W5C_SEARCH_NOTIFICATION_AND_MONETIZATION.md) |
-| **SEO remediation** | `feature/post-w5-seo-remediation` is ready for owner review; 40 Morse sitemap variants preserved; not merged or deployed |
+| **SEO remediation** | `feature/post-w5-seo-remediation` @ `9682ddc74e7a88f90c5b5848233a080b9ce4d65a` is ready for owner review; 40 Morse sitemap variants preserved; not merged or deployed |
 
 ---
 

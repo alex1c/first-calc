@@ -28,6 +28,7 @@
 ### Post-W5 SEO remediation (not deployed)
 
 - Branch: `feature/post-w5-seo-remediation`
+- Remediation SHA: `9682ddc74e7a88f90c5b5848233a080b9ce4d65a`
 - Production baseline remains `7e231a07d85aaafb624f2a242a3b892d794f8073`
 - Shift Work schema names/descriptions/`inLanguage` localized; methodology sources published
 - 59 Shift Work sitemap variants preserved
