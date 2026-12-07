@@ -63,8 +63,10 @@ describe('Morse W4.1 localization', () => {
 		expect(isMorseUiLocale('fr')).toBe(true)
 		expect(isMorseUiLocale('it')).toBe(true)
 		expect(isMorseUiLocale('pl')).toBe(true)
-		expect(isMorseUiLocale('tr')).toBe(false)
-		expect(isMorseUiLocale('id')).toBe(false)
+		expect(isMorseUiLocale('tr')).toBe(true)
+		expect(isMorseUiLocale('id')).toBe(true)
+		expect(isMorseUiLocale('hi')).toBe(false)
+		expect(MORSE_UI_LOCALES).toHaveLength(10)
 	})
 
 	it('does not advertise Morse-only locales on the default homepage hreflang', () => {

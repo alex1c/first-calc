@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Mors kodu araçları | First Calc",
+		"description": "Metin ve Mors kodunu çevirin, alfabelere bakın ve tarayıcıda Mors sesi çalın.",
+		"definition": "Mors kodu araçları düz metni ve uluslararası veya Rus Mors’unu tarayıcıda dönüştürür. Latin veya Rus’u açıkça seçin, ardından çevirin, alfabeyi öğrenin veya zamanlanmış tonları çalın.",
+		"sections": [
+			{
+				"heading": "Araçlar nasıl çalışır",
+				"body": "Çevirici, alfabe ve ses üretici aynı kataloğu kullanır. Harfler nokta ve çizgilere karşılık gelir. Yazılı Mors’ta sözcükler eğik çizgiyle ayrılır. Rakamlar ve bir noktalama alt kümesi Latin ile Rus için ortaktır."
+			},
+			{
+				"heading": "Alfabe seçimi sayfa dilinden bağımsızdır",
+				"body": "Türkçe sayfalar Latin alfabeyle başlar. Alfabe ile sayfa dilini birbirinden bağımsız değiştirebilirsiniz. Çözümleme için açık bir ana alfabe gerekir, çünkü bazı kalıplar çakışır: -..- Latin X ve Rus Ь’dir."
+			},
+			{
+				"heading": "Gizlilik",
+				"body": "İleti metni bu tarayıcıda kalır. Sunucuya gönderilmez, URL’de saklanmaz ve analitiğe eklenmez. Paylaş yalnızca araç sayfasının adresini kopyalar."
+			}
+		],
+		"faq": [
+			{
+				"question": "Mors kodu araçlarıyla neler yapabilirim?",
+				"answer": "Metni Mors’a ve Mors’u metne çevirmek, Latin ve Rus alfabelere bakmak, zamanlanmış Mors sesini çalmak veya indirmek."
+			},
+			{
+				"question": "İletim bu cihazdan çıkar mı?",
+				"answer": "Hayır. Çeviri ve çalma tarayıcıda çalışır. Paylaşılan bağlantı araç URL’sidir, ileti metni değildir."
+			},
+			{
+				"question": "Neden Latin veya Rus seçmeliyim?",
+				"answer": "Birkaç Mors kalıbı her alfabede farklı harf anlamına gelir. Araçlar bunlar arasında sessizce harf çevirisi yapmaz."
+			}
+		],
+		"relatedHeading": "İlgili Mors araçları",
+		"exampleHeading": "Çözümlü örnek",
+		"exampleBody": "Latin Mors’ta SOS {pattern} olarak yazılır.",
+		"timingHeading": "Süre oranları",
+		"timingBody": "Uluslararası zamanlama: nokta 1 birim, çizgi 3, karakter içi boşluk 1, harfler arası 3, sözcükler arası 7. Dakikada {wpm} karakterde birim {unitMs} ms sürer.",
+		"tablesHeading": "Katalogdan başvuru tabloları"
+	},
+	"translator": {
+		"title": "Mors kodu çevirici | First Calc",
+		"description": "Latin veya Kiril alfabeyi açıkça seçerek metni Mors’a, Mors’u metne çevirin.",
+		"definition": "Mors kodu çevirici yazılan veya yapıştırılan metni Mors’a, Mors’u yeniden metne çevirir. Çevirmeden önce Latin veya Rus seçin. Yapıştırmada Unicode nokta ve çizgiler ile sözcük ayrımı için eğik veya dikey çizgi kabul edilir.",
+		"sections": [
+			{
+				"heading": "Metinden Mors’a",
+				"body": "Desteklenen her karakter katalog kalıbına dönüşür. Desteklenmeyen karakterler ? olarak görünür ve uyarıda listelenir. 4000 karakteri aşan girdi reddedilir."
+			},
+			{
+				"heading": "Mors’tan metne",
+				"body": "Harf grupları boşlukla ayrılır. Sözcükler / ile ayrılır. Bilinmeyen kalıplar ? olur ve listelenir. Çözümleme yalnızca seçilen ana alfabeyi kullanır."
+			},
+			{
+				"heading": "Ё ve çakışmalar",
+				"body": "Rus Ё, Е gibi tek nokta olarak kodlanır. Bu kalıbı Rus kipinde çözmek Е döndürür. .- kalıbı seçilen alfabeye göre A veya А anlamına gelir."
+			}
+		],
+		"faq": [
+			{
+				"question": "Metni Mors koduna nasıl çeviririm?",
+				"answer": "Çeviriciyi açın, Metinden Mors’a’yı seçin, Latin veya Rus’u işaretleyin, iletiyi yazın veya yapıştırın. Mors sonucu tarayıcıda güncellenir."
+			},
+			{
+				"question": "Hangi Mors ayırıcıları desteklenir?",
+				"answer": "Harfler boşlukla ayrılır. Sözcükler / ile. Yapıştırmada dikey çizgi sözcük ayrımı sayılır."
+			},
+			{
+				"question": "İleti sayfa URL’sinde saklanır mı?",
+				"answer": "Hayır. Çeviri sayfa belleğinde kalır. Paylaş, ileti olmadan çevirici URL’sini kopyalar."
+			}
+		],
+		"relatedHeading": "İlgili Mors araçları",
+		"exampleHeading": "Çözümlü örnekler",
+		"exampleBody": "Latin SOS {sos} olarak kodlanır. Rus ПРИВЕТ {privet} olarak kodlanır.",
+		"timingHeading": "Çeviriden sonra çalma",
+		"timingBody": "Başarılı bir çeviriden sonra ses üreticinin kullandığı aynı zaman çizelgesini çalabilirsiniz. Karakter hızı uluslararası zamanlamayı izler, Farnsworth etkin WPM’sini değil.",
+		"tablesHeading": "Katalogdan çakışma örnekleri"
+	},
+	"alphabet": {
+		"title": "Mors alfabesi | First Calc",
+		"description": "Latin, Rus, rakam ve noktalama için arama ve kopyalama özellikli etkileşimli tablolar.",
+		"definition": "Mors alfabesi Latin A–Z, 33 Rus harfi, 0–9 rakamları ve desteklenen noktalama alt kümesini listeler. Kalıplar çeviricinin kullandığı aynı katalogdan gelir.",
+		"sections": [
+			{
+				"heading": "Uluslararası Latin harfler",
+				"body": "Latin A–Z, ITU-R M.1677-1’i izler. Katalog bir noktalama alt kümesi içerir, tüm ITU işaretlerini değil."
+			},
+			{
+				"heading": "Rus harfler",
+				"body": "Rus tabloda 33 harf vardır. Ъ --.--’dir. Ь -..-’dir, Latin X ile aynı kalıp, bu yüzden çözümleme bağlama bağlıdır. Ё, Е ile aynı kodu kullanır."
+			},
+			{
+				"heading": "Etkileşimli tablo nasıl kullanılır",
+				"body": "Harf, rakam veya Mors kalıbıyla arayın. İncelemek, tonu duymak veya karakteri ya da kodu kopyalamak için bir satır seçin."
+			}
+		],
+		"faq": [
+			{
+				"question": "SOS’un Mors kodu nedir?",
+				"answer": "Latin Mors’ta SOS {sos} olarak yazılır."
+			},
+			{
+				"question": "Ё’nin kendi Mors kodu var mı?",
+				"answer": "Ё, Е ile aynı tek nokta kalıbıyla kodlanır. Bu kalıbı Rus kipinde çözmek Е döndürür."
+			},
+			{
+				"question": "Latin ve Rus tablolar aynı mı?",
+				"answer": "Bazı harfler kalıp paylaşır, ancak alfabeler ayrı listelenir. Çözümleme her zaman seçilen ana alfabeyi kullanır."
+			}
+		],
+		"relatedHeading": "İlgili Mors araçları",
+		"exampleHeading": "Çözümlü örnek",
+		"exampleBody": "Latin A .-’dir. SOS {sos}’dur.",
+		"timingHeading": "Seçilen simgeyi dinleme",
+		"timingBody": "Seçilen harfin çalınması uluslararası karakter zamanlamasını kullanır. Bu sürümde etkin WPM ve Farnsworth aralığı sunulmaz.",
+		"tablesHeading": "Katalog tabloları"
+	},
+	"audio": {
+		"title": "Mors kodu ses üretici | First Calc",
+		"description": "Metin veya Mors’u zamanlanmış tonlar olarak çalın ve tarayıcıda WAV dosyası indirin.",
+		"definition": "Mors kodu ses üretici metin veya Mors’u zamanlanmış tonlara çevirir. Latin veya Rus seçin, karakter hızını 5–50 WPM, tonu 300–1000 Hz ayarlayın, sonra çalın veya WAV dosyası indirin.",
+		"sections": [
+			{
+				"heading": "Karakter hızı",
+				"body": "Hız, PARIS birim formülüne göre karakter WPM’sidir. Varsayılan 20 WPM ve 600 Hz’dir. Farnsworth aralığı ve standarda uygun etkin WPM henüz sunulmaz."
+			},
+			{
+				"heading": "Çalma ve WAV dışa aktarma",
+				"body": "Ses yalnızca Çal’a bastıktan sonra başlar. WAV dışa aktarma aynı zaman çizelgesini kullanır. İleti 180 saniyeyi veya 12 MiB’yi aşacaksa ya da girdi 4000 karakteri geçerse çalma ve dışa aktarma durur."
+			},
+			{
+				"heading": "Gizlilik",
+				"body": "İleti tarayıcıda zamanlanır. Paylaş yalnızca ses üretici URL’sini kopyalar. Metin asla sorgu parametrelerine veya adres parçasına konmaz."
+			}
+		],
+		"faq": [
+			{
+				"question": "Mors kodunu tarayıcıda nasıl duyarım?",
+				"answer": "Metin veya Mors girin, alfabeyi seçin ve Çal’a basın. Çalma bu cihazda Web Audio kullanır."
+			},
+			{
+				"question": "Tonları indirebilir miyim?",
+				"answer": "Evet. WAV indir, canlı çalmayla aynı zaman çizelgesinden tarayıcıda üretilmiş bir dosya kaydeder."
+			},
+			{
+				"question": "Bu üretici Farnsworth zamanlaması kullanır mı?",
+				"answer": "Hayır. Bu sürüm uluslararası oranlarla karakter WPM kullanır. Farnsworth ve etkin WPM denetimleri sonraki doğrulanmış sürüme bırakılır."
+			}
+		],
+		"relatedHeading": "İlgili Mors araçları",
+		"exampleHeading": "Çözümlü örnek",
+		"exampleBody": "Latin Mors’ta SOS {sos} olarak yazılır. 20 WPM’de bu zaman çizelgesi çalınabilir veya WAV olarak dışa aktarılabilir.",
+		"timingHeading": "Ses için kullanılan zamanlama",
+		"timingBody": "Nokta 1, çizgi 3, karakter içi boşluk 1, harfler arası 3, sözcükler arası 7. {wpm} WPM’de birim {unitMs} ms’dir.",
+		"tablesHeading": "Süre oranları"
+	}
+}

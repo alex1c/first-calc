@@ -57,8 +57,9 @@ describe('Morse W4 SEO registry', () => {
 			expect(hub.alternates?.languages).toHaveProperty(locale)
 		}
 		expect(hub.alternates?.languages).toHaveProperty('fr')
-		expect(hub.alternates?.languages).not.toHaveProperty('id')
-		expect(hub.alternates?.languages).not.toHaveProperty('tr')
+		expect(hub.alternates?.languages).toHaveProperty('tr')
+		expect(hub.alternates?.languages).toHaveProperty('id')
+		expect(Object.keys(hub.alternates?.languages ?? {})).toHaveLength(11)
 
 		const ruTranslator = buildMorseMetadataById('ru', 'MC-TR')
 		expect(ruTranslator.alternates?.canonical).toBe(
@@ -68,7 +69,7 @@ describe('Morse W4 SEO registry', () => {
 	})
 
 	it('keeps unpublished locales noindex and without Morse URLs', async () => {
-		const metadata = await generateMorsePageMetadata('hub', 'id')
+		const metadata = await generateMorsePageMetadata('hub', 'hi')
 		expect(metadata.robots).toEqual({ index: false, follow: false })
 		expect(metadata.alternates).toBeUndefined()
 	})

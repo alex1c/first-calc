@@ -46,7 +46,10 @@ test.describe('Morse Code W4', () => {
 		).toHaveAttribute('href', 'https://first-calc.com/fr/morse-code')
 		await expect(
 			page.locator('link[rel="alternate"][hreflang="id"]'),
-		).toHaveCount(0)
+		).toHaveAttribute('href', 'https://first-calc.com/id/morse-code')
+		await expect(
+			page.locator('link[rel="alternate"][hreflang="tr"]'),
+		).toHaveAttribute('href', 'https://first-calc.com/tr/morse-code')
 		await expect(page.locator('[data-morse-ssr-content="MC-HUB"]')).toBeVisible()
 		await expect(page.getByText('... --- ...')).toBeVisible()
 		await expect(
@@ -143,11 +146,23 @@ test.describe('Morse Code W4', () => {
 			}),
 		).toBeVisible()
 		await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
-		const tr = await page.goto('/tr/morse-code')
-		expect(tr?.status()).toBe(404)
-		const id = await page.goto('/id/morse-code')
-		expect(id?.status()).toBe(404)
+		await page.goto('/tr/morse-code')
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Mors kodu araçları',
+			}),
+		).toBeVisible()
+		await page.goto('/id/morse-code')
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Alat kode Morse',
+			}),
+		).toBeVisible()
 		const homeDe = await page.goto('/de')
 		expect(homeDe?.status()).toBe(404)
+		const hiMorse = await page.goto('/hi/morse-code')
+		expect(hiMorse?.status()).toBe(404)
 	})
 })

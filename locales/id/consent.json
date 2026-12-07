@@ -1,0 +1,20 @@
+{
+	"bannerTitle": "Preferensi privasi",
+	"bannerBody": "Analitik dan iklan opsional di halaman umum First Calc hanya berjalan setelah Anda memilih. Kalkulator selalu berfungsi. Anda dapat mengubah pilihan kapan saja.",
+	"acceptAll": "Terima semua",
+	"rejectAll": "Tolak semua",
+	"customize": "Sesuaikan",
+	"preferencesTitle": "Preferensi cookie dan privasi",
+	"preferencesBody": "Penyimpanan esensial menjaga situs tetap berjalan. Analitik dan iklan opsional tetap mati sampai Anda mengaktifkannya. Pilihan yang sama berlaku di setiap negara.",
+	"essentialTitle": "Esensial",
+	"essentialBody": "Diperlukan untuk operasi dasar situs dan penyimpanan lokal kalkulator atau jadwal shift. Selalu aktif.",
+	"analyticsTitle": "Analitik",
+	"analyticsBody": "Membantu memahami penggunaan agregat melalui Yandex Metrika di halaman umum jika diaktifkan.",
+	"advertisingTitle": "Iklan",
+	"advertisingBody": "Mengizinkan iklan Jaringan Iklan Yandex di halaman umum jika diaktifkan.",
+	"save": "Simpan preferensi",
+	"close": "Tutup",
+	"footerLink": "Preferensi cookie",
+	"dialogLabel": "Dialog preferensi privasi",
+	"essentialAlwaysOn": "Selalu aktif"
+}
