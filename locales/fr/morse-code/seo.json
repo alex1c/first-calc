@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Outils de code Morse | First Calc",
+		"description": "Convertissez texte et code Morse, consultez les alphabets et écoutez l’audio Morse dans le navigateur.",
+		"definition": "Les outils de code Morse convertissent le texte clair et le Morse international ou russe dans le navigateur. Choisissez latin ou russe explicitement, puis traduisez, étudiez l’alphabet ou écoutez des tonalités cadencées.",
+		"sections": [
+			{
+				"heading": "Fonctionnement des outils",
+				"body": "Le traducteur, l’alphabet et le générateur audio utilisent le même catalogue. Les lettres correspondent à des points et des traits. En Morse écrit, les mots sont séparés par une barre oblique. Les chiffres et un sous-ensemble de signes sont communs au latin et au russe."
+			},
+			{
+				"heading": "Le choix de l’alphabet est indépendant de la langue de la page",
+				"body": "Les pages en français démarrent avec l’alphabet latin. Vous pouvez changer l’alphabet ou la langue de la page sans modifier l’autre. Le décodage exige un alphabet principal explicite, car certains motifs se recoupent : -..- est le X latin et le Ь russe."
+			},
+			{
+				"heading": "Confidentialité",
+				"body": "Le texte du message reste dans ce navigateur. Il n’est pas envoyé au serveur, n’est pas stocké dans l’URL et n’entre pas dans l’analyse. Partager copie uniquement l’adresse de la page de l’outil."
+			}
+		],
+		"faq": [
+			{
+				"question": "Que puis-je faire avec les outils de code Morse ?",
+				"answer": "Convertir du texte en Morse et du Morse en texte, consulter les alphabets latin et russe, et écouter ou télécharger un audio Morse cadencé."
+			},
+			{
+				"question": "Mon message quitte-t-il cet appareil ?",
+				"answer": "Non. La conversion et la lecture s’exécutent dans le navigateur. Le lien partagé est l’URL de l’outil, jamais le texte du message."
+			},
+			{
+				"question": "Pourquoi dois-je choisir latin ou russe ?",
+				"answer": "Plusieurs motifs Morse désignent des lettres différentes dans chaque alphabet. Les outils ne translittèrent jamais en silence de l’un à l’autre."
+			}
+		],
+		"relatedHeading": "Outils Morse associés",
+		"exampleHeading": "Exemple résolu",
+		"exampleBody": "SOS en Morse latin s’écrit {pattern}.",
+		"timingHeading": "Rapports de durée",
+		"timingBody": "Le cadencement international utilise un point d’1 unité, un trait de 3, une pause de 1 dans le caractère, 3 entre lettres et 7 entre mots. À {wpm} caractères par minute, l’unité dure {unitMs} ms.",
+		"tablesHeading": "Tableaux de référence du catalogue"
+	},
+	"translator": {
+		"title": "Traducteur de code Morse | First Calc",
+		"description": "Convertissez le texte en Morse et le Morse en texte avec un choix explicite de l’alphabet latin ou russe.",
+		"definition": "Le traducteur de code Morse convertit le texte saisi ou collé en Morse, et le Morse de nouveau en texte. Choisissez latin ou russe avant de convertir. Au collage, les points et traits Unicode ainsi que la barre oblique ou verticale comme séparation de mots sont acceptés.",
+		"sections": [
+			{
+				"heading": "Texte vers Morse",
+				"body": "Chaque caractère pris en charge devient un motif du catalogue. Les caractères non pris en charge apparaissent comme ? et sont listés dans un avertissement. Une saisie de plus de 4000 caractères est refusée."
+			},
+			{
+				"heading": "Morse vers texte",
+				"body": "Les groupes de lettres sont séparés par des espaces. Les mots sont séparés par /. Les motifs inconnus deviennent ? et sont listés. Le décodage n’utilise que l’alphabet principal sélectionné."
+			},
+			{
+				"heading": "Ё et recoupements",
+				"body": "Le Ё russe se code comme un seul point, comme Е. Décoder ce motif en mode russe renvoie Е. Le motif .- correspond à A ou А selon l’alphabet choisi."
+			}
+		],
+		"faq": [
+			{
+				"question": "Comment convertir du texte en code Morse ?",
+				"answer": "Ouvrez le traducteur, choisissez Texte vers Morse, sélectionnez latin ou russe, puis saisissez ou collez le message. Le résultat Morse se met à jour dans le navigateur."
+			},
+			{
+				"question": "Quels séparateurs Morse sont pris en charge ?",
+				"answer": "Les lettres sont séparées par des espaces. Les mots, par /. Au collage, la barre verticale est traitée comme une séparation de mots."
+			},
+			{
+				"question": "Le message est-il enregistré dans l’URL de la page ?",
+				"answer": "Non. La conversion reste en mémoire de page. Partager copie l’URL du traducteur sans le message."
+			}
+		],
+		"relatedHeading": "Outils Morse associés",
+		"exampleHeading": "Exemples résolus",
+		"exampleBody": "Le SOS latin se code {sos}. Le ПРИВЕТ russe se code {privet}.",
+		"timingHeading": "Lecture après conversion",
+		"timingBody": "Après une conversion réussie, vous pouvez lire la même chronologie que le générateur audio. La vitesse de caractères suit le cadencement international, pas le WPM effectif de Farnsworth.",
+		"tablesHeading": "Exemples de recoupements du catalogue"
+	},
+	"alphabet": {
+		"title": "Alphabet Morse | First Calc",
+		"description": "Tableaux interactifs des lettres latines, russes, chiffres et signes, avec recherche et copie.",
+		"definition": "L’alphabet Morse liste les lettres latines A–Z, 33 lettres russes, les chiffres 0–9 et le sous-ensemble de signes pris en charge. Les motifs viennent du même catalogue que le traducteur.",
+		"sections": [
+			{
+				"heading": "Lettres latines internationales",
+				"body": "Les lettres latines A–Z suivent ITU-R M.1677-1. Le catalogue contient un sous-ensemble de signes, pas toutes les marques ITU."
+			},
+			{
+				"heading": "Lettres russes",
+				"body": "Le tableau russe compte 33 lettres. Ъ s’écrit --.--. Ь s’écrit -..-, le même motif que le X latin, donc le décodage dépend du contexte. Ё utilise le même code que Е."
+			},
+			{
+				"heading": "Utiliser le tableau interactif",
+				"body": "Recherchez par lettre, chiffre ou motif Morse. Sélectionnez une ligne pour l’examiner, entendre la tonalité ou copier le caractère ou le code."
+			}
+		],
+		"faq": [
+			{
+				"question": "Quel est le code Morse de SOS ?",
+				"answer": "En Morse latin, SOS s’écrit {sos}."
+			},
+			{
+				"question": "Ё a-t-il son propre code Morse ?",
+				"answer": "Ё se code comme un seul point, le même motif que Е. Décoder ce motif en mode russe renvoie Е."
+			},
+			{
+				"question": "Les tableaux latin et russe sont-ils identiques ?",
+				"answer": "Certaines lettres partagent des motifs, mais les alphabets sont listés séparément. Le décodage utilise toujours l’alphabet principal sélectionné."
+			}
+		],
+		"relatedHeading": "Outils Morse associés",
+		"exampleHeading": "Exemple résolu",
+		"exampleBody": "Le A latin s’écrit .- . SOS s’écrit {sos}.",
+		"timingHeading": "Écouter un symbole sélectionné",
+		"timingBody": "La lecture d’une lettre sélectionnée utilise le cadencement international des caractères. Cette version n’offre ni WPM effectif ni espacement Farnsworth.",
+		"tablesHeading": "Tableaux du catalogue"
+	},
+	"audio": {
+		"title": "Générateur audio Morse | First Calc",
+		"description": "Écoutez du texte ou du Morse en tonalités cadencées et téléchargez un fichier WAV dans le navigateur.",
+		"definition": "Le générateur audio Morse transforme le texte ou le Morse en tonalités cadencées. Choisissez latin ou russe, une vitesse de 5 à 50 WPM, une tonalité de 300 à 1000 Hz, puis lisez ou téléchargez un fichier WAV.",
+		"sections": [
+			{
+				"heading": "Vitesse de caractères",
+				"body": "La vitesse est le WPM de caractères selon la formule de l’unité PARIS. Par défaut : 20 WPM et 600 Hz. L’espacement Farnsworth et un WPM effectif conforme à la norme ne sont pas encore proposés."
+			},
+			{
+				"heading": "Lecture et export WAV",
+				"body": "L’audio ne démarre qu’après un clic sur Lecture. L’export WAV utilise la même chronologie. Lecture et export s’arrêtent si le message dépasserait 180 secondes ou 12 Mio, ou si la saisie dépasse 4000 caractères."
+			},
+			{
+				"heading": "Confidentialité",
+				"body": "Le message est planifié dans le navigateur. Partager copie uniquement l’URL du générateur audio. Le texte n’est jamais placé dans les paramètres de requête ni dans le fragment d’adresse."
+			}
+		],
+		"faq": [
+			{
+				"question": "Comment entendre le code Morse dans le navigateur ?",
+				"answer": "Saisissez du texte ou du Morse, choisissez l’alphabet, puis cliquez sur Lecture. La lecture utilise Web Audio sur cet appareil."
+			},
+			{
+				"question": "Puis-je télécharger les tonalités ?",
+				"answer": "Oui. Télécharger le WAV enregistre un fichier généré dans le navigateur à partir de la même chronologie que la lecture en direct."
+			},
+			{
+				"question": "Ce générateur utilise-t-il le cadencement Farnsworth ?",
+				"answer": "Non. Cette version utilise le WPM de caractères avec les rapports internationaux. Les commandes Farnsworth et WPM effectif attendront une version vérifiée ultérieure."
+			}
+		],
+		"relatedHeading": "Outils Morse associés",
+		"exampleHeading": "Exemple résolu",
+		"exampleBody": "SOS en Morse latin s’écrit {sos}. À 20 WPM, cette chronologie peut être lue ou exportée en WAV.",
+		"timingHeading": "Cadencement utilisé pour l’audio",
+		"timingBody": "Point 1, trait 3, pause dans le caractère 1, entre lettres 3, entre mots 7. À {wpm} WPM, l’unité vaut {unitMs} ms.",
+		"tablesHeading": "Rapports de durée"
+	}
+}

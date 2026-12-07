@@ -1,0 +1,119 @@
+# Morse Code Tools — Decisions Log
+
+**Rule:** Append-only for approved decisions. Supersessions cite the prior ID.
+
+---
+
+### D-20261206-01 — Establish Morse Code Tools on first-calc.com
+
+- **Status:** Approved  
+- **Authority:** Owner Phase W0/W1 brief  
+- **Summary:** Start Morse Code Tools as a first-calc.com product. Reuse the verified mobile domain engine. Keep the mobile repository unmodified.  
+- **Source:** Owner W0/W1 brief 2026-12-06  
+
+### D-20261206-02 — Approved W1–W9 roadmap
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** W1 domain engine; W2 translator + alphabet EN/RU; W3 audio/UX/Share; W4 SEO/AEO/GEO; **W4.1 mandatory** 10-language localization (40 variants); W5 release QA/privacy/deploy/search notification; W6 Trainer+Practice; W7 Koch/Farnsworth; W8 demand-based SEO expansion; W9 traffic/monetization/app conversion.  
+- **Source:** Owner W0/W1 brief  
+
+### D-20261206-03 — Reserved Morse URLs
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** Reserve `/morse-code`, `/morse-code/translator`, `/morse-code/alphabet`, `/morse-code/audio-generator`. English unprefixed; other locales follow existing prefix conventions. Routes are not implemented in W1.  
+
+### D-20261206-04 — Mobile engine pin
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner brief  
+- **Summary:** Port from `alex1c/morseCodeRuStore` branch `release/rustore-1.1.0` at immutable SHA `c589522441a8b29bf3732a54c750f34899458d3a`. No shared npm package. No new dependencies.  
+
+### D-20261206-05 — Client-side user text
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** All user text processing stays in the browser. No network transmission, analytics payloads, URL parameters, or server processing of message content.  
+
+### D-20261206-06 — Simplified Farnsworth is a W7 limitation
+
+- **Status:** Approved (limitation recorded)  
+- **Authority:** Owner W1 brief  
+- **Summary:** Preserve verified mobile timing. Document simplified Farnsworth gap scaling. Do not claim standards-compliant effective WPM without W7 verification.  
+
+### D-20261206-07 — W4.1 is the public release gate
+
+- **Status:** Approved  
+- **Authority:** Owner  
+- **Summary:** Do not publicly release Morse pages until 40 genuinely localized variants exist for hub, translator, alphabet, and audio generator in EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, ID. Unvalidated or fallback-only pages stay unpublished.
+
+### D-20261206-08 — Vendor-free Morse root for W2 interactive pages
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W2 brief  
+- **Summary:** Ship EN/RU hub, translator, and alphabet on a new `(morse)` root that omits Metrika, ads, and other third-party scripts. Global analytics and advertising policy on other surfaces is unchanged. Hard navigation is used when entering or leaving Morse pages.
+
+### D-20261206-09 — Interface locale stays separate from Morse alphabet
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W2 brief  
+- **Summary:** Page language (`en`/`ru`) and Morse alphabet (`LATIN`/`RU`) are independent controls. RU pages default to `RU`; EN pages default to `LATIN`. Users may switch either control without changing the other. Conversion uses the W1 domain engine only.
+
+### D-20261206-10 — W2 pages stay unpublished until W4/W5
+
+- **Status:** Approved  
+- **Authority:** Owner W2 brief  
+- **Summary:** Implemented Morse URLs emit `noindex,nofollow` and stay out of the sitemap. Public indexing waits for W4 SEO work and the W4.1/W5 release gates. Audio generator remains reserved and unimplemented until W3.
+
+### D-20261206-11 — Shared Web Audio adapter for W3 playback
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W3 brief  
+- **Summary:** Live playback and WAV export consume the W1 timeline. Scheduling uses the AudioContext clock and short gain ramps. One adapter is reused by the audio generator, translator, and alphabet. Farnsworth and effective WPM controls stay deferred to W7.
+
+### D-20261206-12 — Share publishes the canonical tool URL only
+
+- **Status:** Approved  
+- **Authority:** Owner W3 brief  
+- **Summary:** Morse Share uses existing Web Share helpers and a copy-link fallback. The payload contains the public tool URL and generic tool copy. User message text is never placed in query parameters, hash fragments, or telemetry.
+
+### D-20261206-13 — Playback duration and WAV allocation bounds
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W3 brief  
+- **Summary:** Keep the 4000-character input cap. Playback and WAV export also fail closed above 180 seconds or 12 MiB so a slow long message cannot allocate unbounded audio buffers.
+
+### D-20261207-14 — W4 reuses Shift Work SEO gates and keeps Morse unpublished
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W4 brief  
+- **Summary:** Ship a Morse SEO registry, canonical/hreflang metadata, SSR AEO/GEO content, and JSON-LD for implemented EN/RU pages. Keep `releaseStatus` at `implemented`, `noindex,nofollow`, and sitemap/IndexNow exclusion until W4.1 genuine localization and the W5 public release gate. Planned W4.1 locales are recorded and not advertised.  
+- **Source:** Owner W4 resume brief 2026-12-07  
+
+### D-20261207-15 — W4.1 ships ten Morse locales as market routes, still unpublished
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W4.1 brief  
+- **Summary:** Add FR, IT, PL, and ID as Morse market routing locales following the Shift Work pattern. Keep `siteLocales` unchanged. Ship genuine UI/SEO copy for EN, RU, DE, ES, FR, PT-BR, IT, PL, TR, and ID so all 40 variants exist. Advertise those locales only on Morse hreflang. Keep Morse `noindex,nofollow` and sitemap/IndexNow exclusion until W5. LATIN/RU alphabet defaults stay independent of interface locale; only UI locale `ru` defaults to RU. Market-locale Home crumbs point at `/` because those locales have no site homepage.  
+- **Source:** Owner W4.1 brief 2026-12-07  
+
+### D-20261207-16 — W5A readiness does not open the public release
+
+- **Status:** Approved  
+- **Authority:** Engineering under owner W5A brief  
+- **Summary:** W5A verifies the 40 unpublished variants, privacy isolation, SEO gate wiring, and exact-SHA deploy/rollback procedure. Morse stays `implemented` / `noindex` / sitemap-excluded. Option B and ads stay off Morse pages. No store links are added. Merge, deploy, indexing, and IndexNow remain W5B owner gates. The production pipeline still requires main ancestry and a successful CI run before SHA dispatch.  
+- **Source:** Owner W5A brief 2026-12-07  
+
+---
+
+## Open questions
+
+1. Exact public indexing date after W5B.  
+2. When Morse advertising may be considered (default: off).  
+3. Whether to promote the verified RuStore listing `https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer`. Google Play listing for that package is unpublished (404).  
+4. Whether FR/IT/PL/ID later become site chrome locales after dedicated homepage dictionaries exist.  
+5. Pre-existing ES/TR/HI footer dictionaries remain missing; TR Morse chrome still falls back on shared site footer copy until that site gap is closed.  
+6. Whether Morse pages may later reuse Option B minimal Metrika. W5A keeps the vendor-free root.  
+
+

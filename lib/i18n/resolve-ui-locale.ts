@@ -3,7 +3,7 @@
  * Search). Pure and header-free so client navigations stay in sync with SSR.
  *
  * Rules:
- * - Prefixed `/ru|/es|/tr|/hi|/pt-BR|/de/...` → that routing locale
+ * - Prefixed `/ru|/es|/tr|/hi|/pt-BR|/de|/fr|/it|/pl|/id/...` → that routing locale
  * - Unprefixed historical chislo money/hub → `ru` (SEO family)
  * - Everything else unprefixed → `en` (default shell)
  *

@@ -1,0 +1,20 @@
+{
+	"bannerTitle": "Préférences de confidentialité",
+	"bannerBody": "Nous utilisons l’analyse et la publicité facultatives sur les pages générales de First Calc seulement après votre choix. Les calculateurs fonctionnent toujours. Vous pouvez changer d’avis à tout moment.",
+	"acceptAll": "Tout accepter",
+	"rejectAll": "Tout refuser",
+	"customize": "Personnaliser",
+	"preferencesTitle": "Préférences cookies et confidentialité",
+	"preferencesBody": "Le stockage essentiel fait fonctionner le site. L’analyse et la publicité facultatives restent désactivées tant que vous ne les activez pas. Le même choix s’applique dans tous les pays.",
+	"essentialTitle": "Essentiel",
+	"essentialBody": "Nécessaire au fonctionnement de base du site et au stockage local des calculateurs ou des plannings. Toujours actif.",
+	"analyticsTitle": "Analyse",
+	"analyticsBody": "Aide à comprendre l’usage agrégé via Yandex Metrika sur les pages générales lorsqu’elle est activée.",
+	"advertisingTitle": "Publicité",
+	"advertisingBody": "Autorise les annonces du réseau publicitaire Yandex sur les pages générales lorsqu’elles sont activées.",
+	"save": "Enregistrer les préférences",
+	"close": "Fermer",
+	"footerLink": "Préférences cookies",
+	"dialogLabel": "Dialogue des préférences de confidentialité",
+	"essentialAlwaysOn": "Toujours actif"
+}

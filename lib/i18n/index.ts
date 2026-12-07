@@ -7,6 +7,7 @@ export {
 	locales,
 	siteLocales,
 	shiftWorkMarketLocales,
+	morseMarketLocales,
 	routingLocales,
 	defaultLocale,
 	localeNames,
@@ -14,12 +15,14 @@ export {
 	isLocale,
 	isSiteLocale,
 	isShiftWorkMarketLocale,
+	isMorseMarketLocale,
 	isRoutingLocale,
 	toBcp47LanguageTag,
 	toOpenGraphLocale,
 	type Locale,
 	type SiteLocale,
 	type ShiftWorkMarketLocale,
+	type MorseMarketLocale,
 	type RoutingLocale,
 } from '../i18n'
 export { loadNamespaces, clearCache } from './loadNamespaces'

@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Narzędzia alfabetu Morse’a | First Calc",
+		"description": "Zamieniaj tekst i kod Morse’a, przeglądaj alfabety i odtwarzaj dźwięk Morse’a w przeglądarce.",
+		"definition": "Narzędzia alfabetu Morse’a zamieniają zwykły tekst oraz międzynarodowy lub rosyjski kod Morse’a w przeglądarce. Jawnie wybierz łacinkę lub cyrylicę, a potem przetłumacz, poznaj alfabet albo odtwórz rytmiczne tony.",
+		"sections": [
+			{
+				"heading": "Jak działają narzędzia",
+				"body": "Tłumacz, alfabet i generator dźwięku korzystają z tego samego katalogu. Litery odpowiadają kropkom i kreskom. W zapisanym Morse’u słowa rozdziela ukośnik. Cyfry i podzbiór znaków są wspólne dla łacinki i cyrylicy."
+			},
+			{
+				"heading": "Wybór alfabetu jest niezależny od języka strony",
+				"body": "Polskie strony startują z alfabetem łacińskim. Możesz zmienić alfabet albo język strony bez ruszania drugiego ustawienia. Dekodowanie wymaga jawnego alfabetu głównego, bo część wzorców się pokrywa: -..- to łacińskie X i rosyjskie Ь."
+			},
+			{
+				"heading": "Prywatność",
+				"body": "Tekst wiadomości zostaje w tej przeglądarce. Nie jest wysyłany na serwer, nie trafia do adresu URL i nie jest zapisywany w analityce. Udostępnianie kopiuje tylko adres strony narzędzia."
+			}
+		],
+		"faq": [
+			{
+				"question": "Co mogę zrobić narzędziami alfabetu Morse’a?",
+				"answer": "Zamienić tekst na Morse’a i Morse’a na tekst, przejrzeć alfabety łaciński i rosyjski oraz odtworzyć lub pobrać rytmiczny dźwięk Morse’a."
+			},
+			{
+				"question": "Czy moja wiadomość opuszcza to urządzenie?",
+				"answer": "Nie. Konwersja i odtwarzanie działają w przeglądarce. Udostępniany link to adres narzędzia, nigdy tekst wiadomości."
+			},
+			{
+				"question": "Dlaczego muszę wybrać łacinkę lub cyrylicę?",
+				"answer": "Kilka wzorców Morse’a oznacza inne litery w każdym alfabecie. Narzędzia nigdy nie transliterują po cichu między nimi."
+			}
+		],
+		"relatedHeading": "Powiązane narzędzia Morse’a",
+		"exampleHeading": "Przykład z rozwiązaniem",
+		"exampleBody": "SOS w łacińskim Morse’u to {pattern}.",
+		"timingHeading": "Proporcje czasu",
+		"timingBody": "Międzynarodowe taktowanie: kropka 1 jednostka, kreska 3, przerwa w znaku 1, między literami 3, między słowami 7. Przy {wpm} znakach na minutę jednostka trwa {unitMs} ms.",
+		"tablesHeading": "Tabele referencyjne z katalogu"
+	},
+	"translator": {
+		"title": "Tłumacz alfabetu Morse’a | First Calc",
+		"description": "Zamieniaj tekst na Morse’a i Morse’a na tekst z jawnym wyborem alfabetu łacińskiego lub rosyjskiego.",
+		"definition": "Tłumacz alfabetu Morse’a zamienia wpisany lub wklejony tekst na Morse’a i Morse’a z powrotem na tekst. Przed konwersją wybierz łacinkę lub cyrylicę. Przy wklejaniu akceptowane są kropki i kreski Unicode oraz ukośnik lub kreska pionowa jako podział słów.",
+		"sections": [
+			{
+				"heading": "Tekst na Morse’a",
+				"body": "Każdy obsługiwany znak staje się wzorcem z katalogu. Nieobsługiwane znaki pojawiają się jako ? i są wypisane w ostrzeżeniu. Wpis dłuższy niż 4000 znaków jest odrzucany."
+			},
+			{
+				"heading": "Morse na tekst",
+				"body": "Grupy liter rozdzielają spacje. Słowa rozdziela /. Nieznane wzorce stają się ? i są wypisane. Dekodowanie używa tylko wybranego alfabetu głównego."
+			},
+			{
+				"heading": "Ё i pokrywające się wzorce",
+				"body": "Rosyjskie Ё koduje się jedną kropką, tak jak Е. Dekodowanie tego wzorca w trybie rosyjskim zwraca Е. Wzorzec .- oznacza A albo А zależnie od wybranego alfabetu."
+			}
+		],
+		"faq": [
+			{
+				"question": "Jak zamienić tekst na kod Morse’a?",
+				"answer": "Otwórz tłumacz, wybierz Tekst na Morse’a, wskaż łacinkę lub cyrylicę i wpisz albo wklej wiadomość. Wynik Morse’a aktualizuje się w przeglądarce."
+			},
+			{
+				"question": "Jakie separatory Morse’a są obsługiwane?",
+				"answer": "Litery rozdzielają spacje. Słowa — /. Przy wklejaniu kreska pionowa jest traktowana jako podział słów."
+			},
+			{
+				"question": "Czy wiadomość jest zapisywana w adresie strony?",
+				"answer": "Nie. Konwersja zostaje w pamięci strony. Udostępnianie kopiuje adres tłumacza bez wiadomości."
+			}
+		],
+		"relatedHeading": "Powiązane narzędzia Morse’a",
+		"exampleHeading": "Przykłady z rozwiązaniem",
+		"exampleBody": "Łacińskie SOS koduje się jako {sos}. Rosyjskie ПРИВЕТ jako {privet}.",
+		"timingHeading": "Odtwarzanie po konwersji",
+		"timingBody": "Po udanej konwersji możesz odtworzyć tę samą oś czasu, której używa generator dźwięku. Tempo znaków stosuje międzynarodowe taktowanie, a nie efektywne WPM Farnswortha.",
+		"tablesHeading": "Przykłady pokrywających się wzorców z katalogu"
+	},
+	"alphabet": {
+		"title": "Alfabet Morse’a | First Calc",
+		"description": "Interaktywne tabele liter łacińskich, rosyjskich, cyfr i znaków z wyszukiwaniem i kopiowaniem.",
+		"definition": "Alfabet Morse’a zawiera litery łacińskie A–Z, 33 litery rosyjskie, cyfry 0–9 i obsługiwany podzbiór znaków. Wzorce pochodzą z tego samego katalogu co tłumacz.",
+		"sections": [
+			{
+				"heading": "Międzynarodowe litery łacińskie",
+				"body": "Litery łacińskie A–Z są zgodne z ITU-R M.1677-1. Katalog zawiera podzbiór znaków, a nie wszystkie znaki ITU."
+			},
+			{
+				"heading": "Litery rosyjskie",
+				"body": "Tabela rosyjska ma 33 litery. Ъ to --.--. Ь to -..-, ten sam wzorzec co łacińskie X, więc dekodowanie zależy od kontekstu. Ё używa tego samego kodu co Е."
+			},
+			{
+				"heading": "Jak korzystać z interaktywnej tabeli",
+				"body": "Szukaj po literze, cyfrze lub wzorcu Morse’a. Wybierz wiersz, aby go sprawdzić, usłyszeć ton albo skopiować znak lub kod."
+			}
+		],
+		"faq": [
+			{
+				"question": "Jaki jest kod Morse’a dla SOS?",
+				"answer": "W łacińskim Morse’u SOS to {sos}."
+			},
+			{
+				"question": "Czy Ё ma własny kod Morse’a?",
+				"answer": "Ё koduje się jedną kropką, tym samym wzorcem co Е. Dekodowanie tego wzorca w trybie rosyjskim zwraca Е."
+			},
+			{
+				"question": "Czy tabele łacińska i rosyjska są takie same?",
+				"answer": "Niektóre litery dzielą wzorce, ale alfabety są pokazane osobno. Dekodowanie zawsze używa wybranego alfabetu głównego."
+			}
+		],
+		"relatedHeading": "Powiązane narzędzia Morse’a",
+		"exampleHeading": "Przykład z rozwiązaniem",
+		"exampleBody": "Łacińskie A to .- . SOS to {sos}.",
+		"timingHeading": "Odsłuch wybranego symbolu",
+		"timingBody": "Odtwarzanie wybranej litery stosuje międzynarodowe taktowanie znaków. Ta wersja nie oferuje efektywnego WPM ani odstępów Farnswortha.",
+		"tablesHeading": "Tabele katalogu"
+	},
+	"audio": {
+		"title": "Generator dźwięku Morse’a | First Calc",
+		"description": "Odtwarzaj tekst lub Morse’a jako rytmiczne tony i pobieraj plik WAV w przeglądarce.",
+		"definition": "Generator dźwięku Morse’a zamienia tekst lub Morse’a na rytmiczne tony. Wybierz łacinkę lub cyrylicę, tempo znaków od 5 do 50 WPM, ton od 300 do 1000 Hz, a potem odtwórz albo pobierz plik WAV.",
+		"sections": [
+			{
+				"heading": "Tempo znaków",
+				"body": "Tempo to WPM znaków według wzoru jednostki PARIS. Domyślnie 20 WPM i 600 Hz. Odstępy Farnswortha i zgodne ze standardem efektywne WPM nie są jeszcze dostępne."
+			},
+			{
+				"heading": "Odtwarzanie i eksport WAV",
+				"body": "Dźwięk startuje dopiero po naciśnięciu Odtwórz. Eksport WAV używa tej samej osi czasu. Odtwarzanie i eksport zatrzymują się, jeśli wiadomość przekroczyłaby 180 sekund lub 12 MiB albo wpis ma ponad 4000 znaków."
+			},
+			{
+				"heading": "Prywatność",
+				"body": "Wiadomość jest planowana w przeglądarce. Udostępnianie kopiuje tylko adres generatora dźwięku. Tekst nigdy nie trafia do parametrów zapytania ani fragmentu adresu."
+			}
+		],
+		"faq": [
+			{
+				"question": "Jak usłyszeć kod Morse’a w przeglądarce?",
+				"answer": "Wpisz tekst lub Morse’a, wybierz alfabet i naciśnij Odtwórz. Odtwarzanie korzysta z Web Audio na tym urządzeniu."
+			},
+			{
+				"question": "Czy mogę pobrać tony?",
+				"answer": "Tak. Pobierz WAV zapisuje plik utworzony w przeglądarce z tej samej osi czasu co odtwarzanie na żywo."
+			},
+			{
+				"question": "Czy ten generator używa taktowania Farnswortha?",
+				"answer": "Nie. Ta wersja używa WPM znaków z międzynarodowymi proporcjami. Sterowanie Farnsworthem i efektywnym WPM pojawi się po osobnej weryfikacji."
+			}
+		],
+		"relatedHeading": "Powiązane narzędzia Morse’a",
+		"exampleHeading": "Przykład z rozwiązaniem",
+		"exampleBody": "SOS w łacińskim Morse’u to {sos}. Przy 20 WPM tę oś czasu można odtworzyć albo wyeksportować jako WAV.",
+		"timingHeading": "Taktowanie używane w dźwięku",
+		"timingBody": "Kropka 1, kreska 3, przerwa w znaku 1, między literami 3, między słowami 7. Przy {wpm} WPM jednostka wynosi {unitMs} ms.",
+		"tablesHeading": "Proporcje czasu"
+	}
+}

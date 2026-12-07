@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Strumenti del codice Morse | First Calc",
+		"description": "Converti testo e codice Morse, consulta gli alfabeti e riproduci l’audio Morse nel browser.",
+		"definition": "Gli strumenti del codice Morse convertono testo semplice e Morse internazionale o russo nel browser. Scegli latino o russo in modo esplicito, poi traduci, studia l’alfabeto o riproduci toni temporizzati.",
+		"sections": [
+			{
+				"heading": "Come funzionano gli strumenti",
+				"body": "Traduttore, alfabeto e generatore audio usano lo stesso catalogo. Le lettere corrispondono a punti e linee. Nel Morse scritto le parole si separano con una barra. Cifre e un sottoinsieme di segni sono comuni a latino e russo."
+			},
+			{
+				"heading": "La scelta dell’alfabeto è indipendente dalla lingua della pagina",
+				"body": "Le pagine in italiano partono dall’alfabeto latino. Puoi cambiare alfabeto o lingua della pagina senza modificare l’altro. La decodifica richiede un alfabeto principale esplicito perché alcuni schemi coincidono: -..- è la X latina e la Ь russa."
+			},
+			{
+				"heading": "Privacy",
+				"body": "Il testo del messaggio resta in questo browser. Non viene inviato al server, non viene salvato nell’URL e non entra nell’analisi. Condividi copia solo l’indirizzo della pagina dello strumento."
+			}
+		],
+		"faq": [
+			{
+				"question": "Cosa posso fare con gli strumenti del codice Morse?",
+				"answer": "Convertire testo in Morse e Morse in testo, consultare gli alfabeti latino e russo e riprodurre o scaricare audio Morse temporizzato."
+			},
+			{
+				"question": "Il mio messaggio esce da questo dispositivo?",
+				"answer": "No. Conversione e riproduzione girano nel browser. Il link condiviso è l’URL dello strumento, mai il testo del messaggio."
+			},
+			{
+				"question": "Perché devo scegliere latino o russo?",
+				"answer": "Diversi schemi Morse indicano lettere diverse in ciascun alfabeto. Gli strumenti non translitterano mai in silenzio tra i due."
+			}
+		],
+		"relatedHeading": "Strumenti Morse correlati",
+		"exampleHeading": "Esempio svolto",
+		"exampleBody": "SOS in Morse latino è {pattern}.",
+		"timingHeading": "Rapporti di durata",
+		"timingBody": "La temporizzazione internazionale usa un punto di 1 unità, una linea di 3, una pausa di 1 nel carattere, 3 tra lettere e 7 tra parole. A {wpm} caratteri al minuto l’unità dura {unitMs} ms.",
+		"tablesHeading": "Tabelle di riferimento del catalogo"
+	},
+	"translator": {
+		"title": "Traduttore di codice Morse | First Calc",
+		"description": "Converti testo in Morse e Morse in testo con scelta esplicita dell’alfabeto latino o russo.",
+		"definition": "Il traduttore di codice Morse converte testo digitato o incollato in Morse e il Morse di nuovo in testo. Scegli latino o russo prima di convertire. Incollando si accettano punti e linee Unicode e la barra o la barra verticale come separazione di parole.",
+		"sections": [
+			{
+				"heading": "Testo in Morse",
+				"body": "Ogni carattere supportato diventa uno schema del catalogo. I caratteri non supportati appaiono come ? e sono elencati in un avviso. Un input oltre 4000 caratteri viene rifiutato."
+			},
+			{
+				"heading": "Morse in testo",
+				"body": "I gruppi di lettere sono separati da spazi. Le parole sono separate da /. Gli schemi sconosciuti diventano ? e vengono elencati. La decodifica usa solo l’alfabeto principale selezionato."
+			},
+			{
+				"heading": "Ё e coincidenze",
+				"body": "La Ё russa si codifica come un solo punto, come Е. Decodificare quello schema in russo restituisce Е. Lo schema .- corrisponde ad A o А a seconda dell’alfabeto scelto."
+			}
+		],
+		"faq": [
+			{
+				"question": "Come converto il testo in codice Morse?",
+				"answer": "Apri il traduttore, scegli Testo in Morse, seleziona latino o russo e digita o incolla il messaggio. Il risultato Morse si aggiorna nel browser."
+			},
+			{
+				"question": "Quali separatori Morse sono supportati?",
+				"answer": "Le lettere sono separate da spazi. Le parole da /. Incollando, la barra verticale è trattata come separazione di parole."
+			},
+			{
+				"question": "Il messaggio viene salvato nell’URL della pagina?",
+				"answer": "No. La conversione resta nella memoria della pagina. Condividi copia l’URL del traduttore senza il messaggio."
+			}
+		],
+		"relatedHeading": "Strumenti Morse correlati",
+		"exampleHeading": "Esempi svolti",
+		"exampleBody": "Il SOS latino si codifica come {sos}. Il ПРИВЕТ russo come {privet}.",
+		"timingHeading": "Riproduzione dopo la conversione",
+		"timingBody": "Dopo una conversione riuscita puoi riprodurre la stessa linea temporale usata dal generatore audio. La velocità dei caratteri segue la temporizzazione internazionale, non il WPM effettivo di Farnsworth.",
+		"tablesHeading": "Esempi di coincidenze del catalogo"
+	},
+	"alphabet": {
+		"title": "Alfabeto Morse | First Calc",
+		"description": "Tabelle interattive di lettere latine, russe, cifre e segni con ricerca e copia.",
+		"definition": "L’alfabeto Morse elenca le lettere latine A–Z, 33 lettere russe, le cifre 0–9 e il sottoinsieme di segni supportato. Gli schemi arrivano dallo stesso catalogo usato dal traduttore.",
+		"sections": [
+			{
+				"heading": "Lettere latine internazionali",
+				"body": "Le lettere latine A–Z seguono ITU-R M.1677-1. Il catalogo include un sottoinsieme di segni, non tutti i segni ITU."
+			},
+			{
+				"heading": "Lettere russe",
+				"body": "La tabella russa ha 33 lettere. Ъ è --.--. Ь è -..-, lo stesso schema della X latina, quindi la decodifica dipende dal contesto. Ё usa lo stesso codice di Е."
+			},
+			{
+				"heading": "Come usare la tabella interattiva",
+				"body": "Cerca per lettera, cifra o schema Morse. Seleziona una riga per esaminarla, ascoltare il tono o copiare il carattere o il codice."
+			}
+		],
+		"faq": [
+			{
+				"question": "Qual è il codice Morse di SOS?",
+				"answer": "In Morse latino, SOS è {sos}."
+			},
+			{
+				"question": "Ё ha un proprio codice Morse?",
+				"answer": "Ё si codifica come un solo punto, lo stesso schema di Е. Decodificare quello schema in russo restituisce Е."
+			},
+			{
+				"question": "Le tabelle latina e russa sono uguali?",
+				"answer": "Alcune lettere condividono schemi, ma gli alfabeti sono elencati separatamente. La decodifica usa sempre l’alfabeto principale selezionato."
+			}
+		],
+		"relatedHeading": "Strumenti Morse correlati",
+		"exampleHeading": "Esempio svolto",
+		"exampleBody": "La A latina è .- . SOS è {sos}.",
+		"timingHeading": "Ascoltare un simbolo selezionato",
+		"timingBody": "La riproduzione di una lettera selezionata usa la temporizzazione internazionale dei caratteri. Questa versione non offre WPM effettivo né spaziatura Farnsworth.",
+		"tablesHeading": "Tabelle del catalogo"
+	},
+	"audio": {
+		"title": "Generatore audio Morse | First Calc",
+		"description": "Riproduci testo o Morse come toni temporizzati e scarica un file WAV nel browser.",
+		"definition": "Il generatore audio Morse trasforma testo o Morse in toni temporizzati. Scegli latino o russo, la velocità dei caratteri da 5 a 50 WPM, il tono da 300 a 1000 Hz, poi riproduci o scarica un file WAV.",
+		"sections": [
+			{
+				"heading": "Velocità dei caratteri",
+				"body": "La velocità è il WPM dei caratteri secondo la formula dell’unità PARIS. Di default 20 WPM e 600 Hz. Spaziatura Farnsworth e WPM effettivo conforme allo standard non sono ancora offerti."
+			},
+			{
+				"heading": "Riproduzione ed esportazione WAV",
+				"body": "L’audio parte solo dopo aver premuto Riproduci. L’esportazione WAV usa la stessa linea temporale. Riproduzione ed esportazione si fermano se il messaggio supererebbe 180 secondi o 12 MiB, o se l’input supera 4000 caratteri."
+			},
+			{
+				"heading": "Privacy",
+				"body": "Il messaggio è programmato nel browser. Condividi copia solo l’URL del generatore audio. Il testo non entra mai nei parametri di query né nel frammento dell’indirizzo."
+			}
+		],
+		"faq": [
+			{
+				"question": "Come ascolto il codice Morse nel browser?",
+				"answer": "Inserisci testo o Morse, scegli l’alfabeto e premi Riproduci. La riproduzione usa Web Audio su questo dispositivo."
+			},
+			{
+				"question": "Posso scaricare i toni?",
+				"answer": "Sì. Scarica WAV salva un file generato nel browser dalla stessa linea temporale della riproduzione dal vivo."
+			},
+			{
+				"question": "Questo generatore usa la temporizzazione Farnsworth?",
+				"answer": "No. Questa versione usa il WPM dei caratteri con rapporti internazionali. I controlli Farnsworth e WPM effettivo restano per una versione verificata successiva."
+			}
+		],
+		"relatedHeading": "Strumenti Morse correlati",
+		"exampleHeading": "Esempio svolto",
+		"exampleBody": "SOS in Morse latino è {sos}. A 20 WPM quella linea temporale si può riprodurre o esportare come WAV.",
+		"timingHeading": "Temporizzazione usata per l’audio",
+		"timingBody": "Punto 1, linea 3, pausa nel carattere 1, tra lettere 3, tra parole 7. A {wpm} WPM l’unità è {unitMs} ms.",
+		"tablesHeading": "Rapporti di durata"
+	}
+}

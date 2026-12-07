@@ -1,0 +1,49 @@
+{
+	"menu": {
+		"calculators": "Calcolatrici",
+		"standards": "Norme",
+		"tools": "Strumenti",
+		"shiftWork": "Lavoro a turni",
+		"morseCode": "Codice Morse",
+		"learn": "Impara",
+		"api": "API",
+		"about": "Chi siamo",
+		"contact": "Contatti"
+	},
+	"breadcrumb": {
+		"home": "Home",
+		"calculators": "Calcolatrici",
+		"standards": "Norme",
+		"learn": "Impara",
+		"tools": "Strumenti"
+	},
+	"categories": {
+		"math": "Matematica",
+		"finance": "Finanza",
+		"auto": "Auto",
+		"health": "Salute",
+		"geometry": "Geometria",
+		"everyday": "Quotidiano",
+		"engineering": "Ingegneria",
+		"business": "Business",
+		"construction": "Edilizia",
+		"compatibility": "Compatibilità"
+	},
+	"categoryDescriptions": {
+		"math": "Calcolatrici matematiche per algebra, analisi e operazioni numeriche",
+		"finance": "Calcolatrici finanziarie per prestiti, investimenti e gestione del denaro",
+		"auto": "Calcolatrici auto per costi di possesso, carburante e manutenzione",
+		"health": "Calcolatrici per la salute: IMC, misure corporee e benessere",
+		"geometry": "Calcolatrici geometriche per aree, volumi e forme",
+		"everyday": "Calcolatrici quotidiane per calcoli e conversioni comuni",
+		"engineering": "Calcolatrici di ingegneria per calcoli tecnici e scientifici",
+		"business": "Calcolatrici aziendali per profitto, ROI e indicatori",
+		"construction": "Calcolatrici edili per materiali e cantieri",
+		"compatibility": "Strumenti ludici di riflessione basati su date e schemi semplici."
+	},
+	"previous": "Precedente",
+	"next": "Successivo",
+	"menuToggle": "Menu",
+	"menuOpen": "Apri menu",
+	"menuClose": "Chiudi menu"
+}

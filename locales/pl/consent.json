@@ -1,0 +1,20 @@
+{
+	"bannerTitle": "Preferencje prywatności",
+	"bannerBody": "Opcjonalną analitykę i reklamy na ogólnych stronach First Calc włączamy dopiero po Twoim wyborze. Kalkulatory działają zawsze. Decyzję możesz zmienić w każdej chwili.",
+	"acceptAll": "Zaakceptuj wszystko",
+	"rejectAll": "Odrzuć wszystko",
+	"customize": "Dostosuj",
+	"preferencesTitle": "Preferencje plików cookie i prywatności",
+	"preferencesBody": "Niezbędne przechowywanie utrzymuje działanie serwisu. Opcjonalna analityka i reklamy pozostają wyłączone, dopóki ich nie włączysz. Ten sam wybór obowiązuje w każdym kraju.",
+	"essentialTitle": "Niezbędne",
+	"essentialBody": "Wymagane do podstawowego działania serwisu i lokalnego zapisu kalkulatorów lub grafików. Zawsze włączone.",
+	"analyticsTitle": "Analityka",
+	"analyticsBody": "Pomaga zrozumieć zbiorcze użycie przez Yandex Metrika na ogólnych stronach, gdy jest włączona.",
+	"advertisingTitle": "Reklamy",
+	"advertisingBody": "Zezwala na reklamy sieci reklamowej Yandex na ogólnych stronach, gdy są włączone.",
+	"save": "Zapisz preferencje",
+	"close": "Zamknij",
+	"footerLink": "Preferencje plików cookie",
+	"dialogLabel": "Okno preferencji prywatności",
+	"essentialAlwaysOn": "Zawsze włączone"
+}

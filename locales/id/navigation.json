@@ -1,0 +1,49 @@
+{
+	"menu": {
+		"calculators": "Kalkulator",
+		"standards": "Standar",
+		"tools": "Alat",
+		"shiftWork": "Kerja shift",
+		"morseCode": "Kode Morse",
+		"learn": "Belajar",
+		"api": "API",
+		"about": "Tentang",
+		"contact": "Kontak"
+	},
+	"breadcrumb": {
+		"home": "Beranda",
+		"calculators": "Kalkulator",
+		"standards": "Standar",
+		"learn": "Belajar",
+		"tools": "Alat"
+	},
+	"categories": {
+		"math": "Matematika",
+		"finance": "Keuangan",
+		"auto": "Otomotif",
+		"health": "Kesehatan",
+		"geometry": "Geometri",
+		"everyday": "Sehari-hari",
+		"engineering": "Teknik",
+		"business": "Bisnis",
+		"construction": "Konstruksi",
+		"compatibility": "Kecocokan"
+	},
+	"categoryDescriptions": {
+		"math": "Kalkulator matematika untuk aljabar, kalkulus, dan operasi bilangan",
+		"finance": "Kalkulator keuangan untuk pinjaman, investasi, dan pengelolaan uang",
+		"auto": "Kalkulator mobil untuk biaya kepemilikan, bahan bakar, dan perawatan",
+		"health": "Kalkulator kesehatan untuk IMT, ukuran tubuh, dan kebugaran",
+		"geometry": "Kalkulator geometri untuk luas, volume, dan bangun",
+		"everyday": "Kalkulator sehari-hari untuk hitungan dan konversi umum",
+		"engineering": "Kalkulator teknik untuk perhitungan teknis dan ilmiah",
+		"business": "Kalkulator bisnis untuk laba, ROI, dan indikator",
+		"construction": "Kalkulator konstruksi untuk material dan proyek bangunan",
+		"compatibility": "Alat refleksi ringan berdasarkan tanggal dan pola sederhana."
+	},
+	"previous": "Sebelumnya",
+	"next": "Berikutnya",
+	"menuToggle": "Menu",
+	"menuOpen": "Buka menu",
+	"menuClose": "Tutup menu"
+}

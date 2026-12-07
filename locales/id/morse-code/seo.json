@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Alat kode Morse | First Calc",
+		"description": "Ubah teks dan kode Morse, jelajahi alfabet, dan putar audio Morse di peramban.",
+		"definition": "Alat kode Morse mengubah teks biasa serta Morse internasional atau Rusia di peramban. Pilih Latin atau Rusia secara eksplisit, lalu terjemahkan, pelajari alfabet, atau putar nada berwaktu.",
+		"sections": [
+			{
+				"heading": "Cara kerja alat",
+				"body": "Penerjemah, alfabet, dan generator audio memakai katalog yang sama. Huruf dipetakan ke titik dan garis. Pada Morse tertulis, kata dipisahkan garis miring. Angka dan sebagian tanda baca dipakai bersama oleh Latin dan Rusia."
+			},
+			{
+				"heading": "Pilihan alfabet tidak bergantung pada bahasa halaman",
+				"body": "Halaman Indonesia mulai dengan alfabet Latin. Anda dapat mengganti alfabet atau bahasa halaman tanpa mengubah yang lain. Dekode memerlukan alfabet utama yang eksplisit karena beberapa pola bertabrakan: -..- adalah X Latin dan Ь Rusia."
+			},
+			{
+				"heading": "Privasi",
+				"body": "Teks pesan tetap di peramban ini. Teks tidak dikirim ke server, tidak disimpan di URL, dan tidak masuk ke analitik. Bagikan hanya menyalin alamat halaman alat."
+			}
+		],
+		"faq": [
+			{
+				"question": "Apa yang bisa saya lakukan dengan alat kode Morse?",
+				"answer": "Mengubah teks ke Morse dan Morse ke teks, menelusuri alfabet Latin dan Rusia, serta memutar atau mengunduh audio Morse berwaktu."
+			},
+			{
+				"question": "Apakah pesan saya keluar dari perangkat ini?",
+				"answer": "Tidak. Konversi dan pemutaran berjalan di peramban. Tautan yang dibagikan adalah URL alat, bukan teks pesan."
+			},
+			{
+				"question": "Mengapa saya harus memilih Latin atau Rusia?",
+				"answer": "Beberapa pola Morse berarti huruf yang berbeda di setiap alfabet. Alat tidak pernah mentransliterasi secara diam-diam di antara keduanya."
+			}
+		],
+		"relatedHeading": "Alat Morse terkait",
+		"exampleHeading": "Contoh terurai",
+		"exampleBody": "SOS dalam Morse Latin adalah {pattern}.",
+		"timingHeading": "Rasio durasi",
+		"timingBody": "Pewaktuan internasional memakai titik 1 satuan, garis 3, jeda di dalam karakter 1, antarhuruf 3, dan antarkata 7. Pada {wpm} karakter per menit, satu satuan berlangsung {unitMs} md.",
+		"tablesHeading": "Tabel acuan dari katalog"
+	},
+	"translator": {
+		"title": "Penerjemah kode Morse | First Calc",
+		"description": "Ubah teks ke Morse dan Morse ke teks dengan pilihan alfabet Latin atau Rusia yang eksplisit.",
+		"definition": "Penerjemah kode Morse mengubah teks yang diketik atau ditempel menjadi Morse dan Morse kembali menjadi teks. Pilih Latin atau Rusia sebelum mengonversi. Saat menempel, titik dan garis Unicode serta garis miring atau garis tegak sebagai pemisah kata diterima.",
+		"sections": [
+			{
+				"heading": "Teks ke Morse",
+				"body": "Setiap karakter yang didukung menjadi pola katalog. Karakter yang tidak didukung tampil sebagai ? dan dicantumkan dalam peringatan. Masukan lebih dari 4000 karakter ditolak."
+			},
+			{
+				"heading": "Morse ke teks",
+				"body": "Kelompok huruf dipisahkan spasi. Kata dipisahkan /. Pola yang tidak dikenal menjadi ? dan dicantumkan. Dekode hanya memakai alfabet utama yang dipilih."
+			},
+			{
+				"heading": "Ё dan tabrakan pola",
+				"body": "Ё Rusia dikodekan sebagai satu titik, sama seperti Е. Mendekode pola itu dalam mode Rusia mengembalikan Е. Pola .- berarti A atau А tergantung alfabet yang dipilih."
+			}
+		],
+		"faq": [
+			{
+				"question": "Bagaimana cara mengubah teks menjadi kode Morse?",
+				"answer": "Buka penerjemah, pilih Teks ke Morse, pilih Latin atau Rusia, lalu ketik atau tempel pesan. Hasil Morse diperbarui di peramban."
+			},
+			{
+				"question": "Pemisah Morse mana yang didukung?",
+				"answer": "Huruf dipisahkan spasi. Kata dipisahkan /. Saat menempel, garis tegak diperlakukan sebagai pemisah kata."
+			},
+			{
+				"question": "Apakah pesan disimpan di URL halaman?",
+				"answer": "Tidak. Konversi tetap di memori halaman. Bagikan menyalin URL penerjemah tanpa pesan."
+			}
+		],
+		"relatedHeading": "Alat Morse terkait",
+		"exampleHeading": "Contoh terurai",
+		"exampleBody": "SOS Latin dikodekan sebagai {sos}. ПРИВЕТ Rusia dikodekan sebagai {privet}.",
+		"timingHeading": "Pemutaran setelah konversi",
+		"timingBody": "Setelah konversi berhasil, Anda dapat memutar linimasa yang sama dengan generator audio. Kecepatan karakter mengikuti pewaktuan internasional, bukan WPM efektif Farnsworth.",
+		"tablesHeading": "Contoh tabrakan dari katalog"
+	},
+	"alphabet": {
+		"title": "Alfabet Morse | First Calc",
+		"description": "Tabel interaktif huruf Latin, Rusia, angka, dan tanda baca dengan pencarian dan salin.",
+		"definition": "Alfabet Morse mencantumkan huruf Latin A–Z, 33 huruf Rusia, angka 0–9, dan subset tanda baca yang didukung. Pola diambil dari katalog yang sama dengan penerjemah.",
+		"sections": [
+			{
+				"heading": "Huruf Latin internasional",
+				"body": "Huruf Latin A–Z mengikuti ITU-R M.1677-1. Katalog memuat subset tanda baca, bukan setiap tanda ITU."
+			},
+			{
+				"heading": "Huruf Rusia",
+				"body": "Tabel Rusia memiliki 33 huruf. Ъ adalah --.--. Ь adalah -..-, pola yang sama dengan X Latin, sehingga dekode bergantung pada konteks. Ё memakai kode yang sama dengan Е."
+			},
+			{
+				"heading": "Cara memakai tabel interaktif",
+				"body": "Cari berdasarkan huruf, angka, atau pola Morse. Pilih baris untuk memeriksanya, mendengar nada, atau menyalin karakter atau kode."
+			}
+		],
+		"faq": [
+			{
+				"question": "Apa kode Morse untuk SOS?",
+				"answer": "Dalam Morse Latin, SOS adalah {sos}."
+			},
+			{
+				"question": "Apakah Ё punya kode Morse sendiri?",
+				"answer": "Ё dikodekan sebagai satu titik, pola yang sama dengan Е. Mendekode pola itu dalam mode Rusia mengembalikan Е."
+			},
+			{
+				"question": "Apakah tabel Latin dan Rusia sama?",
+				"answer": "Beberapa huruf berbagi pola, tetapi alfabet dicantumkan terpisah. Dekode selalu memakai alfabet utama yang dipilih."
+			}
+		],
+		"relatedHeading": "Alat Morse terkait",
+		"exampleHeading": "Contoh terurai",
+		"exampleBody": "A Latin adalah .- . SOS adalah {sos}.",
+		"timingHeading": "Mendengarkan simbol terpilih",
+		"timingBody": "Pemutaran huruf terpilih memakai pewaktuan karakter internasional. Rilis ini tidak menyediakan WPM efektif atau jarak Farnsworth.",
+		"tablesHeading": "Tabel katalog"
+	},
+	"audio": {
+		"title": "Generator audio Morse | First Calc",
+		"description": "Putar teks atau Morse sebagai nada berwaktu dan unduh berkas WAV di peramban.",
+		"definition": "Generator audio Morse mengubah teks atau Morse menjadi nada berwaktu. Pilih Latin atau Rusia, kecepatan karakter 5 hingga 50 WPM, nada 300 hingga 1000 Hz, lalu putar atau unduh berkas WAV.",
+		"sections": [
+			{
+				"heading": "Kecepatan karakter",
+				"body": "Kecepatan adalah WPM karakter menurut rumus satuan PARIS. Bawaan 20 WPM dan 600 Hz. Jarak Farnsworth dan WPM efektif yang sesuai standar belum ditawarkan."
+			},
+			{
+				"heading": "Pemutaran dan ekspor WAV",
+				"body": "Audio baru dimulai setelah Anda menekan Putar. Ekspor WAV memakai linimasa yang sama. Pemutaran dan ekspor berhenti jika pesan akan melebihi 180 detik atau 12 MiB, atau jika masukan lebih dari 4000 karakter."
+			},
+			{
+				"heading": "Privasi",
+				"body": "Pesan dijadwalkan di peramban. Bagikan hanya menyalin URL generator audio. Teks tidak pernah diletakkan di parameter kueri atau fragmen alamat."
+			}
+		],
+		"faq": [
+			{
+				"question": "Bagaimana cara mendengar kode Morse di peramban?",
+				"answer": "Masukkan teks atau Morse, pilih alfabet, lalu tekan Putar. Pemutaran memakai Web Audio di perangkat ini."
+			},
+			{
+				"question": "Bisakah saya mengunduh nadanya?",
+				"answer": "Ya. Unduh WAV menyimpan berkas yang dibuat di peramban dari linimasa yang sama dengan pemutaran langsung."
+			},
+			{
+				"question": "Apakah generator ini memakai pewaktuan Farnsworth?",
+				"answer": "Tidak. Rilis ini memakai WPM karakter dengan rasio internasional. Kontrol Farnsworth dan WPM efektif menunggu rilis terverifikasi berikutnya."
+			}
+		],
+		"relatedHeading": "Alat Morse terkait",
+		"exampleHeading": "Contoh terurai",
+		"exampleBody": "SOS dalam Morse Latin adalah {sos}. Pada 20 WPM linimasa itu dapat diputar atau diekspor sebagai WAV.",
+		"timingHeading": "Pewaktuan yang dipakai untuk audio",
+		"timingBody": "Titik 1, garis 3, jeda di dalam karakter 1, antarhuruf 3, antarkata 7. Pada {wpm} WPM satuannya {unitMs} md.",
+		"tablesHeading": "Rasio durasi"
+	}
+}
