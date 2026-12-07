@@ -57,7 +57,7 @@ describe('Morse W5B release', () => {
 		expect(enUi.promo.availabilityNote).toMatch(/Google Play/)
 	})
 
-	it('prepares exactly 40 IndexNow URLs and does not authorize submission', () => {
+	it('prepares exactly 40 IndexNow URLs and authorizes W5C submission', () => {
 		const urls = listApprovedMorseCanonicalUrls()
 		assertApprovedMorseIndexNowSet(urls)
 		expect(urls).toHaveLength(40)
@@ -71,7 +71,7 @@ describe('Morse W5B release', () => {
 		expect(payload.urlList).toEqual(urls)
 		expect(payload.host).toBe('first-calc.com')
 		expect(MORSE_INDEXNOW_REQUIREMENTS.productionIntegrationAuthorized).toBe(
-			false,
+			true,
 		)
 	})
 })

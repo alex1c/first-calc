@@ -77,7 +77,7 @@ Share (W3) shares the **tool URL**, not the message.
 - Web Audio playback of the timeline (W3)
 - Share with source URL, no message in the URL (W3)
 - Verified app-store links only after confirmation
-- Safe monetization under existing consent policy; Morse ads off until an owner gate
+- Safe monetization under existing consent policy; Morse uses platform-default Option B Metrika and consent-gated ads
 - Original explanatory content (no thin scraped pages)
 - SSR, unique titles/descriptions, self-canonical, reciprocal hreflang for real pages
 - Sitemap and IndexNow after the W4.1/W5 release gate

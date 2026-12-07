@@ -90,8 +90,15 @@ async function main () {
 	if (!payload.key || !payload.keyLocation || !payload.urlList?.length) {
 		throw new Error('Incomplete IndexNow payload')
 	}
-	if (payload.urlList.length !== 59) {
-		throw new Error(`Expected 59 URLs, got ${payload.urlList.length}`)
+
+	const isMorseSet =
+		Boolean(args.urlsFile) &&
+		payload.urlList.every((url) => url.includes('/morse-code'))
+	const expectedCount = isMorseSet ? 40 : 59
+	if (payload.urlList.length !== expectedCount) {
+		throw new Error(
+			`Expected ${expectedCount} URLs, got ${payload.urlList.length}`,
+		)
 	}
 	for (const url of payload.urlList) {
 		if (!url.startsWith(`${PRODUCTION_ORIGIN}/`)) {
@@ -104,6 +111,9 @@ async function main () {
 			url.includes('#')
 		) {
 			throw new Error(`Refusing unreleased/personalized URL: ${url}`)
+		}
+		if (isMorseSet && url.includes('/hi/morse-code')) {
+			throw new Error(`Refusing unpublished Morse URL: ${url}`)
 		}
 	}
 
@@ -134,7 +144,9 @@ async function main () {
 			args.outFile ||
 			join(
 				root,
-				'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
+				isMorseSet
+					? 'docs/morse-code/evidence/w5c/indexnow-submission.json'
+					: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
 			)
 		mkdirSync(dirname(out), { recursive: true })
 		writeFileSync(out, JSON.stringify(evidence, null, 2))
@@ -187,7 +199,12 @@ async function main () {
 
 	const out =
 		args.outFile ||
-		join(root, 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json')
+		join(
+			root,
+			isMorseSet
+				? 'docs/morse-code/evidence/w5c/indexnow-submission.json'
+				: 'docs/shift-work/evidence/phase-8d3/indexnow-submission.json',
+		)
 	mkdirSync(dirname(out), { recursive: true })
 	writeFileSync(out, JSON.stringify(evidence, null, 2))
 	console.error(`Wrote evidence: ${out}`)

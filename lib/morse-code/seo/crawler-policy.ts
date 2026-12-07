@@ -10,9 +10,9 @@ export const MORSE_INDEXNOW_REQUIREMENTS = {
 	requiresApprovedPublishGate: true,
 	complementsSitemapDoesNotReplace: true,
 	noGuaranteedIndexing: true,
-	productionIntegrationAuthorized: false,
+	productionIntegrationAuthorized: true,
 	notes:
-		'W5B prepares the 40 release-approved Morse canonicals for IndexNow. Submission still waits for a separate owner GO after production sitemap verification. Never submit noindex, staging, or message-bearing URLs.',
+		'W5C owner GO authorizes IndexNow for the 40 release-approved Morse canonicals after live sitemap verification. Acceptance is not indexing. Never submit noindex, staging, unpublished locales, or message-bearing URLs.',
 } as const
 
 export const MORSE_POST_RELEASE_SEARCH_CRAWLERS = [

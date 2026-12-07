@@ -39,7 +39,7 @@ describe('Morse W4 SEO registry', () => {
 		}
 		expect(listSitemapEligibleMorsePages()).toHaveLength(4)
 		expect(MORSE_INDEXNOW_REQUIREMENTS.productionIntegrationAuthorized).toBe(
-			false,
+			true,
 		)
 	})
 
