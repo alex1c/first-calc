@@ -12,6 +12,7 @@
 | **Phase** | **PHASE W6 COMPLETE — READY FOR RELEASE REVIEW** |
 | **Next** | Owner release review for W6 trainer/practice |
 | **Branch** | `feature/morse-w6-trainer-practice` |
+| **W6 SHA** | `02859b7990aaa9b0ceefc6488944809f47d64005` |
 | **Production baseline** | `204bbb53d6857fc6a7026255cd2b41dba190951d` |
 | **Deployed SHA** | `204bbb53d6857fc6a7026255cd2b41dba190951d` |
 | **CI** | `47850977186` success on the deployed SHA |
