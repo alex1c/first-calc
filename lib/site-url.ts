@@ -1,7 +1,7 @@
 import {
 	defaultLocale,
 	isRoutingLocale,
-	routingLocales,
+	siteLocales,
 	type Locale,
 	type RoutingLocale,
 } from '@/lib/i18n'
@@ -70,7 +70,7 @@ export type LanguageAlternatesOptions = {
  */
 export function languageAlternates(
 	pathname: string,
-	availableLocales: readonly RoutingLocale[] = routingLocales,
+	availableLocales: readonly RoutingLocale[] = siteLocales,
 	options: LanguageAlternatesOptions = {},
 ): Record<string, string> {
 	const languages: Record<string, string> = {}

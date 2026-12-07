@@ -39,6 +39,7 @@ export default async function MorseHubPage ({ params }: PageProps) {
 					pageId="MC-HUB"
 					locale={locale}
 					faqs={readSeoFaq(dict, 'hub')}
+					dict={dict}
 				/>
 				<MorseBreadcrumbs locale={locale} page="hub" dict={dict} />
 				<p className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">

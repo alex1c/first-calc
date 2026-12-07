@@ -29,7 +29,7 @@ export interface MorseSeoPage {
 	primaryIntent: string
 	/**
 	 * Locales with a real, complete implementation of this page.
-	 * W4 ships EN and RU only. W4.1 adds DE, ES, FR, PT-BR, IT, PL, TR, ID.
+	 * W4.1 expands this list only after genuine dictionaries ship.
 	 */
 	availableLocales: readonly MorseUiLocale[]
 	/** Planned W4.1 locales that must not appear in hreflang until genuine. */

@@ -63,9 +63,18 @@ async function defaultLoadNamespacesClient(
 				.catch(() => {
 					// Market Shift Work locales must not silently masquerade as EN
 					// when a namespace was supposed to ship with the page.
-					const isMarketLocale = locale === 'pt-BR' || locale === 'de'
+					// Morse namespaces also refuse English fallback so a missing
+					// dictionary cannot ship as a translated Morse page.
+					const isMarketLocale =
+						locale === 'pt-BR' ||
+						locale === 'de' ||
+						locale === 'fr' ||
+						locale === 'it' ||
+						locale === 'pl' ||
+						locale === 'id'
 					const isShiftWorkNs = ns.startsWith('shift-work/')
-					if (isMarketLocale && isShiftWorkNs) {
+					const isMorseNs = ns.startsWith('morse-code/')
+					if ((isMarketLocale && isShiftWorkNs) || isMorseNs) {
 						return { namespace: ns, data: {} as Dictionary }
 					}
 					return import(`@/locales/en/${ns}.json`)

@@ -1,8 +1,11 @@
 /**
- * Server-rendered Morse JSON-LD (Phase W4).
+ * Server-rendered Morse JSON-LD (Phase W4 / W4.1).
  * BreadcrumbList, WebApplication, and FAQPage mirror visible SSR content.
  */
 
+import type { Dictionary } from '@/lib/i18n'
+import { createT } from '@/lib/i18n'
+import { toBcp47LanguageTag } from '@/lib/i18n'
 import type { MorseUiLocale } from '@/lib/morse-code/paths'
 import { localeUrl } from '@/lib/site-url'
 import {
@@ -18,6 +21,13 @@ import {
 	type MorseFaqItem,
 	type MorseSeoPageId,
 } from '@/lib/morse-code/seo'
+
+const SEO_PAGE_KEYS: Record<MorseSeoPageId, string> = {
+	'MC-HUB': 'hub',
+	'MC-TR': 'translator',
+	'MC-AB': 'alphabet',
+	'MC-AU': 'audio',
+}
 
 function interpolateFaq (
 	faqs: readonly MorseFaqItem[],
@@ -46,27 +56,42 @@ export function MorseJsonLd ({
 	pageId,
 	locale,
 	faqs,
+	dict,
 }: {
 	pageId: MorseSeoPageId
 	locale: MorseUiLocale
 	faqs: readonly MorseFaqItem[]
+	dict: Dictionary
 }) {
 	const page = requireMorseSeoPage(pageId)
 	const crumbs = getMorseBreadcrumbs(locale, pageId)
 	const canonical = localeUrl(locale, page.route)
+	const t = createT(dict)
+	const pageKey = SEO_PAGE_KEYS[pageId]
+	const titleFromDict = t(`morse-code.seo.${pageKey}.title`)
+	const descFromDict = t(`morse-code.seo.${pageKey}.description`)
 	const name =
-		page.localizedTitleFallback[locale] || page.titleFallback
+		titleFromDict && !titleFromDict.includes('morse-code.seo.')
+			? titleFromDict
+			: page.localizedTitleFallback[locale] || page.titleFallback
 	const description =
-		page.localizedDescriptionFallback[locale] ||
-		page.descriptionFallback
+		descFromDict && !descFromDict.includes('morse-code.seo.')
+			? descFromDict
+			: page.localizedDescriptionFallback[locale] ||
+				page.descriptionFallback
+	const inLanguage = toBcp47LanguageTag(locale)
 	const breadcrumb = buildMorseBreadcrumbListJsonLd(crumbs)
+	if (breadcrumb) {
+		breadcrumb.inLanguage = inLanguage
+	}
 	const application = buildMorseWebApplicationJsonLd({
 		page,
 		name,
 		description,
 		canonicalUrl: canonical,
+		inLanguage,
 	})
-	const faq = buildMorseFaqPageJsonLd(interpolateFaq(faqs))
+	const faq = buildMorseFaqPageJsonLd(interpolateFaq(faqs), inLanguage)
 
 	return (
 		<>

@@ -1,6 +1,7 @@
 /**
  * Server loader for Morse SEO dictionaries (Phase W4).
- * English is the fallback; RU pages ship a complete genuine dictionary.
+ * Pages 404 unless the locale is in MORSE_UI_LOCALES. Each shipped locale
+ * must provide a complete genuine dictionary; English must not masquerade.
  */
 
 import { loadNamespaces } from '@/lib/i18n'

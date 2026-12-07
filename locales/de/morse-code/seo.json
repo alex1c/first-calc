@@ -1,0 +1,158 @@
+{
+	"hub": {
+		"title": "Morsecode-Werkzeuge | First Calc",
+		"description": "Text und Morsecode umwandeln, Alphabete nachschlagen und Morse-Audio im Browser abspielen.",
+		"definition": "Die Morsecode-Werkzeuge wandeln Klartext sowie internationales oder russisches Morse im Browser um. Wählen Sie Latein oder Russisch ausdrücklich, dann übersetzen, das Alphabet lernen oder getaktete Töne abspielen.",
+		"sections": [
+			{
+				"heading": "So arbeiten die Werkzeuge",
+				"body": "Übersetzer, Alphabet und Audiogenerator nutzen denselben Katalog. Buchstaben entsprechen Punkten und Strichen. In geschriebenem Morse trennt ein Schrägstrich die Wörter. Ziffern und eine Teilmenge der Satzzeichen gelten für Latein und Russisch gemeinsam."
+			},
+			{
+				"heading": "Die Alphabetwahl ist unabhängig von der Seitensprache",
+				"body": "Deutsche Seiten starten mit dem lateinischen Alphabet. Sie können Alphabet und Seitensprache getrennt wechseln. Zum Dekodieren braucht es ein ausdrückliches Hauptalphabet, weil manche Muster kollidieren: -..- ist lateinisches X und russisches Ь."
+			},
+			{
+				"heading": "Datenschutz",
+				"body": "Der Nachrichtentext bleibt in diesem Browser. Er wird nicht an den Server gesendet, nicht in der URL gespeichert und nicht in der Analyse erfasst. „Teilen“ kopiert nur die Adresse der Werkzeugseite."
+			}
+		],
+		"faq": [
+			{
+				"question": "Was kann ich mit den Morsecode-Werkzeugen tun?",
+				"answer": "Text in Morse und Morse in Text umwandeln, lateinische und russische Alphabete nachschlagen sowie getaktetes Morse-Audio abspielen oder speichern."
+			},
+			{
+				"question": "Verlässt meine Nachricht dieses Gerät?",
+				"answer": "Nein. Umwandlung und Wiedergabe laufen im Browser. Der geteilte Link ist die Werkzeug-URL, niemals der Nachrichtentext."
+			},
+			{
+				"question": "Warum muss ich Latein oder Russisch wählen?",
+				"answer": "Mehrere Morse-Muster bedeuten in jedem Alphabet andere Buchstaben. Die Werkzeuge transliterieren nie stillschweigend dazwischen."
+			}
+		],
+		"relatedHeading": "Weitere Morse-Werkzeuge",
+		"exampleHeading": "Durchgerechnetes Beispiel",
+		"exampleBody": "SOS im lateinischen Morse ist {pattern}.",
+		"timingHeading": "Taktverhältnisse",
+		"timingBody": "Internationaler Takt: Punkt 1 Einheit, Strich 3, Pause im Zeichen 1, zwischen Buchstaben 3, zwischen Wörtern 7. Bei {wpm} Zeichen pro Minute dauert die Einheit {unitMs} ms.",
+		"tablesHeading": "Referenztabellen aus dem Katalog"
+	},
+	"translator": {
+		"title": "Morsecode-Übersetzer | First Calc",
+		"description": "Text in Morse und Morse in Text umwandeln – mit ausdrücklicher Wahl von Latein oder Russisch.",
+		"definition": "Der Morsecode-Übersetzer wandelt eingegebenen oder eingefügten Text in Morse und Morse zurück in Text. Wählen Sie vor der Umwandlung Latein oder Russisch. Beim Einfügen werden Unicode-Punkte, Striche sowie Schrägstrich oder senkrechter Strich als Wortgrenze akzeptiert.",
+		"sections": [
+			{
+				"heading": "Text zu Morse",
+				"body": "Jedes unterstützte Zeichen wird zu einem Katalogmuster. Nicht unterstützte Zeichen erscheinen als ? und stehen in einer Warnung. Eingaben über 4000 Zeichen werden abgelehnt."
+			},
+			{
+				"heading": "Morse zu Text",
+				"body": "Buchstabengruppen trennen Leerzeichen. Wörter trennt /. Unbekannte Muster werden zu ? und aufgelistet. Die Dekodierung nutzt nur das gewählte Hauptalphabet."
+			},
+			{
+				"heading": "Ё und Musterkollisionen",
+				"body": "Russisches Ё wird wie Е als einzelner Punkt kodiert. Beim Dekodieren im russischen Modus ergibt dieses Muster Е. Das Muster .- steht je nach Alphabet für A oder А."
+			}
+		],
+		"faq": [
+			{
+				"question": "Wie wandle ich Text in Morsecode um?",
+				"answer": "Öffnen Sie den Übersetzer, wählen Sie „Text zu Morse“, dann Latein oder Russisch, und geben Sie die Nachricht ein. Das Morse-Ergebnis aktualisiert sich im Browser."
+			},
+			{
+				"question": "Welche Morse-Trenner werden unterstützt?",
+				"answer": "Buchstaben trennen Leerzeichen. Wörter trennt /. Beim Einfügen gilt der senkrechte Strich als Wortgrenze."
+			},
+			{
+				"question": "Wird die Nachricht in der Seiten-URL gespeichert?",
+				"answer": "Nein. Die Umwandlung bleibt im Seitenspeicher. „Teilen“ kopiert die Übersetzer-URL ohne die Nachricht."
+			}
+		],
+		"relatedHeading": "Weitere Morse-Werkzeuge",
+		"exampleHeading": "Durchgerechnete Beispiele",
+		"exampleBody": "Lateinisches SOS wird als {sos} kodiert. Russisches ПРИВЕТ als {privet}.",
+		"timingHeading": "Wiedergabe nach der Umwandlung",
+		"timingBody": "Nach einer erfolgreichen Umwandlung können Sie dieselbe Zeitachse wie im Audiogenerator abspielen. Die Zeichengeschwindigkeit folgt dem internationalen Takt, nicht der effektiven Farnsworth-WPM.",
+		"tablesHeading": "Kollisionsbeispiele aus dem Katalog"
+	},
+	"alphabet": {
+		"title": "Morsealphabet | First Calc",
+		"description": "Interaktive Tabellen für lateinische und russische Zeichen, Ziffern und Satzzeichen mit Suche und Kopieren.",
+		"definition": "Das Morsealphabet listet lateinische A–Z, 33 russische Buchstaben, Ziffern 0–9 und die unterstützte Satzzeichen-Teilmenge. Die Muster stammen aus demselben Katalog wie der Übersetzer.",
+		"sections": [
+			{
+				"heading": "Internationale lateinische Buchstaben",
+				"body": "Lateinische A–Z folgen ITU-R M.1677-1. Der Katalog enthält eine Satzzeichen-Teilmenge, nicht jedes ITU-Zeichen."
+			},
+			{
+				"heading": "Russische Buchstaben",
+				"body": "Die russische Tabelle hat 33 Buchstaben. Ъ ist --.--. Ь ist -..-, dasselbe Muster wie lateinisches X, daher hängt die Dekodierung vom Kontext ab. Ё verwendet denselben Code wie Е."
+			},
+			{
+				"heading": "So nutzen Sie die interaktive Tabelle",
+				"body": "Suchen Sie nach Buchstabe, Ziffer oder Morse-Muster. Wählen Sie eine Zeile, um sie zu prüfen, den Ton zu hören oder Zeichen bzw. Code zu kopieren."
+			}
+		],
+		"faq": [
+			{
+				"question": "Wie lautet der Morsecode für SOS?",
+				"answer": "Im lateinischen Morse ist SOS {sos}."
+			},
+			{
+				"question": "Hat Ё einen eigenen Morsecode?",
+				"answer": "Ё wird wie Е als einzelner Punkt kodiert. Beim Dekodieren im russischen Modus ergibt dieses Muster Е."
+			},
+			{
+				"question": "Sind die lateinische und die russische Tabelle gleich?",
+				"answer": "Einige Buchstaben teilen Muster, die Alphabete stehen aber getrennt. Die Dekodierung nutzt immer das gewählte Hauptalphabet."
+			}
+		],
+		"relatedHeading": "Weitere Morse-Werkzeuge",
+		"exampleHeading": "Durchgerechnetes Beispiel",
+		"exampleBody": "Lateinisches A ist .- . SOS ist {sos}.",
+		"timingHeading": "Ein gewähltes Zeichen anhören",
+		"timingBody": "Die Wiedergabe eines gewählten Buchstabens nutzt den internationalen Zeichentakt. Effektive WPM und Farnsworth-Pausen gibt es in dieser Version nicht.",
+		"tablesHeading": "Katalogtabellen"
+	},
+	"audio": {
+		"title": "Morsecode-Audiogenerator | First Calc",
+		"description": "Text oder Morse als getaktete Töne abspielen und eine WAV-Datei im Browser speichern.",
+		"definition": "Der Morsecode-Audiogenerator macht aus Text oder Morse getaktete Töne. Wählen Sie Latein oder Russisch, die Zeichengeschwindigkeit von 5 bis 50 WPM, den Ton von 300 bis 1000 Hz, dann abspielen oder eine WAV-Datei speichern.",
+		"sections": [
+			{
+				"heading": "Zeichengeschwindigkeit",
+				"body": "Die Geschwindigkeit ist Zeichen-WPM nach der PARIS-Einheit. Voreinstellung: 20 WPM und 600 Hz. Farnsworth-Pausen und normgerechte effektive WPM gibt es noch nicht."
+			},
+			{
+				"heading": "Wiedergabe und WAV-Export",
+				"body": "Audio startet erst nach „Abspielen“. Der WAV-Export nutzt dieselbe Zeitachse. Wiedergabe und Export stoppen, wenn die Nachricht 180 Sekunden oder 12 MiB überschreiten würde oder die Eingabe länger als 4000 Zeichen ist."
+			},
+			{
+				"heading": "Datenschutz",
+				"body": "Die Nachricht wird im Browser geplant. „Teilen“ kopiert nur die URL des Audiogenerators. Der Text landet nie in Abfrageparametern oder im Adressfragment."
+			}
+		],
+		"faq": [
+			{
+				"question": "Wie höre ich Morsecode im Browser?",
+				"answer": "Text oder Morse eingeben, das Alphabet wählen und „Abspielen“ drücken. Die Wiedergabe nutzt Web Audio auf diesem Gerät."
+			},
+			{
+				"question": "Kann ich die Töne speichern?",
+				"answer": "Ja. „WAV herunterladen“ speichert eine Datei, die im Browser aus derselben Zeitachse wie die Live-Wiedergabe erzeugt wird."
+			},
+			{
+				"question": "Nutzt dieser Generator Farnsworth-Taktung?",
+				"answer": "Nein. Diese Version nutzt Zeichen-WPM mit internationalen Verhältnissen. Farnsworth- und effektive WPM-Steuerung folgen nach einer späteren Prüfung."
+			}
+		],
+		"relatedHeading": "Weitere Morse-Werkzeuge",
+		"exampleHeading": "Durchgerechnetes Beispiel",
+		"exampleBody": "SOS im lateinischen Morse ist {sos}. Bei 20 WPM lässt sich diese Zeitachse abspielen oder als WAV exportieren.",
+		"timingHeading": "Taktung für Audio",
+		"timingBody": "Punkt 1, Strich 3, Pause im Zeichen 1, zwischen Buchstaben 3, zwischen Wörtern 7. Bei {wpm} WPM beträgt die Einheit {unitMs} ms.",
+		"tablesHeading": "Taktverhältnisse"
+	}
+}

@@ -12,7 +12,13 @@ import { HardNavLink } from '@/components/hard-nav-link'
 import { useConsentOptional } from '@/components/consent/consent-provider'
 import { resolveConsentCopy } from '@/lib/consent/copy'
 import { getTelegramContactLink, hasTelegramBot } from '@/lib/contact'
-import { isSiteLocale, type Locale, type RoutingLocale } from '@/lib/i18n'
+import {
+	isMorseMarketLocale,
+	isShiftWorkMarketLocale,
+	isSiteLocale,
+	type Locale,
+	type RoutingLocale,
+} from '@/lib/i18n'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -116,7 +122,8 @@ export function Footer({
 		routingLocaleOverride || pathLocale
 	const locale: Locale = isSiteLocale(routingLocale) ? routingLocale : 'en'
 	const isMarketChrome =
-		routingLocale === 'pt-BR' || routingLocale === 'de'
+		isShiftWorkMarketLocale(routingLocale) ||
+		isMorseMarketLocale(routingLocale)
 	const tLocale: RoutingLocale = isMarketChrome ? routingLocale : locale
 	const year = new Date().getFullYear()
 	const telegramLink = getTelegramContactLink()

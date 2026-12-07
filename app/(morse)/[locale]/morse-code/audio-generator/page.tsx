@@ -35,6 +35,7 @@ export default async function MorseAudioGeneratorPage ({ params }: PageProps) {
 					pageId="MC-AU"
 					locale={locale}
 					faqs={readSeoFaq(dict, 'audio')}
+					dict={dict}
 				/>
 				<MorseBreadcrumbs
 					locale={locale}

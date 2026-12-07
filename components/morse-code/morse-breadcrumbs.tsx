@@ -7,6 +7,7 @@ import { HardNavLink } from '@/components/hard-nav-link'
 import { createT } from '@/lib/i18n'
 import type { Dictionary } from '@/lib/i18n'
 import {
+	morseHomeBreadcrumbHref,
 	morseLocalePath,
 	type MorsePageId,
 	type MorseUiLocale,
@@ -23,7 +24,10 @@ export function MorseBreadcrumbs ({
 }) {
 	const t = createT(dict)
 	const items: { href: string; label: string }[] = [
-		{ href: locale === 'ru' ? '/ru' : '/', label: t('morse-code.ui.nav.home') },
+		{
+			href: morseHomeBreadcrumbHref(locale),
+			label: t('morse-code.ui.nav.home'),
+		},
 		{
 			href: morseLocalePath(locale, 'hub'),
 			label: t('morse-code.ui.nav.hub'),
@@ -49,7 +53,10 @@ export function MorseBreadcrumbs ({
 	}
 
 	return (
-		<nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-4">
+		<nav
+			aria-label={t('morse-code.ui.nav.breadcrumb')}
+			className="text-sm text-slate-600 mb-4"
+		>
 			<ol className="flex flex-wrap items-center gap-2">
 				{items.map((item, index) => (
 					<li key={item.href} className="flex items-center gap-2">

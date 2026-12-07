@@ -24,7 +24,12 @@ import {
 	isPrivacyIsolatedPath,
 	isShiftWorkPrivacyPath,
 } from '@/components/hard-nav-link'
-import { isMorsePrivacyPath, morseLocalePath } from '@/lib/morse-code/paths'
+import {
+	isMorsePrivacyPath,
+	isMorseUiLocale,
+	MORSE_UI_LOCALES,
+	morseLocalePath,
+} from '@/lib/morse-code/paths'
 import { localePath } from '@/lib/site-url'
 import { resolveUiLocaleFromPathname } from '@/lib/i18n/resolve-ui-locale'
 import { useClientT, type Dictionary } from '@/lib/i18n/useClientT'
@@ -73,11 +78,13 @@ export function Header ({
 	const isMarketShiftWorkLocale =
 		routingLocale === 'pt-BR' || routingLocale === 'de'
 	const chromeLocale: RoutingLocale =
-		onShiftWork && (isMarketShiftWorkLocale || routingLocale === 'en')
+		onMorse && isMorseUiLocale(routingLocale)
 			? routingLocale
-			: isSiteLocale(routingLocale)
+			: onShiftWork && (isMarketShiftWorkLocale || routingLocale === 'en')
 				? routingLocale
-				: 'en'
+				: isSiteLocale(routingLocale)
+					? routingLocale
+					: 'en'
 
 	const currentLocale: Locale = isSiteLocale(chromeLocale)
 		? chromeLocale
@@ -115,7 +122,7 @@ export function Header ({
 			}
 		}
 		if ('morseLocalesOnly' in item && item.morseLocalesOnly) {
-			if (tLocale !== 'en' && tLocale !== 'ru') {
+			if (!isMorseUiLocale(tLocale)) {
 				return null
 			}
 		}
@@ -127,7 +134,10 @@ export function Header ({
 						? '/de/shift-work'
 						: '/shift-work'
 				: item.href === '/morse-code'
-					? morseLocalePath(tLocale === 'ru' ? 'ru' : 'en', 'hub')
+					? morseLocalePath(
+							isMorseUiLocale(tLocale) ? tLocale : 'en',
+							'hub',
+						)
 					: getLocalizedPath(item.href)
 		const label = t(`navigation.menu.${item.key}`)
 		const needsHardNav =
@@ -149,10 +159,10 @@ export function Header ({
 	}
 
 	const languageOptions: { value: string; label: string }[] = onMorse
-		? [
-				{ value: 'en', label: 'EN' },
-				{ value: 'ru', label: 'RU' },
-			]
+		? MORSE_UI_LOCALES.map((loc) => ({
+				value: loc,
+				label: loc === 'pt-BR' ? 'PT-BR' : loc.toUpperCase(),
+			}))
 		: onShiftWork
 			? [
 					{ value: 'en', label: 'EN' },
@@ -165,8 +175,8 @@ export function Header ({
 				}))
 
 	const selectValue = onMorse
-		? routingLocale === 'ru'
-			? 'ru'
+		? isMorseUiLocale(routingLocale)
+			? routingLocale
 			: 'en'
 		: onShiftWork
 			? routingLocale === 'pt-BR' || routingLocale === 'de'
@@ -176,7 +186,7 @@ export function Header ({
 
 	function handleLanguageChange (next: string) {
 		if (onMorse) {
-			const target = next === 'ru' ? 'ru' : 'en'
+			const target = isMorseUiLocale(next) ? next : 'en'
 			window.location.href = localePath(target, currentLogicalPath)
 			return
 		}

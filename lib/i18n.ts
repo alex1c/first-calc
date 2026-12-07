@@ -15,6 +15,13 @@ export const siteLocales = ['en', 'ru', 'es', 'tr', 'hi'] as const
 export const shiftWorkMarketLocales = ['pt-BR', 'de'] as const
 
 /**
+ * Morse-only market locales (W4.1). Routable so `/fr/morse-code` etc. can
+ * ship, but they are not site chrome locales and must not auto-publish
+ * calculators, Shift Work pages, or homepage hreflang.
+ */
+export const morseMarketLocales = ['fr', 'it', 'pl', 'id'] as const
+
+/**
  * Historical alias: site chrome locale union.
  * Prefer this name in new site-wide code; equals `siteLocales`.
  */
@@ -24,13 +31,18 @@ export const locales = siteLocales
 export const routingLocales = [
 	...siteLocales,
 	...shiftWorkMarketLocales,
+	...morseMarketLocales,
 ] as const
 
 export type SiteLocale = (typeof siteLocales)[number]
 /** @deprecated Prefer SiteLocale for chrome; kept as the historical site type. */
 export type Locale = SiteLocale
 export type ShiftWorkMarketLocale = (typeof shiftWorkMarketLocales)[number]
-export type RoutingLocale = SiteLocale | ShiftWorkMarketLocale
+export type MorseMarketLocale = (typeof morseMarketLocales)[number]
+export type RoutingLocale =
+	| SiteLocale
+	| ShiftWorkMarketLocale
+	| MorseMarketLocale
 
 // Default locale
 export const defaultLocale: Locale = 'en'
@@ -44,11 +56,15 @@ export const localeNames: Record<Locale, string> = {
 	hi: 'हिन्दी',
 }
 
-/** Display names including Shift Work market locales. */
+/** Display names including Shift Work and Morse market locales. */
 export const routingLocaleNames: Record<RoutingLocale, string> = {
 	...localeNames,
 	'pt-BR': 'Português (Brasil)',
 	de: 'Deutsch',
+	fr: 'Français',
+	it: 'Italiano',
+	pl: 'Polski',
+	id: 'Bahasa Indonesia',
 }
 
 /** True when the value is a site chrome locale. */
@@ -72,11 +88,22 @@ export function isShiftWorkMarketLocale (
 	return !!value && (shiftWorkMarketLocales as readonly string[]).includes(value)
 }
 
+/** True when the locale is a Morse-only market locale. */
+export function isMorseMarketLocale (
+	value: string | null | undefined,
+): value is MorseMarketLocale {
+	return !!value && (morseMarketLocales as readonly string[]).includes(value)
+}
+
 /** True when middleware may treat the first path segment as a locale. */
 export function isRoutingLocale (
 	value: string | null | undefined,
 ): value is RoutingLocale {
-	return isSiteLocale(value) || isShiftWorkMarketLocale(value)
+	return (
+		isSiteLocale(value) ||
+		isShiftWorkMarketLocale(value) ||
+		isMorseMarketLocale(value)
+	)
 }
 
 /**
@@ -94,6 +121,13 @@ export function toOpenGraphLocale (locale: RoutingLocale): string {
 	if (locale === 'en') return 'en_US'
 	if (locale === 'pt-BR') return 'pt_BR'
 	if (locale === 'de') return 'de_DE'
+	if (locale === 'es') return 'es_ES'
+	if (locale === 'fr') return 'fr_FR'
+	if (locale === 'it') return 'it_IT'
+	if (locale === 'pl') return 'pl_PL'
+	if (locale === 'tr') return 'tr_TR'
+	if (locale === 'id') return 'id_ID'
+	if (locale === 'ru') return 'ru_RU'
 	return locale
 }
 

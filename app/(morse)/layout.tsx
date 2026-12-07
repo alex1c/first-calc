@@ -17,8 +17,15 @@ import { SearchProvider } from '@/components/search/search-provider'
 import { ConsentProvider } from '@/components/consent/consent-provider'
 import { ConsentManager } from '@/components/consent/consent-manager'
 import { isIndexingDisabled, PRODUCTION_ORIGIN } from '@/lib/site-url'
-import { isSiteLocale, type Locale } from '@/lib/i18n'
+import {
+	isMorseMarketLocale,
+	isShiftWorkMarketLocale,
+	isSiteLocale,
+	type Locale,
+	type RoutingLocale,
+} from '@/lib/i18n'
 import { loadNamespaces } from '@/lib/i18n'
+import { isMorseUiLocale } from '@/lib/morse-code/paths'
 import {
 	GOOGLE_SITE_VERIFICATION,
 	YANDEX_WEBMASTER_VERIFICATION,
@@ -58,16 +65,40 @@ export default async function MorsePrivacyLayout ({
 		headerList.get(HEADER_ROUTING_LOCALE),
 		'en',
 	)
-	const chromeLocale: Locale = isSiteLocale(routingLocale)
-		? parseLocaleHeader(headerList.get(HEADER_UI_LOCALE), routingLocale)
-		: 'en'
-	const htmlLang = chromeLocale === 'ru' ? 'ru' : routingLocale
+	/*
+	 * Chrome dictionaries: site locales keep their own files. Shift Work
+	 * markets (de, pt-BR) and Morse markets (fr, it, pl, id) load dedicated
+	 * navigation/footer/consent so Morse pages are not mixed-language.
+	 */
+	const chromeLocale: RoutingLocale =
+		isMorseUiLocale(routingLocale) &&
+		(isSiteLocale(routingLocale) ||
+			isShiftWorkMarketLocale(routingLocale) ||
+			isMorseMarketLocale(routingLocale))
+			? routingLocale
+			: isSiteLocale(routingLocale)
+				? parseLocaleHeader(
+						headerList.get(HEADER_UI_LOCALE),
+						routingLocale,
+					)
+				: 'en'
+	const htmlLang = isMorseUiLocale(routingLocale)
+		? routingLocale
+		: chromeLocale === 'ru'
+			? 'ru'
+			: routingLocale
 
 	const chromeDict = await loadNamespaces(chromeLocale, [
 		'navigation',
 		'footer',
 		'consent',
 	])
+
+	const footerLocale: Locale = isSiteLocale(chromeLocale)
+		? chromeLocale
+		: 'en'
+	const marketOverride =
+		!isSiteLocale(chromeLocale) ? chromeLocale : undefined
 
 	return (
 		<html
@@ -94,9 +125,10 @@ export default async function MorsePrivacyLayout ({
 							{children}
 						</main>
 						<Footer
-							initialLocale={chromeLocale}
+							initialLocale={footerLocale}
 							initialDict={chromeDict}
 							hardNavigateExternal
+							routingLocaleOverride={marketOverride}
 						/>
 						<ConsentManager
 							initialLocale={String(chromeLocale)}

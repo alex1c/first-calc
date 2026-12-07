@@ -6,7 +6,10 @@
 
 import type { BreadcrumbItem } from '@/lib/navigation/breadcrumbs'
 import { localePath } from '@/lib/site-url'
-import type { MorseUiLocale } from '@/lib/morse-code/paths'
+import {
+	morseHomeBreadcrumbHref,
+	type MorseUiLocale,
+} from '@/lib/morse-code/paths'
 import {
 	getMorseSeoPage,
 	requireMorseSeoPage,
@@ -22,10 +25,23 @@ export function resolveMorseBreadcrumbLabel (
 	return page.breadcrumbLabelFallback
 }
 
+const HOME_LABELS: Record<MorseUiLocale, string> = {
+	en: 'Home',
+	ru: 'Главная',
+	de: 'Start',
+	es: 'Inicio',
+	fr: 'Accueil',
+	'pt-BR': 'Início',
+	it: 'Home',
+	pl: 'Strona główna',
+	tr: 'Ana Sayfa',
+	id: 'Beranda',
+}
+
 export function resolveMorseHomeBreadcrumbLabel (
 	locale: MorseUiLocale,
 ): string {
-	return locale === 'ru' ? 'Главная' : 'Home'
+	return HOME_LABELS[locale]
 }
 
 /**
@@ -51,7 +67,7 @@ export function getMorseBreadcrumbs (
 
 	const home: BreadcrumbItem = {
 		label: resolveMorseHomeBreadcrumbLabel(locale),
-		href: localePath(locale, '/'),
+		href: morseHomeBreadcrumbHref(locale),
 	}
 
 	const items = chain.map((id) => {

@@ -35,6 +35,7 @@ export default async function MorseTranslatorPage ({ params }: PageProps) {
 					pageId="MC-TR"
 					locale={locale}
 					faqs={readSeoFaq(dict, 'translator')}
+					dict={dict}
 				/>
 				<MorseBreadcrumbs
 					locale={locale}

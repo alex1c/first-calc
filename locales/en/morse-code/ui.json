@@ -26,7 +26,8 @@
 		"translator": "Translator",
 		"alphabet": "Alphabet",
 		"audio": "Audio generator",
-		"home": "Home"
+		"home": "Home",
+		"breadcrumb": "Breadcrumb"
 	},
 	"translator": {
 		"h1": "Morse Code Translator",
@@ -117,5 +118,22 @@
 		"failed": "Could not share or copy the tool link.",
 		"summary": "Morse Code Tools on First Calc. Open the tool in your browser.",
 		"attribution": "Source: {url}"
+	},
+	"ssr": {
+		"faqHeading": "Frequently asked questions",
+		"latinLetters": "Latin letters",
+		"russianLetters": "Russian letters",
+		"digits": "Digits",
+		"punctuation": "Punctuation",
+		"collisions": "Latin / Russian pattern collisions",
+		"timingElement": "Element",
+		"timingUnits": "Units",
+		"dot": "Dot",
+		"dash": "Dash",
+		"intraGap": "Intra-character gap",
+		"letterGap": "Letter gap",
+		"wordGap": "Word gap",
+		"latin": "Latin",
+		"russian": "Russian"
 	}
 }

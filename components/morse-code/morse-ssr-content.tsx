@@ -153,31 +153,29 @@ export function MorseSsrContent ({
 						<thead>
 							<tr className="border-b border-slate-200">
 								<th className="py-1 pr-4 font-semibold">
-									{locale === 'ru' ? 'Элемент' : 'Element'}
+									{t('morse-code.ui.ssr.timingElement')}
 								</th>
 								<th className="py-1 font-semibold">
-									{locale === 'ru' ? 'Единицы' : 'Units'}
+									{t('morse-code.ui.ssr.timingUnits')}
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr className="border-b border-slate-100">
 								<td className="py-1 pr-4">
-									{locale === 'ru' ? 'Точка' : 'Dot'}
+									{t('morse-code.ui.ssr.dot')}
 								</td>
 								<td className="py-1">{timing.units.dot}</td>
 							</tr>
 							<tr className="border-b border-slate-100">
 								<td className="py-1 pr-4">
-									{locale === 'ru' ? 'Тире' : 'Dash'}
+									{t('morse-code.ui.ssr.dash')}
 								</td>
 								<td className="py-1">{timing.units.dash}</td>
 							</tr>
 							<tr className="border-b border-slate-100">
 								<td className="py-1 pr-4">
-									{locale === 'ru'
-										? 'Пауза внутри знака'
-										: 'Intra-character gap'}
+									{t('morse-code.ui.ssr.intraGap')}
 								</td>
 								<td className="py-1">
 									{timing.units.intraSymbolGap}
@@ -185,17 +183,13 @@ export function MorseSsrContent ({
 							</tr>
 							<tr className="border-b border-slate-100">
 								<td className="py-1 pr-4">
-									{locale === 'ru'
-										? 'Пауза между буквами'
-										: 'Letter gap'}
+									{t('morse-code.ui.ssr.letterGap')}
 								</td>
 								<td className="py-1">{timing.units.letterGap}</td>
 							</tr>
 							<tr>
 								<td className="py-1 pr-4">
-									{locale === 'ru'
-										? 'Пауза между словами'
-										: 'Word gap'}
+									{t('morse-code.ui.ssr.wordGap')}
 								</td>
 								<td className="py-1">{timing.units.wordGap}</td>
 							</tr>
@@ -205,35 +199,25 @@ export function MorseSsrContent ({
 				{pageId !== 'MC-AU' ? (
 					<>
 						<MorseTable
-							caption={
-								locale === 'ru'
-									? 'Латинские буквы'
-									: 'Latin letters'
-							}
+							caption={t('morse-code.ui.ssr.latinLetters')}
 							rows={listLatinMorseRows()}
 							charLabel={charLabel}
 							patternLabel={patternLabel}
 						/>
 						<MorseTable
-							caption={
-								locale === 'ru'
-									? 'Русские буквы'
-									: 'Russian letters'
-							}
+							caption={t('morse-code.ui.ssr.russianLetters')}
 							rows={listRussianMorseRows()}
 							charLabel={charLabel}
 							patternLabel={patternLabel}
 						/>
 						<MorseTable
-							caption={locale === 'ru' ? 'Цифры' : 'Digits'}
+							caption={t('morse-code.ui.ssr.digits')}
 							rows={listDigitMorseRows()}
 							charLabel={charLabel}
 							patternLabel={patternLabel}
 						/>
 						<MorseTable
-							caption={
-								locale === 'ru' ? 'Знаки' : 'Punctuation'
-							}
+							caption={t('morse-code.ui.ssr.punctuation')}
 							rows={listPunctuationMorseRows()}
 							charLabel={charLabel}
 							patternLabel={patternLabel}
@@ -243,9 +227,7 @@ export function MorseSsrContent ({
 				{pageId === 'MC-TR' || pageId === 'MC-HUB' ? (
 					<table className="mt-6 w-full border-collapse text-left text-sm">
 						<caption className="mb-2 text-left font-medium text-slate-800">
-							{locale === 'ru'
-								? 'Совпадения шаблонов латиницы и кириллицы'
-								: 'Latin / Russian pattern collisions'}
+							{t('morse-code.ui.ssr.collisions')}
 						</caption>
 						<thead>
 							<tr className="border-b border-slate-200">
@@ -253,10 +235,10 @@ export function MorseSsrContent ({
 									{patternLabel}
 								</th>
 								<th className="py-1 pr-4 font-semibold">
-									{locale === 'ru' ? 'Латиница' : 'Latin'}
+									{t('morse-code.ui.ssr.latin')}
 								</th>
 								<th className="py-1 font-semibold">
-									{locale === 'ru' ? 'Кириллица' : 'Russian'}
+									{t('morse-code.ui.ssr.russian')}
 								</th>
 							</tr>
 						</thead>
@@ -282,7 +264,7 @@ export function MorseSsrContent ({
 
 			<div>
 				<h2 className="text-xl font-semibold text-slate-900">
-					{locale === 'ru' ? 'Частые вопросы' : 'Frequently asked questions'}
+					{t('morse-code.ui.ssr.faqHeading')}
 				</h2>
 				<dl className="mt-3 space-y-4">
 					{faqs.map((item) => (

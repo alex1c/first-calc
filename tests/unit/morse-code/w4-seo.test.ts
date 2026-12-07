@@ -1,5 +1,6 @@
 /**
  * Phase W4 Morse SEO registry, metadata, engine tables, and sitemap gate.
+ * W4.1 expands available locales as genuine dictionaries ship.
  */
 
 import { describe, expect, it } from 'vitest'
@@ -18,12 +19,13 @@ import {
 	requireMorseSeoPage,
 } from '@/lib/morse-code/seo'
 import { generateMorsePageMetadata } from '@/lib/morse-code/metadata'
+import { MORSE_UI_LOCALES } from '@/lib/morse-code/paths'
 import { listApprovedShiftWorkCanonicalUrls } from '@/lib/seo/indexnow'
 import enSeo from '@/locales/en/morse-code/seo.json'
 import ruSeo from '@/locales/ru/morse-code/seo.json'
 
 describe('Morse W4 SEO registry', () => {
-	it('registers the four reserved pages as implemented EN/RU only', () => {
+	it('registers the four reserved pages as implemented and noindex', () => {
 		expect(MORSE_SEO_PAGES.map((page) => page.id)).toEqual([
 			'MC-HUB',
 			'MC-TR',
@@ -32,9 +34,7 @@ describe('Morse W4 SEO registry', () => {
 		])
 		for (const page of MORSE_SEO_PAGES) {
 			expect(page.releaseStatus).toBe('implemented')
-			expect(page.availableLocales).toEqual(['en', 'ru'])
-			expect(page.plannedLocales).toContain('de')
-			expect(page.plannedLocales).toContain('id')
+			expect(page.availableLocales).toEqual([...MORSE_UI_LOCALES])
 			expect(isMorseIndexable(page)).toBe(false)
 		}
 		expect(listSitemapEligibleMorsePages()).toEqual([])
@@ -43,7 +43,7 @@ describe('Morse W4 SEO registry', () => {
 		)
 	})
 
-	it('builds self-canonical noindex metadata with reciprocal EN/RU hreflang', () => {
+	it('builds self-canonical noindex metadata with reciprocal shipped hreflang', () => {
 		const hub = buildMorseMetadataById('en', 'MC-HUB')
 		expect(hub.title).toBe('Morse Code Tools | First Calc')
 		expect(hub.alternates?.canonical).toBe('https://first-calc.com/morse-code')
@@ -53,8 +53,11 @@ describe('Morse W4 SEO registry', () => {
 			ru: 'https://first-calc.com/ru/morse-code',
 			'x-default': 'https://first-calc.com/morse-code',
 		})
-		expect(hub.alternates?.languages).not.toHaveProperty('de')
-		expect(hub.alternates?.languages).not.toHaveProperty('es')
+		for (const locale of MORSE_UI_LOCALES) {
+			expect(hub.alternates?.languages).toHaveProperty(locale)
+		}
+		expect(hub.alternates?.languages).not.toHaveProperty('fr')
+		expect(hub.alternates?.languages).not.toHaveProperty('id')
 
 		const ruTranslator = buildMorseMetadataById('ru', 'MC-TR')
 		expect(ruTranslator.alternates?.canonical).toBe(
@@ -63,8 +66,8 @@ describe('Morse W4 SEO registry', () => {
 		expect(String(ruTranslator.title)).toContain('Переводчик')
 	})
 
-	it('keeps unavailable locales noindex and without Morse URLs', async () => {
-		const metadata = await generateMorsePageMetadata('hub', 'de')
+	it('keeps unpublished locales noindex and without Morse URLs', async () => {
+		const metadata = await generateMorsePageMetadata('hub', 'fr')
 		expect(metadata.robots).toEqual({ index: false, follow: false })
 		expect(metadata.alternates).toBeUndefined()
 	})
@@ -104,15 +107,13 @@ describe('Morse W4 SEO registry', () => {
 		).toBe(false)
 	})
 
-	it('hreflang helper never invents planned W4.1 locales', () => {
+	it('hreflang helper lists only shipped Morse locales', () => {
 		const languages = buildMorseLanguageAlternates(
 			requireMorseSeoPage('MC-AU'),
 		)
-		expect(Object.keys(languages ?? {}).sort()).toEqual([
-			'en',
-			'ru',
-			'x-default',
-		])
+		expect(Object.keys(languages ?? {}).sort()).toEqual(
+			[...MORSE_UI_LOCALES, 'x-default'].sort(),
+		)
 		expect(languages?.en).toBe(
 			'https://first-calc.com/morse-code/audio-generator',
 		)

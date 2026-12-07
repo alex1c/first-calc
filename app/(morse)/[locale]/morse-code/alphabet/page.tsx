@@ -35,6 +35,7 @@ export default async function MorseAlphabetPage ({ params }: PageProps) {
 					pageId="MC-AB"
 					locale={locale}
 					faqs={readSeoFaq(dict, 'alphabet')}
+					dict={dict}
 				/>
 				<MorseBreadcrumbs locale={locale} page="alphabet" dict={dict} />
 				<h1 className="text-3xl font-bold text-slate-900">

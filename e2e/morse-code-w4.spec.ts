@@ -40,6 +40,9 @@ test.describe('Morse Code W4', () => {
 		)
 		await expect(
 			page.locator('link[rel="alternate"][hreflang="de"]'),
+		).toHaveAttribute('href', 'https://first-calc.com/de/morse-code')
+		await expect(
+			page.locator('link[rel="alternate"][hreflang="fr"]'),
 		).toHaveCount(0)
 		await expect(page.locator('[data-morse-ssr-content="MC-HUB"]')).toBeVisible()
 		await expect(page.getByText('... --- ...')).toBeVisible()
@@ -101,15 +104,39 @@ test.describe('Morse Code W4', () => {
 		)
 	})
 
-	test('sitemap and unpublished locales stay closed', async ({ page }) => {
+	test('DE hub is genuinely localized and unpublished locales stay closed', async ({
+		page,
+	}) => {
+		await page.goto('/de/morse-code')
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Morsecode-Werkzeuge',
+			}),
+		).toBeVisible()
+		await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			'https://first-calc.com/de/morse-code',
+		)
+		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+			'content',
+			/noindex/i,
+		)
+		await expect(
+			page.locator('[data-morse-ssr-content="MC-HUB"]'),
+		).toContainText('Häufige Fragen')
+
 		const sitemap = await page.request.get('/sitemap.xml')
 		expect(sitemap.ok()).toBeTruthy()
 		const body = await sitemap.text()
 		expect(body).not.toMatch(/morse-code/)
 
-		const de = await page.goto('/de/morse-code')
-		expect(de?.status()).toBe(404)
-		const es = await page.goto('/es/morse-code')
-		expect(es?.status()).toBe(404)
+		const fr = await page.goto('/fr/morse-code')
+		expect(fr?.status()).toBe(404)
+		const tr = await page.goto('/tr/morse-code')
+		expect(tr?.status()).toBe(404)
+		const homeDe = await page.goto('/de')
+		expect(homeDe?.status()).toBe(404)
 	})
 })

@@ -37,6 +37,7 @@ export function buildMorseWebApplicationJsonLd (input: {
 	name: string
 	description: string
 	canonicalUrl: string
+	inLanguage: string
 }): JsonLdRecord | null {
 	if (input.page.pageType !== 'tool' && input.page.pageType !== 'hub') {
 		return null
@@ -48,6 +49,7 @@ export function buildMorseWebApplicationJsonLd (input: {
 		name: input.name,
 		description: input.description,
 		url: input.canonicalUrl,
+		inLanguage: input.inLanguage,
 		applicationCategory: 'EducationalApplication',
 		operatingSystem: 'Web',
 		offers: {
@@ -60,11 +62,13 @@ export function buildMorseWebApplicationJsonLd (input: {
 
 export function buildMorseFaqPageJsonLd (
 	faqs: readonly { question: string; answer: string }[],
+	inLanguage?: string,
 ): JsonLdRecord | null {
 	if (faqs.length === 0) return null
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
+		...(inLanguage ? { inLanguage } : {}),
 		mainEntity: faqs.map((item) => ({
 			'@type': 'Question',
 			name: item.question,

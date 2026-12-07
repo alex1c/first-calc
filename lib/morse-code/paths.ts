@@ -1,15 +1,40 @@
 /**
- * Morse Code Tools path helpers (Phase W2).
+ * Morse Code Tools path helpers (Phase W2 / W4.1).
  *
- * English public URLs omit `/en`. Russian uses `/ru`. Other locales are
- * not published in W2.
+ * English public URLs omit `/en`. Other shipped locales use their prefix.
+ * Interface locale stays independent of LATIN/RU alphabet selection.
  */
 
 import { localePath, stripLocalePrefix } from '@/lib/site-url'
-import type { Locale } from '@/lib/i18n'
+import { isSiteLocale, type RoutingLocale } from '@/lib/i18n'
 
-export const MORSE_UI_LOCALES = ['en', 'ru'] as const
-export type MorseUiLocale = (typeof MORSE_UI_LOCALES)[number]
+/** Ten-language public-release target from the W4.1 gate. */
+export const MORSE_TARGET_LOCALES = [
+	'en',
+	'ru',
+	'de',
+	'es',
+	'fr',
+	'pt-BR',
+	'it',
+	'pl',
+	'tr',
+	'id',
+] as const
+
+export type MorseUiLocale = (typeof MORSE_TARGET_LOCALES)[number]
+
+/**
+ * Locales that currently have genuine Morse UI + SEO dictionaries.
+ * Batch 1 ships DE / ES / PT-BR on top of the W4 EN/RU baseline.
+ */
+export const MORSE_UI_LOCALES = [
+	'en',
+	'ru',
+	'de',
+	'es',
+	'pt-BR',
+] as const satisfies readonly MorseUiLocale[]
 
 export const MORSE_PATHS = {
 	hub: '/morse-code',
@@ -20,9 +45,9 @@ export const MORSE_PATHS = {
 
 export type MorsePageId = keyof typeof MORSE_PATHS
 
-/** True when the routing locale has W2 Morse UI copy. */
+/** True when the routing locale has a genuine shipped Morse UI. */
 export function isMorseUiLocale (value: string): value is MorseUiLocale {
-	return value === 'en' || value === 'ru'
+	return (MORSE_UI_LOCALES as readonly string[]).includes(value)
 }
 
 /** Localized public path for a Morse page. */
@@ -30,7 +55,20 @@ export function morseLocalePath (
 	locale: MorseUiLocale,
 	page: MorsePageId,
 ): string {
-	return localePath(locale as Locale, MORSE_PATHS[page])
+	return localePath(locale as RoutingLocale, MORSE_PATHS[page])
+}
+
+/**
+ * Home crumb href for Morse trails.
+ *
+ * Site homepages exist only for `siteLocales`. Market locales 404 on
+ * `/de`, `/pt-BR`, `/fr`, … so those Home crumbs point at `/`.
+ */
+export function morseHomeBreadcrumbHref (locale: MorseUiLocale): string {
+	if (isSiteLocale(locale)) {
+		return localePath(locale, '/')
+	}
+	return '/'
 }
 
 /**

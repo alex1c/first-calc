@@ -4,7 +4,7 @@
  * Handles locale-based routing with special rules for English (default locale):
  * - English URLs work without /en prefix (e.g., /calculators instead of /en/calculators)
  * - URLs with /en prefix redirect to path without /en (301 redirect)
- * - Other locales (ru, es, tr, hi, pt-BR, de) require prefix (e.g., /ru/calculators)
+ * - Other locales (ru, es, tr, hi, pt-BR, de, fr, it, pl, id) require prefix
  * - Paths without locale prefix are internally rewritten to /en
  * - Shift Work market locales (pt-BR, de) are routable but must not auto-publish
  *   incomplete calculators or Shift Work pages (registry / content gates).
@@ -185,7 +185,7 @@ export function middleware(request: NextRequest) {
 		return NextResponse.redirect(newUrl, { status: 301 })
 	}
 
-	// Case 2: Path starts with other locale (ru, es, tr, hi, pt-BR, de).
+	// Case 2: Path starts with other locale (ru, es, tr, hi, pt-BR, de, fr, it, pl, id).
 	// Market Shift Work locales may use justified localized slugs rewritten to
 	// English App Router segments (Phase 6D/6E).
 	if (detectedLocale && detectedLocale !== 'en') {
