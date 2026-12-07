@@ -21,6 +21,13 @@
 		"alphabetBlurb": "Latin, russe, chiffres et signes pris en charge, avec recherche et copie.",
 		"audioBlurb": "Écoutez du texte ou du Morse avec vitesse de caractères, tonalité et volume réglables."
 	},
+	"promo": {
+		"title": "Entraîneur Morse sur RuStore",
+		"description": "Vous préférez vous entraîner sur Android ? La fiche vérifiée de l’entraîneur Morse est disponible sur RuStore.",
+		"availabilityNote": "Fiche RuStore uniquement. Ce n’est pas une fiche Google Play.",
+		"openRustore": "Ouvrir sur RuStore",
+		"opensInNewTab": "s’ouvre dans un nouvel onglet"
+	},
 	"nav": {
 		"hub": "Code Morse",
 		"translator": "Traducteur",

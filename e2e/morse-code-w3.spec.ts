@@ -33,7 +33,7 @@ test.describe('Morse Code W3', () => {
 		).toBeVisible()
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 			'content',
-			/noindex/i,
+			/index,\s*follow/i,
 		)
 		await expect(page.getByRole('button', { name: 'Play' })).toBeDisabled()
 		const audioInput = page.locator('#morse-audio-input')

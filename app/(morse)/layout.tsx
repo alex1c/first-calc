@@ -50,9 +50,19 @@ export const metadata: Metadata = {
 			'yandex-verification': YANDEX_WEBMASTER_VERIFICATION,
 		},
 	},
-	robots: indexingDisabled
-		? { index: false, follow: false }
-		: { index: false, follow: false },
+	/*
+	 * Indexability is owned by per-page registry metadata.
+	 * Staging/test still force noindex via the environment kill-switch.
+	 * Vendor isolation remains independent of search indexing.
+	 */
+	...(indexingDisabled
+		? {
+				robots: {
+					index: false,
+					follow: false,
+				},
+			}
+		: {}),
 }
 
 export default async function MorsePrivacyLayout ({

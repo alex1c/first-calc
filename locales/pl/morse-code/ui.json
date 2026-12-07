@@ -21,6 +21,13 @@
 		"alphabetBlurb": "Łacinka, cyrylica, cyfry i obsługiwane znaki z wyszukiwaniem i kopiowaniem.",
 		"audioBlurb": "Odtwarzaj tekst lub Morse’a z regulacją tempa znaków, wysokości tonu i głośności."
 	},
+	"promo": {
+		"title": "Trener Morse’a w RuStore",
+		"description": "Wolisz ćwiczyć na Androidzie? Zweryfikowana karta trenera Morse’a jest dostępna w RuStore.",
+		"availabilityNote": "Tylko karta RuStore. To nie jest karta Google Play.",
+		"openRustore": "Otwórz w RuStore",
+		"opensInNewTab": "otwiera się w nowej karcie"
+	},
 	"nav": {
 		"hub": "Alfabet Morse’a",
 		"translator": "Tłumacz",

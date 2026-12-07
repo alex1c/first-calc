@@ -12,7 +12,7 @@ export const MORSE_INDEXNOW_REQUIREMENTS = {
 	noGuaranteedIndexing: true,
 	productionIntegrationAuthorized: false,
 	notes:
-		'Morse canonicals stay out of IndexNow until W4.1 genuine localization and the W5 public release gate. Never submit noindex, staging, or message-bearing URLs.',
+		'W5B prepares the 40 release-approved Morse canonicals for IndexNow. Submission still waits for a separate owner GO after production sitemap verification. Never submit noindex, staging, or message-bearing URLs.',
 } as const
 
 export const MORSE_POST_RELEASE_SEARCH_CRAWLERS = [

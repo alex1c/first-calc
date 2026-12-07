@@ -71,7 +71,60 @@ export const SHIFT_CALENDAR_APP: CatalogApp = {
 	],
 }
 
-const APP_REGISTRY: readonly CatalogApp[] = [SHIFT_CALENDAR_APP]
+/**
+ * RuStore listing verified 2026-12-07:
+ * https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer
+ * Google Play for the same package returned HTTP 404 — promotion stays off.
+ */
+export const MORSE_TRAINER_APP_ID = 'morse-trainer' as const
+
+const MORSE_PROMOTE_LOCALES = [
+	'en',
+	'ru',
+	'de',
+	'es',
+	'fr',
+	'pt-BR',
+	'it',
+	'pl',
+	'tr',
+	'id',
+] as const
+
+export const MORSE_TRAINER_APP: CatalogApp = {
+	id: MORSE_TRAINER_APP_ID,
+	category: 'morse-code',
+	relatedToolIds: ['hub', 'translator', 'alphabet', 'audio-generator'],
+	// Store listing copy is Russian; do not claim other in-app UI languages.
+	supportedAppLanguages: ['ru'],
+	promoteOnLocales: MORSE_PROMOTE_LOCALES,
+	allowedPlacements: ['hub', 'tool'],
+	releaseVisible: true,
+	iconPath: null,
+	stores: [
+		{
+			store: 'rustore',
+			verified: true,
+			url: 'https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer',
+			packageId: 'com.calculatorplatform.morsecodetrainer',
+			eligibleLocales: MORSE_PROMOTE_LOCALES,
+			releaseVisible: true,
+		},
+		{
+			store: 'google_play',
+			verified: false,
+			url: null,
+			packageId: 'com.calculatorplatform.morsecodetrainer',
+			eligibleLocales: MORSE_PROMOTE_LOCALES,
+			releaseVisible: false,
+		},
+	],
+}
+
+const APP_REGISTRY: readonly CatalogApp[] = [
+	SHIFT_CALENDAR_APP,
+	MORSE_TRAINER_APP,
+]
 
 export function listCatalogApps (): readonly CatalogApp[] {
 	return APP_REGISTRY

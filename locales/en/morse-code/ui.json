@@ -21,6 +21,13 @@
 		"alphabetBlurb": "Latin, Russian, digits, and supported punctuation with search and copy.",
 		"audioBlurb": "Play text or Morse with adjustable character speed, tone, and volume."
 	},
+	"promo": {
+		"title": "Morse trainer on RuStore",
+		"description": "Prefer practice on Android? The verified Morse trainer listing is available on RuStore.",
+		"availabilityNote": "RuStore listing only. This is not a Google Play listing.",
+		"openRustore": "Open on RuStore",
+		"opensInNewTab": "opens in a new tab"
+	},
 	"nav": {
 		"hub": "Morse Code",
 		"translator": "Translator",

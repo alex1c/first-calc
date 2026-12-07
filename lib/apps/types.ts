@@ -10,7 +10,7 @@ export type AppStoreId = 'google_play' | 'rustore' | 'other'
 /** Analytics placement enum — keep in sync with product-events PLACEMENTS. */
 export type AppPromoPlacement = 'footer' | 'hub' | 'tool' | 'unknown'
 
-export type AppCategoryId = 'shift-work' | 'other'
+export type AppCategoryId = 'shift-work' | 'morse-code' | 'other'
 
 export interface AppStoreListing {
 	store: AppStoreId

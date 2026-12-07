@@ -21,6 +21,13 @@
 		"alphabetBlurb": "Latin, Rus, rakamlar ve desteklenen noktalama; arama ve kopyalama ile.",
 		"audioBlurb": "Karakter hızı, ton ve ses düzeyi ayarlanarak metin veya Mors çalın."
 	},
+	"promo": {
+		"title": "RuStore’da Mors eğitmeni",
+		"description": "Android’de çalışmayı mı tercih edersiniz? Doğrulanmış Mors eğitmeni kaydı RuStore’da vardır.",
+		"availabilityNote": "Yalnızca RuStore kaydı. Bu bir Google Play kaydı değildir.",
+		"openRustore": "RuStore’da aç",
+		"opensInNewTab": "yeni sekmede açılır"
+	},
 	"nav": {
 		"hub": "Mors kodu",
 		"translator": "Çevirici",

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { MorseAppPromo } from '@/components/morse-code/morse-app-promo'
 import { MorseBreadcrumbs } from '@/components/morse-code/morse-breadcrumbs'
 import { MorseJsonLd } from '@/components/morse-code/morse-json-ld'
 import { MorseSsrContent } from '@/components/morse-code/morse-ssr-content'
@@ -49,6 +50,7 @@ export default async function MorseTranslatorPage ({ params }: PageProps) {
 					{t('morse-code.ui.translator.intro')}
 				</p>
 				<MorseTranslator locale={locale} dict={dict} />
+				<MorseAppPromo locale={locale} placement="tool" dict={dict} />
 				<MorseSsrContent pageId="MC-TR" locale={locale} dict={dict} />
 			</div>
 		</div>

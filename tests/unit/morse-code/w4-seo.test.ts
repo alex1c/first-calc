@@ -25,7 +25,7 @@ import enSeo from '@/locales/en/morse-code/seo.json'
 import ruSeo from '@/locales/ru/morse-code/seo.json'
 
 describe('Morse W4 SEO registry', () => {
-	it('registers the four reserved pages as implemented and noindex', () => {
+	it('registers the four reserved pages as release-approved and indexable', () => {
 		expect(MORSE_SEO_PAGES.map((page) => page.id)).toEqual([
 			'MC-HUB',
 			'MC-TR',
@@ -33,21 +33,21 @@ describe('Morse W4 SEO registry', () => {
 			'MC-AU',
 		])
 		for (const page of MORSE_SEO_PAGES) {
-			expect(page.releaseStatus).toBe('implemented')
+			expect(page.releaseStatus).toBe('release-approved')
 			expect(page.availableLocales).toEqual([...MORSE_UI_LOCALES])
-			expect(isMorseIndexable(page)).toBe(false)
+			expect(isMorseIndexable(page)).toBe(true)
 		}
-		expect(listSitemapEligibleMorsePages()).toEqual([])
+		expect(listSitemapEligibleMorsePages()).toHaveLength(4)
 		expect(MORSE_INDEXNOW_REQUIREMENTS.productionIntegrationAuthorized).toBe(
 			false,
 		)
 	})
 
-	it('builds self-canonical noindex metadata with reciprocal shipped hreflang', () => {
+	it('builds self-canonical indexable metadata with reciprocal shipped hreflang', () => {
 		const hub = buildMorseMetadataById('en', 'MC-HUB')
 		expect(hub.title).toBe('Morse Code Tools | First Calc')
 		expect(hub.alternates?.canonical).toBe('https://first-calc.com/morse-code')
-		expect(hub.robots).toEqual({ index: false, follow: false })
+		expect(hub.robots).toEqual({ index: true, follow: true })
 		expect(hub.alternates?.languages).toMatchObject({
 			en: 'https://first-calc.com/morse-code',
 			ru: 'https://first-calc.com/ru/morse-code',
@@ -97,11 +97,22 @@ describe('Morse W4 SEO registry', () => {
 		expect(ruSeo.alphabet.faq).toHaveLength(3)
 	})
 
-	it('keeps Morse URLs out of the sitemap and IndexNow set', async () => {
+	it('includes exactly 40 Morse URLs in the sitemap after release', async () => {
 		const entries = await buildSitemapEntries()
-		expect(
-			entries.some((entry) => entry.url.includes('/morse-code')),
-		).toBe(false)
+		const morseUrls = entries
+			.map((entry) => entry.url)
+			.filter((url) => url.includes('/morse-code'))
+		expect(morseUrls).toHaveLength(40)
+		expect(morseUrls).toContain('https://first-calc.com/morse-code')
+		expect(morseUrls).toContain(
+			'https://first-calc.com/pt-BR/morse-code/translator',
+		)
+		expect(morseUrls).toContain(
+			'https://first-calc.com/id/morse-code/audio-generator',
+		)
+		expect(morseUrls.some((url) => url.includes('/hi/morse-code'))).toBe(
+			false,
+		)
 		expect(
 			listApprovedShiftWorkCanonicalUrls().some((url) =>
 				url.includes('/morse-code'),

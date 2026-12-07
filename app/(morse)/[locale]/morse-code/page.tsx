@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { HardNavLink } from '@/components/hard-nav-link'
 import { MorseBreadcrumbs } from '@/components/morse-code/morse-breadcrumbs'
 import { MorseJsonLd } from '@/components/morse-code/morse-json-ld'
+import { MorseAppPromo } from '@/components/morse-code/morse-app-promo'
 import { MorseShare } from '@/components/morse-code/morse-share'
 import { MorseSsrContent } from '@/components/morse-code/morse-ssr-content'
 import { createT } from '@/lib/i18n'
@@ -103,6 +104,8 @@ export default async function MorseHubPage ({ params }: PageProps) {
 				<div className="mt-6">
 					<MorseShare locale={locale} page="hub" dict={dict} />
 				</div>
+
+				<MorseAppPromo locale={locale} placement="hub" dict={dict} />
 
 				<MorseSsrContent pageId="MC-HUB" locale={locale} dict={dict} />
 			</div>

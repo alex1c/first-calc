@@ -14,7 +14,7 @@ async function assertNoVendorScripts (page: import('@playwright/test').Page) {
 }
 
 test.describe('Morse Code W4', () => {
-	test('EN hub has unique metadata, SSR content, and noindex', async ({
+	test('EN hub has unique metadata, SSR content, and release indexing', async ({
 		page,
 	}) => {
 		await page.goto('/morse-code')
@@ -24,12 +24,19 @@ test.describe('Morse Code W4', () => {
 		await assertNoVendorScripts(page)
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 			'content',
-			/noindex/i,
+			/index,\s*follow/i,
 		)
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 			'href',
 			'https://first-calc.com/morse-code',
 		)
+		await expect(
+			page.getByTestId('morse-app-promo-link-rustore'),
+		).toHaveAttribute(
+			'href',
+			'https://www.rustore.ru/catalog/app/com.calculatorplatform.morsecodetrainer',
+		)
+		await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0)
 		await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
 			'href',
 			'https://first-calc.com/morse-code',
@@ -106,7 +113,7 @@ test.describe('Morse Code W4', () => {
 		).toContainText('Частые вопросы')
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 			'content',
-			/noindex/i,
+			/index,\s*follow/i,
 		)
 	})
 
@@ -127,7 +134,7 @@ test.describe('Morse Code W4', () => {
 		)
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 			'content',
-			/noindex/i,
+			/index,\s*follow/i,
 		)
 		await expect(
 			page.locator('[data-morse-ssr-content="MC-HUB"]'),
@@ -136,7 +143,11 @@ test.describe('Morse Code W4', () => {
 		const sitemap = await page.request.get('/sitemap.xml')
 		expect(sitemap.ok()).toBeTruthy()
 		const body = await sitemap.text()
-		expect(body).not.toMatch(/morse-code/)
+		expect(body).toMatch(/https:\/\/first-calc\.com\/morse-code/)
+		expect(body).toMatch(
+			/https:\/\/first-calc\.com\/id\/morse-code\/audio-generator/,
+		)
+		expect(body).not.toMatch(/\/hi\/morse-code/)
 
 		await page.goto('/fr/morse-code')
 		await expect(

@@ -23,7 +23,7 @@ test.describe('Morse Code W2', () => {
 		await assertNoVendorScripts(page)
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 			'content',
-			/noindex/i,
+			/index,\s*follow/i,
 		)
 
 		await page.getByRole('link', { name: 'Open translator' }).click()

@@ -21,6 +21,13 @@
 		"alphabetBlurb": "Latin, Rusia, angka, dan tanda baca yang didukung, dengan pencarian dan salin.",
 		"audioBlurb": "Putar teks atau Morse dengan kecepatan karakter, nada, dan volume yang dapat diatur."
 	},
+	"promo": {
+		"title": "Pelatih Morse di RuStore",
+		"description": "Lebih suka berlatih di Android? Listing pelatih Morse yang terverifikasi tersedia di RuStore.",
+		"availabilityNote": "Hanya listing RuStore. Ini bukan listing Google Play.",
+		"openRustore": "Buka di RuStore",
+		"opensInNewTab": "terbuka di tab baru"
+	},
 	"nav": {
 		"hub": "Kode Morse",
 		"translator": "Penerjemah",

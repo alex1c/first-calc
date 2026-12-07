@@ -2,7 +2,8 @@
  * Morse Code SEO page registry (Phase W4).
  *
  * Single source of metadata, hreflang coverage, and sitemap eligibility.
- * Pages stay implemented/noindex until W4.1 localization and the W5 gate.
+ * W5B marks the four shipped pages release-approved so indexing and
+ * sitemap inclusion can follow the public release gate.
  */
 
 import {
@@ -32,7 +33,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 		primaryIntent: 'Discover Morse translator, alphabet, and audio tools',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.hub.title',
 		descriptionKey: 'morse-code.seo.hub.description',
@@ -89,7 +90,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 		primaryIntent: 'Convert text to Morse and Morse to text',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.translator.title',
 		descriptionKey: 'morse-code.seo.translator.description',
@@ -145,7 +146,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 		primaryIntent: 'Browse Latin and Russian Morse alphabet tables',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.alphabet.title',
 		descriptionKey: 'morse-code.seo.alphabet.description',
@@ -201,7 +202,7 @@ export const MORSE_SEO_PAGES: readonly MorseSeoPage[] = [
 		primaryIntent: 'Play encoded Morse as timed tones and export WAV',
 		availableLocales: SHIPPED,
 		plannedLocales: MORSE_W41_PLANNED_LOCALES,
-		releaseStatus: 'implemented',
+		releaseStatus: 'release-approved',
 		indexabilityPolicy: 'after-release-gate',
 		titleKey: 'morse-code.seo.audio.title',
 		descriptionKey: 'morse-code.seo.audio.description',
