@@ -60,7 +60,9 @@ describe('Morse W4.1 localization', () => {
 		expect(isMorseUiLocale('de')).toBe(true)
 		expect(isMorseUiLocale('es')).toBe(true)
 		expect(isMorseUiLocale('pt-BR')).toBe(true)
-		expect(isMorseUiLocale('fr')).toBe(false)
+		expect(isMorseUiLocale('fr')).toBe(true)
+		expect(isMorseUiLocale('it')).toBe(true)
+		expect(isMorseUiLocale('pl')).toBe(true)
 		expect(isMorseUiLocale('tr')).toBe(false)
 		expect(isMorseUiLocale('id')).toBe(false)
 	})
@@ -88,6 +90,8 @@ describe('Morse W4.1 localization', () => {
 		expect(morseHomeBreadcrumbHref('es')).toBe('/es')
 		expect(morseHomeBreadcrumbHref('de')).toBe('/')
 		expect(morseHomeBreadcrumbHref('pt-BR')).toBe('/')
+		expect(morseHomeBreadcrumbHref('fr')).toBe('/')
+		expect(morseLocalePath('fr', 'hub')).toBe('/fr/morse-code')
 		expect(morseLocalePath('de', 'hub')).toBe('/de/morse-code')
 		expect(morseLocalePath('pt-BR', 'translator')).toBe(
 			'/pt-BR/morse-code/translator',

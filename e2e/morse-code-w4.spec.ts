@@ -43,6 +43,9 @@ test.describe('Morse Code W4', () => {
 		).toHaveAttribute('href', 'https://first-calc.com/de/morse-code')
 		await expect(
 			page.locator('link[rel="alternate"][hreflang="fr"]'),
+		).toHaveAttribute('href', 'https://first-calc.com/fr/morse-code')
+		await expect(
+			page.locator('link[rel="alternate"][hreflang="id"]'),
 		).toHaveCount(0)
 		await expect(page.locator('[data-morse-ssr-content="MC-HUB"]')).toBeVisible()
 		await expect(page.getByText('... --- ...')).toBeVisible()
@@ -132,10 +135,18 @@ test.describe('Morse Code W4', () => {
 		const body = await sitemap.text()
 		expect(body).not.toMatch(/morse-code/)
 
-		const fr = await page.goto('/fr/morse-code')
-		expect(fr?.status()).toBe(404)
+		await page.goto('/fr/morse-code')
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Outils de code Morse',
+			}),
+		).toBeVisible()
+		await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
 		const tr = await page.goto('/tr/morse-code')
 		expect(tr?.status()).toBe(404)
+		const id = await page.goto('/id/morse-code')
+		expect(id?.status()).toBe(404)
 		const homeDe = await page.goto('/de')
 		expect(homeDe?.status()).toBe(404)
 	})

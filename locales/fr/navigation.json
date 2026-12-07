@@ -1,0 +1,49 @@
+{
+	"menu": {
+		"calculators": "Calculateurs",
+		"standards": "Normes",
+		"tools": "Outils",
+		"shiftWork": "Travail posté",
+		"morseCode": "Code Morse",
+		"learn": "Apprendre",
+		"api": "API",
+		"about": "À propos",
+		"contact": "Contact"
+	},
+	"breadcrumb": {
+		"home": "Accueil",
+		"calculators": "Calculateurs",
+		"standards": "Normes",
+		"learn": "Apprendre",
+		"tools": "Outils"
+	},
+	"categories": {
+		"math": "Mathématiques",
+		"finance": "Finance",
+		"auto": "Auto",
+		"health": "Santé",
+		"geometry": "Géométrie",
+		"everyday": "Quotidien",
+		"engineering": "Ingénierie",
+		"business": "Entreprise",
+		"construction": "Construction",
+		"compatibility": "Compatibilité"
+	},
+	"categoryDescriptions": {
+		"math": "Calculateurs mathématiques pour l’algèbre, l’analyse et les opérations numériques",
+		"finance": "Calculateurs financiers pour prêts, placements et gestion d’argent",
+		"auto": "Calculateurs auto pour coûts de possession, carburant et entretien",
+		"health": "Calculateurs de santé pour IMC, mensurations et bien-être",
+		"geometry": "Calculateurs géométriques pour aires, volumes et formes",
+		"everyday": "Calculateurs du quotidien pour calculs et conversions courants",
+		"engineering": "Calculateurs d’ingénierie pour calculs techniques et scientifiques",
+		"business": "Calculateurs d’entreprise pour profit, ROI et indicateurs",
+		"construction": "Calculateurs de construction pour matériaux et chantiers",
+		"compatibility": "Outils ludiques de réflexion fondés sur des dates et des motifs simples."
+	},
+	"previous": "Précédent",
+	"next": "Suivant",
+	"menuToggle": "Menu",
+	"menuOpen": "Ouvrir le menu",
+	"menuClose": "Fermer le menu"
+}

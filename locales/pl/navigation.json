@@ -1,0 +1,49 @@
+{
+	"menu": {
+		"calculators": "Kalkulatory",
+		"standards": "Normy",
+		"tools": "Narzędzia",
+		"shiftWork": "Praca zmianowa",
+		"morseCode": "Alfabet Morse’a",
+		"learn": "Nauka",
+		"api": "API",
+		"about": "O nas",
+		"contact": "Kontakt"
+	},
+	"breadcrumb": {
+		"home": "Strona główna",
+		"calculators": "Kalkulatory",
+		"standards": "Normy",
+		"learn": "Nauka",
+		"tools": "Narzędzia"
+	},
+	"categories": {
+		"math": "Matematyka",
+		"finance": "Finanse",
+		"auto": "Motoryzacja",
+		"health": "Zdrowie",
+		"geometry": "Geometria",
+		"everyday": "Na co dzień",
+		"engineering": "Inżynieria",
+		"business": "Biznes",
+		"construction": "Budownictwo",
+		"compatibility": "Kompatybilność"
+	},
+	"categoryDescriptions": {
+		"math": "Kalkulatory matematyczne do algebry, analizy i działań na liczbach",
+		"finance": "Kalkulatory finansowe do kredytów, inwestycji i zarządzania pieniędzmi",
+		"auto": "Kalkulatory samochodowe kosztów posiadania, paliwa i serwisu",
+		"health": "Kalkulatory zdrowia: BMI, wymiary ciała i samopoczucie",
+		"geometry": "Kalkulatory geometryczne pól, objętości i figur",
+		"everyday": "Kalkulatory codzienne do typowych obliczeń i przeliczeń",
+		"engineering": "Kalkulatory inżynierskie do obliczeń technicznych i naukowych",
+		"business": "Kalkulatory biznesowe zysku, ROI i wskaźników",
+		"construction": "Kalkulatory budowlane materiałów i inwestycji",
+		"compatibility": "Zabawne narzędzia refleksji oparte na datach i prostych wzorcach."
+	},
+	"previous": "Wstecz",
+	"next": "Dalej",
+	"menuToggle": "Menu",
+	"menuOpen": "Otwórz menu",
+	"menuClose": "Zamknij menu"
+}

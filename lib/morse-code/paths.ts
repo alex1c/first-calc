@@ -26,14 +26,17 @@ export type MorseUiLocale = (typeof MORSE_TARGET_LOCALES)[number]
 
 /**
  * Locales that currently have genuine Morse UI + SEO dictionaries.
- * Batch 1 ships DE / ES / PT-BR on top of the W4 EN/RU baseline.
+ * Batch 2 adds FR / IT / PL on top of the batch 1 DE / ES / PT-BR set.
  */
 export const MORSE_UI_LOCALES = [
 	'en',
 	'ru',
 	'de',
 	'es',
+	'fr',
 	'pt-BR',
+	'it',
+	'pl',
 ] as const satisfies readonly MorseUiLocale[]
 
 export const MORSE_PATHS = {
